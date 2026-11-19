@@ -4,7 +4,7 @@ torchvision==0.23.0
 numpy==1.26.4
 opencv-python-headless==4.10.0.84
 # CLRNet CPU runtime (official CULane DLA34 checkpoint)
-mmcv==1.7.2
+mmcv==2.2.0
 addict==2.4.0
 yapf==0.43.0
 pytorch-warmup==0.2.0
