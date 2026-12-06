@@ -224,6 +224,7 @@ def main():
             browser.wait("/unverified|review required|awaiting.*review/i.test(document.querySelector('.job-grid').innerText)")
             driver_text = browser.js("document.querySelector('.job-grid').innerText")
             (output/"driver-visible.txt").write_text(driver_text)
+            assert "pending" not in driver_text.lower() and "Rule-based visual attention" in driver_text
             browser.shot(output/"driver.png")
             asset = next(a for a in browser.api("assets") if a["id"] == job["assetId"])
             assert asset["vehicleId"] == vehicle["vehicleId"]
