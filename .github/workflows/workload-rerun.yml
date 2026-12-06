@@ -1,0 +1,46 @@
+name: workload-rerun
+# Prospective rerun of the ten classroom workload checks (IF01, IF06, IF08-IF15).
+# Criteria were committed earlier in docs/ch13/workload_criteria_prespecified_2026-12-06.csv.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/workload-rerun.yml']
+defaults:
+  run: {shell: bash}
+jobs:
+  rerun:
+    runs-on: ubuntu-latest
+    env: {OUT: evidence/ch13/2026-12-06-prospective}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.8.0 torchvision==0.23.0
+      - run: pip install --no-cache-dir "setuptools<81"
+      - run: pip install --no-cache-dir --no-build-isolation mmcv==1.7.2
+      - run: pip install --no-cache-dir --no-build-isolation -r worker/requirements.txt pytest requests jsonschema PyYAML
+      - run: mkdir -p "$OUT" && git rev-parse HEAD | tee "$OUT/commit.txt" && date -u +%FT%TZ | tee "$OUT/started_utc.txt"
+      - name: Package backend
+        run: mvn -B -f backend/pom.xml -DskipTests package 2>&1 | tail -20
+      - name: IF01 IF06 IF08 IF14 - serial campaign, release decisions, replay after restart
+        run: python scripts/ch13/governance_workflow.py --source . --out "$OUT/governance" --interface-checks
+      - name: IF01 IF10 IF11 - worker probes
+        run: python scripts/ch13/measure_worker_interfaces.py | tee "$OUT/worker-probes.json"
+      - name: IF09 IF12 IF13 - InterfaceConfirmationTests
+        run: mvn -B -f backend/pom.xml -Dtest=InterfaceConfirmationTests test 2>&1 | tee "$OUT/maven.log"
+      - name: IF15 - Vue research view tests
+        run: (cd frontend && npm ci && npm test) 2>&1 | tee "$OUT/vue.log"
+      - name: Show governance summary
+        if: always()
+        run: |
+          ls -R "$OUT" | head -100
+          python -c "import json,sys;d=json.load(open('$OUT/governance/run.json'));print(json.dumps({k:v for k,v in d.items() if k not in ('requests','processes')},indent=1)[:20000])" || true
+          cp backend/target/surefire-reports/*InterfaceConfirmationTests*.txt "$OUT/" 2>/dev/null || true
+          cat "$OUT"/*InterfaceConfirmationTests*.txt 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: workload-rerun, path: evidence/ch13/2026-12-06-prospective}
