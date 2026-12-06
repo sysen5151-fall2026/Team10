@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import secrets
 import subprocess
@@ -21,6 +22,14 @@ args = parser.parse_args()
 root, out = args.source.resolve(), args.out.resolve()
 sys.path.insert(0, str(root / 'scripts/ch13'))
 from test_false_answer_workflow import now, port, ready, save, stop
+
+def db_precision(value):
+    """Normalize ISO instants to the microsecond precision that the database retains."""
+    if isinstance(value, dict): return {k: db_precision(v) for k, v in value.items()}
+    if isinstance(value, list): return [db_precision(v) for v in value]
+    if isinstance(value, float): return round(value, 6)
+    m = re.fullmatch(r'(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)(?:\.(\d+))?Z', value) if isinstance(value, str) else None
+    return (m.group(1), (m.group(2) or '').ljust(9, '0')[:6]) if m else value
 
 out.mkdir(parents=True, exist_ok=True)
 if (out / 'run.json').exists():
@@ -125,13 +134,18 @@ try:
         stop(backend)
         restarted=launch(boot,'backend-after.log',api+'/health')
         releases=call('GET','/releases','reviewer')
-        assert published in releases
-        assert snapshot['researchPermission']==first_permission
+        # H2 stores TIMESTAMP at microsecond precision; Instant.now() carries nanoseconds on Linux.
+        # Compare readback by record identity and at stored precision, and keep every differing field.
+        match=[r for r in releases if r['id']==published['id']]
+        assert match, 'published release missing after restart'
+        state['releaseReadbackDiff']={k:[published.get(k),match[0].get(k)] for k in set(published)|set(match[0]) if published.get(k)!=match[0].get(k)}
+        assert db_precision(match[0])==db_precision(published), state['releaseReadbackDiff']
+        assert db_precision(snapshot['researchPermission'])==db_precision(first_permission)
         assert snapshot==call('GET',route,'researcher')
         if args.interface_checks:
             serial_replay=complete(call('POST','/experiments/'+serial_id+'/replay','researcher'))
             serial_snapshot=call('GET','/experiments/'+serial_replay,'researcher')
-            assert serial_snapshot['replayOf']==serial_id and serial_snapshot['researchPermission']==first_permission
+            assert serial_snapshot['replayOf']==serial_id and db_precision(serial_snapshot['researchPermission'])==db_precision(first_permission)
             state['serialReplay']=dict(original=serial_id,replay=serial_replay)
             reviews={r['id']:r for r in call('GET','/reviews','reviewer')}
             for case in cases:
@@ -144,12 +158,12 @@ try:
         assert repeat['replayOf']==original and isinstance(repeat['changedResultFields'],list)
         save(out/'original.json',snapshot)
         save(out/'replay.json',repeat)
-        assert repeat['researchPermission']==first_permission
+        assert db_precision(repeat['researchPermission'])==db_precision(first_permission)
         permission['datasetVersion']='integration-fixture-v2'
         assert call('POST',permission_path,'admin',json=permission)['revision']==2
         call('POST',route+'/replay','researcher',expected=400)
         assert 'permission revision changed' in state['requests'][-1]['message']
-        assert call('GET',route,'researcher')['researchPermission']==first_permission
+        assert db_precision(call('GET',route,'researcher')['researchPermission'])==db_precision(first_permission)
         state.update(permissionRevision=1)
         stored=next(p for p in (tmp/'storage').rglob('*') if p.is_file() and p.suffix=='.png' and hashlib.sha256(p.read_bytes()).hexdigest()==state['inputSha256'])
         stored.write_bytes(stored.read_bytes()+b'changed')
@@ -272,7 +286,7 @@ try:
         while stored.exists() and time.monotonic()<deadline:
             time.sleep(.1)
         assert not stored.exists()
-        assert rejected in call('GET','/releases','reviewer')
+        assert db_precision(rejected) in db_precision(call('GET','/releases','reviewer'))
         state['rejectedRelease']=rejected
         state['authorizedDeleteRecovered']=True
         state.update(result='PASS',release=published,experimentId=original,replayId=replay,changedFields=repeat['changedResultFields'])
