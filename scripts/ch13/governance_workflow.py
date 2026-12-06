@@ -200,7 +200,7 @@ try:
         output.mkdir()
         blocker=output/'injected-file-failure'
         blocker.touch()
-        call('POST',disposition+'DELETE','admin',expected=500,json=decision)
+        call('POST',disposition+'DELETE','admin',expected=503,json=decision)
         call('GET',route,'researcher',expected=403)
         stop(recovered)
         blocker.unlink()

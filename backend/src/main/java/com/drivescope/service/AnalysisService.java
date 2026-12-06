@@ -72,7 +72,7 @@ public class AnalysisService {
    job.setResultJson(null);
    job.setOutputRelativePath(null);
    job.setStatus(JobStatus.FAILED);
-   String message = Objects.requireNonNullElse(e.getMessage(), "Inference error");
+   String message = e instanceof java.io.IOException ? "Evidence storage or transport unavailable" : Objects.requireNonNullElse(e.getMessage(), "Inference error");
    job.setErrorMessage(message.substring(0, Math.min(250, message.length())));
    job.setCompletedAt(Instant.now());
    jobs.save(job);

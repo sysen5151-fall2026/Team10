@@ -23,7 +23,12 @@ public class EvidenceDispositionController {
             return ResponseEntity.ok().header(HttpHeaders.CONTENT_DISPOSITION,"attachment; filename="+id+".zip")
                 .contentType(MediaType.APPLICATION_OCTET_STREAM).body(new FileSystemResource(service.exportPath(id)));
         if ("DELETE".equals(action)) {
-            service.finishDelete(id);
+            try {
+                service.finishDelete(id);
+            } catch (IOException unavailable) {
+                return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                    .body(Map.of("assetId",id,"disposition","DELETE_PENDING","error","Deletion authorized; storage cleanup will retry"));
+            }
             state = "DELETED";
         }
         return ResponseEntity.ok(Map.of("assetId",id,"disposition",state));
