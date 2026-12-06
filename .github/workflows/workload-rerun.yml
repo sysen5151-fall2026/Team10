@@ -4,7 +4,7 @@ name: workload-rerun
 on:
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/workload-rerun.yml', 'scripts/ch13/governance_workflow.py']
+    paths: ['.github/workflows/workload-rerun.yml', 'scripts/ch13/governance_workflow.py', 'scripts/ch13/clip_probe.py']
 defaults:
   run: {shell: bash}
 jobs:
@@ -30,6 +30,10 @@ jobs:
         id: governance
         continue-on-error: true
         run: python scripts/ch13/governance_workflow.py --source . --out "$OUT/governance" --interface-checks
+      - name: IF01 - Driver submits a three-frame clip
+        id: clip
+        continue-on-error: true
+        run: python scripts/ch13/clip_probe.py --source . --out "$OUT/clip"
       - name: IF01 IF10 IF11 - worker probes
         id: probes
         continue-on-error: true
@@ -52,7 +56,7 @@ jobs:
       - name: Step outcomes
         if: always()
         run: |
-          printf 'governance=%s\nprobes=%s\ninterface=%s\nvue=%s\n' "${{ steps.governance.outcome }}" "${{ steps.probes.outcome }}" "${{ steps.interface.outcome }}" "${{ steps.vue.outcome }}" | tee "$OUT/step_outcomes.txt"
+          printf 'governance=%s\nclip=%s\nprobes=%s\ninterface=%s\nvue=%s\n' "${{ steps.governance.outcome }}" "${{ steps.clip.outcome }}" "${{ steps.probes.outcome }}" "${{ steps.interface.outcome }}" "${{ steps.vue.outcome }}" | tee "$OUT/step_outcomes.txt"
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: workload-rerun, path: evidence/ch13/2026-12-06-prospective}
