@@ -1,0 +1,13 @@
+{
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t15.6.1\nBuildVersion:\t\t24G90",
+  "kernel": "Darwin 24.6.0 arm64",
+  "java": "java version \"17.0.12\" 2024-07-16 LTS\nJava(TM) SE Runtime Environment (build 17.0.12+8-LTS-286)\nJava HotSpot(TM) 64-Bit Server VM (build 17.0.12+8-LTS-286, mixed mode, sharing)",
+  "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)\nMaven home: /usr/local/apache-maven-3.9.11\nJava version: 17.0.12, vendor: Oracle Corporation, runtime: /Library/Java/JavaVirtualMachines/jdk-17.jdk/Contents/Home\nDefault locale: zh_CN_#Hans, platform encoding: UTF-8\nOS name: \"mac os x\", version: \"15.6.1\", arch: \"aarch64\", family: \"mac\"",
+  "node": "v24.15.0",
+  "npm": "11.12.1",
+  "workerPython": "Python 3.9.6",
+  "browserHarnessPython": "Python 3.13.1",
+  "cdpClient": "1.8.0",
+  "chrome": "Google Chrome 158.0.8127.108",
+  "wheelVersions": "2.8.0 4.10.0 8.4.155"
+}

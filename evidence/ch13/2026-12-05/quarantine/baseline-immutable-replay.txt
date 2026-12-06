@@ -1,0 +1,20 @@
+Invocation UTC 2026-12-06T04:57:20.850608+00:00
+Adapter extracted using git show 0143042813483ed7f3c00f1e257f2e8b91df672d:worker/llm_adapter.py
+Adapter SHA256 4da27917cddf305309e2b7fc0f8306a9e678cf47ad7c7043203de3f6e96a294a
+Test source SHA256 ed890f0e419c839a7354e202bed3d4307c6e75be87d35e73f2df8f9122b7b028 (new regression applied externally)
+Command python -m unittest -v test_llm.LlmTests.test_schema_valid_false_claim_requires_independent_review
+Exit code 1
+test_schema_valid_false_claim_requires_independent_review (test_llm.LlmTests) ... FAIL
+
+======================================================================
+FAIL: test_schema_valid_false_claim_requires_independent_review (test_llm.LlmTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/tmpznobia93/tests/test_llm.py", line 69, in test_schema_valid_false_claim_requires_independent_review
+    self.assertEqual(result.get('verificationStatus'), 'UNVERIFIED')
+AssertionError: None != 'UNVERIFIED'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (failures=1)

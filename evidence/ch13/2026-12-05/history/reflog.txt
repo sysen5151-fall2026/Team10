@@ -1,0 +1,77 @@
+0143042813483ed7f3c00f1e257f2e8b91df672d branch: Created from HEAD
+0143042813483ed7f3c00f1e257f2e8b91df672d checkout: moving from main to ch13/integration-evidence
+0143042813483ed7f3c00f1e257f2e8b91df672d update by push
+0143042813483ed7f3c00f1e257f2e8b91df672d update by push
+0143042813483ed7f3c00f1e257f2e8b91df672d commit: Finalize TXT verification evidence
+0143042813483ed7f3c00f1e257f2e8b91df672d commit: Finalize TXT verification evidence
+e4a5edf77358f7980d84277e143c05a939c23918 update by push
+e4a5edf77358f7980d84277e143c05a939c23918 commit: Generate campaign artifacts in CI
+e4a5edf77358f7980d84277e143c05a939c23918 commit: Generate campaign artifacts in CI
+82e00c9ceecfa009893ac150a0bdb1abc4a076bf update by push
+82e00c9ceecfa009893ac150a0bdb1abc4a076bf commit: Record final verification and CI evidence
+82e00c9ceecfa009893ac150a0bdb1abc4a076bf commit: Record final verification and CI evidence
+585909d192f98f7033b2966b348e8d8a150e56a2 update by push
+585909d192f98f7033b2966b348e8d8a150e56a2 commit: Fix CI mmcv build isolation
+585909d192f98f7033b2966b348e8d8a150e56a2 commit: Fix CI mmcv build isolation
+d9beab29ceede31d261cebf50584e97e81b65bff update by push
+d9beab29ceede31d261cebf50584e97e81b65bff commit: Complete verification guardrails and tests
+d9beab29ceede31d261cebf50584e97e81b65bff commit: Complete verification guardrails and tests
+f2c82699a7a4003cccc06a1a2400d5d2ed09458a update by push
+f2c82699a7a4003cccc06a1a2400d5d2ed09458a commit: Add analysis provenance contract fields
+f2c82699a7a4003cccc06a1a2400d5d2ed09458a commit: Add analysis provenance contract fields
+c071c16c4886bb0788cbd4d16dfb196f805ff8de update by push
+c071c16c4886bb0788cbd4d16dfb196f805ff8de commit: Fix local Ollama structured output
+c071c16c4886bb0788cbd4d16dfb196f805ff8de commit: Fix local Ollama structured output
+b9340b303e2cc13af9ba14fdc23e270faa3912c4 update by push
+b9340b303e2cc13af9ba14fdc23e270faa3912c4 commit: Complete dataset-backed temporal verification
+b9340b303e2cc13af9ba14fdc23e270faa3912c4 commit: Complete dataset-backed temporal verification
+886d9dbac7927d55d4af115121e65f5b772b47ab update by push
+886d9dbac7927d55d4af115121e65f5b772b47ab commit (amend): Complete independent risk guardrail verification
+886d9dbac7927d55d4af115121e65f5b772b47ab commit (amend): Complete independent risk guardrail verification
+c1f03ec96c4f019c95637e68849bbdc75e677456 commit: Complete independent risk guardrail verification
+c1f03ec96c4f019c95637e68849bbdc75e677456 commit: Complete independent risk guardrail verification
+e8b8d38e569f797c625b83c1a0b8598f45f421f0 update by push
+e8b8d38e569f797c625b83c1a0b8598f45f421f0 update by push
+e8b8d38e569f797c625b83c1a0b8598f45f421f0 commit: Update README with realtime CV and sampled CLRNet LLM demo setup
+e8b8d38e569f797c625b83c1a0b8598f45f421f0 commit: Update README with realtime CV and sampled CLRNet LLM demo setup
+423934263016969d99d66e2464be899b55a72322 update by push
+423934263016969d99d66e2464be899b55a72322 commit: Vendor CLRNet source including CPU inference adaptations
+423934263016969d99d66e2464be899b55a72322 commit: Vendor CLRNet source including CPU inference adaptations
+39581373f3c25999fcd9b1998b83123be3d4941b commit: Implement realtime YOLO, sampled CLRNet and local LLM analysis
+39581373f3c25999fcd9b1998b83123be3d4941b commit: Implement realtime YOLO, sampled CLRNet and local LLM analysis
+d532c3d9f3548637884828f536c90a7becdcf3b3 fetch --append --no-auto-gc --no-write-commit-graph --prune origin: storing head
+026ca85b82219df81332acc133a1c24454a87efe update by push
+026ca85b82219df81332acc133a1c24454a87efe update by push
+026ca85b82219df81332acc133a1c24454a87efe commit: Update Innoslate baseline to final XML export
+026ca85b82219df81332acc133a1c24454a87efe commit: Update Innoslate baseline to final XML export
+e8b92706531b19a55641d871262ae11028add9e5 update by push
+e8b92706531b19a55641d871262ae11028add9e5 update by push
+e8b92706531b19a55641d871262ae11028add9e5 commit: Use CPU-only PyTorch in worker CI
+e8b92706531b19a55641d871262ae11028add9e5 commit: Use CPU-only PyTorch in worker CI
+dff78fe7f60b3032c8362d511f2b6e3a22104954 update by push
+dff78fe7f60b3032c8362d511f2b6e3a22104954 commit: Add Innoslate traceability and functional verification artifacts
+dff78fe7f60b3032c8362d511f2b6e3a22104954 commit: Add Innoslate traceability and functional verification artifacts
+37cd4d07a39a5cce9d5a41d982fe41b3bfd4ed2c update by push
+37cd4d07a39a5cce9d5a41d982fe41b3bfd4ed2c commit: Align traceability scope with XML requirements
+37cd4d07a39a5cce9d5a41d982fe41b3bfd4ed2c commit: Align traceability scope with XML requirements
+9854f6e13551348b062065a967184f601dce33bc commit: Add evidence-aware road and review capabilities
+9854f6e13551348b062065a967184f601dce33bc commit: Add evidence-aware road and review capabilities
+846947b7f0bc7021359ea8f0897680cbb58324cb commit (amend): Integrate runnable DriveScope app with Innoslate traceability
+846947b7f0bc7021359ea8f0897680cbb58324cb commit (amend): Integrate runnable DriveScope app with Innoslate traceability
+d3d41a84074367b438b054bccaaade880dcf7d1b commit: Integrate runnable DriveScope app with Innoslate traceability
+d3d41a84074367b438b054bccaaade880dcf7d1b commit: Integrate runnable DriveScope app with Innoslate traceability
+ff857f695e46658bc73e7b2bb024d0c38e4840e5 update by push
+ff857f695e46658bc73e7b2bb024d0c38e4840e5 commit: Align coursework documentation with Team 10 mission analysis
+ff857f695e46658bc73e7b2bb024d0c38e4840e5 commit: Align coursework documentation with Team 10 mission analysis
+7ec8ffee17bd8859f88b8b303401bfbeb4b48fa2 update by push
+7ec8ffee17bd8859f88b8b303401bfbeb4b48fa2 commit (amend): 提交第一次作业代码
+7ec8ffee17bd8859f88b8b303401bfbeb4b48fa2 commit (amend): 提交第一次作业代码
+fb21f7b7cf816d634be8c6451b0b3aee0c3bee0e update by push
+fb21f7b7cf816d634be8c6451b0b3aee0c3bee0e reset: moving to fb21f7b7cf816d634be8c6451b0b3aee0c3bee0e
+fb21f7b7cf816d634be8c6451b0b3aee0c3bee0e reset: moving to fb21f7b7cf816d634be8c6451b0b3aee0c3bee0e
+b0ca689b10db64427701a56183b99beb50d76b76 update by push
+b0ca689b10db64427701a56183b99beb50d76b76 commit: Remove optional compliance checklist and course status section
+b0ca689b10db64427701a56183b99beb50d76b76 commit: Remove optional compliance checklist and course status section
+851072e8fe27539687b06ad7fd9cbc0c5107e4ff update by push
+851072e8fe27539687b06ad7fd9cbc0c5107e4ff commit (initial): Add Chapter 1 coursework scaffold and labeled reference drafts
+851072e8fe27539687b06ad7fd9cbc0c5107e4ff commit (initial): Add Chapter 1 coursework scaffold and labeled reference drafts

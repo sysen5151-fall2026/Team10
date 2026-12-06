@@ -1,0 +1,13 @@
+FAIL /Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/evidence/ch13/2026-12-05/live/development/run.json
+Traceback (most recent call last):
+  File "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/scripts/ch13/live_demo.py", line 274, in <module>
+    save()
+    ^^
+  File "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/scripts/ch13/live_demo.py", line 210, in main
+    browser.call("DOM.setFileInputFiles", dict(nodeId=file_node, files=[str(media)]))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/scripts/ch13/live_demo.py", line 85, in wait
+    return wait_for(lambda: self.js(expression), expression, timeout)
+  File "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/scripts/ch13/live_demo.py", line 50, in wait_for
+    raise AssertionError(f"Timed out waiting for {description} ({last})")
+AssertionError: Timed out waiting for ['COMPLETED','FAILED'].includes(document.querySelector('.job-grid article .pill')?.textContent) (None)

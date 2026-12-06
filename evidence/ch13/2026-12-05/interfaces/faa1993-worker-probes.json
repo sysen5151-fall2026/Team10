@@ -1,0 +1,53 @@
+[
+  {
+    "test_id": "W-PROBE-START",
+    "input": "Fresh Python process; local weights; CPU warmup",
+    "expected": "Loaded model version matches bytes on disk",
+    "measured_ms": 3170.646,
+    "actual": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "weight_bytes": 6549796,
+    "result": "PASS"
+  },
+  {
+    "test_id": "W-PROBE-INFER",
+    "input": "Ultralytics bus.jpg",
+    "expected": "One frame, bus detection and matching SHA-256",
+    "measured_ms": 191.536,
+    "serialized_json_bytes": 3157,
+    "result": "PASS",
+    "input_sha256": "c02019c4979c191eb739ddd944445ef408dad5679acab6fd520ef9d434bfbc63",
+    "input_bytes": 137419,
+    "frames": 1,
+    "detections": {
+      "bus": 1,
+      "person": 4,
+      "stop sign": 1
+    },
+    "model": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"
+  },
+  {
+    "test_id": "W-PROBE-TRAJECTORY",
+    "input": "Constructed car centers x=100,110,120 px on frames 0,1,2",
+    "expected": "Six-frame projection lands at (180,100) px",
+    "measured_ms": 0.01,
+    "serialized_json_bytes": 352,
+    "result": "PASS",
+    "status": "AVAILABLE",
+    "projected_center": [
+      180.0,
+      100.0
+    ]
+  },
+  {
+    "test_id": "W-PROBE-CONFIG",
+    "input": "Save Ollama/Gemma disabled to isolated config file",
+    "expected": "Provider/model/enabled read back and disabled",
+    "measured_ms": 0.804,
+    "serialized_json_bytes": 373,
+    "result": "PASS",
+    "provider": "ollama",
+    "model": "gemma3:4b",
+    "enabled": false,
+    "config_bytes": 76
+  }
+]

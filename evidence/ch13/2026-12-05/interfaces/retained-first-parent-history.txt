@@ -1,0 +1,20 @@
+0143042 2026-11-18T22:33:56-05:00 Finalize TXT verification evidence
+e4a5edf 2026-11-18T22:28:42-05:00 Generate campaign artifacts in CI
+82e00c9 2026-11-18T22:23:54-05:00 Record final verification and CI evidence
+585909d 2026-11-18T22:22:35-05:00 Fix CI mmcv build isolation
+d9beab2 2026-11-18T22:20:23-05:00 Complete verification guardrails and tests
+f2c8269 2026-11-18T22:02:20-05:00 Add analysis provenance contract fields
+c071c16 2026-11-18T21:52:24-05:00 Fix local Ollama structured output
+b9340b3 2026-11-18T21:37:43-05:00 Complete dataset-backed temporal verification
+886d9db 2026-11-18T21:24:21-05:00 Complete independent risk guardrail verification
+e8b8d38 2026-11-18T11:28:21-05:00 Update README with realtime CV and sampled CLRNet LLM demo setup
+4239342 2026-11-18T02:00:59-05:00 Vendor CLRNet source including CPU inference adaptations
+3958137 2026-11-18T02:00:37-05:00 Implement realtime YOLO, sampled CLRNet and local LLM analysis
+026ca85 2026-11-03T21:23:44-05:00 Update Innoslate baseline to final XML export
+e8b9270 2026-11-03T20:17:54-05:00 Use CPU-only PyTorch in worker CI
+dff78fe 2026-11-03T20:08:51-05:00 Add Innoslate traceability and functional verification artifacts
+37cd4d0 2026-10-29T15:42:58-04:00 Align traceability scope with XML requirements
+9854f6e 2026-10-29T13:59:11-04:00 Add evidence-aware road and review capabilities
+846947b 2026-10-29T13:50:06-04:00 Integrate runnable DriveScope app with Innoslate traceability
+ff857f6 2026-09-20T00:41:22-04:00 Align coursework documentation with Team 10 mission analysis
+7ec8ffe 2026-09-17T22:55:59-04:00 提交第一次作业代码

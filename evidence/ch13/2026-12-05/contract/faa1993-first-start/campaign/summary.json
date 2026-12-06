@@ -1,0 +1,29 @@
+{
+  "runCount": 30,
+  "uniqueRunIds": 30,
+  "inputPaths": [
+    "verification/dashboard-result.png"
+  ],
+  "inputSha256": "12c5241bd41dddb9bbec7f22ff9ae33fb66418b2f10e7e65781c05fd38ab2828",
+  "resolution": "1440x1013",
+  "fallbackCount": 0,
+  "insufficientEvidenceCount": 30,
+  "statusCounts": {
+    "VALID": 30
+  },
+  "trackingStatusCounts": {
+    "INSUFFICIENT_EVIDENCE": 30
+  },
+  "trajectoryStatusCounts": {
+    "INSUFFICIENT_EVIDENCE": 30
+  },
+  "riskStatusCounts": {
+    "INSUFFICIENT_EVIDENCE": 30
+  },
+  "riskLevelCounts": {
+    "UNKNOWN": 30
+  },
+  "roadGeometryStatusCounts": {
+    "INSUFFICIENT_EVIDENCE": 30
+  }
+}

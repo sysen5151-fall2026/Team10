@@ -1,0 +1,15 @@
+{
+  "id": "02b565bd-6f6b-41de-a51c-1977c48cf7cb",
+  "assetId": "f8aa448b-1127-4f55-b1e9-e7934298cf87",
+  "assetName": "black.png",
+  "status": "FAILED",
+  "modelKey": null,
+  "modelVersion": null,
+  "requestedBy": "Driver",
+  "organization": "Demo Automotive Group",
+  "resultJson": null,
+  "outputUrl": null,
+  "errorMessage": "Invalid model contract field: trajectoryPrediction",
+  "createdAt": "2026-12-06T05:00:40.801942Z",
+  "completedAt": "2026-12-06T05:00:41.451359Z"
+}

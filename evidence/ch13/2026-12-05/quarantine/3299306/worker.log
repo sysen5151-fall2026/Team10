@@ -1,0 +1,5 @@
+/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+127.0.0.1 - - [06/Dec/2026 00:00:59] "GET /health HTTP/1.1" 200 -
+2026-12-06 00:01:14,833 request_id=1b728805-5ffb-47b0-87b5-9542fc38f7fc job_id=111797cb-e467-4713-b66d-0d22de9eb2b5 frames=1 elapsed=0.208
+127.0.0.1 - - [06/Dec/2026 00:01:14] "POST /infer HTTP/1.1" 200 -

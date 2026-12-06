@@ -1,0 +1,40 @@
+{
+  "timeUTC": "2026-12-06T05:07:18.693002+00:00",
+  "python": "3.9.6 (default, Apr 30 2025, 02:07:17) \n[Clang 17.0.0 (clang-1700.0.13.5)]",
+  "executable": "/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-clean-python-m4hlo4lx/venv/bin/python",
+  "sysPrefix": "/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-clean-python-m4hlo4lx/venv",
+  "userSiteEnabled": false,
+  "torch": "2.8.0",
+  "cv2": "4.10.0",
+  "ultralytics": "8.4.155",
+  "cv2Record": {
+    "opencv-python-headless": {
+      "distVersion": "4.10.0.84",
+      "binarySha256": "ce40c4e9b4a48b18bf9a8f58311f98d07dbb01e1e692fcd4851d366b28dac619",
+      "matchesWheelRecord": true
+    },
+    "opencv-python": {
+      "distVersion": "4.11.0.86",
+      "binarySha256": "ce40c4e9b4a48b18bf9a8f58311f98d07dbb01e1e692fcd4851d366b28dac619",
+      "matchesWheelRecord": false
+    }
+  },
+  "sha256": "c02019c4979c191eb739ddd944445ef408dad5679acab6fd520ef9d434bfbc63",
+  "weightSha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "elapsedSeconds": 0.08152,
+  "detections": {
+    "bus": 1,
+    "person": 4,
+    "stop sign": 1
+  },
+  "checks": {
+    "pythonIsolated": true,
+    "packageInsideVenv": true,
+    "identity": true,
+    "weight": true,
+    "actualInference": true,
+    "matchTestedPrimaryVersions": true,
+    "nativeMatchesTestedHeadlessDistribution": true
+  },
+  "result": "PASS"
+}

@@ -1,0 +1,131 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< com.drivescope:drivescope-backend >------------------
+[INFO] Building DriveScope Backend 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ drivescope-backend ---
+[INFO] Deleting /private/tmp/ch13-validation-b9todszw/release/backend/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ drivescope-backend ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ drivescope-backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 63 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ drivescope-backend ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ drivescope-backend ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 10 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] /private/tmp/ch13-validation-b9todszw/release/backend/src/test/java/com/drivescope/WorkerResultContractTests.java: /private/tmp/ch13-validation-b9todszw/release/backend/src/test/java/com/drivescope/WorkerResultContractTests.java使用或覆盖了已过时的 API。
+[INFO] /private/tmp/ch13-validation-b9todszw/release/backend/src/test/java/com/drivescope/WorkerResultContractTests.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ drivescope-backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.drivescope.BusinessWorkflowTests
+00:02:19.605 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.drivescope.BusinessWorkflowTests]: BusinessWorkflowTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+00:02:19.804 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.drivescope.DriveScopeApplication for test class com.drivescope.BusinessWorkflowTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T00:02:29.579-05:00  WARN 40974 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.05 s -- in com.drivescope.BusinessWorkflowTests
+[INFO] Running com.drivescope.LlmAccessTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T00:02:36.221-05:00  WARN 40974 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.533 s -- in com.drivescope.LlmAccessTests
+[INFO] Running com.drivescope.StartupReadinessTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.drivescope.StartupReadinessTests
+[INFO] Running com.drivescope.InterfaceConfirmationTests
+IF_MEASURE login-researcher expectedHttp=200 actualHttp=200 responseBytes=221 elapsedMs=149.538
+IF_MEASURE IF06-asset-list expectedHttp=200 actualHttp=200 responseBytes=387 elapsedMs=10.574
+IF_MEASURE IF14-unregistered-pipeline expectedHttp=400 actualHttp=400 responseBytes=71 elapsedMs=7.154
+IF_MEASURE login-driver expectedHttp=200 actualHttp=200 responseBytes=180 elapsedMs=155.490
+IF_MEASURE login-reviewer expectedHttp=200 actualHttp=200 responseBytes=210 elapsedMs=147.896
+IF_MEASURE IF07-report expectedHttp=200 actualHttp=200 responseBytes=490 elapsedMs=13.154
+IF_MEASURE IF07-insufficient expectedHttp=200 actualHttp=200 responseBytes=568 elapsedMs=11.169
+IF_MEASURE IF05-unknown-correction expectedHttp=200 actualHttp=200 responseBytes=593 elapsedMs=9.272
+IF_MEASURE IF05-reviewer-read expectedHttp=200 actualHttp=200 responseBytes=595 elapsedMs=6.673
+IF_MEASURE login-enterprise expectedHttp=200 actualHttp=200 responseBytes=223 elapsedMs=158.049
+IF_MEASURE IF13-audit expectedHttp=200 actualHttp=200 responseBytes=1146 elapsedMs=10.948
+IF_MEASURE IF13-audit-driver expectedHttp=403 actualHttp=403 responseBytes=91 elapsedMs=2.833
+IF_MEASURE IF05/07/13 job=94246e8e-87ce-4a9f-8365-aeda77b2b1e8 review=68274968-7416-49be-8cbb-cd910fefb6e1 actorAssigned="58626f00-f675-4904-a4f3-a5b653a9d747" originalRetained=true
+IF_MEASURE login-researcher expectedHttp=200 actualHttp=200 responseBytes=221 elapsedMs=119.071
+IF_MEASURE IF12-expired-read expectedHttp=403 actualHttp=403 responseBytes=91 elapsedMs=2.987
+IF_MEASURE IF12-clean job=a80cca92-4409-4f91-82ac-8dceacf7f2d4 asset=ab0a0db1-e4fe-4233-90ca-ddc4cc1fa6a3 originalBytes=4 outputBytes=2 elapsedMs=6.543 deferredWhileProcessing=true clearedAfterCompletion=true
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.072 s -- in com.drivescope.InterfaceConfirmationTests
+[INFO] Running com.drivescope.StorageGuardrailTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.047 s -- in com.drivescope.StorageGuardrailTests
+[INFO] Running com.drivescope.AsyncUnavailablePersistenceTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T00:02:40.402-05:00  WARN 40974 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.990 s -- in com.drivescope.AsyncUnavailablePersistenceTests
+[INFO] Running com.drivescope.service.WorkerResultContractTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.drivescope.service.WorkerResultContractTests
+[INFO] Running com.drivescope.DriveScopeApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T00:02:42.363-05:00  WARN 40974 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.940 s -- in com.drivescope.DriveScopeApplicationTests
+[INFO] Running com.drivescope.AuthAndRoleTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.390 s -- in com.drivescope.AuthAndRoleTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ drivescope-backend ---
+[INFO] Building jar: /private/tmp/ch13-validation-b9todszw/release/backend/target/drivescope-backend-0.1.0.jar
+[INFO] 
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ drivescope-backend ---
+[INFO] Replacing main artifact /private/tmp/ch13-validation-b9todszw/release/backend/target/drivescope-backend-0.1.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /private/tmp/ch13-validation-b9todszw/release/backend/target/drivescope-backend-0.1.0.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  36.073 s
+[INFO] Finished at: 2026-12-06T00:02:45-05:00
+[INFO] ------------------------------------------------------------------------

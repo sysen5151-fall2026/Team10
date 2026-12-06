@@ -1,0 +1,12 @@
+86fc396dd299eaea3c8379efb876273444ddb959	refs/heads/dependabot/maven/backend/org.springframework.boot-spring-boot-starter-parent-4.2.0
+cac3653a35fb0656bd0d2211f70f6f5bbc379e8d	refs/heads/dependabot/npm_and_yarn/frontend/types/node-26.6.6
+978de6d903c79a375a4a722bd2b8b5c9dd090469	refs/heads/dependabot/npm_and_yarn/frontend/typescript-7.0.2
+1ba007f8c6f7609a47522011c44c2e375753d939	refs/heads/dependabot/npm_and_yarn/frontend/vue-3.5.45
+e3ef865c599df4e005b644e78cedffdd082f4073	refs/heads/dependabot/npm_and_yarn/frontend/vue-tsc-3.3.14
+69628dfe1bb2b186be5fd6af315ed5883fef0ced	refs/heads/dependabot/npm_and_yarn/frontend/vue/test-utils-2.6.0
+4795a973c0c404137e98523929c79c1c802df8b9	refs/heads/dependabot/pip/worker/mmcv-2.2.0
+f69f445e2540fe57205c23cd444d53e3e6de4994	refs/heads/dependabot/pip/worker/numpy-2.5.5
+c911bbd30a9add4367eebeac9c992528ad4d1a53	refs/heads/dependabot/pip/worker/scipy-1.18.1
+5a84d862930bd0c5d0778027f299e289f0b095fc	refs/heads/dependabot/pip/worker/shapely-2.2.0
+ce3c65288b8db5acae8e46394962147d0f599417	refs/heads/dependabot/pip/worker/ultralytics-8.4.215
+0143042813483ed7f3c00f1e257f2e8b91df672d	refs/heads/main

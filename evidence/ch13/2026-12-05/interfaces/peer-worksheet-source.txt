@@ -1,0 +1,9 @@
+Source: DriveScope_Live_PMC2_Peer_Review_Yuting_Zhang.pdf (local Downloads).
+SHA-256: 3df916fbb1c4e71b7fe0e912968980b59229d9af2437835b534dd9d5a920f9b4
+Inspected PDF form widgets with macOS PDFKit. No creation or modification date embedded in document attributes.
+Filesystem mtime: 2026-11-04 ET. The form does not establish when the evaluation was signed or performed.
+reviewer_name: Yuting Zhang
+team_reviewed: Team 10 - DriveScope Live
+selected_function: F2.2 Analyze Perception and Trajectories
+model_match/feedback/question (summary): The worksheet records that the observed F2.2 demo followed the model, recommends zooming in on individual diagrams and asks how the evidence thresholds will be validated at different scene/frame rates.
+This evaluation addresses a milestone demonstration. Its author is not recorded as reviewing an AI prompt, the current code or this evidence submission.

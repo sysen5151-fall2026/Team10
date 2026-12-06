@@ -1,0 +1,35 @@
+
+> drivescope-vue@0.2.0 build
+> vue-tsc -b && vite build
+
+vite v6.4.3 building for production...
+transforming...
+✓ 73 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                       0.48 kB │ gzip:  0.34 kB
+dist/assets/Analysis-DLilIhps.css                                     0.23 kB │ gzip:  0.19 kB
+dist/assets/LlmSettings-D-lmJjT7.css                                  0.24 kB │ gzip:  0.15 kB
+dist/assets/RealtimeFast-Bigk5N7b.css                                 1.27 kB │ gzip:  0.50 kB
+dist/assets/Login-BCpxfjxI.css                                        9.13 kB │ gzip:  2.33 kB
+dist/assets/index-BuQ1rDCg.css                                       34.46 kB │ gzip:  8.12 kB
+dist/assets/_plugin-vue_export-helper-DlAUqK2U.js                     0.09 kB │ gzip:  0.10 kB
+dist/assets/Dashboard-Dc3GlU7Z.js                                     0.83 kB │ gzip:  0.53 kB
+dist/assets/AppIcon.vue_vue_type_script_setup_true_lang-CjGFSEkC.js   1.30 kB │ gzip:  0.79 kB
+dist/assets/RoleWorkspace-CO8qi-oA.js                                 1.95 kB │ gzip:  0.97 kB
+dist/assets/Users-BmyawPih.js                                         2.84 kB │ gzip:  1.23 kB
+dist/assets/Assets-D-AjLM3U.js                                        3.56 kB │ gzip:  1.74 kB
+dist/assets/LlmSettings-BOkQ0XrR.js                                   3.79 kB │ gzip:  1.84 kB
+dist/assets/Organization-CdD8vW-l.js                                  4.41 kB │ gzip:  1.74 kB
+dist/assets/Layout-BDLrp1oJ.js                                        5.46 kB │ gzip:  2.21 kB
+dist/assets/Dataset-Dd-7OoAD.js                                       5.84 kB │ gzip:  2.42 kB
+dist/assets/Reviews-CNi4RKS9.js                                       5.99 kB │ gzip:  2.30 kB
+dist/assets/ResearchLab-CwL4pgtQ.js                                   6.50 kB │ gzip:  2.85 kB
+dist/assets/Analysis-BPVGKqd3.js                                      7.17 kB │ gzip:  3.06 kB
+dist/assets/Login-CMVvS4Ao.js                                         9.11 kB │ gzip:  3.70 kB
+dist/assets/RealtimeFast-DmIia763.js                                  9.70 kB │ gzip:  4.09 kB
+dist/assets/Vehicles-Zz5HkkNR.js                                     13.51 kB │ gzip:  3.79 kB
+dist/assets/ReviewWorkbench-B8eBlhds.js                              13.74 kB │ gzip:  4.80 kB
+dist/assets/Workspace-B4sYEDsp.js                                    23.96 kB │ gzip:  8.85 kB
+dist/assets/index-Dy26sQep.js                                        94.23 kB │ gzip: 37.03 kB
+✓ built in 4.50s

@@ -1,0 +1,43 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ ProviderAndArtifactTests.test_infer_request_fields_and_cache_pipeline_identity _
+
+self = <test_independent_guardrails.ProviderAndArtifactTests testMethod=test_infer_request_fields_and_cache_pipeline_identity>
+
+    def test_infer_request_fields_and_cache_pipeline_identity(self):
+        import cv2
+        with tempfile.TemporaryDirectory() as tmp:
+            image = Path(tmp) / "black.png"
+            cv2.imwrite(str(image), np.zeros((80, 100, 3), np.uint8))
+            body = {"path": str(image), "jobId": "same-job", "requestId": "trace"}
+            with patch.object(worker, "STORAGE", Path(tmp)):
+                for key, expected in [("yolov8n", "yolo-inference"), ("ms2-yolov8n", "ms2-parallel-yolo-inference")]:
+>                   status, result = self.request_worker(dict(body, modelKey=key), worker.WORKER_TOKEN)
+
+worker/tests/test_independent_guardrails.py:191: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+worker/tests/test_independent_guardrails.py:132: in request_worker
+    server = ThreadingHTTPServer(("127.0.0.1", 0), worker.Handler)
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py:452: in __init__
+    self.server_bind()
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py:138: in server_bind
+    socketserver.TCPServer.server_bind(self)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <http.server.ThreadingHTTPServer object at 0x1642f6cd0>
+
+    def server_bind(self):
+        """Called by constructor to bind the socket.
+    
+        May be overridden.
+    
+        """
+        if self.allow_reuse_address:
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+>       self.socket.bind(self.server_address)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py:466: PermissionError
+=========================== short test summary info ============================
+FAILED worker/tests/test_independent_guardrails.py::ProviderAndArtifactTests::test_infer_request_fields_and_cache_pipeline_identity
+1 failed, 17 deselected in 3.60s

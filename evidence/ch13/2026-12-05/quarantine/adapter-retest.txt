@@ -1,0 +1,14 @@
+test_json_validation (worker.tests.test_llm.LlmTests) ... ok
+test_minimum_evidence_lists_are_required (worker.tests.test_llm.LlmTests) ... ok
+test_ollama_needs_no_api_key (worker.tests.test_llm.LlmTests) ... ok
+test_ollama_uses_native_json_mode (worker.tests.test_llm.LlmTests) ... ok
+test_openai_responses_vision_request (worker.tests.test_llm.LlmTests) ... ok
+test_provider_success_and_safe_failure (worker.tests.test_llm.LlmTests) ... ok
+test_schema_valid_false_claim_requires_independent_review (worker.tests.test_llm.LlmTests) ... ok
+test_secret_is_not_returned_and_provider_change_cannot_reuse_key (worker.tests.test_llm.LlmTests) ... ok
+test_unconfigured_never_calls_provider (worker.tests.test_llm.LlmTests) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.019s
+
+OK

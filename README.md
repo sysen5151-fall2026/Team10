@@ -17,7 +17,7 @@ Repository documentation preserves the model identifiers instead of inventing a 
 - **Implementation crosswalk:** requirement/diagram → UI → API → code → evidence in [docs/implementation-traceability.md](docs/implementation-traceability.md).
 - **Original report:** [Team 10 Business and Mission Analysis](docs/team10-business-mission-analysis.pdf).
 
-The committed native baseline is `innoslate-project-814-2026-11-02.xml` (Innoslate XSD 4.0 / LML 4.95, SHA-256 `9a16531480109b826f9f50adb64ce816e756ce5ca7d5b6f5a99aabd6d0a69307`). It contains 1,270 entities, including 150 requirements and 516 actions. To update it, export the current project XML and diagrams from Innoslate, place them under `docs/innoslate-exports/`, run `python scripts/check_innoslate_traceability.py`, and update the crosswalk in the same commit. Do not silently renumber A.*, I*, SND-*, SRD-*, AD-* or UC.* identifiers.
+The latest retained native export for Chapter 13 is [the November 22 project snapshot](docs/innoslate-exports/innoslate-project-814-2026-11-22.xml), with 1,413 entities and 9,568 relationships. The [Chapter 13 model decisions](docs/ch13/divergence_records.md) identify missing later integration actions and distinguish direct model relations from implementation allocations. Recheck the submitted crosswalk with `python3 scripts/ch13/audit_model.py`.
 
 ## Implemented workflow
 

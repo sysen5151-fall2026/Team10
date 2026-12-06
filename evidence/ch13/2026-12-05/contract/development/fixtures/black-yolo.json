@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "drivescope-worker-result-v1",
+  "inputSha256": "852f4f362a1b735499670b9cf01728f7af7e84d21855549e0f937c116063ba7e",
+  "mode": "yolo-inference",
+  "modelVersion": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "detections": [],
+  "frameSummaries": [
+    {
+      "frame": 0,
+      "detections": 0,
+      "labels": {},
+      "averageConfidence": 0,
+      "roadGeometryStatus": "INSUFFICIENT_EVIDENCE"
+    }
+  ],
+  "detectionCounts": {},
+  "detectedVehicles": [],
+  "warnings": [
+    {
+      "level": "MEDIUM",
+      "code": "LANE_AREA_UNAVAILABLE",
+      "message": "Lane-line evidence is insufficient to estimate a reliable lane corridor."
+    }
+  ],
+  "processedFrames": 1,
+  "totalFrames": 1,
+  "samplingMode": "all-frames",
+  "samplingCoverage": "complete",
+  "roadGeometry": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "method": "classical-lane-boundary-estimate-v1",
+    "reason": "Both lane-boundary sides were not visible enough for a conservative road-corridor estimate.",
+    "laneSegmentsDetected": 0
+  },
+  "tracking": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "method": "same-class-centroid-association-v1",
+    "reason": "Tracks require at least two nearby observations of the same class.",
+    "tracks": []
+  },
+  "trajectoryPrediction": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "method": "constant-image-velocity-v1",
+    "reason": "At least three nearby same-object observations are required; projections are image-plane estimates, not physical trajectories.",
+    "predictions": []
+  },
+  "visualAttentionRisk": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "level": "UNKNOWN",
+    "reason": "No supported object evidence was detected.",
+    "method": "visual-attention-rules-v1"
+  },
+  "evidenceLink": {
+    "inputReference": "/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/tmppyxp5x58/black.png",
+    "modelVersion": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "methods": {
+      "roadGeometry": "classical-lane-boundary-estimate-v1",
+      "tracking": "same-class-centroid-association-v1",
+      "trajectory": "constant-image-velocity-v1"
+    }
+  },
+  "elapsedSeconds": 0.065,
+  "frameLatencyP95Seconds": 0.064,
+  "detectionDetailsTruncated": false,
+  "notice": "YOLO detection with per-frame summaries, lane-area estimation, same-class image tracking, and short image-plane projection when temporal evidence is sufficient. It is advisory only, not a driving-control or calibrated collision-risk system."
+}

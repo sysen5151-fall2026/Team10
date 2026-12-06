@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/drivescope-contract-final-tdg5tatn/scripts/ch13/generate_worker_contract.py", line 15, in <module>
+    from worker import server
+  File "/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/drivescope-contract-final-tdg5tatn/worker/server.py", line 29, in <module>
+    fd = os.open(TOKEN_FILE, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+FileExistsError: [Errno 17] File exists: '/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/drivescope-contract-final-tdg5tatn/.local/worker.token'

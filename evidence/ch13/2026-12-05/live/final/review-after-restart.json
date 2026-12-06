@@ -1,0 +1,19 @@
+{
+  "id": "4ebcd611-303e-4cb5-8929-b2ceccdb3db5",
+  "jobId": "1a42af25-318a-4d49-b748-f3863cdb80df",
+  "sceneKey": "bus.jpg",
+  "assetName": "bus.jpg",
+  "organization": "Demo Automotive Group",
+  "reporter": "Driver",
+  "feedbackType": "LLM_REVIEW_REQUIRED",
+  "reason": "Automatically queued for independent review of unverified model output.",
+  "status": "OPEN",
+  "resolution": null,
+  "reviewerId": "6ab6f602-504a-4002-a203-a4925fef55e0",
+  "researchNote": null,
+  "correctedSummary": "A blue and white bus and pedestrians are visible. A single photograph cannot establish their motion.",
+  "correctedRiskLevel": "UNKNOWN",
+  "correctedLabels": "",
+  "correctedDirections": "",
+  "createdAt": "2026-12-06T05:03:43.472446Z"
+}

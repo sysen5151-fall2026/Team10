@@ -1,0 +1,58 @@
+{
+  "export": "docs/innoslate-exports/innoslate-project-814-2026-11-22.xml",
+  "sha256": "0d3dd6a0709df652e1b9979e598ea2db5cdbe5ce7e4abf59576b163e620bc29b",
+  "xml_timestamp": "2026-11-22 04:15:58",
+  "uniqueProjectId": "-948474741",
+  "entities": 1413,
+  "relationships": 9568,
+  "unresolved_relationship_endpoints_in_export": 0,
+  "srd_native_name_and_id_pairs": 31,
+  "srd_with_direct_derives_snd": 30,
+  "srd_without_direct_derives_snd": [
+    "SRD-1.6.7"
+  ],
+  "native_leaves_with_explicit_code_artifact_references": 31,
+  "allocation_coverage": [
+    "C.1.1",
+    "C.1.2",
+    "C.1.3",
+    "C.1.4",
+    "C.1.5",
+    "C.1.6",
+    "C.1.7"
+  ],
+  "requirement_results": {
+    "IMPLEMENTED_VERIFIED_PROTOTYPE": 12,
+    "PARTIAL": 18,
+    "PLANNED_ACCEPTANCE": 1
+  },
+  "interfaces_four_confirmations_each": 15,
+  "i2_database_id": "309955",
+  "i2_direct_decomposition": [
+    "C.1.1",
+    "C.1.2",
+    "C.1.3",
+    "C.1.4",
+    "C.1.5"
+  ],
+  "i2_layout_conduits_referenced_in_vertex_ids": [
+    "IF01",
+    "IF02",
+    "IF03",
+    "IF04",
+    "IF05",
+    "IF06",
+    "IF07",
+    "IF09",
+    "IF10",
+    "IF11",
+    "IF12",
+    "IF13",
+    "IF15"
+  ],
+  "int13_entities": [],
+  "audited_product_commit": "49fe2cb77758616c9cf798c552558d4715f1e843",
+  "audit_time_utc": "2026-12-06T05:04:55.515251+00:00",
+  "interface_verification_valid_evidence_paths": 16,
+  "consolidated_traceability_valid_evidence_paths": 10
+}

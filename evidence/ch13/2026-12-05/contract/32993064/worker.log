@@ -1,0 +1,4 @@
+black-yolo input_sha256=852f4f362a1b735499670b9cf01728f7af7e84d21855549e0f937c116063ba7e bytes=318 frames=1 mode=yolo-inference trajectory=INSUFFICIENT_EVIDENCE method=constant-image-velocity-v1 wall_seconds=0.078018
+black-ms2 input_sha256=852f4f362a1b735499670b9cf01728f7af7e84d21855549e0f937c116063ba7e bytes=318 frames=1 mode=ms2-parallel-yolo-inference trajectory=INSUFFICIENT_EVIDENCE method=constant-image-velocity-v1 wall_seconds=0.061412
+clip-yolo input_sha256=f068338da261eb6c0f6375251c4bc4620c41089c085d9095ba4d7ae32e561ea0 bytes=241812 frames=3 mode=yolo-inference trajectory=AVAILABLE method=constant-image-velocity-v1 wall_seconds=0.225735
+clip-ms2 input_sha256=f068338da261eb6c0f6375251c4bc4620c41089c085d9095ba4d7ae32e561ea0 bytes=241812 frames=3 mode=ms2-parallel-yolo-inference trajectory=AVAILABLE method=constant-image-velocity-v1 wall_seconds=0.185899

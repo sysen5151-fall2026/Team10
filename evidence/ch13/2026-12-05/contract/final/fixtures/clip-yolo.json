@@ -1,0 +1,407 @@
+{
+  "schemaVersion": "drivescope-worker-result-v1",
+  "inputSha256": "f068338da261eb6c0f6375251c4bc4620c41089c085d9095ba4d7ae32e561ea0",
+  "mode": "yolo-inference",
+  "modelVersion": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "detections": [
+    {
+      "label": "bus",
+      "confidence": 0.8766,
+      "bbox": [
+        13.5,
+        137.69,
+        479.53,
+        447.55
+      ],
+      "frame": 0,
+      "trackId": 1
+    },
+    {
+      "label": "person",
+      "confidence": 0.863,
+      "bbox": [
+        28.69,
+        236.36,
+        144.62,
+        534.73
+      ],
+      "frame": 0,
+      "trackId": 2
+    },
+    {
+      "label": "person",
+      "confidence": 0.852,
+      "bbox": [
+        131.49,
+        240.76,
+        204.47,
+        508.15
+      ],
+      "frame": 0,
+      "trackId": 3
+    },
+    {
+      "label": "person",
+      "confidence": 0.8311,
+      "bbox": [
+        396.34,
+        228.23,
+        479.91,
+        516.4
+      ],
+      "frame": 0,
+      "trackId": 4
+    },
+    {
+      "label": "bus",
+      "confidence": 0.8902,
+      "bbox": [
+        13.68,
+        137.56,
+        478.35,
+        448.28
+      ],
+      "frame": 1,
+      "trackId": 1
+    },
+    {
+      "label": "person",
+      "confidence": 0.8593,
+      "bbox": [
+        28.84,
+        235.36,
+        146.33,
+        535.7
+      ],
+      "frame": 1,
+      "trackId": 2
+    },
+    {
+      "label": "person",
+      "confidence": 0.8449,
+      "bbox": [
+        396.49,
+        227.87,
+        479.93,
+        516.66
+      ],
+      "frame": 1,
+      "trackId": 4
+    },
+    {
+      "label": "person",
+      "confidence": 0.8245,
+      "bbox": [
+        131.3,
+        240.94,
+        204.12,
+        508.45
+      ],
+      "frame": 1,
+      "trackId": 3
+    },
+    {
+      "label": "stop sign",
+      "confidence": 0.2599,
+      "bbox": [
+        0.06,
+        150.8,
+        19.44,
+        192.48
+      ],
+      "frame": 1,
+      "trackId": 5
+    },
+    {
+      "label": "bus",
+      "confidence": 0.8702,
+      "bbox": [
+        10.21,
+        137.02,
+        477.27,
+        454.63
+      ],
+      "frame": 2,
+      "trackId": 1
+    },
+    {
+      "label": "person",
+      "confidence": 0.8634,
+      "bbox": [
+        28.72,
+        236.41,
+        145.46,
+        534.8
+      ],
+      "frame": 2,
+      "trackId": 2
+    },
+    {
+      "label": "person",
+      "confidence": 0.8479,
+      "bbox": [
+        396.62,
+        225.9,
+        479.92,
+        519.06
+      ],
+      "frame": 2,
+      "trackId": 4
+    },
+    {
+      "label": "person",
+      "confidence": 0.8333,
+      "bbox": [
+        131.37,
+        240.76,
+        204.4,
+        508.13
+      ],
+      "frame": 2,
+      "trackId": 3
+    },
+    {
+      "label": "person",
+      "confidence": 0.2846,
+      "bbox": [
+        0.0,
+        326.69,
+        38.07,
+        517.71
+      ],
+      "frame": 2,
+      "trackId": 6
+    }
+  ],
+  "frameSummaries": [
+    {
+      "frame": 0,
+      "detections": 4,
+      "labels": {
+        "bus": 1,
+        "person": 3
+      },
+      "averageConfidence": 0.8557,
+      "roadGeometryStatus": "AVAILABLE"
+    },
+    {
+      "frame": 1,
+      "detections": 5,
+      "labels": {
+        "bus": 1,
+        "person": 3,
+        "stop sign": 1
+      },
+      "averageConfidence": 0.7358,
+      "roadGeometryStatus": "AVAILABLE"
+    },
+    {
+      "frame": 2,
+      "detections": 5,
+      "labels": {
+        "bus": 1,
+        "person": 4
+      },
+      "averageConfidence": 0.7399,
+      "roadGeometryStatus": "AVAILABLE"
+    }
+  ],
+  "detectionCounts": {
+    "bus": 3,
+    "person": 10,
+    "stop sign": 1
+  },
+  "detectedVehicles": [
+    {
+      "type": "bus",
+      "count": 1
+    }
+  ],
+  "warnings": [
+    {
+      "level": "HIGH",
+      "code": "VULNERABLE_ROAD_USER",
+      "message": "A pedestrian, cyclist, or motorcycle is visible. Confirm distance and direction before changing lanes."
+    },
+    {
+      "level": "MEDIUM",
+      "code": "MOTION_CUE",
+      "message": "Continuous object motion was observed; review the short image-plane trajectory cue."
+    }
+  ],
+  "processedFrames": 3,
+  "totalFrames": 3,
+  "samplingMode": "all-frames",
+  "samplingCoverage": "complete",
+  "roadGeometry": {
+    "status": "AVAILABLE",
+    "method": "classical-lane-boundary-estimate-v1",
+    "reason": "Lane lines are estimated from visible lane-like edges; this is not a semantic segmentation model.",
+    "polygon": [
+      [
+        114,
+        639
+      ],
+      [
+        232,
+        345
+      ],
+      [
+        240,
+        345
+      ],
+      [
+        346,
+        639
+      ]
+    ],
+    "laneLines": {
+      "left": [
+        [
+          114,
+          639
+        ],
+        [
+          232,
+          345
+        ]
+      ],
+      "right": [
+        [
+          346,
+          639
+        ],
+        [
+          240,
+          345
+        ]
+      ]
+    },
+    "overtakingGuidance": "Keep within the estimated lane corridor. Do not overtake from the side with an obstructed or low-confidence lane line.",
+    "laneSegmentsDetected": 77,
+    "imageWidth": 480,
+    "imageHeight": 640
+  },
+  "tracking": {
+    "status": "AVAILABLE",
+    "method": "same-class-centroid-association-v1",
+    "reason": "Tracks require at least two nearby observations of the same class.",
+    "tracks": [
+      {
+        "trackId": 1,
+        "label": "bus",
+        "observations": 3,
+        "firstFrame": 0,
+        "lastFrame": 2,
+        "displacementPixels": [
+          -2.8,
+          3.2
+        ]
+      },
+      {
+        "trackId": 2,
+        "label": "person",
+        "observations": 3,
+        "firstFrame": 0,
+        "lastFrame": 2,
+        "displacementPixels": [
+          0.4,
+          0.1
+        ]
+      },
+      {
+        "trackId": 3,
+        "label": "person",
+        "observations": 3,
+        "firstFrame": 0,
+        "lastFrame": 2,
+        "displacementPixels": [
+          -0.1,
+          -0.0
+        ]
+      },
+      {
+        "trackId": 4,
+        "label": "person",
+        "observations": 3,
+        "firstFrame": 0,
+        "lastFrame": 2,
+        "displacementPixels": [
+          0.1,
+          0.2
+        ]
+      }
+    ]
+  },
+  "trajectoryPrediction": {
+    "status": "AVAILABLE",
+    "method": "constant-image-velocity-v1",
+    "reason": "At least three nearby same-object observations are required; projections are image-plane estimates, not physical trajectories.",
+    "predictions": [
+      {
+        "trackId": 1,
+        "label": "bus",
+        "basisObservations": 3,
+        "horizonFrames": 6,
+        "projectedCenter": [
+          230.1,
+          313.2
+        ],
+        "method": "constant-image-velocity-v1"
+      },
+      {
+        "trackId": 2,
+        "label": "person",
+        "basisObservations": 3,
+        "horizonFrames": 6,
+        "projectedCenter": [
+          84.1,
+          386.0
+        ],
+        "method": "constant-image-velocity-v1"
+      },
+      {
+        "trackId": 3,
+        "label": "person",
+        "basisObservations": 3,
+        "horizonFrames": 6,
+        "projectedCenter": [
+          168.9,
+          372.9
+        ],
+        "method": "constant-image-velocity-v1"
+      },
+      {
+        "trackId": 4,
+        "label": "person",
+        "basisObservations": 3,
+        "horizonFrames": 6,
+        "projectedCenter": [
+          438.6,
+          373.8
+        ],
+        "method": "constant-image-velocity-v1"
+      }
+    ]
+  },
+  "visualAttentionRisk": {
+    "status": "AVAILABLE",
+    "level": "HIGH",
+    "reason": "A vulnerable road user occupies the lower image region.",
+    "method": "visual-attention-rules-v1",
+    "limitations": "This is not a collision probability, control decision, or validated safety score."
+  },
+  "evidenceLink": {
+    "inputReference": "/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/tmpr13e6vgq/repeated-bus.avi",
+    "modelVersion": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "methods": {
+      "roadGeometry": "classical-lane-boundary-estimate-v1",
+      "tracking": "same-class-centroid-association-v1",
+      "trajectory": "constant-image-velocity-v1"
+    }
+  },
+  "elapsedSeconds": 0.863,
+  "frameLatencyP95Seconds": 0.34,
+  "detectionDetailsTruncated": false,
+  "notice": "YOLO detection with per-frame summaries, lane-area estimation, same-class image tracking, and short image-plane projection when temporal evidence is sufficient. It is advisory only, not a driving-control or calibrated collision-risk system."
+}

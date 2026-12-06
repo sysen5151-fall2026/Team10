@@ -1,0 +1,117 @@
+{
+  "test": "CH13-LIVE-01",
+  "startedUtc": "2026-12-06T04:56:08.182871+00:00",
+  "steps": [
+    {
+      "name": "Driver sign-in and vehicle selection",
+      "utc": "2026-12-06T04:56:22.056424+00:00",
+      "elapsedSinceStartSeconds": 13.836,
+      "result": "PASS",
+      "actual": {
+        "vehicleId": "24cced93-fc7d-470a-9fef-51211efadf35",
+        "text": "DS-A1001 \u00b7 Model 3"
+      }
+    }
+  ],
+  "processes": [
+    {
+      "name": "worker",
+      "command": [
+        "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv/bin/python",
+        "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/server.py"
+      ],
+      "cwd": "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live",
+      "pid": 35665,
+      "utc": "2026-12-06T04:56:08.497117+00:00"
+    },
+    {
+      "name": "backend",
+      "command": [
+        "java",
+        "-jar",
+        "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/backend/target/drivescope-backend-0.1.0.jar",
+        "--server.port=18381",
+        "--drivescope.worker-url=http://127.0.0.1:18382",
+        "--spring.datasource.url=jdbc:h2:file:/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-live-pdh_vx6k/db;DB_CLOSE_ON_EXIT=FALSE"
+      ],
+      "cwd": "/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-live-pdh_vx6k",
+      "pid": 35700,
+      "utc": "2026-12-06T04:56:12.127067+00:00"
+    },
+    {
+      "name": "vite",
+      "command": [
+        "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/frontend/node_modules/.bin/vite",
+        "--host",
+        "127.0.0.1",
+        "--strictPort",
+        "--port",
+        "18383"
+      ],
+      "cwd": "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/frontend",
+      "pid": 35790,
+      "utc": "2026-12-06T04:56:17.113706+00:00"
+    },
+    {
+      "name": "chrome",
+      "command": [
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "--headless=new",
+        "--disable-background-networking",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--no-proxy-server",
+        "--user-data-dir=/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-live-pdh_vx6k/chrome",
+        "--window-size=1400,1100",
+        "--remote-debugging-port=18384",
+        "about:blank"
+      ],
+      "cwd": "/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-live-pdh_vx6k",
+      "pid": 35792,
+      "utc": "2026-12-06T04:56:17.649544+00:00"
+    }
+  ],
+  "commit": "0143042813483ed7f3c00f1e257f2e8b91df672d",
+  "trackedSourceDelta": ".../java/com/drivescope/config/JobRecovery.java    |  41 ++++++-\n .../drivescope/controller/AnalysisController.java  |   2 +-\n .../controller/PrecomputedController.java          |   8 +-\n .../drivescope/controller/RealtimeController.java  |   5 +-\n .../controller/ResultFileController.java           |   9 +-\n .../drivescope/controller/ReviewController.java    |   4 +-\n .../java/com/drivescope/domain/ReviewCase.java     |   9 ++\n .../main/java/com/drivescope/dto/AssetDtos.java    |   7 +-\n .../repository/ReviewCaseRepository.java           |   4 +-\n .../com/drivescope/service/AnalysisService.java    |  88 +++++++++++---\n .../AsyncUnavailablePersistenceTests.java          |   4 +-\n .../com/drivescope/WorkerResultContractTests.java  |   2 +-\n frontend/src/views/client/Analysis.vue             |   2 +-\n frontend/src/views/client/Dataset.vue              |   2 +-\n frontend/src/views/client/DriverDashboard.vue      |  17 +--\n frontend/src/views/client/Realtime.vue             |   4 +-\n frontend/src/views/client/RealtimeFast.vue         |   2 +-\n .../src/views/client/ResearchLab.behavior.test.ts  |  17 +++\n frontend/src/views/client/ResearchLab.vue          |   6 +-\n frontend/src/views/client/ReviewWorkbench.vue      |   8 +-\n frontend/vite.config.ts                            |  11 +-\n scripts/run_ms2_worker_campaign.py                 | 134 ++++++++++++++-------\n worker/llm_adapter.py                              |   2 +-\n worker/server.py                                   |  29 +++--\n worker/tests/test_independent_guardrails.py        |  48 +++++++-\n worker/tests/test_llm.py                           |  21 +++-\n worker/third_party/CLRNet/clrnet/utils/config.py   |   0\n 27 files changed, 363 insertions(+), 123 deletions(-)",
+  "input": {
+    "name": "bus.jpg",
+    "sha256": "c02019c4979c191eb739ddd944445ef408dad5679acab6fd520ef9d434bfbc63",
+    "bytes": 137419,
+    "width": 810,
+    "height": 1080,
+    "stillFrames": 1
+  },
+  "gemma": {
+    "name": "gemma3:4b",
+    "model": "gemma3:4b",
+    "modified_at": "2026-11-02T15:05:17.587161915-05:00",
+    "size": 3350272403,
+    "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+    "details": {
+      "parent_model": "dhiltgen/gemma3:4b-it-q4_K_M-llamacpp",
+      "format": "gguf",
+      "family": "gemma3",
+      "families": [
+        "gemma3",
+        "clip"
+      ],
+      "parameter_size": "3.9B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 131072,
+      "embedding_length": 2560,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "completion",
+      "vision"
+    ]
+  },
+  "ollama": {
+    "version": "0.40.16"
+  },
+  "yoloSha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "result": "FAIL",
+  "error": "AssertionError: Timed out waiting for ['COMPLETED','FAILED'].includes(document.querySelector('.job-grid article .pill')?.textContent) (None)",
+  "endedUtc": "2026-12-06T05:03:03.096882+00:00",
+  "seconds": 414.877
+}

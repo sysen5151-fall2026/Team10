@@ -1,5 +1,7 @@
 # Team 10 Model Traceability
 
+This earlier crosswalk describes the November 2 export. Chapter 13 uses the later November 22 snapshot and records its limits in [the model reconciliation](ch13/divergence_records.md).
+
 Baseline: [Business and Mission Analysis — Team 10](team10-business-mission-analysis.pdf) and [Innoslate project 814](https://cloud.innoslate.com/cornell/p/814/dashboard). The native 2026-11-02 XML baseline and diagram exports are versioned in `docs/innoslate-exports/`. See [implementation traceability](implementation-traceability.md).
 
 ## Report and repository mapping

@@ -1,0 +1,4 @@
+origin	https://github.com/ZHANGYUTING02/5151DriveScope_Live.git (fetch)
+origin	https://github.com/ZHANGYUTING02/5151DriveScope_Live.git (push)
+team10	https://github.com/sysen5151-fall2026/Team10.git (fetch)
+team10	https://github.com/sysen5151-fall2026/Team10.git (push)

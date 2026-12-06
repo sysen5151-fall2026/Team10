@@ -1,0 +1,6 @@
+ M worker/third_party/CLRNet/clrnet/utils/config.py
+?? DriveScope_Live_GitHub与代码改进汇报.md
+?? DriveScope_Live_项目展示文档.docx
+?? DriveScope_Live_项目展示文档.md
+?? verification/pages/
+?? verification/project-running.png

@@ -1,0 +1,10 @@
+{
+  "startedUtc": "2026-12-06T05:06:14.941127+00:00",
+  "commit": "49fe2cb77758616c9cf798c552558d4715f1e843",
+  "appSource": "/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/drivescope-contract-release-8yb4u1cf",
+  "venv": "/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-clean-python-m4hlo4lx/venv",
+  "configuration": "home = /Library/Developer/CommandLineTools/usr/bin\ninclude-system-site-packages = false\nversion = 3.9.6\n",
+  "platform": "macOS arm64, Python 3.9.6",
+  "attempted": "documented primary install, initially without sandbox network",
+  "separation": "supplementary primary dependency and inference test; the full application regression and live workflow used the pre-existing Python environment"
+}

@@ -1,0 +1,118 @@
+source_file,classification,primary_native_requirement,engineering_allocation_rationale
+backend/src/main/java/com/drivescope/DriveScopeApplication.java,PRODUCT/SUPPORT,3.6.2,"Bootstrap, initialize or recover service state"
+backend/src/main/java/com/drivescope/config/AsyncConfig.java,PRODUCT/SUPPORT,3.6.1,"Schedule, persist and report analysis state"
+backend/src/main/java/com/drivescope/config/DataInitializer.java,PRODUCT/SUPPORT,3.6.2,"Bootstrap, initialize or recover service state"
+backend/src/main/java/com/drivescope/config/JobRecovery.java,PRODUCT/SUPPORT,3.6.2,"Bootstrap, initialize or recover service state"
+backend/src/main/java/com/drivescope/config/SecurityConfig.java,PRODUCT/SUPPORT,3.5.2,Route users and enforce access by role
+backend/src/main/java/com/drivescope/config/StorageProperties.java,PRODUCT/SUPPORT,3.1.2,Configure maximum upload size and storage scope
+backend/src/main/java/com/drivescope/controller/AdminController.java,PRODUCT/SUPPORT,3.5.2,Route users and enforce access by role
+backend/src/main/java/com/drivescope/controller/AnalysisController.java,PRODUCT/SUPPORT,3.1.1,Orchestrate authorized analysis from media and vehicle
+backend/src/main/java/com/drivescope/controller/ApiExceptionHandler.java,PRODUCT/SUPPORT,3.1.4,Translate invalid input to an API error
+backend/src/main/java/com/drivescope/controller/AssetController.java,PRODUCT/SUPPORT,3.4.1,"Store, locate and display linked evidence"
+backend/src/main/java/com/drivescope/controller/AuthController.java,PRODUCT/SUPPORT,3.5.1,Authenticate a user or validate a session
+backend/src/main/java/com/drivescope/controller/DatasetController.java,PRODUCT/SUPPORT,3.6.5,"Supply, select or expose versioned external data/model outputs (some optional)"
+backend/src/main/java/com/drivescope/controller/HealthController.java,PRODUCT/SUPPORT,3.6.6,Expose service availability or surface request failures
+backend/src/main/java/com/drivescope/controller/LlmController.java,PRODUCT/SUPPORT,3.6.5,"Supply, select or expose versioned external data/model outputs (some optional)"
+backend/src/main/java/com/drivescope/controller/OrganizationController.java,PRODUCT/SUPPORT,3.5.5,Scope administration and audit sensitive operations
+backend/src/main/java/com/drivescope/controller/PrecomputedController.java,PRODUCT/SUPPORT,3.6.5,"Supply, select or expose versioned external data/model outputs (some optional)"
+backend/src/main/java/com/drivescope/controller/RealtimeController.java,PRODUCT/SUPPORT,3.1.1,Orchestrate authorized analysis from media and vehicle
+backend/src/main/java/com/drivescope/controller/ResultFileController.java,PRODUCT/SUPPORT,3.4.1,"Store, locate and display linked evidence"
+backend/src/main/java/com/drivescope/controller/ReviewController.java,PRODUCT/SUPPORT,3.4.2,Provide independent review access and actions
+backend/src/main/java/com/drivescope/controller/VehicleController.java,PRODUCT/SUPPORT,3.1.3,Bind the selected vehicle to owner and organization
+backend/src/main/java/com/drivescope/controller/WorkspaceController.java,PRODUCT/SUPPORT,3.5.2,Route users and enforce access by role
+backend/src/main/java/com/drivescope/domain/AnalysisJob.java,PRODUCT/SUPPORT,3.6.1,"Schedule, persist and report analysis state"
+backend/src/main/java/com/drivescope/domain/AppUser.java,PRODUCT/SUPPORT,3.5.1,Authenticate a user or validate a session
+backend/src/main/java/com/drivescope/domain/AssetScope.java,PRODUCT/SUPPORT,3.4.1,"Store, locate and display linked evidence"
+backend/src/main/java/com/drivescope/domain/AssetType.java,PRODUCT/SUPPORT,3.4.1,"Store, locate and display linked evidence"
+backend/src/main/java/com/drivescope/domain/AuditEvent.java,PRODUCT/SUPPORT,3.5.5,Scope administration and audit sensitive operations
+backend/src/main/java/com/drivescope/domain/AuthSession.java,PRODUCT/SUPPORT,3.5.1,Authenticate a user or validate a session
+backend/src/main/java/com/drivescope/domain/JobStatus.java,PRODUCT/SUPPORT,3.6.1,"Schedule, persist and report analysis state"
+backend/src/main/java/com/drivescope/domain/MediaAsset.java,PRODUCT/SUPPORT,3.4.1,"Store, locate and display linked evidence"
+backend/src/main/java/com/drivescope/domain/Notice.java,PRODUCT/SUPPORT,3.3.3,Issue follow-up and version-controlled notices
+backend/src/main/java/com/drivescope/domain/Organization.java,PRODUCT/SUPPORT,3.5.5,Scope administration and audit sensitive operations
+backend/src/main/java/com/drivescope/domain/ReviewCase.java,PRODUCT/SUPPORT,3.4.3,Persist independent reviewer decisions and corrections
+backend/src/main/java/com/drivescope/domain/UserRole.java,PRODUCT/SUPPORT,3.5.2,Route users and enforce access by role
+backend/src/main/java/com/drivescope/domain/Vehicle.java,PRODUCT/SUPPORT,3.1.3,Bind the selected vehicle to owner and organization
+backend/src/main/java/com/drivescope/domain/VehicleBinding.java,PRODUCT/SUPPORT,3.1.3,Bind the selected vehicle to owner and organization
+backend/src/main/java/com/drivescope/domain/VehicleModel.java,PRODUCT/SUPPORT,3.1.3,Bind the selected vehicle to owner and organization
+backend/src/main/java/com/drivescope/dto/AdminDtos.java,PRODUCT/SUPPORT,3.5.2,Route users and enforce access by role
+backend/src/main/java/com/drivescope/dto/AssetDtos.java,PRODUCT/SUPPORT,3.4.1,"Store, locate and display linked evidence"
+backend/src/main/java/com/drivescope/dto/AuthDtos.java,PRODUCT/SUPPORT,3.5.1,Authenticate a user or validate a session
+backend/src/main/java/com/drivescope/dto/LlmEvidence.java,PRODUCT/SUPPORT,3.2.4,Interpretation quarantine and qualitative visual interpretation
+backend/src/main/java/com/drivescope/repository/AnalysisJobRepository.java,PRODUCT/SUPPORT,3.1.1,Orchestrate authorized analysis from media and vehicle
+backend/src/main/java/com/drivescope/repository/AuditEventRepository.java,PRODUCT/SUPPORT,3.5.5,Scope administration and audit sensitive operations
+backend/src/main/java/com/drivescope/repository/AuthSessionRepository.java,PRODUCT/SUPPORT,3.5.1,Authenticate a user or validate a session
+backend/src/main/java/com/drivescope/repository/MediaAssetRepository.java,PRODUCT/SUPPORT,3.4.1,"Store, locate and display linked evidence"
+backend/src/main/java/com/drivescope/repository/NoticeRepository.java,PRODUCT/SUPPORT,3.3.3,Issue follow-up and version-controlled notices
+backend/src/main/java/com/drivescope/repository/OrganizationRepository.java,PRODUCT/SUPPORT,3.5.5,Scope administration and audit sensitive operations
+backend/src/main/java/com/drivescope/repository/ReviewCaseRepository.java,PRODUCT/SUPPORT,3.4.3,Persist independent reviewer decisions and corrections
+backend/src/main/java/com/drivescope/repository/UserRepository.java,PRODUCT/SUPPORT,3.5.1,Authenticate a user or validate a session
+backend/src/main/java/com/drivescope/repository/VehicleBindingRepository.java,PRODUCT/SUPPORT,3.1.3,Bind the selected vehicle to owner and organization
+backend/src/main/java/com/drivescope/repository/VehicleModelRepository.java,PRODUCT/SUPPORT,3.1.3,Bind the selected vehicle to owner and organization
+backend/src/main/java/com/drivescope/repository/VehicleRepository.java,PRODUCT/SUPPORT,3.1.3,Bind the selected vehicle to owner and organization
+backend/src/main/java/com/drivescope/security/CurrentUser.java,PRODUCT/SUPPORT,3.5.2,Route users and enforce access by role
+backend/src/main/java/com/drivescope/security/RequestLogFilter.java,PRODUCT/SUPPORT,3.5.5,Scope administration and audit sensitive operations
+backend/src/main/java/com/drivescope/security/TokenAuthenticationFilter.java,PRODUCT/SUPPORT,3.5.1,Authenticate a user or validate a session
+backend/src/main/java/com/drivescope/service/AnalysisService.java,PRODUCT/SUPPORT,3.6.1,"Schedule, persist and report analysis state"
+backend/src/main/java/com/drivescope/service/AssetAccessService.java,PRODUCT/SUPPORT,3.5.4,"Restrict evidence access with expiry, ownership and role checks"
+backend/src/main/java/com/drivescope/service/AuditService.java,PRODUCT/SUPPORT,3.5.5,Scope administration and audit sensitive operations
+backend/src/main/java/com/drivescope/service/AuthService.java,PRODUCT/SUPPORT,3.5.1,Authenticate a user or validate a session
+backend/src/main/java/com/drivescope/service/BusinessAccess.java,PRODUCT/SUPPORT,3.5.2,Route users and enforce access by role
+backend/src/main/java/com/drivescope/service/NuScenesImportService.java,PRODUCT/SUPPORT,3.6.5,"Supply, select or expose versioned external data/model outputs (some optional)"
+backend/src/main/java/com/drivescope/service/StorageService.java,PRODUCT/SUPPORT,3.4.1,"Store, locate and display linked evidence"
+backend/src/main/java/com/drivescope/service/TemporaryAssetCleaner.java,PRODUCT/SUPPORT,3.6.3,Enforce expiry and defer removal for active jobs
+backend/src/main/java/com/drivescope/service/WorkerClient.java,PRODUCT/SUPPORT,3.6.5,"Supply, select or expose versioned external data/model outputs (some optional)"
+frontend/src/App.vue,PRODUCT/SUPPORT,3.3.1,Render and navigate the role-specific analysis interface
+frontend/src/api/index.ts,PRODUCT/SUPPORT,3.1.1,Orchestrate authorized analysis from media and vehicle
+frontend/src/api/request.ts,PRODUCT/SUPPORT,3.6.6,Expose service availability or surface request failures
+frontend/src/components/AppIcon.vue,PRODUCT/SUPPORT,3.3.1,Render and navigate the role-specific analysis interface
+frontend/src/components/Layout.vue,PRODUCT/SUPPORT,3.3.1,Render and navigate the role-specific analysis interface
+frontend/src/dashboard.css,PRODUCT/SUPPORT,3.3.1,Render and navigate the role-specific analysis interface
+frontend/src/layout.css,PRODUCT/SUPPORT,3.3.1,Render and navigate the role-specific analysis interface
+frontend/src/main.ts,PRODUCT/SUPPORT,3.3.1,Render and navigate the role-specific analysis interface
+frontend/src/router.ts,PRODUCT/SUPPORT,3.5.2,Route users and enforce access by role
+frontend/src/stores/auth.ts,PRODUCT/SUPPORT,3.5.1,Authenticate a user or validate a session
+frontend/src/styles.css,PRODUCT/SUPPORT,3.3.1,Render and navigate the role-specific analysis interface
+frontend/src/types.ts,PRODUCT/SUPPORT,3.3.1,Render and navigate the role-specific analysis interface
+frontend/src/views/Login.vue,PRODUCT/SUPPORT,3.5.1,Authenticate a user or validate a session
+frontend/src/views/admin/Dashboard.vue,PRODUCT/SUPPORT,3.3.1,Render and navigate the role-specific analysis interface
+frontend/src/views/admin/LlmSettings.vue,PRODUCT/SUPPORT,3.6.5,"Supply, select or expose versioned external data/model outputs (some optional)"
+frontend/src/views/admin/RoleWorkspace.vue,PRODUCT/SUPPORT,3.5.2,Route users and enforce access by role
+frontend/src/views/admin/Users.vue,PRODUCT/SUPPORT,3.5.2,Route users and enforce access by role
+frontend/src/views/client/Analysis.vue,PRODUCT/SUPPORT,3.3.1,Render and navigate the role-specific analysis interface
+frontend/src/views/client/Assets.vue,PRODUCT/SUPPORT,3.4.1,"Store, locate and display linked evidence"
+frontend/src/views/client/Dataset.vue,PRODUCT/SUPPORT,3.6.5,"Supply, select or expose versioned external data/model outputs (some optional)"
+frontend/src/views/client/DriverDashboard.vue,PRODUCT/SUPPORT,3.3.1,Render and navigate the role-specific analysis interface
+frontend/src/views/client/Organization.vue,PRODUCT/SUPPORT,3.5.5,Scope administration and audit sensitive operations
+frontend/src/views/client/Realtime.vue,PRODUCT/SUPPORT,3.3.1,Render and navigate the role-specific analysis interface
+frontend/src/views/client/RealtimeFast.vue,PRODUCT/SUPPORT,3.3.1,Render and navigate the role-specific analysis interface
+frontend/src/views/client/ResearchLab.vue,PRODUCT/SUPPORT,3.4.5,Evaluate available pipeline outputs on a common input
+frontend/src/views/client/ReviewWorkbench.vue,PRODUCT/SUPPORT,3.4.2,Provide independent review access and actions
+frontend/src/views/client/Reviews.vue,PRODUCT/SUPPORT,3.3.3,Issue follow-up and version-controlled notices
+frontend/src/views/client/Vehicles.vue,PRODUCT/SUPPORT,3.1.3,Bind the selected vehicle to owner and organization
+frontend/src/views/client/Workspace.vue,PRODUCT/SUPPORT,3.5.2,Route users and enforce access by role
+scripts/browser_check.py,VERIFICATION_TOOL,,"Supports model inspection, regression, demo or evidence collection. Product acceptance is established by the tests cited in the crosswalk."
+scripts/build_all_scene_preview_catalog.py,PRODUCT/SUPPORT,3.6.5,"Supply, select or expose versioned external data/model outputs (some optional)"
+scripts/build_scene_dictionary.py,PRODUCT/SUPPORT,3.6.5,"Supply, select or expose versioned external data/model outputs (some optional)"
+scripts/ch13/audit_model.py,VERIFICATION_TOOL,,"Supports model inspection, regression, demo or evidence collection. Product acceptance is established by the tests cited in the crosswalk."
+scripts/ch13/check_openapi_contract.py,VERIFICATION_TOOL,,"Supports model inspection, regression, demo or evidence collection. Product acceptance is established by the tests cited in the crosswalk."
+scripts/ch13/generate_worker_contract.py,VERIFICATION_TOOL,,"Supports model inspection, regression, demo or evidence collection. Product acceptance is established by the tests cited in the crosswalk."
+scripts/ch13/live_demo.py,VERIFICATION_TOOL,,"Supports model inspection, regression, demo or evidence collection. Product acceptance is established by the tests cited in the crosswalk."
+scripts/ch13/measure_worker_interfaces.py,VERIFICATION_TOOL,,"Supports model inspection, regression, demo or evidence collection. Product acceptance is established by the tests cited in the crosswalk."
+scripts/ch13/test_false_answer_workflow.py,VERIFICATION_TOOL,,"Supports model inspection, regression, demo or evidence collection. Product acceptance is established by the tests cited in the crosswalk."
+scripts/check_dashboard.py,VERIFICATION_TOOL,,"Supports model inspection, regression, demo or evidence collection. Product acceptance is established by the tests cited in the crosswalk."
+scripts/check_innoslate_traceability.py,VERIFICATION_TOOL,,"Supports model inspection, regression, demo or evidence collection. Product acceptance is established by the tests cited in the crosswalk."
+scripts/check_login.py,VERIFICATION_TOOL,,"Supports model inspection, regression, demo or evidence collection. Product acceptance is established by the tests cited in the crosswalk."
+scripts/demo_binding.py,PRODUCT/SUPPORT,3.1.3,Bind the selected vehicle to owner and organization
+scripts/export_innoslate_architecture.py,VERIFICATION_TOOL,,"Supports model inspection, regression, demo or evidence collection. Product acceptance is established by the tests cited in the crosswalk."
+scripts/generate_all_scene_llm.py,PRODUCT/SUPPORT,3.6.5,"Supply, select or expose versioned external data/model outputs (some optional)"
+scripts/generate_scene0103_llm.py,PRODUCT/SUPPORT,3.6.5,"Supply, select or expose versioned external data/model outputs (some optional)"
+scripts/migrate_database.py,PRODUCT/SUPPORT,3.6.2,"Bootstrap, initialize or recover service state"
+scripts/prepare_dataset.py,PRODUCT/SUPPORT,3.6.5,"Supply, select or expose versioned external data/model outputs (some optional)"
+scripts/run.py,PRODUCT/SUPPORT,3.6.2,"Bootstrap, initialize or recover service state"
+scripts/run_ms2_worker_campaign.py,VERIFICATION_TOOL,,"Supports model inspection, regression, demo or evidence collection. Product acceptance is established by the tests cited in the crosswalk."
+scripts/run_multiframe_guardrail_campaign.py,VERIFICATION_TOOL,,"Supports model inspection, regression, demo or evidence collection. Product acceptance is established by the tests cited in the crosswalk."
+scripts/run_nuscenes_multiframe_guardrail_campaign.py,VERIFICATION_TOOL,,"Supports model inspection, regression, demo or evidence collection. Product acceptance is established by the tests cited in the crosswalk."
+scripts/smoke_test.py,VERIFICATION_TOOL,,"Supports model inspection, regression, demo or evidence collection. Product acceptance is established by the tests cited in the crosswalk."
+worker/llm_adapter.py,PRODUCT/SUPPORT,3.2.4,Interpretation quarantine and qualitative visual interpretation
+worker/server.py,PRODUCT/SUPPORT,3.2.1,Execute perception; other perception allocations are in the crosswalk

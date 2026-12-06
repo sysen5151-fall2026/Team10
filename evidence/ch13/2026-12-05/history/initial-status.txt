@@ -1,0 +1,17 @@
+## ch13/integration-evidence
+ M worker/server.py
+ M worker/tests/test_llm.py
+ M worker/third_party/CLRNet/clrnet/utils/config.py
+?? DriveScope_Live_GitHub与代码改进汇报.md
+?? DriveScope_Live_项目展示文档.docx
+?? DriveScope_Live_项目展示文档.md
+?? evidence/
+?? verification/pages/
+?? verification/project-running.png
+
+This file was captured immediately after branch creation and after the parallel
+adapter investigation had started. The first inspection, before any writes,
+returned main...team10/main at 0143042, two tracked differences (server.py and
+the mode of CLRNet config.py) and the five existing untracked paths listed above
+(three project documents, verification/pages/, verification/project-running.png).
+worker/tests/test_llm.py and evidence/ appeared during this investigation.

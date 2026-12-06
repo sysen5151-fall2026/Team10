@@ -1,0 +1,30 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___ ProviderAndArtifactTests.test_campaign_summary_is_internally_consistent ____
+
+self = <test_independent_guardrails.ProviderAndArtifactTests testMethod=test_campaign_summary_is_internally_consistent>
+
+    def test_campaign_summary_is_internally_consistent(self):
+        summary_path = ROOT.parent / "artifacts" / "ms2_worker_campaign" / "summary.json"
+>       with summary_path.open() as stream:
+
+worker/tests/test_independent_guardrails.py:220: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1242: in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/drivescope-contract-baseline-3kfrck42/artifacts/ms2_worker_campaign/summary.json')
+name = '/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/drivescope-contract-baseline-3kfrck42/artifacts/ms2_worker_campaign/summary.json'
+flags = 16777216, mode = 438
+
+    def _opener(self, name, flags, mode=0o666):
+        # A stub for the opener argument to built-in open()
+>       return self._accessor.open(self, flags, mode)
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/drivescope-contract-baseline-3kfrck42/artifacts/ms2_worker_campaign/summary.json'
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1110: FileNotFoundError
+- generated xml file: /Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/evidence/ch13/2026-12-05/contract/before-campaign-junit.xml -
+=========================== short test summary info ============================
+FAILED worker/tests/test_independent_guardrails.py::ProviderAndArtifactTests::test_campaign_summary_is_internally_consistent
+1 failed, 16 deselected in 3.42s

@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /private/tmp/ch13-validation-b9todszw/release
+plugins: subtests-0.15.0, anyio-4.12.1
+collecting ... collected 34 items
+
+tests/test_functional_requirements.py::FunctionalRequirementsTests::test_3_2_1_analyze_returns_detections PASSED [  2%]
+tests/test_functional_requirements.py::FunctionalRequirementsTests::test_3_2_2_geometry_reports_insufficient_evidence PASSED [  5%]
+tests/test_functional_requirements.py::FunctionalRequirementsTests::test_3_2_3_tracking_requires_temporal_observations PASSED [  8%]
+tests/test_functional_requirements.py::FunctionalRequirementsTests::test_3_2_5_result_exposes_status_and_limitations PASSED [ 11%]
+worker/tests/test_independent_guardrails.py::TrackingEvidenceTests::test_single_frame_is_conservative PASSED [ 14%]
+worker/tests/test_independent_guardrails.py::TrackingEvidenceTests::test_stable_id_and_disappearing_object PASSED [ 17%]
+worker/tests/test_independent_guardrails.py::TrackingEvidenceTests::test_three_observations_make_trajectory_available PASSED [ 20%]
+worker/tests/test_independent_guardrails.py::TrackingEvidenceTests::test_two_observations_make_tracking_available_but_not_trajectory PASSED [ 23%]
+worker/tests/test_independent_guardrails.py::TrackingEvidenceTests::test_two_same_class_objects_keep_distinct_ids PASSED [ 26%]
+worker/tests/test_independent_guardrails.py::LaneGuardrailTests::test_blank_frame_is_insufficient PASSED [ 29%]
+worker/tests/test_independent_guardrails.py::LaneGuardrailTests::test_clrnet_unavailable_is_explicit_fallback PASSED [ 32%]
+worker/tests/test_independent_guardrails.py::LaneGuardrailTests::test_invalid_onnx_shape_fails_closed PASSED [ 35%]
+worker/tests/test_independent_guardrails.py::LaneGuardrailTests::test_onnx_fewer_than_two_lanes_is_insufficient PASSED [ 38%]
+worker/tests/test_independent_guardrails.py::ProviderAndArtifactTests::test_campaign_summary_is_internally_consistent PASSED [ 41%]
+worker/tests/test_independent_guardrails.py::ProviderAndArtifactTests::test_concurrent_first_start_publishes_one_complete_worker_token PASSED [ 44%]
+worker/tests/test_independent_guardrails.py::ProviderAndArtifactTests::test_corrupt_video_is_rejected_before_inference PASSED [ 47%]
+worker/tests/test_independent_guardrails.py::ProviderAndArtifactTests::test_infer_request_fields_and_cache_pipeline_identity PASSED [ 50%]
+worker/tests/test_independent_guardrails.py::ProviderAndArtifactTests::test_malformed_and_oversized_responses_fail_closed 
+worker/tests/test_independent_guardrails.py::ProviderAndArtifactTests::test_malformed_and_oversized_responses_fail_closed PASSED [ 52%]
+worker/tests/test_independent_guardrails.py::ProviderAndArtifactTests::test_timeout_returns_failed_without_provider_body PASSED [ 55%]
+worker/tests/test_independent_guardrails.py::ProviderAndArtifactTests::test_worker_rejects_missing_and_wrong_tokens PASSED [ 58%]
+worker/tests/test_independent_guardrails.py::ProviderAndArtifactTests::test_worker_rejects_paths_outside_storage_before_processing PASSED [ 61%]
+worker/tests/test_independent_guardrails.py::ProviderAndArtifactTests::test_worker_rejects_symlink_escape PASSED [ 64%]
+worker/tests/test_independent_guardrails.py::ProviderAndArtifactTests::test_worker_rejects_url_encoded_traversal_path PASSED [ 67%]
+worker/tests/test_inference.py::InferenceTests::test_actual_image_and_three_frame_video PASSED [ 70%]
+worker/tests/test_inference.py::InferenceTests::test_invalid_image_is_rejected PASSED [ 73%]
+worker/tests/test_llm.py::LlmTests::test_json_validation PASSED          [ 76%]
+worker/tests/test_llm.py::LlmTests::test_minimum_evidence_lists_are_required PASSED [ 79%]
+worker/tests/test_llm.py::LlmTests::test_ollama_needs_no_api_key PASSED  [ 82%]
+worker/tests/test_llm.py::LlmTests::test_ollama_uses_native_json_mode PASSED [ 85%]
+worker/tests/test_llm.py::LlmTests::test_openai_responses_vision_request PASSED [ 88%]
+worker/tests/test_llm.py::LlmTests::test_provider_success_and_safe_failure PASSED [ 91%]
+worker/tests/test_llm.py::LlmTests::test_schema_valid_false_claim_requires_independent_review PASSED [ 94%]
+worker/tests/test_llm.py::LlmTests::test_secret_is_not_returned_and_provider_change_cannot_reuse_key PASSED [ 97%]
+worker/tests/test_llm.py::LlmTests::test_unconfigured_never_calls_provider PASSED [100%]
+
+- generated xml file: /Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/evidence/ch13/2026-12-05/regression/junit-python.xml -
+==================== 34 passed, 5 subtests passed in 18.78s ====================

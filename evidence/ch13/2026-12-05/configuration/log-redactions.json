@@ -1,0 +1,49 @@
+[
+  {
+    "path": "evidence/ch13/2026-12-05/live/ollama-server.log",
+    "originalSha256": "22563f41f241b7e70a1fe25e5248fc787b5c93b04b646622d25b241c9dfde95f",
+    "change": "Omitted startup environment map. Dedicated local server spans all three live attempts."
+  },
+  {
+    "path": "evidence/ch13/2026-12-05/regression-faa1993/backend.log",
+    "originalSha256": "5dad6bb2a99018dba0984e1c11112a81037247ca1c641fed828166529e151c9c",
+    "change": "Temporary auto-generated Spring password omitted",
+    "occurrences": 4
+  },
+  {
+    "path": "evidence/ch13/2026-12-05/regression-faa1993/surefire/TEST-com.drivescope.LlmAccessTests.xml",
+    "originalSha256": "7cb13985ddd14f9ab4516951457df60434ad59768ed4d26c2b4b4062e9e28a6d",
+    "change": "Temporary auto-generated Spring password omitted",
+    "occurrences": 1
+  },
+  {
+    "path": "evidence/ch13/2026-12-05/regression-faa1993/surefire/TEST-com.drivescope.BusinessWorkflowTests.xml",
+    "originalSha256": "ea45801981499da9a878dd75b0b48ff445e8bfe6454d753da848a3626e688b75",
+    "change": "Temporary auto-generated Spring password omitted",
+    "occurrences": 1
+  },
+  {
+    "path": "evidence/ch13/2026-12-05/regression-faa1993/surefire/TEST-com.drivescope.AsyncUnavailablePersistenceTests.xml",
+    "originalSha256": "262b851a15823b868642d639c9c5fd0e756f4cf46329d00144272364604ebf05",
+    "change": "Temporary auto-generated Spring password omitted",
+    "occurrences": 1
+  },
+  {
+    "path": "evidence/ch13/2026-12-05/regression-faa1993/surefire/TEST-com.drivescope.DriveScopeApplicationTests.xml",
+    "originalSha256": "dadbf123d10a02c17195bc45f0300582a76b816517f5c6f0d6067cdfda14035c",
+    "change": "Temporary auto-generated Spring password omitted",
+    "occurrences": 1
+  },
+  {
+    "path": "evidence/ch13/2026-12-05/live/development/backend.log",
+    "originalSha256": "117dfdddb7f2389ab8b671def4772c98e799408a3894ce6ac78e06eb045bb416",
+    "change": "Temporary auto-generated Spring password omitted",
+    "occurrences": 1
+  },
+  {
+    "path": "evidence/ch13/2026-12-05/interfaces/probes-initial.log",
+    "originalSha256": "69cf5fb4544b1b7bd7da66c8ba0b164b40715061df36501b866ce562ab7ad87c",
+    "change": "Temporary auto-generated Spring password omitted",
+    "occurrences": 1
+  }
+]

@@ -1,0 +1,16 @@
+
+> drivescope-vue@0.2.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v3.2.4 /private/tmp/ch13-validation-b9todszw/release/frontend
+
+ ✓ src/views/client/ResearchLab.behavior.test.ts > ResearchLab behavioral guardrails > loads existing media and starts only an enabled registered pipeline 127ms
+ ✓ src/views/client/ResearchLab.behavior.test.ts > ResearchLab behavioral guardrails > excludes unverified model claims from the comparison table 76ms
+ ✓ src/views/client/ResearchLab.behavior.test.ts > ResearchLab behavioral guardrails > disables execution when no test data is selected 6ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  00:02:07
+   Duration  1.79s (transform 288ms, setup 0ms, collect 443ms, tests 210ms, environment 526ms, prepare 158ms)
+

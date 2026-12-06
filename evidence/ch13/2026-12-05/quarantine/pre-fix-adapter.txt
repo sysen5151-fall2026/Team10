@@ -1,0 +1,14 @@
+test_schema_valid_false_claim_requires_independent_review (worker.tests.test_llm.LlmTests) ... FAIL
+
+======================================================================
+FAIL: test_schema_valid_false_claim_requires_independent_review (worker.tests.test_llm.LlmTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/tests/test_llm.py", line 69, in test_schema_valid_false_claim_requires_independent_review
+    self.assertEqual(result.get('verificationStatus'), 'UNVERIFIED')
+AssertionError: None != 'UNVERIFIED'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (failures=1)

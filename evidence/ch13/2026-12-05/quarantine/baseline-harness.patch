@@ -1,0 +1,29 @@
+--- committed-test
++++ historical-readiness-and-observations
+@@ -162,6 +162,14 @@
+                 if response.status_code != expected:
+                     raise AssertionError(f'{method} {path} returned {response.status_code}, expected {expected}')
+                 return response.json() if response.content else None
++            # The original /health could return 200 while demo accounts and vehicles were still seeding.
++            # Wait for the last account created by DataInitializer before beginning the test.
++            deadline = time.monotonic()+40
++            while time.monotonic()<deadline:
++                probe = requests.post(base+'/auth/login',json={'username':'driver_seal_02','password':'12345'},timeout=5)
++                if probe.status_code==200:
++                    break
++                time.sleep(.3)
+             for role in ('driver', 'reviewer', 'researcher'):
+                 tokens[role] = call('POST', '/auth/login', json={'username':role,'password':'12345'})['token']
+             vehicle = call('GET','/vehicles','driver')[0]
+@@ -179,6 +187,11 @@
+             while job['status'] not in ('COMPLETED','FAILED') and time.monotonic()<until:
+                 time.sleep(.3)
+                 job = call('GET',f'/jobs/{jid}','driver')
++            save(out/'observed-driver-job.json',job)
++            if job.get('resultJson'):
++                observed_raw=call('GET',f'/jobs/{jid}','reviewer')
++                save(out/'observed-reviewer-level-result.json',json.loads(observed_raw['resultJson']))
++                save(out/'observed-automatic-reviews.json',[r for r in call('GET','/reviews','reviewer') if r['jobId']==jid])
+             check('worker_to_backend',jid,'COMPLETED',{'status':job['status'],'error':job['errorMessage']},job['status']=='COMPLETED')
+             check('actual_provider_input','image in real adapter HTTP request','one black 240x320 input to fixture',
+                   provider.calls,len(provider.calls)==1 and provider.calls[0]['shape']==[240,320,3] and provider.calls[0]['pixelMax']==0)
