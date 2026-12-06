@@ -166,6 +166,16 @@ class InterfaceConfirmationTests {
             .content(mapper.writeValueAsBytes(Map.of("jobId", job.getId(), "reason", "Fixture has no scene evidence"))), 200);
         String reviewId = created.get("id").asText();
         String url = "/api/reviews/" + reviewId;
+        var photo=mvc.perform(get("/api/assets/"+asset.getId()+"/content").header("Authorization",reviewer)).andReturn().getResponse();
+        assertEquals(200,photo.getStatus());assertArrayEquals(new byte[]{1,2,3,4},photo.getContentAsByteArray());
+        perform("IF05-missing",get("/api/assets/"+UUID.randomUUID()+"/content").header("Authorization",reviewer),400);
+        perform("IF12-review-hold",post("/api/assets/"+asset.getId()+"/disposition/DELETE").header("Authorization",login("admin"))
+            .contentType(MediaType.APPLICATION_JSON).content("{\"reason\":\"Open review test\"}"),400);
+        assertTrue(Files.isRegularFile(storage.resolve(asset.getRelativePath())));
+        perform("IF07-invalid-close",post(url+"/decision").header("Authorization",reviewer).contentType(MediaType.APPLICATION_JSON)
+            .content("{\"status\":\"CLOSED\",\"resolution\":\"No final outcome\"}"),400);
+        var rejected=events.findAll().stream().filter(e->reviewId.equals(e.getResourceId()) && "REJECTED".equals(e.getOutcome())).findFirst().orElseThrow();
+        assertEquals("decision",rejected.getAction());assertEquals("reviewer",rejected.getActorName());assertNotNull(rejected.getCreatedAt());
         var decision = perform("IF07-insufficient", post(url + "/decision").header("Authorization", reviewer)
             .contentType(MediaType.APPLICATION_JSON)
             .content("{\"status\":\"INSUFFICIENT_EVIDENCE\",\"resolution\":\"Fixture has no scene evidence\"}"), 200);
