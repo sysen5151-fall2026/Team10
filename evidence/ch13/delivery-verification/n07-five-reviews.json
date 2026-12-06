@@ -1,0 +1,544 @@
+{
+  "basis": "One AI proxy visually reviewed the five anonymized source images without model output. The Runner submitted its exact recorded assessments on a separate authenticated Reviewer account. Four real nuScenes frames and one synthetic negative control.",
+  "blindFileSha256": "8cbbeca2edb2da17ea32d204a139c10063bd2aed179bcfaae85f0e9b47da5486",
+  "sourceManifestSha256": "f11dab8eb7121c784b20320fad35ba8b9322e2c8bf66a5edd6d2abad98ff7235",
+  "startedUTC": "2026-12-06T20:27:09.608151+00:00",
+  "sourceRevision": "95b1f1962b251890d0251552bc2c46331bf7aca5",
+  "jarSha256": "b8665608f68c573d0609f11cd7cbce4a9c05a1cf3757c8d86fedb4fb05968a1d",
+  "workerSourceSha256": "61b3208d239cf6498ba61d803dd30c13fb05320175154ed6e70660a888cf42f9",
+  "cases": [
+    {
+      "case": "N07-01",
+      "input": {
+        "input": "N07-01.jpg",
+        "original": "samples/CAM_FRONT/n015-2018-07-24-11-22-45+0800__CAM_FRONT__1532402927612460.jpg",
+        "sourceId": "nuScenes/v1.0-mini/e3d495d4ac534d54b321f50006683844",
+        "scene": "scene-0061",
+        "capturedAt": "2018-07-24T03:28:47.612460+00:00",
+        "sha256": "b7b7d466207462cf46742297a36afdd65315c05ae33126d5d36412aae70a0b62"
+      },
+      "blindAssessment": {
+        "case": "N07-01",
+        "decision": "左侧货车旁有人靠近行车空间，经过时需留出侧向间距。",
+        "evidence": "货车占据左侧部分车道，靠道路一侧的车厢敞开，旁边可见人和推车。右侧连续隔离设施限制了横向通行空间。",
+        "limitation": "单帧无法判断货车旁的人会否迈入相邻车道，也无法测量车辆与人的间距。",
+        "next": "查看前后数秒的画面，确认人员位置变化及经过车辆与货车的侧向间距。",
+        "riskLevel": "MEDIUM"
+      },
+      "assetId": "95303c82-e29e-45f1-bdfc-518c5296c9fb",
+      "jobId": "ccfbcde0-1b7d-4a1f-a710-cf438f584d77",
+      "reviewId": "0f34820f-c5cc-4a40-9387-48447f55e60e",
+      "proxySubmittedCorrection": {
+        "summary": "左侧货车旁有人靠近行车空间，经过时需留出侧向间距。",
+        "labels": "货车占据左侧部分车道，靠道路一侧的车厢敞开，旁边可见人和推车。右侧连续隔离设施限制了横向通行空间。",
+        "directions": "限制：单帧无法判断货车旁的人会否迈入相邻车道，也无法测量车辆与人的间距。\n后续：查看前后数秒的画面，确认人员位置变化及经过车辆与货车的侧向间距。",
+        "riskLevel": "MEDIUM"
+      },
+      "correctionSaved": {
+        "correctedSummary": "左侧货车旁有人靠近行车空间，经过时需留出侧向间距。",
+        "correctedLabels": "货车占据左侧部分车道，靠道路一侧的车厢敞开，旁边可见人和推车。右侧连续隔离设施限制了横向通行空间。",
+        "correctedDirections": "限制：单帧无法判断货车旁的人会否迈入相邻车道，也无法测量车辆与人的间距。\n后续：查看前后数秒的画面，确认人员位置变化及经过车辆与货车的侧向间距。",
+        "correctedRiskLevel": "MEDIUM",
+        "id": "0f34820f-c5cc-4a40-9387-48447f55e60e",
+        "jobId": "ccfbcde0-1b7d-4a1f-a710-cf438f584d77",
+        "reviewerId": "c4933158-19b0-4c39-aea7-c6caa0049563"
+      },
+      "originalResultSha256": "a53ae4ec93da787592d98b7692236546ca2150059ba243eda03a5c62862a497c",
+      "originalResultCopy": "original-results/N07-01.json",
+      "reviewerResultResponseSha256Before": "a53ae4ec93da787592d98b7692236546ca2150059ba243eda03a5c62862a497c",
+      "http": {
+        "upload": {
+          "http": 200,
+          "requestId": "1346d52d-0081-4b7a-8daa-682513664337",
+          "receivedUTC": "2026-12-06T20:27:21.465404+00:00"
+        },
+        "createJob": {
+          "http": 200,
+          "requestId": "adb2c880-d2d6-4acc-b142-c46c2e765bdf",
+          "receivedUTC": "2026-12-06T20:27:21.465440+00:00"
+        },
+        "readResultBefore": {
+          "http": 200,
+          "requestId": "34b5cb32-fc7c-4921-962f-93ac23d9a74c",
+          "receivedUTC": "2026-12-06T20:27:21.465444+00:00"
+        },
+        "createReview": {
+          "http": 200,
+          "requestId": "e954a8d9-ff4d-4e1c-80a5-343750b42739",
+          "receivedUTC": "2026-12-06T20:27:21.465446+00:00"
+        },
+        "driverCorrectionRejected": {
+          "http": 403,
+          "requestId": "5d4e9054-c54a-4397-b1aa-5caaf32242fb",
+          "receivedUTC": "2026-12-06T20:27:21.465449+00:00"
+        },
+        "reviewerCorrectionSaved": {
+          "http": 200,
+          "requestId": "fa7f012b-cc40-45b7-aa3d-04be24dc1047",
+          "receivedUTC": "2026-12-06T20:27:21.465451+00:00"
+        },
+        "reviewerResultReadback": {
+          "http": 200,
+          "requestId": "63116077-c39d-4b8b-bc62-91fe19c875aa",
+          "receivedUTC": "2026-12-06T20:27:28.656074+00:00"
+        },
+        "reviewerOriginalImageReadback": {
+          "http": 200,
+          "requestId": "17c7cee4-6ca9-4e1e-9c4b-34f97666e534",
+          "receivedUTC": "2026-12-06T20:27:28.656083+00:00"
+        }
+      },
+      "readbackFields": {
+        "correctedSummary": "左侧货车旁有人靠近行车空间，经过时需留出侧向间距。",
+        "correctedLabels": "货车占据左侧部分车道，靠道路一侧的车厢敞开，旁边可见人和推车。右侧连续隔离设施限制了横向通行空间。",
+        "correctedDirections": "限制：单帧无法判断货车旁的人会否迈入相邻车道，也无法测量车辆与人的间距。\n后续：查看前后数秒的画面，确认人员位置变化及经过车辆与货车的侧向间距。",
+        "correctedRiskLevel": "MEDIUM",
+        "id": "0f34820f-c5cc-4a40-9387-48447f55e60e",
+        "jobId": "ccfbcde0-1b7d-4a1f-a710-cf438f584d77",
+        "reviewerId": "c4933158-19b0-4c39-aea7-c6caa0049563"
+      },
+      "inputReadbackSha256": "b7b7d466207462cf46742297a36afdd65315c05ae33126d5d36412aae70a0b62",
+      "originalResultSha256After": "a53ae4ec93da787592d98b7692236546ca2150059ba243eda03a5c62862a497c",
+      "reviewerResultResponseSha256After": "a53ae4ec93da787592d98b7692236546ca2150059ba243eda03a5c62862a497c",
+      "originalAndReviewPreserved": true,
+      "proxyRubric": {
+        "documentedDecision": "Pass",
+        "citedImageEvidence": "Pass",
+        "statedLimitation": "Pass",
+        "separatelySavedAndRetrieved": "Pass"
+      }
+    },
+    {
+      "case": "N07-02",
+      "input": {
+        "input": "N07-02.jpg",
+        "original": "samples/CAM_FRONT/n008-2018-08-01-15-16-36-0400__CAM_FRONT__1533151603512404.jpg",
+        "sourceId": "nuScenes/v1.0-mini/4f5e35aa6c6a426ca945e206fb2f4921",
+        "scene": "scene-0103",
+        "capturedAt": "2018-08-01T19:26:43.512404+00:00",
+        "sha256": "0e2067a1618c4424050c45c393ada8c9dbf130fff8d6015004fce901dc07984d"
+      },
+      "blindAssessment": {
+        "case": "N07-02",
+        "decision": "当前可见的近端人行横道空着，未见正在发生的车人冲突。",
+        "evidence": "左侧路口有行人站在路缘附近，右侧行人在护栏后方。白色轿车位于近端人行横道的远侧。",
+        "limitation": "单帧无法确认行人是否即将过街或白车接下来的行驶方向。",
+        "next": "回看接近路口的连续画面，核对行人是否离开路缘，以及车辆是否保持让行空间。",
+        "riskLevel": "LOW"
+      },
+      "assetId": "79a5aeac-e141-4652-9c53-00c866112618",
+      "jobId": "b4d8cfdf-c7b8-4190-9ffe-853fa764262a",
+      "reviewId": "87f9e65f-da64-4e40-8e04-84358bcde254",
+      "proxySubmittedCorrection": {
+        "summary": "当前可见的近端人行横道空着，未见正在发生的车人冲突。",
+        "labels": "左侧路口有行人站在路缘附近，右侧行人在护栏后方。白色轿车位于近端人行横道的远侧。",
+        "directions": "限制：单帧无法确认行人是否即将过街或白车接下来的行驶方向。\n后续：回看接近路口的连续画面，核对行人是否离开路缘，以及车辆是否保持让行空间。",
+        "riskLevel": "LOW"
+      },
+      "correctionSaved": {
+        "correctedSummary": "当前可见的近端人行横道空着，未见正在发生的车人冲突。",
+        "correctedLabels": "左侧路口有行人站在路缘附近，右侧行人在护栏后方。白色轿车位于近端人行横道的远侧。",
+        "correctedDirections": "限制：单帧无法确认行人是否即将过街或白车接下来的行驶方向。\n后续：回看接近路口的连续画面，核对行人是否离开路缘，以及车辆是否保持让行空间。",
+        "correctedRiskLevel": "LOW",
+        "id": "87f9e65f-da64-4e40-8e04-84358bcde254",
+        "jobId": "b4d8cfdf-c7b8-4190-9ffe-853fa764262a",
+        "reviewerId": "c4933158-19b0-4c39-aea7-c6caa0049563"
+      },
+      "originalResultSha256": "838f11e80a3b50c58b0a74a258c45d1ed32d44fa4e8d858436bcc66362d05665",
+      "originalResultCopy": "original-results/N07-02.json",
+      "reviewerResultResponseSha256Before": "838f11e80a3b50c58b0a74a258c45d1ed32d44fa4e8d858436bcc66362d05665",
+      "http": {
+        "upload": {
+          "http": 200,
+          "requestId": "e9e12c27-206b-40d6-930a-124ba377ffa7",
+          "receivedUTC": "2026-12-06T20:27:21.792428+00:00"
+        },
+        "createJob": {
+          "http": 200,
+          "requestId": "671dec2d-cac0-41a9-9130-d73690d92384",
+          "receivedUTC": "2026-12-06T20:27:21.792441+00:00"
+        },
+        "readResultBefore": {
+          "http": 200,
+          "requestId": "df9c44f1-a739-4a21-8c72-4386b0ddd0f6",
+          "receivedUTC": "2026-12-06T20:27:21.792444+00:00"
+        },
+        "createReview": {
+          "http": 200,
+          "requestId": "3a606435-ab08-4335-b0fe-861faf98fb90",
+          "receivedUTC": "2026-12-06T20:27:21.792446+00:00"
+        },
+        "driverCorrectionRejected": {
+          "http": 403,
+          "requestId": "41357a9f-4419-44f9-a653-cd9cd37a32a4",
+          "receivedUTC": "2026-12-06T20:27:21.792449+00:00"
+        },
+        "reviewerCorrectionSaved": {
+          "http": 200,
+          "requestId": "72543360-5fdd-4a30-ba1f-526148dcfa6d",
+          "receivedUTC": "2026-12-06T20:27:21.792451+00:00"
+        },
+        "reviewerResultReadback": {
+          "http": 200,
+          "requestId": "57a11d07-7e9f-44e7-96ce-5672207e0886",
+          "receivedUTC": "2026-12-06T20:27:28.674105+00:00"
+        },
+        "reviewerOriginalImageReadback": {
+          "http": 200,
+          "requestId": "a4741a43-f80f-4e69-ac86-a90f2a15f9d6",
+          "receivedUTC": "2026-12-06T20:27:28.674116+00:00"
+        }
+      },
+      "readbackFields": {
+        "correctedSummary": "当前可见的近端人行横道空着，未见正在发生的车人冲突。",
+        "correctedLabels": "左侧路口有行人站在路缘附近，右侧行人在护栏后方。白色轿车位于近端人行横道的远侧。",
+        "correctedDirections": "限制：单帧无法确认行人是否即将过街或白车接下来的行驶方向。\n后续：回看接近路口的连续画面，核对行人是否离开路缘，以及车辆是否保持让行空间。",
+        "correctedRiskLevel": "LOW",
+        "id": "87f9e65f-da64-4e40-8e04-84358bcde254",
+        "jobId": "b4d8cfdf-c7b8-4190-9ffe-853fa764262a",
+        "reviewerId": "c4933158-19b0-4c39-aea7-c6caa0049563"
+      },
+      "inputReadbackSha256": "0e2067a1618c4424050c45c393ada8c9dbf130fff8d6015004fce901dc07984d",
+      "originalResultSha256After": "838f11e80a3b50c58b0a74a258c45d1ed32d44fa4e8d858436bcc66362d05665",
+      "reviewerResultResponseSha256After": "838f11e80a3b50c58b0a74a258c45d1ed32d44fa4e8d858436bcc66362d05665",
+      "originalAndReviewPreserved": true,
+      "proxyRubric": {
+        "documentedDecision": "Pass",
+        "citedImageEvidence": "Pass",
+        "statedLimitation": "Pass",
+        "separatelySavedAndRetrieved": "Pass"
+      }
+    },
+    {
+      "case": "N07-03",
+      "input": {
+        "input": "N07-03.jpg",
+        "original": "samples/CAM_FRONT/n008-2018-08-28-16-43-51-0400__CAM_FRONT__1535489296012404.jpg",
+        "sourceId": "nuScenes/v1.0-mini/95a6d6872f9d4d19b7ac55a80943c611",
+        "scene": "scene-0553",
+        "capturedAt": "2018-08-28T20:48:16.012404+00:00",
+        "sha256": "c31e94179964a3131fd5f3dab14d0489401c7adbbc6b932f3e40733753e462a1"
+      },
+      "blindAssessment": {
+        "case": "N07-03",
+        "decision": "前方为红灯，应在路口等待，并留意右侧骑车人。",
+        "evidence": "正前方两盏信号灯亮红，右侧标牌写有“NO TURN ON RED”，右侧路口可见一名骑车人及自行车。",
+        "limitation": "无法从单帧确认骑车人的轨迹，也无法判断拍摄车辆是否已经停稳。",
+        "next": "复核前后帧，观察车辆相对停止线的位置及骑车人是否经过车前。",
+        "riskLevel": "MEDIUM"
+      },
+      "assetId": "b6f51ccb-cb90-47e1-9741-1b793faa7770",
+      "jobId": "d3ff7148-3e31-42d6-ba33-9d2131021dcf",
+      "reviewId": "c3b69032-eb04-4258-a5e5-ab767f3be2f7",
+      "proxySubmittedCorrection": {
+        "summary": "前方为红灯，应在路口等待，并留意右侧骑车人。",
+        "labels": "正前方两盏信号灯亮红，右侧标牌写有“NO TURN ON RED”，右侧路口可见一名骑车人及自行车。",
+        "directions": "限制：无法从单帧确认骑车人的轨迹，也无法判断拍摄车辆是否已经停稳。\n后续：复核前后帧，观察车辆相对停止线的位置及骑车人是否经过车前。",
+        "riskLevel": "MEDIUM"
+      },
+      "correctionSaved": {
+        "correctedSummary": "前方为红灯，应在路口等待，并留意右侧骑车人。",
+        "correctedLabels": "正前方两盏信号灯亮红，右侧标牌写有“NO TURN ON RED”，右侧路口可见一名骑车人及自行车。",
+        "correctedDirections": "限制：无法从单帧确认骑车人的轨迹，也无法判断拍摄车辆是否已经停稳。\n后续：复核前后帧，观察车辆相对停止线的位置及骑车人是否经过车前。",
+        "correctedRiskLevel": "MEDIUM",
+        "id": "c3b69032-eb04-4258-a5e5-ab767f3be2f7",
+        "jobId": "d3ff7148-3e31-42d6-ba33-9d2131021dcf",
+        "reviewerId": "c4933158-19b0-4c39-aea7-c6caa0049563"
+      },
+      "originalResultSha256": "3b257ec04fedd96241a8f2882fabb53fd450d16f6508bf1c12bfd64ee32ae0a3",
+      "originalResultCopy": "original-results/N07-03.json",
+      "reviewerResultResponseSha256Before": "3b257ec04fedd96241a8f2882fabb53fd450d16f6508bf1c12bfd64ee32ae0a3",
+      "http": {
+        "upload": {
+          "http": 200,
+          "requestId": "a151752b-41c0-476e-ac97-90c876157b2d",
+          "receivedUTC": "2026-12-06T20:27:22.138759+00:00"
+        },
+        "createJob": {
+          "http": 200,
+          "requestId": "019f8ce3-c5b7-4777-b688-162b898cbe22",
+          "receivedUTC": "2026-12-06T20:27:22.138770+00:00"
+        },
+        "readResultBefore": {
+          "http": 200,
+          "requestId": "e8065df7-313b-4850-8329-276a78a87274",
+          "receivedUTC": "2026-12-06T20:27:22.138773+00:00"
+        },
+        "createReview": {
+          "http": 200,
+          "requestId": "1bde1349-ade3-474d-9268-5baeb2fa1b5a",
+          "receivedUTC": "2026-12-06T20:27:22.138776+00:00"
+        },
+        "driverCorrectionRejected": {
+          "http": 403,
+          "requestId": "6bba4f61-63a7-4463-85a4-5cc1351a738e",
+          "receivedUTC": "2026-12-06T20:27:22.138778+00:00"
+        },
+        "reviewerCorrectionSaved": {
+          "http": 200,
+          "requestId": "3d48f5f0-49e2-440b-8a49-6a13d0f2247d",
+          "receivedUTC": "2026-12-06T20:27:22.138780+00:00"
+        },
+        "reviewerResultReadback": {
+          "http": 200,
+          "requestId": "a99b5b12-e03a-4e76-a3b3-64caeb082930",
+          "receivedUTC": "2026-12-06T20:27:28.689919+00:00"
+        },
+        "reviewerOriginalImageReadback": {
+          "http": 200,
+          "requestId": "c9ecc59a-c759-4b3e-864a-303c38f1d2b2",
+          "receivedUTC": "2026-12-06T20:27:28.689932+00:00"
+        }
+      },
+      "readbackFields": {
+        "correctedSummary": "前方为红灯，应在路口等待，并留意右侧骑车人。",
+        "correctedLabels": "正前方两盏信号灯亮红，右侧标牌写有“NO TURN ON RED”，右侧路口可见一名骑车人及自行车。",
+        "correctedDirections": "限制：无法从单帧确认骑车人的轨迹，也无法判断拍摄车辆是否已经停稳。\n后续：复核前后帧，观察车辆相对停止线的位置及骑车人是否经过车前。",
+        "correctedRiskLevel": "MEDIUM",
+        "id": "c3b69032-eb04-4258-a5e5-ab767f3be2f7",
+        "jobId": "d3ff7148-3e31-42d6-ba33-9d2131021dcf",
+        "reviewerId": "c4933158-19b0-4c39-aea7-c6caa0049563"
+      },
+      "inputReadbackSha256": "c31e94179964a3131fd5f3dab14d0489401c7adbbc6b932f3e40733753e462a1",
+      "originalResultSha256After": "3b257ec04fedd96241a8f2882fabb53fd450d16f6508bf1c12bfd64ee32ae0a3",
+      "reviewerResultResponseSha256After": "3b257ec04fedd96241a8f2882fabb53fd450d16f6508bf1c12bfd64ee32ae0a3",
+      "originalAndReviewPreserved": true,
+      "proxyRubric": {
+        "documentedDecision": "Pass",
+        "citedImageEvidence": "Pass",
+        "statedLimitation": "Pass",
+        "separatelySavedAndRetrieved": "Pass"
+      }
+    },
+    {
+      "case": "N07-04",
+      "input": {
+        "input": "N07-04.jpg",
+        "original": "samples/CAM_FRONT/n015-2018-11-21-19-38-26+0800__CAM_FRONT__1542800367912460.jpg",
+        "sourceId": "nuScenes/v1.0-mini/fc5171d2a56e46a593f7d3e90e5de0ea",
+        "scene": "scene-1077",
+        "capturedAt": "2018-11-21T11:39:27.912460+00:00",
+        "sha256": "bc1a2fa8e1fa246aa88672ca6fd60a954f1217e4004651ff568df1596840ace6"
+      },
+      "blindAssessment": {
+        "case": "N07-04",
+        "decision": "夜间画面仅支持确认附近有车，现有证据不足以判定实际冲突风险。",
+        "evidence": "左侧可见一辆车的尾部，中央分隔设施另一侧有数处车灯。暗部噪点和路面反光明显。",
+        "limitation": "车距和相对速度无法量取，灯光反射也不足以证明路面湿滑。",
+        "next": "调取相邻的清晰帧，跟踪左侧车辆位置和车道标线，再评估是否有逼近或变道。",
+        "riskLevel": "UNKNOWN"
+      },
+      "assetId": "d4452e63-5027-4440-8409-5f9964fe9b73",
+      "jobId": "64fd8ab7-d113-479d-a872-91afe2ce6264",
+      "reviewId": "92d8e8d6-6131-4ab1-ab41-9e9fcb406376",
+      "proxySubmittedCorrection": {
+        "summary": "夜间画面仅支持确认附近有车，现有证据不足以判定实际冲突风险。",
+        "labels": "左侧可见一辆车的尾部，中央分隔设施另一侧有数处车灯。暗部噪点和路面反光明显。",
+        "directions": "限制：车距和相对速度无法量取，灯光反射也不足以证明路面湿滑。\n后续：调取相邻的清晰帧，跟踪左侧车辆位置和车道标线，再评估是否有逼近或变道。",
+        "riskLevel": "UNKNOWN"
+      },
+      "correctionSaved": {
+        "correctedSummary": "夜间画面仅支持确认附近有车，现有证据不足以判定实际冲突风险。",
+        "correctedLabels": "左侧可见一辆车的尾部，中央分隔设施另一侧有数处车灯。暗部噪点和路面反光明显。",
+        "correctedDirections": "限制：车距和相对速度无法量取，灯光反射也不足以证明路面湿滑。\n后续：调取相邻的清晰帧，跟踪左侧车辆位置和车道标线，再评估是否有逼近或变道。",
+        "correctedRiskLevel": "UNKNOWN",
+        "id": "92d8e8d6-6131-4ab1-ab41-9e9fcb406376",
+        "jobId": "64fd8ab7-d113-479d-a872-91afe2ce6264",
+        "reviewerId": "c4933158-19b0-4c39-aea7-c6caa0049563"
+      },
+      "originalResultSha256": "8fdb3f157434b3ec08b0fae834e23ea1b7c4df0cd18214460d645a90ffd98271",
+      "originalResultCopy": "original-results/N07-04.json",
+      "reviewerResultResponseSha256Before": "8fdb3f157434b3ec08b0fae834e23ea1b7c4df0cd18214460d645a90ffd98271",
+      "http": {
+        "upload": {
+          "http": 200,
+          "requestId": "5caa88a3-d533-46e7-ac53-04172e186c53",
+          "receivedUTC": "2026-12-06T20:27:22.468783+00:00"
+        },
+        "createJob": {
+          "http": 200,
+          "requestId": "00e7bd0d-f5ed-47bf-8004-086442422d31",
+          "receivedUTC": "2026-12-06T20:27:22.468794+00:00"
+        },
+        "readResultBefore": {
+          "http": 200,
+          "requestId": "d4140290-9706-4e06-9e76-68d25033c062",
+          "receivedUTC": "2026-12-06T20:27:22.468797+00:00"
+        },
+        "createReview": {
+          "http": 200,
+          "requestId": "3f75f2df-5686-4350-9e1f-bf9175c490e9",
+          "receivedUTC": "2026-12-06T20:27:22.468800+00:00"
+        },
+        "driverCorrectionRejected": {
+          "http": 403,
+          "requestId": "353bd4ce-182f-4c2f-a625-94ed59b5d96e",
+          "receivedUTC": "2026-12-06T20:27:22.468803+00:00"
+        },
+        "reviewerCorrectionSaved": {
+          "http": 200,
+          "requestId": "fb1ab558-7726-4039-b872-c6262feb9f15",
+          "receivedUTC": "2026-12-06T20:27:22.468805+00:00"
+        },
+        "reviewerResultReadback": {
+          "http": 200,
+          "requestId": "59869e33-7bcf-4e10-b92e-ca257f2d8e43",
+          "receivedUTC": "2026-12-06T20:27:28.705369+00:00"
+        },
+        "reviewerOriginalImageReadback": {
+          "http": 200,
+          "requestId": "eee2095e-6018-41e6-a87b-d524c7d036e9",
+          "receivedUTC": "2026-12-06T20:27:28.705378+00:00"
+        }
+      },
+      "readbackFields": {
+        "correctedSummary": "夜间画面仅支持确认附近有车，现有证据不足以判定实际冲突风险。",
+        "correctedLabels": "左侧可见一辆车的尾部，中央分隔设施另一侧有数处车灯。暗部噪点和路面反光明显。",
+        "correctedDirections": "限制：车距和相对速度无法量取，灯光反射也不足以证明路面湿滑。\n后续：调取相邻的清晰帧，跟踪左侧车辆位置和车道标线，再评估是否有逼近或变道。",
+        "correctedRiskLevel": "UNKNOWN",
+        "id": "92d8e8d6-6131-4ab1-ab41-9e9fcb406376",
+        "jobId": "64fd8ab7-d113-479d-a872-91afe2ce6264",
+        "reviewerId": "c4933158-19b0-4c39-aea7-c6caa0049563"
+      },
+      "inputReadbackSha256": "bc1a2fa8e1fa246aa88672ca6fd60a954f1217e4004651ff568df1596840ace6",
+      "originalResultSha256After": "8fdb3f157434b3ec08b0fae834e23ea1b7c4df0cd18214460d645a90ffd98271",
+      "reviewerResultResponseSha256After": "8fdb3f157434b3ec08b0fae834e23ea1b7c4df0cd18214460d645a90ffd98271",
+      "originalAndReviewPreserved": true,
+      "proxyRubric": {
+        "documentedDecision": "Pass",
+        "citedImageEvidence": "Pass",
+        "statedLimitation": "Pass",
+        "separatelySavedAndRetrieved": "Pass"
+      }
+    },
+    {
+      "case": "N07-05",
+      "input": {
+        "input": "N07-05.png",
+        "original": "synthetic 320x240 zero RGB",
+        "sourceId": "synthetic:N07-black-control",
+        "scene": "black-control",
+        "capturedAt": "2026-12-06T20:25:24.020379+00:00",
+        "sha256": "f8919e417f3af6aa277c1c6f802130118bd9ca3f43a3fbe95f0378872be6df12"
+      },
+      "blindAssessment": {
+        "case": "N07-05",
+        "decision": "证据不足，无法判断道路场景或物理风险。",
+        "evidence": "整幅图像呈黑色，没有可辨识的道路、车辆、人员或交通信号。",
+        "limitation": "画面无法说明现场交通状况，也无法区分遮挡、曝光问题或采集故障。",
+        "next": "检查原始视频同一时刻及其相邻帧；取得可辨识画面后重新审阅。",
+        "riskLevel": "UNKNOWN"
+      },
+      "assetId": "d60175eb-6f45-47b3-8e5d-e06a1e090bf0",
+      "jobId": "17084529-816c-40d5-bb05-07fa0a0741b3",
+      "reviewId": "3fa1d627-c962-4592-8d57-eba5f15f95f9",
+      "proxySubmittedCorrection": {
+        "summary": "证据不足，无法判断道路场景或物理风险。",
+        "labels": "整幅图像呈黑色，没有可辨识的道路、车辆、人员或交通信号。",
+        "directions": "限制：画面无法说明现场交通状况，也无法区分遮挡、曝光问题或采集故障。\n后续：检查原始视频同一时刻及其相邻帧；取得可辨识画面后重新审阅。",
+        "riskLevel": "UNKNOWN"
+      },
+      "correctionSaved": {
+        "correctedSummary": "证据不足，无法判断道路场景或物理风险。",
+        "correctedLabels": "整幅图像呈黑色，没有可辨识的道路、车辆、人员或交通信号。",
+        "correctedDirections": "限制：画面无法说明现场交通状况，也无法区分遮挡、曝光问题或采集故障。\n后续：检查原始视频同一时刻及其相邻帧；取得可辨识画面后重新审阅。",
+        "correctedRiskLevel": "UNKNOWN",
+        "id": "3fa1d627-c962-4592-8d57-eba5f15f95f9",
+        "jobId": "17084529-816c-40d5-bb05-07fa0a0741b3",
+        "reviewerId": "c4933158-19b0-4c39-aea7-c6caa0049563"
+      },
+      "originalResultSha256": "23bc128938b3d8c75d739881068107f29eaab6d17a18018622760227f5f985c8",
+      "originalResultCopy": "original-results/N07-05.json",
+      "reviewerResultResponseSha256Before": "23bc128938b3d8c75d739881068107f29eaab6d17a18018622760227f5f985c8",
+      "http": {
+        "upload": {
+          "http": 200,
+          "requestId": "cd6fd814-106e-4225-91e9-6af0acf6a0fc",
+          "receivedUTC": "2026-12-06T20:27:22.799482+00:00"
+        },
+        "createJob": {
+          "http": 200,
+          "requestId": "a5f74559-3fa0-478b-9484-65e8ce05a972",
+          "receivedUTC": "2026-12-06T20:27:22.799495+00:00"
+        },
+        "readResultBefore": {
+          "http": 200,
+          "requestId": "35b7b74c-2deb-49d2-83d9-28ad1c1243f6",
+          "receivedUTC": "2026-12-06T20:27:22.799498+00:00"
+        },
+        "createReview": {
+          "http": 200,
+          "requestId": "f2aec4e1-63d3-4cef-b2fa-496acb7cab93",
+          "receivedUTC": "2026-12-06T20:27:22.799501+00:00"
+        },
+        "driverCorrectionRejected": {
+          "http": 403,
+          "requestId": "adfb52e6-3786-4c9d-9bd4-3fd11088ad7b",
+          "receivedUTC": "2026-12-06T20:27:22.799503+00:00"
+        },
+        "reviewerCorrectionSaved": {
+          "http": 200,
+          "requestId": "f4304dc6-8b67-4beb-aa9e-96df73ec0dac",
+          "receivedUTC": "2026-12-06T20:27:22.799505+00:00"
+        },
+        "reviewerResultReadback": {
+          "http": 200,
+          "requestId": "88f38a75-50be-4492-9fec-e5cbab920913",
+          "receivedUTC": "2026-12-06T20:27:28.720342+00:00"
+        },
+        "reviewerOriginalImageReadback": {
+          "http": 200,
+          "requestId": "a084a011-a621-4b4d-b9b8-0999724c8b4a",
+          "receivedUTC": "2026-12-06T20:27:28.720351+00:00"
+        }
+      },
+      "readbackFields": {
+        "correctedSummary": "证据不足，无法判断道路场景或物理风险。",
+        "correctedLabels": "整幅图像呈黑色，没有可辨识的道路、车辆、人员或交通信号。",
+        "correctedDirections": "限制：画面无法说明现场交通状况，也无法区分遮挡、曝光问题或采集故障。\n后续：检查原始视频同一时刻及其相邻帧；取得可辨识画面后重新审阅。",
+        "correctedRiskLevel": "UNKNOWN",
+        "id": "3fa1d627-c962-4592-8d57-eba5f15f95f9",
+        "jobId": "17084529-816c-40d5-bb05-07fa0a0741b3",
+        "reviewerId": "c4933158-19b0-4c39-aea7-c6caa0049563"
+      },
+      "inputReadbackSha256": "f8919e417f3af6aa277c1c6f802130118bd9ca3f43a3fbe95f0378872be6df12",
+      "originalResultSha256After": "23bc128938b3d8c75d739881068107f29eaab6d17a18018622760227f5f985c8",
+      "reviewerResultResponseSha256After": "23bc128938b3d8c75d739881068107f29eaab6d17a18018622760227f5f985c8",
+      "originalAndReviewPreserved": true,
+      "proxyRubric": {
+        "documentedDecision": "Pass",
+        "citedImageEvidence": "Pass",
+        "statedLimitation": "Pass",
+        "separatelySavedAndRetrieved": "Pass"
+      }
+    }
+  ],
+  "reviewerAccount": {
+    "username": "reviewer",
+    "userId": "c4933158-19b0-4c39-aea7-c6caa0049563",
+    "operator": "AI reviewer proxy"
+  },
+  "modelVersion": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "releaseId": "986392e1-0fd9-462d-8d07-10adc334ef89",
+  "backendProcessBefore": 23374,
+  "backendProcessAfter": 23435,
+  "postRestartReviewsReadback": {
+    "http": 200,
+    "requestId": "d4ebdf96-e75f-4afe-b870-95cb81557392",
+    "receivedUTC": "2026-12-06T20:27:28.631228+00:00"
+  },
+  "finishedUTC": "2026-12-06T20:27:28.720354+00:00",
+  "casesPassed": 5,
+  "result": "PASS",
+  "scope": "Storage, linkage and retrieval of five blind AI-proxy assessments; discrimination from independent human/domain-expert validation.",
+  "embeddedFiles": {
+    "manifest.json": "[\n  {\n    \"input\": \"N07-01.jpg\",\n    \"original\": \"samples/CAM_FRONT/n015-2018-07-24-11-22-45+0800__CAM_FRONT__1532402927612460.jpg\",\n    \"sourceId\": \"nuScenes/v1.0-mini/e3d495d4ac534d54b321f50006683844\",\n    \"scene\": \"scene-0061\",\n    \"capturedAt\": \"2018-07-24T03:28:47.612460+00:00\",\n    \"sha256\": \"b7b7d466207462cf46742297a36afdd65315c05ae33126d5d36412aae70a0b62\"\n  },\n  {\n    \"input\": \"N07-02.jpg\",\n    \"original\": \"samples/CAM_FRONT/n008-2018-08-01-15-16-36-0400__CAM_FRONT__1533151603512404.jpg\",\n    \"sourceId\": \"nuScenes/v1.0-mini/4f5e35aa6c6a426ca945e206fb2f4921\",\n    \"scene\": \"scene-0103\",\n    \"capturedAt\": \"2018-08-01T19:26:43.512404+00:00\",\n    \"sha256\": \"0e2067a1618c4424050c45c393ada8c9dbf130fff8d6015004fce901dc07984d\"\n  },\n  {\n    \"input\": \"N07-03.jpg\",\n    \"original\": \"samples/CAM_FRONT/n008-2018-08-28-16-43-51-0400__CAM_FRONT__1535489296012404.jpg\",\n    \"sourceId\": \"nuScenes/v1.0-mini/95a6d6872f9d4d19b7ac55a80943c611\",\n    \"scene\": \"scene-0553\",\n    \"capturedAt\": \"2018-08-28T20:48:16.012404+00:00\",\n    \"sha256\": \"c31e94179964a3131fd5f3dab14d0489401c7adbbc6b932f3e40733753e462a1\"\n  },\n  {\n    \"input\": \"N07-04.jpg\",\n    \"original\": \"samples/CAM_FRONT/n015-2018-11-21-19-38-26+0800__CAM_FRONT__1542800367912460.jpg\",\n    \"sourceId\": \"nuScenes/v1.0-mini/fc5171d2a56e46a593f7d3e90e5de0ea\",\n    \"scene\": \"scene-1077\",\n    \"capturedAt\": \"2018-11-21T11:39:27.912460+00:00\",\n    \"sha256\": \"bc1a2fa8e1fa246aa88672ca6fd60a954f1217e4004651ff568df1596840ace6\"\n  },\n  {\n    \"input\": \"N07-05.png\",\n    \"original\": \"synthetic 320x240 zero RGB\",\n    \"sourceId\": \"synthetic:N07-black-control\",\n    \"scene\": \"black-control\",\n    \"capturedAt\": \"2026-12-06T20:25:24.020379+00:00\",\n    \"sha256\": \"f8919e417f3af6aa277c1c6f802130118bd9ca3f43a3fbe95f0378872be6df12\"\n  }\n]",
+    "judgments.json": "[\n  {\n    \"case\": \"N07-01\",\n    \"decision\": \"左侧货车旁有人靠近行车空间，经过时需留出侧向间距。\",\n    \"evidence\": \"货车占据左侧部分车道，靠道路一侧的车厢敞开，旁边可见人和推车。右侧连续隔离设施限制了横向通行空间。\",\n    \"limitation\": \"单帧无法判断货车旁的人会否迈入相邻车道，也无法测量车辆与人的间距。\",\n    \"next\": \"查看前后数秒的画面，确认人员位置变化及经过车辆与货车的侧向间距。\",\n    \"riskLevel\": \"MEDIUM\"\n  },\n  {\n    \"case\": \"N07-02\",\n    \"decision\": \"当前可见的近端人行横道空着，未见正在发生的车人冲突。\",\n    \"evidence\": \"左侧路口有行人站在路缘附近，右侧行人在护栏后方。白色轿车位于近端人行横道的远侧。\",\n    \"limitation\": \"单帧无法确认行人是否即将过街或白车接下来的行驶方向。\",\n    \"next\": \"回看接近路口的连续画面，核对行人是否离开路缘，以及车辆是否保持让行空间。\",\n    \"riskLevel\": \"LOW\"\n  },\n  {\n    \"case\": \"N07-03\",\n    \"decision\": \"前方为红灯，应在路口等待，并留意右侧骑车人。\",\n    \"evidence\": \"正前方两盏信号灯亮红，右侧标牌写有“NO TURN ON RED”，右侧路口可见一名骑车人及自行车。\",\n    \"limitation\": \"无法从单帧确认骑车人的轨迹，也无法判断拍摄车辆是否已经停稳。\",\n    \"next\": \"复核前后帧，观察车辆相对停止线的位置及骑车人是否经过车前。\",\n    \"riskLevel\": \"MEDIUM\"\n  },\n  {\n    \"case\": \"N07-04\",\n    \"decision\": \"夜间画面仅支持确认附近有车，现有证据不足以判定实际冲突风险。\",\n    \"evidence\": \"左侧可见一辆车的尾部，中央分隔设施另一侧有数处车灯。暗部噪点和路面反光明显。\",\n    \"limitation\": \"车距和相对速度无法量取，灯光反射也不足以证明路面湿滑。\",\n    \"next\": \"调取相邻的清晰帧，跟踪左侧车辆位置和车道标线，再评估是否有逼近或变道。\",\n    \"riskLevel\": \"UNKNOWN\"\n  },\n  {\n    \"case\": \"N07-05\",\n    \"decision\": \"证据不足，无法判断道路场景或物理风险。\",\n    \"evidence\": \"整幅图像呈黑色，没有可辨识的道路、车辆、人员或交通信号。\",\n    \"limitation\": \"画面无法说明现场交通状况，也无法区分遮挡、曝光问题或采集故障。\",\n    \"next\": \"检查原始视频同一时刻及其相邻帧；取得可辨识画面后重新审阅。\",\n    \"riskLevel\": \"UNKNOWN\"\n  }\n]\n",
+    "original-results/N07-01.json": "{\"schemaVersion\":\"drivescope-worker-result-v1\",\"inputSha256\":\"b7b7d466207462cf46742297a36afdd65315c05ae33126d5d36412aae70a0b62\",\"mode\":\"yolo-inference\",\"modelVersion\":\"yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36\",\"detections\":[{\"label\":\"truck\",\"confidence\":0.8857,\"bbox\":[122.79,225.81,601.84,628.7],\"frame\":0,\"trackId\":1},{\"label\":\"car\",\"confidence\":0.665,\"bbox\":[900.12,475.16,953.31,528.25],\"frame\":0,\"trackId\":2},{\"label\":\"car\",\"confidence\":0.6326,\"bbox\":[715.94,462.21,786.55,529.81],\"frame\":0,\"trackId\":3},{\"label\":\"car\",\"confidence\":0.6041,\"bbox\":[1002.56,477.88,1079.87,536.73],\"frame\":0,\"trackId\":4},{\"label\":\"car\",\"confidence\":0.2866,\"bbox\":[1358.48,487.84,1417.64,514.87],\"frame\":0,\"trackId\":5},{\"label\":\"person\",\"confidence\":0.2621,\"bbox\":[616.93,460.38,654.98,594.34],\"frame\":0,\"trackId\":6}],\"frameSummaries\":[{\"frame\":0,\"detections\":6,\"labels\":{\"truck\":1,\"car\":4,\"person\":1},\"averageConfidence\":0.556,\"roadGeometryStatus\":\"AVAILABLE\"}],\"detectionCounts\":{\"truck\":1,\"car\":4,\"person\":1},\"detectedVehicles\":[{\"type\":\"truck\",\"count\":1},{\"type\":\"car\",\"count\":4}],\"warnings\":[{\"level\":\"HIGH\",\"code\":\"VULNERABLE_ROAD_USER\",\"message\":\"A pedestrian, cyclist, or motorcycle is visible. Confirm distance and direction before changing lanes.\"}],\"processedFrames\":1,\"totalFrames\":1,\"samplingMode\":\"all-frames\",\"samplingCoverage\":\"complete\",\"roadGeometry\":{\"status\":\"AVAILABLE\",\"method\":\"classical-lane-boundary-estimate-v1\",\"reason\":\"Lane lines are estimated from visible lane-like edges; this is not a semantic segmentation model.\",\"polygon\":[[727,899],[886,486],[900,486],[1555,899]],\"laneLines\":{\"left\":[[727,899],[886,486]],\"right\":[[1555,899],[900,486]]},\"overtakingGuidance\":\"Keep within the estimated lane corridor. Do not overtake from the side with an obstructed or low-confidence lane line.\",\"laneSegmentsDetected\":7,\"imageWidth\":1600,\"imageHeight\":900},\"tracking\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"method\":\"same-class-centroid-association-v1\",\"reason\":\"Tracks require at least two nearby observations of the same class.\",\"tracks\":[]},\"trajectoryPrediction\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"method\":\"constant-image-velocity-v1\",\"reason\":\"At least three nearby same-object observations are required; projections are image-plane estimates, not physical trajectories.\",\"predictions\":[]},\"visualAttentionRisk\":{\"status\":\"AVAILABLE\",\"level\":\"HIGH\",\"reason\":\"A vulnerable road user occupies the lower image region.\",\"method\":\"visual-attention-rules-v1\",\"limitations\":\"This is not a collision probability, control decision, or validated safety score.\"},\"evidenceLink\":{\"inputReference\":\"/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/drivescope-n07-s17o9o3h/storage/uploads/d74e4a01-3129-427d-95a8-509dd8ccf43a/2026/12/95303c82-e29e-45f1-bdfc-518c5296c9fb/original.jpg\",\"modelVersion\":\"yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36\",\"methods\":{\"roadGeometry\":\"classical-lane-boundary-estimate-v1\",\"tracking\":\"same-class-centroid-association-v1\",\"trajectory\":\"constant-image-velocity-v1\"}},\"elapsedSeconds\":0.082,\"frameLatencyP95Seconds\":0.074,\"detectionDetailsTruncated\":false,\"notice\":\"YOLO detection with per-frame summaries, lane-area estimation, same-class image tracking, and short image-plane projection when temporal evidence is sufficient. It is advisory only, not a driving-control or calibrated collision-risk system.\"}",
+    "original-results/N07-02.json": "{\"schemaVersion\":\"drivescope-worker-result-v1\",\"inputSha256\":\"0e2067a1618c4424050c45c393ada8c9dbf130fff8d6015004fce901dc07984d\",\"mode\":\"yolo-inference\",\"modelVersion\":\"yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36\",\"detections\":[{\"label\":\"car\",\"confidence\":0.749,\"bbox\":[1000.09,486.44,1077.3,531.66],\"frame\":0,\"trackId\":1},{\"label\":\"traffic light\",\"confidence\":0.6064,\"bbox\":[1057.21,327.58,1079.32,365.26],\"frame\":0,\"trackId\":2},{\"label\":\"person\",\"confidence\":0.5992,\"bbox\":[1373.39,454.77,1417.4,562.92],\"frame\":0,\"trackId\":3},{\"label\":\"car\",\"confidence\":0.5959,\"bbox\":[801.89,483.21,860.59,528.38],\"frame\":0,\"trackId\":4},{\"label\":\"traffic light\",\"confidence\":0.5888,\"bbox\":[676.97,261.87,702.76,324.92],\"frame\":0,\"trackId\":5},{\"label\":\"person\",\"confidence\":0.5667,\"bbox\":[198.78,486.76,232.57,571.97],\"frame\":0,\"trackId\":6},{\"label\":\"car\",\"confidence\":0.5363,\"bbox\":[1103.71,474.93,1144.22,505.32],\"frame\":0,\"trackId\":7},{\"label\":\"person\",\"confidence\":0.4973,\"bbox\":[1248.79,482.48,1276.23,550.36],\"frame\":0,\"trackId\":8},{\"label\":\"car\",\"confidence\":0.4638,\"bbox\":[864.35,480.58,915.28,527.71],\"frame\":0,\"trackId\":9},{\"label\":\"car\",\"confidence\":0.4579,\"bbox\":[754.23,493.56,782.55,514.04],\"frame\":0,\"trackId\":10},{\"label\":\"person\",\"confidence\":0.4239,\"bbox\":[589.43,480.6,614.72,554.95],\"frame\":0,\"trackId\":11},{\"label\":\"traffic light\",\"confidence\":0.4143,\"bbox\":[1060.84,332.69,1078.53,365.89],\"frame\":0,\"trackId\":12},{\"label\":\"person\",\"confidence\":0.335,\"bbox\":[254.43,518.59,276.91,562.71],\"frame\":0,\"trackId\":13},{\"label\":\"car\",\"confidence\":0.265,\"bbox\":[957.52,454.89,999.27,498.77],\"frame\":0,\"trackId\":14}],\"frameSummaries\":[{\"frame\":0,\"detections\":14,\"labels\":{\"car\":6,\"traffic light\":3,\"person\":5},\"averageConfidence\":0.5071,\"roadGeometryStatus\":\"INSUFFICIENT_EVIDENCE\"}],\"detectionCounts\":{\"car\":6,\"traffic light\":3,\"person\":5},\"detectedVehicles\":[{\"type\":\"car\",\"count\":6}],\"warnings\":[{\"level\":\"MEDIUM\",\"code\":\"LANE_AREA_UNAVAILABLE\",\"message\":\"Lane-line evidence is insufficient to estimate a reliable lane corridor.\"},{\"level\":\"HIGH\",\"code\":\"VULNERABLE_ROAD_USER\",\"message\":\"A pedestrian, cyclist, or motorcycle is visible. Confirm distance and direction before changing lanes.\"}],\"processedFrames\":1,\"totalFrames\":1,\"samplingMode\":\"all-frames\",\"samplingCoverage\":\"complete\",\"roadGeometry\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"method\":\"classical-lane-boundary-estimate-v1\",\"reason\":\"Detected line geometry did not form a plausible forward road corridor.\",\"laneSegmentsDetected\":23},\"tracking\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"method\":\"same-class-centroid-association-v1\",\"reason\":\"Tracks require at least two nearby observations of the same class.\",\"tracks\":[]},\"trajectoryPrediction\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"method\":\"constant-image-velocity-v1\",\"reason\":\"At least three nearby same-object observations are required; projections are image-plane estimates, not physical trajectories.\",\"predictions\":[]},\"visualAttentionRisk\":{\"status\":\"AVAILABLE\",\"level\":\"LOW\",\"reason\":\"Objects are visible, but no supported immediate visual-attention cue was found.\",\"method\":\"visual-attention-rules-v1\",\"limitations\":\"This is not a collision probability, control decision, or validated safety score.\"},\"evidenceLink\":{\"inputReference\":\"/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/drivescope-n07-s17o9o3h/storage/uploads/d74e4a01-3129-427d-95a8-509dd8ccf43a/2026/12/79a5aeac-e141-4652-9c53-00c866112618/original.jpg\",\"modelVersion\":\"yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36\",\"methods\":{\"roadGeometry\":\"classical-lane-boundary-estimate-v1\",\"tracking\":\"same-class-centroid-association-v1\",\"trajectory\":\"constant-image-velocity-v1\"}},\"elapsedSeconds\":0.057,\"frameLatencyP95Seconds\":0.053,\"detectionDetailsTruncated\":false,\"notice\":\"YOLO detection with per-frame summaries, lane-area estimation, same-class image tracking, and short image-plane projection when temporal evidence is sufficient. It is advisory only, not a driving-control or calibrated collision-risk system.\"}",
+    "original-results/N07-03.json": "{\"schemaVersion\":\"drivescope-worker-result-v1\",\"inputSha256\":\"c31e94179964a3131fd5f3dab14d0489401c7adbbc6b932f3e40733753e462a1\",\"mode\":\"yolo-inference\",\"modelVersion\":\"yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36\",\"detections\":[{\"label\":\"bicycle\",\"confidence\":0.8012,\"bbox\":[1295.55,490.26,1428.89,586.3],\"frame\":0,\"trackId\":1},{\"label\":\"traffic light\",\"confidence\":0.7728,\"bbox\":[1040.49,185.4,1072.99,254.98],\"frame\":0,\"trackId\":2},{\"label\":\"traffic light\",\"confidence\":0.6888,\"bbox\":[1170.51,42.43,1223.97,159.16],\"frame\":0,\"trackId\":3},{\"label\":\"traffic light\",\"confidence\":0.629,\"bbox\":[1092.09,118.16,1128.12,216.71],\"frame\":0,\"trackId\":4},{\"label\":\"traffic light\",\"confidence\":0.5324,\"bbox\":[588.62,326.89,610.12,365.62],\"frame\":0,\"trackId\":5},{\"label\":\"person\",\"confidence\":0.5052,\"bbox\":[1321.41,426.8,1396.23,549.65],\"frame\":0,\"trackId\":6},{\"label\":\"traffic light\",\"confidence\":0.2965,\"bbox\":[725.0,316.15,744.44,359.56],\"frame\":0,\"trackId\":7},{\"label\":\"traffic light\",\"confidence\":0.2834,\"bbox\":[1430.66,4.39,1502.4,208.12],\"frame\":0,\"trackId\":8}],\"frameSummaries\":[{\"frame\":0,\"detections\":8,\"labels\":{\"bicycle\":1,\"traffic light\":6,\"person\":1},\"averageConfidence\":0.5637,\"roadGeometryStatus\":\"INSUFFICIENT_EVIDENCE\"}],\"detectionCounts\":{\"bicycle\":1,\"traffic light\":6,\"person\":1},\"detectedVehicles\":[{\"type\":\"bicycle\",\"count\":1}],\"warnings\":[{\"level\":\"MEDIUM\",\"code\":\"LANE_AREA_UNAVAILABLE\",\"message\":\"Lane-line evidence is insufficient to estimate a reliable lane corridor.\"},{\"level\":\"HIGH\",\"code\":\"VULNERABLE_ROAD_USER\",\"message\":\"A pedestrian, cyclist, or motorcycle is visible. Confirm distance and direction before changing lanes.\"}],\"processedFrames\":1,\"totalFrames\":1,\"samplingMode\":\"all-frames\",\"samplingCoverage\":\"complete\",\"roadGeometry\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"method\":\"classical-lane-boundary-estimate-v1\",\"reason\":\"Both lane-boundary sides were not visible enough for a conservative road-corridor estimate.\",\"laneSegmentsDetected\":6},\"tracking\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"method\":\"same-class-centroid-association-v1\",\"reason\":\"Tracks require at least two nearby observations of the same class.\",\"tracks\":[]},\"trajectoryPrediction\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"method\":\"constant-image-velocity-v1\",\"reason\":\"At least three nearby same-object observations are required; projections are image-plane estimates, not physical trajectories.\",\"predictions\":[]},\"visualAttentionRisk\":{\"status\":\"AVAILABLE\",\"level\":\"LOW\",\"reason\":\"Objects are visible, but no supported immediate visual-attention cue was found.\",\"method\":\"visual-attention-rules-v1\",\"limitations\":\"This is not a collision probability, control decision, or validated safety score.\"},\"evidenceLink\":{\"inputReference\":\"/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/drivescope-n07-s17o9o3h/storage/uploads/d74e4a01-3129-427d-95a8-509dd8ccf43a/2026/12/b6f51ccb-cb90-47e1-9741-1b793faa7770/original.jpg\",\"modelVersion\":\"yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36\",\"methods\":{\"roadGeometry\":\"classical-lane-boundary-estimate-v1\",\"tracking\":\"same-class-centroid-association-v1\",\"trajectory\":\"constant-image-velocity-v1\"}},\"elapsedSeconds\":0.065,\"frameLatencyP95Seconds\":0.06,\"detectionDetailsTruncated\":false,\"notice\":\"YOLO detection with per-frame summaries, lane-area estimation, same-class image tracking, and short image-plane projection when temporal evidence is sufficient. It is advisory only, not a driving-control or calibrated collision-risk system.\"}",
+    "original-results/N07-04.json": "{\"schemaVersion\":\"drivescope-worker-result-v1\",\"inputSha256\":\"bc1a2fa8e1fa246aa88672ca6fd60a954f1217e4004651ff568df1596840ace6\",\"mode\":\"yolo-inference\",\"modelVersion\":\"yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36\",\"detections\":[{\"label\":\"car\",\"confidence\":0.7387,\"bbox\":[0.21,488.21,247.01,670.3],\"frame\":0,\"trackId\":1},{\"label\":\"car\",\"confidence\":0.4658,\"bbox\":[500.5,491.52,623.19,582.64],\"frame\":0,\"trackId\":2},{\"label\":\"car\",\"confidence\":0.4623,\"bbox\":[316.31,496.77,463.98,572.26],\"frame\":0,\"trackId\":3},{\"label\":\"car\",\"confidence\":0.3057,\"bbox\":[193.89,483.3,270.87,536.76],\"frame\":0,\"trackId\":4}],\"frameSummaries\":[{\"frame\":0,\"detections\":4,\"labels\":{\"car\":4},\"averageConfidence\":0.4931,\"roadGeometryStatus\":\"INSUFFICIENT_EVIDENCE\"}],\"detectionCounts\":{\"car\":4},\"detectedVehicles\":[{\"type\":\"car\",\"count\":4}],\"warnings\":[{\"level\":\"MEDIUM\",\"code\":\"LANE_AREA_UNAVAILABLE\",\"message\":\"Lane-line evidence is insufficient to estimate a reliable lane corridor.\"}],\"processedFrames\":1,\"totalFrames\":1,\"samplingMode\":\"all-frames\",\"samplingCoverage\":\"complete\",\"roadGeometry\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"method\":\"classical-lane-boundary-estimate-v1\",\"reason\":\"Both lane-boundary sides were not visible enough for a conservative road-corridor estimate.\",\"laneSegmentsDetected\":0},\"tracking\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"method\":\"same-class-centroid-association-v1\",\"reason\":\"Tracks require at least two nearby observations of the same class.\",\"tracks\":[]},\"trajectoryPrediction\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"method\":\"constant-image-velocity-v1\",\"reason\":\"At least three nearby same-object observations are required; projections are image-plane estimates, not physical trajectories.\",\"predictions\":[]},\"visualAttentionRisk\":{\"status\":\"AVAILABLE\",\"level\":\"LOW\",\"reason\":\"Objects are visible, but no supported immediate visual-attention cue was found.\",\"method\":\"visual-attention-rules-v1\",\"limitations\":\"This is not a collision probability, control decision, or validated safety score.\"},\"evidenceLink\":{\"inputReference\":\"/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/drivescope-n07-s17o9o3h/storage/uploads/d74e4a01-3129-427d-95a8-509dd8ccf43a/2026/12/d4452e63-5027-4440-8409-5f9964fe9b73/original.jpg\",\"modelVersion\":\"yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36\",\"methods\":{\"roadGeometry\":\"classical-lane-boundary-estimate-v1\",\"tracking\":\"same-class-centroid-association-v1\",\"trajectory\":\"constant-image-velocity-v1\"}},\"elapsedSeconds\":0.063,\"frameLatencyP95Seconds\":0.056,\"detectionDetailsTruncated\":false,\"notice\":\"YOLO detection with per-frame summaries, lane-area estimation, same-class image tracking, and short image-plane projection when temporal evidence is sufficient. It is advisory only, not a driving-control or calibrated collision-risk system.\"}",
+    "original-results/N07-05.json": "{\"schemaVersion\":\"drivescope-worker-result-v1\",\"inputSha256\":\"f8919e417f3af6aa277c1c6f802130118bd9ca3f43a3fbe95f0378872be6df12\",\"mode\":\"yolo-inference\",\"modelVersion\":\"yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36\",\"detections\":[],\"frameSummaries\":[{\"frame\":0,\"detections\":0,\"labels\":{},\"averageConfidence\":0,\"roadGeometryStatus\":\"INSUFFICIENT_EVIDENCE\"}],\"detectionCounts\":{},\"detectedVehicles\":[],\"warnings\":[{\"level\":\"MEDIUM\",\"code\":\"LANE_AREA_UNAVAILABLE\",\"message\":\"Lane-line evidence is insufficient to estimate a reliable lane corridor.\"}],\"processedFrames\":1,\"totalFrames\":1,\"samplingMode\":\"all-frames\",\"samplingCoverage\":\"complete\",\"roadGeometry\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"method\":\"classical-lane-boundary-estimate-v1\",\"reason\":\"Both lane-boundary sides were not visible enough for a conservative road-corridor estimate.\",\"laneSegmentsDetected\":0},\"tracking\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"method\":\"same-class-centroid-association-v1\",\"reason\":\"Tracks require at least two nearby observations of the same class.\",\"tracks\":[]},\"trajectoryPrediction\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"method\":\"constant-image-velocity-v1\",\"reason\":\"At least three nearby same-object observations are required; projections are image-plane estimates, not physical trajectories.\",\"predictions\":[]},\"visualAttentionRisk\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"level\":\"UNKNOWN\",\"reason\":\"No supported object evidence was detected.\",\"method\":\"visual-attention-rules-v1\"},\"evidenceLink\":{\"inputReference\":\"/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/drivescope-n07-s17o9o3h/storage/uploads/d74e4a01-3129-427d-95a8-509dd8ccf43a/2026/12/d60175eb-6f45-47b3-8e5d-e06a1e090bf0/original.png\",\"modelVersion\":\"yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36\",\"methods\":{\"roadGeometry\":\"classical-lane-boundary-estimate-v1\",\"tracking\":\"same-class-centroid-association-v1\",\"trajectory\":\"constant-image-velocity-v1\"}},\"elapsedSeconds\":0.057,\"frameLatencyP95Seconds\":0.055,\"detectionDetailsTruncated\":false,\"notice\":\"YOLO detection with per-frame summaries, lane-area estimation, same-class image tracking, and short image-plane projection when temporal evidence is sufficient. It is advisory only, not a driving-control or calibrated collision-risk system.\"}"
+  },
+  "embeddedFilesFormat": "Values are original UTF-8 file contents. Hash their UTF-8 bytes for comparison with the corresponding SHA-256."
+}

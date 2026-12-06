@@ -1,0 +1,106 @@
+DriveScope Live | Tested revision and submission evidence
+6 December 2026 | America/New_York
+
+1. Product and Git history
+
+The original regression for 3.1.2, 3.5.5 and 3.6.7 ran at
+d5041df12a1b3de0ea8145fb7f19bade3aeee404. The delivered application
+bundle Team10_Ch13.bundle points to its direct successor,
+95b1f1962b251890d0251552bc2c46331bf7aca5. The eight changed files
+were reports, traceability records and test evidence. The application,
+worker, dependencies and test sources are identical across those commits.
+
+A separate N07 run and a clean regression both used 95b1f196. This
+evidence directory was subsequently added to record those executions.
+The receipt in run.json names the tested application and the bundle
+digest. A later evidence commit does not change what was executed.
+
+Before preparing this evidence, the course GitHub integration branch
+was at b2ccb71523445bd5886e22a8451e2b31b4a4cd99. Its README pinned
+8b7e7461ded4207b75f60f5cf116ea12b222943f as the fixed delivery.
+The results below apply to the tested local commits identified above.
+
+2. Worktree, executor and environment
+
+The clean regression was performed by Codex in a detached Git checkout.
+git rev-parse HEAD returned 95b1f1962b251890d0251552bc2c46331bf7aca5.
+git status --short returned empty output before and after testing. The
+developer checkout had a file-mode-only change to CLRNet's config.py
+and untracked presentation materials. Its recorded status is included
+under developerCheckout in run.json. The original regression and N07
+did not archive a contemporaneous git status --short.
+
+Runtime for the clean regression: macOS 15.6.1 arm64, Java 17.0.12,
+Maven 3.9.11, CPython 3.9.6, Node 24.15.0, npm 11.12.1 and FFmpeg
+7.1.1. The worker used its existing Python environment. See run.json
+for installed packages, differences from the macOS Python lock, resolved
+Maven setup, and SHA-256 hashes of the manifests and weight file.
+
+YOLOv8n weights SHA-256:
+f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36
+Original regression and N07 backend JAR SHA-256:
+b8665608f68c573d0609f11cd7cbce4a9c05a1cf3757c8d86fedb4fb05968a1d
+
+The clean rebuild produced a JAR with a different archive SHA-256,
+40ab949f239537cf866907dd073b1dce1c1664ac004a9ccb142705299fd369b2.
+Comparing all 292 regular entries in both JARs found identical filenames
+and identical uncompressed file contents. See deliveryRegression.summary.
+
+3. Commands, results and failure history
+
+run.json > deliveryRegression.commands contains the exact commands,
+working directories, timestamps, exit codes and corresponding log files.
+The final runs produced:
+  Java/Surefire              101 passed, 0 failures or errors     exit 0
+  Frontend/Vitest             41 passed, 0 failed                 exit 0
+  Frontend production build   completed                          exit 0
+  Worker/unittest             37 passed, 0 failed                 exit 0
+  Functional/unittest          4 passed, 0 failed                 exit 0
+  Worker contract fixtures    generated                          exit 0
+
+These four test suites ran 183 tests. The Java figure includes 33 JVM contract observations. The Worker
+result/OpenAPI matrix of 33 is reported separately in the original
+verification.txt. Counts have not been summed across overlapping checks.
+
+The clean checkout's first Java and Worker runs exited 1 when the
+sandbox denied a local listener (Java: 2 errors; Worker: 3 failures and
+6 errors). The same commands passed on the same revision once loopback
+access was enabled. The logs from both attempts are in execution-logs.zip.
+The original run also retained an offline Maven resolution failure, a
+40-test preflight with 2 socket errors, and a 2/2 focused socket retest.
+The early attempts did not record their commit SHAs. The full successful
+regression is recorded against d5041df. Original historical transcripts
+in the archive redact only generated Spring security passwords.
+
+4. Driver -> analysis -> review -> restart -> retrieval
+
+On 6 December 2026, 15:27 EST, one AI reviewer (R-AI-01) assessed four
+nuScenes road frames and one black-image control before seeing model
+results. The Driver uploaded five images with source metadata, started
+five jobs and created a review for each completed job. A separate
+Reviewer account saved the source-image judgment, evidence, limitations,
+next step and risk level. Five Driver correction attempts returned 403.
+
+After the Java backend restarted and the Reviewer signed in again, all
+five assessments matched their saved fields. Each retrieved input and
+original model result matched its recorded SHA-256. The night image and
+black control each received an explicit UNKNOWN with supporting reasons.
+The run exited 0. Its first attempt stopped at local socket setup before
+processing a case. Full job, review and request IDs, fields, model data
+and timestamps are in n07-five-reviews.json. This was an API workflow.
+
+N03 comprehension has 0 observed human responses. Acceptance requires
+at least four of five representative Drivers to explain the result,
+limitation and next step. Human acceptance for N03 and a designated
+domain review for N07 remain open.
+
+5. Evidence index (paths relative to this directory)
+
+run.json                         Version, Git state, commands, exits and dependencies
+n07-five-reviews.json             Five original job and review receipts with hashes
+execution-logs.zip                Full test transcripts, failed attempts and N07 runner
+../requirement-closure/verification.txt    Original 3.1.2 / 3.5.5 / 3.6.7 regression
+../requirement-closure/upload-boundary.json 500 MiB boundary and digests
+../requirement-closure/retirement-http.json Lifecycle HTTP and restart evidence
+../interface-recheck-01/verified/live/      Older browser run.json, driver.png and
+                                           review-after-restart.png, revision f4d250e

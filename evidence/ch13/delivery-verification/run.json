@@ -1,0 +1,436 @@
+{
+  "asOfUTC": "2026-12-06T20:41:37.446321+00:00",
+  "executor": "Codex (automated local execution); N07 visual assessor R-AI-01, one AI reviewer proxy",
+  "originalRegressionSource": "d5041df12a1b3de0ea8145fb7f19bade3aeee404",
+  "applicationDelivery": "95b1f1962b251890d0251552bc2c46331bf7aca5",
+  "applicationDeliveryParent": "d5041df12a1b3de0ea8145fb7f19bade3aeee404",
+  "applicationDeliveryTree": "6061ccaf1dd4c1232cc3d1aef3aa4a9567b353e9",
+  "changedPaths": [
+    "M\tdocs/ch13/CH13_Completion_Summary.md",
+    "M\tdocs/ch13/Team10_Ch13_Integrated_Final.docx",
+    "M\tdocs/ch13/consolidated_traceability.csv",
+    "M\tdocs/ch13/divergence_records.md",
+    "M\tdocs/implementation-traceability.md",
+    "A\tevidence/ch13/requirement-closure/retirement-http.json",
+    "A\tevidence/ch13/requirement-closure/upload-boundary.json",
+    "A\tevidence/ch13/requirement-closure/verification.txt"
+  ],
+  "submissionBundle": {
+    "file": "Team10_Ch13.bundle",
+    "sha256": "26f3bd76d4d779a92adbf72b1be3f3c1ec1895747956ae1e538e77855523aeb8",
+    "gitBundleListHeads": "95b1f1962b251890d0251552bc2c46331bf7aca5 HEAD\n95b1f1962b251890d0251552bc2c46331bf7aca5 refs/heads/ch13/integration-evidence"
+  },
+  "developerCheckout": {
+    "command": "git -c core.quotepath=false status --short",
+    "stage": "working checkout at audit, before packaging; historical test-time status was not captured",
+    "output": " M worker/third_party/CLRNet/clrnet/utils/config.py\n?? DriveScope_Live_GitHub与代码改进汇报.md\n?? DriveScope_Live_项目展示文档.docx\n?? DriveScope_Live_项目展示文档.md\n?? verification/pages/\n?? verification/project-running.png",
+    "trackedChange": "worker/third_party/CLRNet/clrnet/utils/config.py: mode 100644 -> 100755 only; no change to file contents",
+    "untracked": "Presentation documents and screenshots; excluded from delivery"
+  },
+  "deliveryRegression": {
+    "gitCommand": "git rev-parse HEAD; git status --short",
+    "state": [
+      {
+        "utc": "2026-12-06T20:38:38.613489+00:00",
+        "revParseHead": "95b1f1962b251890d0251552bc2c46331bf7aca5",
+        "gitStatusShort": "",
+        "stage": "before tests"
+      },
+      {
+        "utc": "2026-12-06T20:39:53.221442+00:00",
+        "revParseHead": "95b1f1962b251890d0251552bc2c46331bf7aca5",
+        "gitStatusShort": "",
+        "stage": "after tests"
+      },
+      {
+        "utc": "2026-12-06T20:41:37.393863+00:00",
+        "stage": "after loopback reruns",
+        "revParseHead": "95b1f1962b251890d0251552bc2c46331bf7aca5",
+        "gitStatusShort": ""
+      }
+    ],
+    "environment": {
+      "operatingSystem": "ProductName:\t\tmacOS\nProductVersion:\t\t15.6.1\nBuildVersion:\t\t24G90",
+      "architecture": "arm64",
+      "kernel": "24.6.0",
+      "java": "java version \"17.0.12\" 2024-07-16 LTS\nJava(TM) SE Runtime Environment (build 17.0.12+8-LTS-286)\nJava HotSpot(TM) 64-Bit Server VM (build 17.0.12+8-LTS-286, mixed mode, sharing)",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)\nMaven home: /usr/local/apache-maven-3.9.11\nJava version: 17.0.12, vendor: Oracle Corporation, runtime: /Library/Java/JavaVirtualMachines/jdk-17.jdk/Contents/Home\nDefault locale: zh_CN_#Hans, platform encoding: UTF-8\nOS name: \"mac os x\", version: \"15.6.1\", arch: \"aarch64\", family: \"mac\"",
+      "node": "v24.15.0",
+      "npm": "11.12.1",
+      "python": "Python 3.9.6",
+      "FFmpeg": "ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers",
+      "ffprobe": "ffprobe version 7.1.1 Copyright (c) 2007-2025 the FFmpeg developers",
+      "executor": "Codex, automated local test execution",
+      "pythonVirtualenv": "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv",
+      "npmDependencies": "APFS clone of installed frontend/node_modules, inside temporary checkout",
+      "mavenDependencies": "Offline APFS clone of pre-existing local Maven cache; existing repository IDs central and public are enabled.",
+      "hashes": {
+        "backend/pom.xml": "956fd0d8c0af634deb34a2c4c91fe51172cda21c11e71114d0061083bd466c84",
+        "frontend/package-lock.json": "2bba6e3f68640b0724231286f1ebd9ee10ffe2784a9b925cd99890c40e1e8f4b",
+        "worker/requirements.txt": "d75317c600d31eb96aff8f17ef491e776665785ee5163d7cb3698ec6f8a61032",
+        "worker/models/yolov8n.pt": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+        "docs/ch13/locks/macos-arm64-cpython39.txt": "032b2dce60ad0118b99e10ae7a1c80e92b87131fae8e763f5689371cad4d8911"
+      },
+      "pythonPackages": [
+        "addict==2.4.0",
+        "annotated-doc==0.0.5",
+        "anyio==4.12.1",
+        "certifi==2026.10.23",
+        "charset-normalizer==3.5.2",
+        "click==8.1.8",
+        "cloudpickle==3.1.2",
+        "contourpy==1.3.0",
+        "cycler==0.12.1",
+        "exceptiongroup==1.3.1",
+        "filelock==3.19.1",
+        "fonttools==4.60.2",
+        "fsspec==2025.10.0",
+        "h11==0.16.0",
+        "hf-xet==1.8.0",
+        "httpcore==1.0.9",
+        "httpx==0.28.1",
+        "huggingface_hub==1.8.0",
+        "idna==3.20",
+        "ImageIO==2.37.2",
+        "imgaug==0.4.0",
+        "importlib_resources==6.5.2",
+        "Jinja2==3.1.6",
+        "joblib==1.5.3",
+        "kiwisolver==1.4.7",
+        "lazy-loader==0.6",
+        "markdown-it-py==3.0.0",
+        "MarkupSafe==3.0.4",
+        "matplotlib==3.9.4",
+        "mdurl==0.1.2",
+        "mmcv==1.7.2",
+        "mpmath==1.3.0",
+        "networkx==3.2.1",
+        "numpy==1.26.4",
+        "nvidia-ml-py==13.615.71",
+        "opencv-python==4.11.0.86",
+        "opencv-python-headless==4.10.0.84",
+        "packaging==26.3",
+        "pillow==11.3.0",
+        "platformdirs==4.4.0",
+        "polars==1.36.1",
+        "polars-runtime-32==1.36.1",
+        "psutil==7.2.2",
+        "Pygments==2.21.0",
+        "pyparsing==3.3.3",
+        "python-dateutil==3.0.0",
+        "pytorch-warmup==0.2.0",
+        "PyYAML==6.0.3",
+        "requests==2.32.5",
+        "rich==15.0.0",
+        "safetensors==0.7.0",
+        "scikit-image==0.24.0",
+        "scikit-learn==1.6.1",
+        "scipy==1.13.1",
+        "shapely==2.0.7",
+        "shellingham==1.5.4",
+        "six==1.17.0",
+        "sympy==1.14.0",
+        "threadpoolctl==3.7.0",
+        "tifffile==2024.8.30",
+        "timm==1.0.30",
+        "tomli==2.5.0",
+        "torch==2.8.0",
+        "torchvision==0.23.0",
+        "tqdm==4.70.1",
+        "typer==0.23.2",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "ujson==5.11.0",
+        "ultralytics==8.4.155",
+        "ultralytics-thop==2.2.4",
+        "urllib3==2.6.3",
+        "yapf==0.43.0",
+        "zipp==3.23.1"
+      ],
+      "workerLockDifferences": {
+        "attrs": {
+          "declared": "26.1.0",
+          "installed": null
+        },
+        "certifi": {
+          "declared": "2026.11.20",
+          "installed": "2026.10.23"
+        },
+        "charset-normalizer": {
+          "declared": "3.5.3",
+          "installed": "3.5.2"
+        },
+        "cloudpickle": {
+          "declared": "3.1.3",
+          "installed": "3.1.2"
+        },
+        "exceptiongroup": {
+          "declared": "1.3.2",
+          "installed": "1.3.1"
+        },
+        "iniconfig": {
+          "declared": "2.1.0",
+          "installed": null
+        },
+        "jsonschema": {
+          "declared": "4.23.0",
+          "installed": null
+        },
+        "jsonschema-specifications": {
+          "declared": "2025.9.1",
+          "installed": null
+        },
+        "pluggy": {
+          "declared": "1.6.0",
+          "installed": null
+        },
+        "pytest": {
+          "declared": "8.4.2",
+          "installed": null
+        },
+        "pytest-subtests": {
+          "declared": "0.15.0",
+          "installed": null
+        },
+        "referencing": {
+          "declared": "0.36.2",
+          "installed": null
+        },
+        "rpds-py": {
+          "declared": "0.27.1",
+          "installed": null
+        },
+        "ultralytics-thop": {
+          "declared": "2.2.5",
+          "installed": "2.2.4"
+        },
+        "websocket-client": {
+          "declared": "1.8.0",
+          "installed": null
+        }
+      }
+    },
+    "commands": {
+      "contract-fixtures": {
+        "command": "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv/bin/python scripts/ch13/generate_worker_contract.py",
+        "workingDirectory": "/private/tmp/drivescope-delivery-audit-20261206/checkout",
+        "startedUTC": "2026-12-06T20:38:40.561683+00:00",
+        "finishedUTC": "2026-12-06T20:38:47.770775+00:00",
+        "exitCode": 0,
+        "rawLog": "contract-fixtures.log"
+      },
+      "backend": {
+        "command": "mvn -o -B -s /private/tmp/drivescope-delivery-audit-20261206/offline-settings.xml -Dmaven.repo.local=/private/tmp/drivescope-delivery-audit-20261206/m2-cache -f backend/pom.xml '-Dtest=*Tests,RealWorkerContractIT' package",
+        "workingDirectory": "/private/tmp/drivescope-delivery-audit-20261206/checkout",
+        "startedUTC": "2026-12-06T20:38:47.771325+00:00",
+        "finishedUTC": "2026-12-06T20:39:53.220217+00:00",
+        "exitCode": 1,
+        "rawLog": "backend.log"
+      },
+      "frontend-tests": {
+        "command": "npm test",
+        "workingDirectory": "/private/tmp/drivescope-delivery-audit-20261206/checkout/frontend",
+        "startedUTC": "2026-12-06T20:38:40.561868+00:00",
+        "finishedUTC": "2026-12-06T20:38:44.054219+00:00",
+        "exitCode": 0,
+        "rawLog": "frontend-tests.log"
+      },
+      "frontend-build": {
+        "command": "npm run build",
+        "workingDirectory": "/private/tmp/drivescope-delivery-audit-20261206/checkout/frontend",
+        "startedUTC": "2026-12-06T20:38:44.055297+00:00",
+        "finishedUTC": "2026-12-06T20:38:57.815359+00:00",
+        "exitCode": 0,
+        "rawLog": "frontend-build.log"
+      },
+      "worker-tests": {
+        "command": "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv/bin/python -m unittest discover -s worker/tests -v",
+        "workingDirectory": "/private/tmp/drivescope-delivery-audit-20261206/checkout",
+        "startedUTC": "2026-12-06T20:38:40.562150+00:00",
+        "finishedUTC": "2026-12-06T20:39:11.492314+00:00",
+        "exitCode": 1,
+        "rawLog": "worker-tests.log"
+      },
+      "functional-tests": {
+        "command": "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv/bin/python -m unittest discover -s tests -p test_functional_requirements.py -v",
+        "workingDirectory": "/private/tmp/drivescope-delivery-audit-20261206/checkout",
+        "startedUTC": "2026-12-06T20:38:40.565681+00:00",
+        "finishedUTC": "2026-12-06T20:38:46.231691+00:00",
+        "exitCode": 0,
+        "rawLog": "functional-tests.log"
+      },
+      "worker-loopback": {
+        "command": "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv/bin/python -m unittest discover -s worker/tests -v",
+        "workingDirectory": "/private/tmp/drivescope-delivery-audit-20261206/checkout",
+        "startedUTC": "2026-12-06T20:39:29.082041+00:00",
+        "finishedUTC": "2026-12-06T20:39:54.989845+00:00",
+        "exitCode": 0,
+        "rawLog": "worker-loopback.log"
+      },
+      "backend-loopback": {
+        "command": "mvn -o -B -s /private/tmp/drivescope-delivery-audit-20261206/offline-settings.xml -Dmaven.repo.local=/private/tmp/drivescope-delivery-audit-20261206/m2-cache -f backend/pom.xml '-Dtest=*Tests,RealWorkerContractIT' package",
+        "workingDirectory": "/private/tmp/drivescope-delivery-audit-20261206/checkout",
+        "startedUTC": "2026-12-06T20:40:07.557590+00:00",
+        "finishedUTC": "2026-12-06T20:40:59.240209+00:00",
+        "exitCode": 0,
+        "rawLog": "backend-loopback.log"
+      }
+    },
+    "summary": {
+      "startedUTC": "2026-12-06T20:38:38.613489+00:00",
+      "finishedUTC": "2026-12-06T20:40:59.240665+00:00",
+      "source": "95b1f1962b251890d0251552bc2c46331bf7aca5",
+      "initialGitStatusShort": "",
+      "finalGitStatusShort": "",
+      "executor": "Codex automated execution",
+      "passed": {
+        "frontend-tests": {
+          "passed": 41,
+          "failed": 0,
+          "errors": 0,
+          "command": "npm test",
+          "workingDirectory": "/private/tmp/drivescope-delivery-audit-20261206/checkout/frontend",
+          "startedUTC": "2026-12-06T20:38:40.561868+00:00",
+          "finishedUTC": "2026-12-06T20:38:44.054219+00:00",
+          "exitCode": 0,
+          "rawLog": "frontend-tests.log"
+        },
+        "functional-tests": {
+          "passed": 4,
+          "failed": 0,
+          "errors": 0,
+          "command": "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv/bin/python -m unittest discover -s tests -p test_functional_requirements.py -v",
+          "workingDirectory": "/private/tmp/drivescope-delivery-audit-20261206/checkout",
+          "startedUTC": "2026-12-06T20:38:40.565681+00:00",
+          "finishedUTC": "2026-12-06T20:38:46.231691+00:00",
+          "exitCode": 0,
+          "rawLog": "functional-tests.log"
+        },
+        "worker-loopback": {
+          "passed": 37,
+          "failed": 0,
+          "errors": 0,
+          "command": "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv/bin/python -m unittest discover -s worker/tests -v",
+          "workingDirectory": "/private/tmp/drivescope-delivery-audit-20261206/checkout",
+          "startedUTC": "2026-12-06T20:39:29.082041+00:00",
+          "finishedUTC": "2026-12-06T20:39:54.989845+00:00",
+          "exitCode": 0,
+          "rawLog": "worker-loopback.log"
+        },
+        "backend-loopback": {
+          "passed": 101,
+          "failed": 0,
+          "errors": 0,
+          "command": "mvn -o -B -s /private/tmp/drivescope-delivery-audit-20261206/offline-settings.xml -Dmaven.repo.local=/private/tmp/drivescope-delivery-audit-20261206/m2-cache -f backend/pom.xml '-Dtest=*Tests,RealWorkerContractIT' package",
+          "workingDirectory": "/private/tmp/drivescope-delivery-audit-20261206/checkout",
+          "startedUTC": "2026-12-06T20:40:07.557590+00:00",
+          "finishedUTC": "2026-12-06T20:40:59.240209+00:00",
+          "exitCode": 0,
+          "rawLog": "backend-loopback.log"
+        },
+        "contract-fixtures": {
+          "command": "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv/bin/python scripts/ch13/generate_worker_contract.py",
+          "workingDirectory": "/private/tmp/drivescope-delivery-audit-20261206/checkout",
+          "startedUTC": "2026-12-06T20:38:40.561683+00:00",
+          "finishedUTC": "2026-12-06T20:38:47.770775+00:00",
+          "exitCode": 0,
+          "rawLog": "contract-fixtures.log"
+        },
+        "frontend-build": {
+          "command": "npm run build",
+          "workingDirectory": "/private/tmp/drivescope-delivery-audit-20261206/checkout/frontend",
+          "startedUTC": "2026-12-06T20:38:44.055297+00:00",
+          "finishedUTC": "2026-12-06T20:38:57.815359+00:00",
+          "exitCode": 0,
+          "rawLog": "frontend-build.log"
+        }
+      },
+      "failedAttemptsAndReruns": [
+        {
+          "suite": "worker-tests",
+          "passed": 28,
+          "assertionFailures": 3,
+          "errors": 6,
+          "reason": "The sandbox denied binding the required local HTTP listener.",
+          "retest": "worker-loopback",
+          "command": "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv/bin/python -m unittest discover -s worker/tests -v",
+          "workingDirectory": "/private/tmp/drivescope-delivery-audit-20261206/checkout",
+          "startedUTC": "2026-12-06T20:38:40.562150+00:00",
+          "finishedUTC": "2026-12-06T20:39:11.492314+00:00",
+          "exitCode": 1,
+          "rawLog": "worker-tests.log"
+        },
+        {
+          "suite": "backend",
+          "passed": 99,
+          "assertionFailures": 0,
+          "errors": 2,
+          "reason": "The sandbox denied binding the required local HTTP listener.",
+          "retest": "backend-loopback",
+          "command": "mvn -o -B -s /private/tmp/drivescope-delivery-audit-20261206/offline-settings.xml -Dmaven.repo.local=/private/tmp/drivescope-delivery-audit-20261206/m2-cache -f backend/pom.xml '-Dtest=*Tests,RealWorkerContractIT' package",
+          "workingDirectory": "/private/tmp/drivescope-delivery-audit-20261206/checkout",
+          "startedUTC": "2026-12-06T20:38:47.771325+00:00",
+          "finishedUTC": "2026-12-06T20:39:53.220217+00:00",
+          "exitCode": 1,
+          "rawLog": "backend.log"
+        }
+      ],
+      "totalNonoverlappingTests": 183,
+      "jarEntryCheck": {
+        "priorTestedJarSha256": "b8665608f68c573d0609f11cd7cbce4a9c05a1cf3757c8d86fedb4fb05968a1d",
+        "cleanRebuildJarSha256": "40ab949f239537cf866907dd073b1dce1c1664ac004a9ccb142705299fd369b2",
+        "originalEntryCount": 292,
+        "cleanRebuildEntryCount": 292,
+        "differencesInUncompressedFileContents": [],
+        "identicalArchiveContentsByEntry": true
+      }
+    }
+  },
+  "N07": {
+    "actualCommand": "env PATH=\"/opt/anaconda3/envs/GaussianLSS/bin:$PATH\" worker/.venv/bin/python /private/tmp/5151-n03-n07-l0foBg/run_review.py",
+    "exitCode": 0,
+    "stdout": "5/5 blind assessments and original input/result hashes verified after backend restart",
+    "firstAttempt": "loopback listener blocked by sandbox before case 1; repeated on same checkout with localhost listener access",
+    "batch": "n07-five-reviews.json",
+    "technicalCasesPassed": 5,
+    "humanReviewersObserved": 0,
+    "product": "95b1f1962b251890d0251552bc2c46331bf7aca5",
+    "jarSha256": "b8665608f68c573d0609f11cd7cbce4a9c05a1cf3757c8d86fedb4fb05968a1d",
+    "workerSourceSha256": "61b3208d239cf6498ba61d803dd30c13fb05320175154ed6e70660a888cf42f9",
+    "modelVersion": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"
+  },
+  "N03": {
+    "observedParticipants": 0,
+    "targetSample": 5,
+    "criterion": "at least 4/5 can explain the result, limitations, and follow-up",
+    "outcome": "pending human validation"
+  },
+  "originalRegressionRecord": "../requirement-closure/verification.txt",
+  "historicalAttempts": [
+    {
+      "log": "5151-three-requirements-maven.log",
+      "observed": "Maven offline resolution failed before tests. Test-time SHA and numeric exit code not retained."
+    },
+    {
+      "log": "5151-three-requirements-preflight.log",
+      "observed": "40 tests, two socket errors on local listener; test-time SHA and numeric exit code not retained."
+    },
+    {
+      "log": "5151-three-requirements-loopback.log",
+      "observed": "Two affected tests passed when a local listener was allowed."
+    }
+  ],
+  "remoteBeforeDelivery": {
+    "observedAt": "2026-12-06 15:33 America/New_York",
+    "courseRemote": "https://github.com/sysen5151-fall2026/Team10",
+    "branch": "ch13/integration-evidence",
+    "head": "b2ccb71523445bd5886e22a8451e2b31b4a4cd99",
+    "readmePinnedSource": "8b7e7461ded4207b75f60f5cf116ea12b222943f",
+    "uniqueCommitsComparedToProduct": {
+      "local": 2,
+      "remote": 15
+    },
+    "scope": "course branch state observed before preparing this evidence"
+  },
+  "archiveSHA256": "c639351c2a82b406fb71cd61a81ccf6543effe6497d3f338205105b7ff1490ca"
+}
