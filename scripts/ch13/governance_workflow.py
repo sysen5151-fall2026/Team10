@@ -46,7 +46,7 @@ try:
             state['processes'].append({'log':name, 'pid':proc.pid, 'command':cmd, 'healthUrl':url})
             ready(url, proc)
             return proc
-        launch([sys.executable,str(root/'worker/server.py')], 'worker.log', worker_url+'/health')
+        worker = launch([sys.executable,str(root/'worker/server.py')], 'worker.log', worker_url+'/health')
         boot = ['java','-jar',str(jar)]
         backend = launch(boot, 'backend.log', api+'/health')
         tokens = {}
@@ -102,6 +102,14 @@ try:
         stored=next(p for p in (tmp/'storage').rglob('*') if p.is_file() and p.suffix=='.png' and hashlib.sha256(p.read_bytes()).hexdigest()==state['inputSha256'])
         stored.write_bytes(stored.read_bytes()+b'changed')
         call('POST',route+'/replay','researcher',expected=400)
+        stored.write_bytes(image.read_bytes())
+        stop(worker)
+        altered = tmp/'version-mismatch.pt'
+        altered.write_bytes(weights.read_bytes()+b'checkpoint-identity-test')
+        env['DRIVESCOPE_YOLO_WEIGHTS']=str(altered)
+        launch([sys.executable,str(root/'worker/server.py')], 'worker-different-version.log', worker_url+'/health')
+        call('POST',route+'/replay','researcher',expected=400)
+        assert 'Published detector differs' in state['requests'][-1]['message']
         state.update(result='PASS',release=published,experimentId=original,replayId=replay,changedFields=repeat['changedResultFields'])
 except Exception as error:
     state.update(result='FAIL',failure=repr(error))
