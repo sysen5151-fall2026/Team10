@@ -1,12 +1,15 @@
 # Chapter 13 implementation and integration
 
+**Fixed GitHub application delivery:** `8b7e7461ded4207b75f60f5cf116ea12b222943f`, branch `ch13/integration-evidence`. Use [clean_build_and_demo.md](clean_build_and_demo.md) for the current clone, installation, real-model demonstration and optional test commands. Earlier revisions below identify historical campaigns, not alternate checkout targets.
+
+
 **Latest local interface verification.** Follow-up product 0c8d527c782d7e8af5be4eef1e56c2e415c967e8 has 60 PASS and 0 PARTIAL within the team-approved classroom workload scope interface confirmations and 19 verified prototype requirements out of 31. Previous full-stack evidence is pinned to f4d250e. See [the recheck, all 60 outcomes and outstanding criteria](CH13_Interface_Check_Results.md). The historical evidence below remains tied to its original revision.
 
 The later delivery at source 378abf1 includes a tested macOS arm64 CPython 3.9.6 lock, named classroom-use supplier decisions and a native-model readback. Local verification passed 35 Vue tests, five targeted Java storage tests, and 36 Python tests with five subtests from the lock. The defect register contains 21 entries, 20 closed. See evidence/ch13/final-report-audit/.
 
 ## Earlier submission at d1da058
 
-**Submission verification, 6 December 2026.** Final tested application and tests: `d1da058`. The complete backend, worker, browser, gate, replay and containment workflow was repeated at this revision. The evidence packaging revision is the commit containing this report. New logs are under `evidence/ch13/2026-12-06/`. The December 5 directory preserves the earlier baseline failures and the earlier qualification campaign.
+**Historical submission verification, 6 December 2026.** Tested application and tests: `d1da058`. The complete backend, worker, browser, gate, replay and containment workflow was repeated at this revision. The evidence packaging revision is the commit containing this report. New logs are under `evidence/ch13/2026-12-06/`. The December 5 directory preserves the earlier baseline failures and the earlier qualification campaign.
 
 | Verification | Observed result | Evidence under the December 6 directory |
 | --- | --- | --- |
