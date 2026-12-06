@@ -1,5 +1,6 @@
 """Exercise a saved MS2 job via the normal Driver and Reviewer API with a private database."""
 import argparse
+import datetime
 import hashlib
 import json
 import os
@@ -24,12 +25,16 @@ sys.path.insert(0, str(root / 'scripts/ch13'))
 from test_false_answer_workflow import now, port, ready, save, stop
 
 def db_precision(value):
-    """Normalize ISO instants to the microsecond precision that the database retains."""
+    """Normalize ISO instants to the microsecond value that the database retains."""
     if isinstance(value, dict): return {k: db_precision(v) for k, v in value.items()}
     if isinstance(value, list): return [db_precision(v) for v in value]
     if isinstance(value, float): return round(value, 6)
     m = re.fullmatch(r'(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)(?:\.(\d+))?Z', value) if isinstance(value, str) else None
-    return (m.group(1), (m.group(2) or '').ljust(9, '0')[:6]) if m else value
+    if not m: return value
+    # H2 rounds (not truncates) the nanosecond fraction to microseconds, e.g. .961121609 -> .961122
+    seconds = int(datetime.datetime.fromisoformat(m.group(1)).replace(tzinfo=datetime.timezone.utc).timestamp())
+    nanos = int((m.group(2) or '').ljust(9, '0')[:9])
+    return seconds * 1_000_000 + (nanos + 500) // 1000
 
 out.mkdir(parents=True, exist_ok=True)
 if (out / 'run.json').exists():
