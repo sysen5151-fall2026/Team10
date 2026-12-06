@@ -2,6 +2,8 @@
 
 SYSEN 5151 — Team 10: Yuting Zhang, Yaqi Hu, Yirui Chen, Yunzhu Qiu, and Hanjie Li.
 
+Chapter 13 submission contact: zhangyuting (Yuting Zhang). [Delivery verification record](evidence/ch13/delivery-verification/verification.txt)
+
 DriveScope Live is a runnable road-scene analysis and evidence-management prototype. It connects Driver media analysis, enterprise vehicle/model administration, independent review, researcher comparison, approved notices, and auditable platform administration. It is advisory software only: it does not control a vehicle or establish collision probability, liability, or insurance decisions.
 
 ## Requirements-model baseline
