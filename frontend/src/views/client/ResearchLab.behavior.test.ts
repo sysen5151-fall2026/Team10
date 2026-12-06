@@ -5,12 +5,13 @@ import { analysisApi, assetApi } from '../../api'
 
 vi.mock('../../api', () => ({
   assetApi: { list: vi.fn(), upload: vi.fn() },
-  analysisApi: { experiment: vi.fn(), get: vi.fn() },
+  analysisApi: { publishedPipelines: vi.fn(), experiment: vi.fn(), get: vi.fn() },
 }))
 
 describe('ResearchLab behavioral guardrails', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    vi.mocked(analysisApi.publishedPipelines).mockResolvedValue(['yolov8n'])
     vi.mocked(assetApi.list).mockResolvedValue([{ id: 'asset-1', originalName: 'scene.jpg', type: 'IMAGE', sizeBytes: 10 } as any])
     vi.mocked(analysisApi.experiment).mockResolvedValue({ id: 'job-1', assetName: 'scene.jpg', modelKey: 'yolov8n', status: 'COMPLETED', resultJson: '{"detectionCounts":{"car":2}}' } as any)
   })
@@ -18,6 +19,7 @@ describe('ResearchLab behavioral guardrails', () => {
   it('loads existing media and starts only an enabled registered pipeline', async () => {
     const wrapper = mount(ResearchLab)
     await vi.waitFor(() => expect(wrapper.find('select').element.value).toBe('asset-1'))
+    expect(wrapper.get('input[type=checkbox][disabled]').exists()).toBe(true)
     await wrapper.get('button.primary').trigger('click')
     await vi.waitFor(() => expect(analysisApi.experiment).toHaveBeenCalled())
     expect(vi.mocked(analysisApi.experiment).mock.calls[0]).toEqual(['asset-1', 'yolov8n'])

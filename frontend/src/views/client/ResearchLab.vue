@@ -5,13 +5,16 @@ import type { Asset, Job } from '../../types'
 
 const assets=ref<Asset[]>([]), selectedAsset=ref(''), file=ref<File>(), input=ref<HTMLInputElement>(), selectedModels=ref(['yolov8n','yolo-llm-gemma3','yolo-llm-qwen25vl']), runs=ref<Job[]>([]), busy=ref(false), error=ref(''), experimentName=ref('Baseline comparison'), alive=ref(true)
 const asset=computed(()=>assets.value.find(a=>a.id===selectedAsset.value))
+const published=ref<string[]>([])
 const algorithms=computed(()=>[
  {key:'yolov8n',name:'YOLOv8n Detection',description:'Object boxes, labels, confidence, and counts.',allowed:true},
  {key:'clrnet-yolov8n',name:'CLRNet DLA34 Lane Detection',description:'Official CLRNet CULane checkpoint on the same image; reports lane count and lane evidence.',allowed:true},
  {key:'yolo-llm-gemma3',name:'YOLO + Gemma 3 4B',description:'YOLO detections plus Gemma 3 local scene and risk interpretation.',allowed:true},
  {key:'yolo-llm-qwen25vl',name:'YOLO + Qwen2.5-VL 3B',description:'YOLO detections plus Qwen2.5-VL local scene and risk interpretation.',allowed:true},
- {key:'dataset-ground-truth',name:'Simulated Scene Reference',description:'Reference label statistics for a synchronized simulated scene.',allowed:asset.value?.type==='NUSCENES_SCENE'&&!file.value},
-])
+ {key:'ms2-yolov8n',name:'MS2 YOLOv8n',description:'Parallel perception and tracking.',allowed:true},
+ {key:'yolo-llm',name:'YOLO + Vision LLM',description:'Local vision-language interpretation.',allowed:true},
+ {key:'dataset-ground-truth',name:'Simulated Scene Reference',description:'Reference label statistics for a synchronized simulated scene.',allowed:false},
+].map(a=>({...a,allowed:a.allowed&&published.value.includes(a.key)})))
 function parsed(j:Job):any{try{return JSON.parse(j.resultJson||'{}')}catch{return {}}}
 function metric(j:Job){const r=parsed(j),counts=Object.values(r.detectionCounts||{}) as number[];return {objects:counts.reduce((a,b)=>a+b,0),frames:r.processedFrames??'—',seconds:r.elapsedSeconds??(j.completedAt&&j.createdAt?((+new Date(j.completedAt)-+new Date(j.createdAt))/1000).toFixed(1):'—'),llm:r.llm?.verificationStatus||(r.llm?.answer?'UNVERIFIED':r.llm?.status)||'—'}}
 const lookup=ref(''),snapshot=ref<Record<string,unknown>>()
@@ -19,7 +22,7 @@ async function inspect(replay:boolean){busy.value=true;error.value='';try{
   if(replay){const job=await analysisApi.replay(lookup.value.trim());runs.value.push(job);await wait(job);lookup.value=job.id}
   snapshot.value=await analysisApi.snapshot(lookup.value.trim())
 }catch(e){error.value=(e as Error).message}finally{busy.value=false}}
-async function load(){assets.value=await assetApi.list();selectedAsset.value ||= assets.value[0]?.id||''}
+async function load(){[assets.value,published.value]=await Promise.all([assetApi.list(),analysisApi.publishedPipelines()]);selectedModels.value=published.value.slice(0,3);selectedAsset.value ||= assets.value[0]?.id||''}
 function toggle(key:string,checked:boolean){selectedModels.value=checked?[...new Set([...selectedModels.value,key])]:selectedModels.value.filter(x=>x!==key)}
 async function wait(initial:Job){let current=initial;while(alive.value&&!['COMPLETED','FAILED'].includes(current.status)){await new Promise(r=>setTimeout(r,800));current=await analysisApi.get(current.id);runs.value=runs.value.map(j=>j.id===current.id?current:j)}return current}
 async function run(){busy.value=true;error.value='';runs.value=[];try{let id=selectedAsset.value;if(file.value){const uploaded=await assetApi.upload(file.value,false);id=uploaded.id;assets.value.unshift(uploaded);selectedAsset.value=id}if(!id)throw new Error('Choose test data first');const enabled=selectedModels.value.filter(key=>algorithms.value.some(a=>a.key===key&&a.allowed));if(!enabled.length)throw new Error('Select at least one compatible pipeline');for(const key of enabled){if(!alive.value)return;const created=await analysisApi.experiment(id,key);runs.value.push(created);await wait(created);lookup.value=created.id}}catch(e){error.value=(e as Error).message}finally{busy.value=false}}
