@@ -1,0 +1,30 @@
+AXStaticText Project Permissions
+AXStaticText Innoslate Account Users
+AXStaticText Permissions
+AXStaticText Remove
+AXStaticText yuting
+AXStaticText Owner
+AXStaticText yahu
+AXStaticText Owner
+AXStaticText lihanjie0829
+AXStaticText Owner
+AXStaticText yirui
+AXStaticText Owner
+AXStaticText kc2346
+AXStaticText Collaborator
+AXStaticText Innoslate Account Users
+AXStaticText yuting
+AXStaticText yahu
+AXStaticText lihanjie0829
+AXStaticText yirui
+AXStaticText kc2346
+AXStaticText Permissions
+AXStaticText Owner
+AXStaticText Owner
+AXStaticText Owner
+AXStaticText Owner
+AXStaticText Collaborator
+AXStaticText Remove
+AXStaticText Innoslate Account Users
+AXStaticText Permissions
+AXStaticText Remove

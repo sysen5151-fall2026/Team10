@@ -1,4 +1,23 @@
-# Chapter 13 model reconciliation
+# Chapter 13 model reconciliation, December 6
+
+The project-level XML export following three online edits is the delivery snapshot. INT13 (320368), IF08 (271751) and IF14 (271757) carry the current application and evidence references. The source export and audit are in docs/innoslate-exports/innoslate-project-814-2026-12-06.xml and evidence/ch13/2026-12-06/model-audit.json. IF08 and IF14 both appear in the I² layout. All 31 SRD-to-Need mappings and all 31 native leaf-to-code references were re-extracted from this export.
+
+| Decision | December 6 synchronization disposition |
+| --- | --- |
+| D1 | Containment verification updated in INT13. Detailed semantic acceptance remains open. |
+| D2 | Geometry and qualitative attention limitations retained. |
+| D3 | Operational and verification status vocabularies remain distinct. |
+| D4 | IF14 text synchronized with persisted MS2 snapshot, replay, differences and mismatch failures. Additional pipeline coverage remains open. |
+| D5 | Audit coverage qualifications retained. |
+| D6 | Lifecycle and recovery qualifications retained. |
+| D7 | IF08 text synchronized with the tested gate. Human supplier confirmation remains open. |
+| D8 | INT13 records current worker/Java contract counts. MS2 scope retained. |
+| D9 | INT13 and both interface descriptions updated, XML downloaded and relationship audit passed. Project Share verified the user-identified instructor kc2346 as Collaborator. |
+
+## Historical reconciliation against the November 22 snapshot
+
+The following notes describe the earlier export and its then-outstanding actions.
+
 
 The November 22 native snapshot is the newest same-project export found in the project workspace, Downloads and Documents. Its XML timestamp is 2026-11-22 04:15:58. Its SHA-256 is `0d3dd6a0709df652e1b9979e598ea2db5cdbe5ce7e4abf59576b163e620bc29b`. It matches the supplied `tset2 (15).xml` byte for byte. Both the November 2 and November 22 exports carry `uniqueProjectId=-948474741`. The newer export contains 1,413 entities and 9,568 relationships. All exported relationship endpoints resolve. The course report identifies the Cornell project as 814. Its action diagram URL did not provide a readable model through the available session, and the connector search returned no Innoslate connection. Online state and instructor access remain unconfirmed.
 

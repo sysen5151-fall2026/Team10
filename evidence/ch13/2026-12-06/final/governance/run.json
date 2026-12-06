@@ -1,0 +1,254 @@
+{
+  "test": "IF08_release_and_IF14_replay",
+  "startedUTC": "2026-12-06T05:51:13.667519+00:00",
+  "jarSha256": "9fb0869363cca85b7f549efa5e245a56e153a85404edc1d753b86378ccfcab8a",
+  "input": "verification/dashboard-result.png",
+  "inputSha256": "12c5241bd41dddb9bbec7f22ff9ae33fb66418b2f10e7e65781c05fd38ab2828",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": null,
+      "status": 200,
+      "requestId": "a5b6e347-4ba6-4f8b-a788-1d12a4c76ec8",
+      "seconds": 0.20104
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": null,
+      "status": 200,
+      "requestId": "6d293f17-bff0-4e32-b3a1-7b2c15c617a3",
+      "seconds": 0.12041
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": null,
+      "status": 200,
+      "requestId": "d12409ca-76b6-43e5-b2b9-da13616385a2",
+      "seconds": 0.11977
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": null,
+      "status": 200,
+      "requestId": "32bba079-b0bd-4dec-9b5f-fd21739131cf",
+      "seconds": 0.11919
+    },
+    {
+      "method": "GET",
+      "path": "/vehicles",
+      "role": "driver",
+      "status": 200,
+      "requestId": "1c0bb0be-6a9c-4b2e-af1f-e52e87e49091",
+      "seconds": 0.01955
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "7b6a3a45-59b5-4950-92f4-26b9c56f8050",
+      "seconds": 0.03588
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 400,
+      "requestId": "559d1c87-83b3-4252-ba9a-320d68e7cbe1",
+      "seconds": 0.01571,
+      "message": "{\"error\":\"No approved published release for this pipeline\",\"timestamp\":\"2026-12-06T05:51:22.512829Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/releases",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "ab2a8c25-1373-4806-bb5d-007a4a1b321a",
+      "seconds": 0.12625
+    },
+    {
+      "method": "POST",
+      "path": "/releases/159a43cd-2212-414b-8592-4be12b31c3b4/publish",
+      "role": "admin",
+      "status": 400,
+      "requestId": "5a0e9f13-3ef9-456b-ba7a-d03f2fcd9e38",
+      "seconds": 0.00761,
+      "message": "{\"error\":\"Independent approval required before publication\",\"timestamp\":\"2026-12-06T05:51:22.653748Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/releases/159a43cd-2212-414b-8592-4be12b31c3b4/approve",
+      "role": "driver",
+      "status": 403,
+      "requestId": "61e352e8-a51d-42f9-ab2e-62abdc5c9bbe",
+      "seconds": 0.00605,
+      "message": "{\"error\":\"No permission to access this resource\",\"timestamp\":\"2026-12-06T05:51:22.659899Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/releases/159a43cd-2212-414b-8592-4be12b31c3b4/approve",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "94baae8f-8cb2-4627-b4c5-d1609034cf54",
+      "seconds": 0.01137
+    },
+    {
+      "method": "POST",
+      "path": "/releases/159a43cd-2212-414b-8592-4be12b31c3b4/publish",
+      "role": "admin",
+      "status": 200,
+      "requestId": "d604d4cb-f1b7-4ac0-89f3-1cf4d568a0e1",
+      "seconds": 0.00662
+    },
+    {
+      "method": "POST",
+      "path": "/experiments",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "6209df09-18bb-4968-8265-f588c5636f7a",
+      "seconds": 0.02938
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/06f632c1-0911-4045-bcdc-8686a9effdc4",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "92e042e8-d3d3-4d45-88b3-49533baf69ef",
+      "seconds": 0.01959
+    },
+    {
+      "method": "GET",
+      "path": "/experiments/06f632c1-0911-4045-bcdc-8686a9effdc4",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "970c35b4-d3ec-4515-89a0-7678060b1fba",
+      "seconds": 0.01591
+    },
+    {
+      "method": "GET",
+      "path": "/releases",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "a66b472b-f92f-4f72-ab02-3a65b0a96840",
+      "seconds": 0.0282
+    },
+    {
+      "method": "GET",
+      "path": "/experiments/06f632c1-0911-4045-bcdc-8686a9effdc4",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "1c8f35cb-4962-4cca-ba53-87b0cb684495",
+      "seconds": 0.02328
+    },
+    {
+      "method": "POST",
+      "path": "/experiments/06f632c1-0911-4045-bcdc-8686a9effdc4/replay",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "f50afe61-71b3-4dae-ad53-c30f0770dd36",
+      "seconds": 0.1526
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/6bd43e78-7202-4f44-88d2-72c7ee91b379",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "6e3eaf7a-2ea2-445b-86c7-27462ee26a6b",
+      "seconds": 0.02507
+    },
+    {
+      "method": "GET",
+      "path": "/experiments/6bd43e78-7202-4f44-88d2-72c7ee91b379",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "f56e4c47-0571-4808-8058-6eaa904d035b",
+      "seconds": 0.01455
+    },
+    {
+      "method": "POST",
+      "path": "/experiments/06f632c1-0911-4045-bcdc-8686a9effdc4/replay",
+      "role": "researcher",
+      "status": 400,
+      "requestId": "82232420-56cf-4da5-882b-063a16297517",
+      "seconds": 0.02097,
+      "message": "{\"timestamp\":\"2026-12-06T05:51:28.935672Z\",\"error\":\"Experiment input, release or runtime configuration changed\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/experiments/06f632c1-0911-4045-bcdc-8686a9effdc4/replay",
+      "role": "researcher",
+      "status": 400,
+      "requestId": "e9d40e66-7233-492a-b560-aef320c553b9",
+      "seconds": 0.01316,
+      "message": "{\"timestamp\":\"2026-12-06T05:51:31.453513Z\",\"error\":\"Published detector differs from runtime\"}"
+    }
+  ],
+  "processes": [
+    {
+      "log": "worker.log",
+      "pid": 72409,
+      "command": [
+        "/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-clean-python-m4hlo4lx/venv/bin/python",
+        "/private/tmp/team10-governance-clean/worker/server.py"
+      ],
+      "healthUrl": "http://127.0.0.1:62836/health"
+    },
+    {
+      "log": "backend.log",
+      "pid": 72430,
+      "command": [
+        "java",
+        "-jar",
+        "/private/tmp/team10-governance-clean/backend/target/drivescope-backend-0.1.0.jar"
+      ],
+      "healthUrl": "http://127.0.0.1:62837/api/health"
+    },
+    {
+      "log": "backend-after.log",
+      "pid": 72522,
+      "command": [
+        "java",
+        "-jar",
+        "/private/tmp/team10-governance-clean/backend/target/drivescope-backend-0.1.0.jar"
+      ],
+      "healthUrl": "http://127.0.0.1:62837/api/health"
+    },
+    {
+      "log": "worker-different-version.log",
+      "pid": 72564,
+      "command": [
+        "/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-clean-python-m4hlo4lx/venv/bin/python",
+        "/private/tmp/team10-governance-clean/worker/server.py"
+      ],
+      "healthUrl": "http://127.0.0.1:62836/health"
+    }
+  ],
+  "result": "PASS",
+  "release": {
+    "id": "159a43cd-2212-414b-8592-4be12b31c3b4",
+    "revision": 2,
+    "pipeline": "ms2-yolov8n",
+    "modelVersion": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "configuration": "{\"pipeline\":\"ms2-yolov8n\",\"detector\":\"yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36\",\"device\":\"cpu\",\"confidence\":0.25,\"imageSize\":640,\"workerCodeSha256\":\"64f363a8f812d8b6243a84f6b4d5ec95285c397f5db6dfc64274ceb61d35159e\"}",
+    "configurationHash": "3bd48c6b5cf8bca6fdf98504bcad73754ac77f109caf2353f4b94987977648d4",
+    "status": "PUBLISHED",
+    "nominatedBy": "6cd6d2ff-35c9-4dea-91da-cee02bd23a7e",
+    "approvedBy": "5fb374be-f9ef-401c-9cf3-67342b48b08a",
+    "publishedBy": "cd59c498-1018-4871-804d-8560a3c9c044",
+    "nominatedAt": "2026-12-06T05:51:22.526665Z",
+    "approvedAt": "2026-12-06T05:51:22.665643Z",
+    "publishedAt": "2026-12-06T05:51:22.677412Z"
+  },
+  "experimentId": "06f632c1-0911-4045-bcdc-8686a9effdc4",
+  "replayId": "6bd43e78-7202-4f44-88d2-72c7ee91b379",
+  "changedFields": [
+    "elapsedSeconds",
+    "timing"
+  ],
+  "endedUTC": "2026-12-06T05:51:32.188980+00:00",
+  "elapsedSeconds": 18.4699
+}

@@ -1,0 +1,28 @@
+bus.jpg
+COMPLETED
+
+Demo Automotive Group
+
+UNVERIFIED · Independent review required for model-generated content.
+
+Real YOLO detection + LLM scene interpretation for sampled frames. Use LLM status to judge endpoint success; this is not autonomous-driving control or deterministic risk prediction.
+
+bus: 1
+person: 4
+stop sign: 1
+Road corridor: Insufficient evidence
+Tracking: Insufficient evidence
+Trajectory: Insufficient evidence
+Rule-based visual attention: HIGH
+
+Visual attention: A vulnerable road user occupies the lower image region.
+
+At least three nearby same-object observations are required; projections are image-plane estimates, not physical trajectories.
+
+Structured result
+Feedback
+Incorrect model result
+Dangerous situation
+Other
+Send Feedback
+2026/12/6 00:49:58

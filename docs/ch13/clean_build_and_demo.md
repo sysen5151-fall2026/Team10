@@ -32,6 +32,7 @@ mvn -B -f backend/pom.xml -Dtest=RealWorkerContractIT test
 mvn -B -f backend/pom.xml package
 (cd frontend && npm test && npm run build)
 DRIVESCOPE_LLM_PROVIDER=local "$PY" scripts/ch13/test_false_answer_workflow.py --out "$RUN/quarantine"
+"$PY" scripts/ch13/governance_workflow.py --source . --out "$RUN/governance"
 "$PY" scripts/ch13/audit_model.py
 ```
 
@@ -78,3 +79,11 @@ PY
 ```
 
 The Word supplement provides editable replacement paragraphs and tables for the supplied historical report. The evidence package and the executable code share the local submission branch. The companion Git bundle is incremental from public commit 0143042813483ed7f3c00f1e257f2e8b91df672d. To open it in an independent baseline clone, run `git bundle verify /path/to/Team10_Ch13_submission.bundle`, then `git fetch /path/to/Team10_Ch13_submission.bundle refs/heads/ch13/integration-evidence:refs/heads/ch13/integration-evidence` and `git switch ch13/integration-evidence`.
+
+The December 6 verification used an offline Maven cache and npm ci in a fresh clone of 9ace641. Install websocket-client==1.8.0 in the interpreter launching live_demo.py. On an empty database the demo nominates the exact checkpoint as Researcher, approves as Reviewer and publishes as Admin. Use the 80e1e21 governance harness for the changed-checkpoint case.
+
+## Final revision
+
+Use d1da058 for the complete tested application and governance harness. Build the frontend with both npm test and npm run build. In the Analysis and Research views, model options are derived from published releases. Reproduce the IF08 and IF14 demonstration with scripts/ch13/governance_workflow.py. It creates a disposable database and starts real worker and backend processes. It supplies a changed checkpoint only inside its temporary directory. In production-like demonstrations supply the path to the same tested model store before launching Ollama.
+
+The project-level XML was obtained with Manage Projects, the XML action on the project whose dashboard URL contains /814/, and Export as XML. A database-view export with an active search can omit most entities. The accepted export, its SHA-256 and the resolved endpoint count are in the dated model audit.

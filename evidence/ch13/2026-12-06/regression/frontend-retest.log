@@ -1,0 +1,49 @@
+
+> drivescope-vue@0.2.0 test
+> vitest run
+
+
+ RUN  v3.2.4 /private/tmp/team10-governance-clean/frontend
+
+ ✓ src/views/client/ResearchLab.behavior.test.ts (3 tests) 163ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  00:49:49
+   Duration  1.11s (transform 140ms, setup 0ms, collect 189ms, tests 163ms, environment 332ms, prepare 139ms)
+
+
+> drivescope-vue@0.2.0 build
+> vue-tsc -b && vite build
+
+vite v6.4.3 building for production...
+transforming...
+✓ 73 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                       0.48 kB │ gzip:  0.34 kB
+dist/assets/Analysis-DEMx4vml.css                                     0.23 kB │ gzip:  0.19 kB
+dist/assets/LlmSettings-D-lmJjT7.css                                  0.24 kB │ gzip:  0.15 kB
+dist/assets/RealtimeFast-Bigk5N7b.css                                 1.27 kB │ gzip:  0.50 kB
+dist/assets/Login-BCpxfjxI.css                                        9.13 kB │ gzip:  2.33 kB
+dist/assets/index-BuQ1rDCg.css                                       34.46 kB │ gzip:  8.12 kB
+dist/assets/_plugin-vue_export-helper-DlAUqK2U.js                     0.09 kB │ gzip:  0.10 kB
+dist/assets/Dashboard-ZFspC2w0.js                                     0.83 kB │ gzip:  0.53 kB
+dist/assets/AppIcon.vue_vue_type_script_setup_true_lang-CysqsdTY.js   1.30 kB │ gzip:  0.79 kB
+dist/assets/RoleWorkspace-DOzyn6Fi.js                                 1.95 kB │ gzip:  0.97 kB
+dist/assets/Users-BBKHCCWN.js                                         2.84 kB │ gzip:  1.23 kB
+dist/assets/Assets-C-ub6vGw.js                                        3.56 kB │ gzip:  1.74 kB
+dist/assets/LlmSettings-DM02DKBI.js                                   3.79 kB │ gzip:  1.84 kB
+dist/assets/Organization-DxuEI6wu.js                                  4.41 kB │ gzip:  1.74 kB
+dist/assets/Layout-Dun0nsMY.js                                        5.46 kB │ gzip:  2.21 kB
+dist/assets/Dataset-CBrteKkJ.js                                       5.84 kB │ gzip:  2.42 kB
+dist/assets/Reviews-B2FZh984.js                                       5.99 kB │ gzip:  2.30 kB
+dist/assets/Analysis-CrG7tTM4.js                                      7.24 kB │ gzip:  3.07 kB
+dist/assets/ResearchLab-CzFcu2az.js                                   7.53 kB │ gzip:  3.16 kB
+dist/assets/Login-Dx9RKsR2.js                                         9.11 kB │ gzip:  3.70 kB
+dist/assets/RealtimeFast-D-vN2IWS.js                                  9.70 kB │ gzip:  4.09 kB
+dist/assets/Vehicles-CEJjNvZ4.js                                     13.51 kB │ gzip:  3.78 kB
+dist/assets/ReviewWorkbench-GCrhL79Q.js                              13.74 kB │ gzip:  4.80 kB
+dist/assets/Workspace-Bm7k66c1.js                                    23.96 kB │ gzip:  8.85 kB
+dist/assets/index-DlD0LfbW.js                                        94.60 kB │ gzip: 37.16 kB
+✓ built in 1.30s

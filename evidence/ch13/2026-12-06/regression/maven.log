@@ -1,0 +1,154 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< com.drivescope:drivescope-backend >------------------
+[INFO] Building DriveScope Backend 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ drivescope-backend ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ drivescope-backend ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ drivescope-backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 67 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ drivescope-backend ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ drivescope-backend ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 10 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] /private/tmp/team10-governance-clean/backend/src/test/java/com/drivescope/WorkerResultContractTests.java: /private/tmp/team10-governance-clean/backend/src/test/java/com/drivescope/WorkerResultContractTests.java使用或覆盖了已过时的 API。
+[INFO] /private/tmp/team10-governance-clean/backend/src/test/java/com/drivescope/WorkerResultContractTests.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ drivescope-backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.drivescope.BusinessWorkflowTests
+00:35:48.852 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.drivescope.BusinessWorkflowTests]: BusinessWorkflowTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+00:35:48.980 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.drivescope.DriveScopeApplication for test class com.drivescope.BusinessWorkflowTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T00:35:52.032-05:00  WARN 61954 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-06T00:35:52.068-05:00  WARN 61954 --- [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: [redacted]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.172 s -- in com.drivescope.BusinessWorkflowTests
+[INFO] Running com.drivescope.LlmAccessTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T00:35:56.368-05:00  WARN 61954 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-06T00:35:56.376-05:00  WARN 61954 --- [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: [redacted]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.310 s -- in com.drivescope.LlmAccessTests
+[INFO] Running com.drivescope.StartupReadinessTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.drivescope.StartupReadinessTests
+[INFO] Running com.drivescope.InterfaceConfirmationTests
+IF_MEASURE login-researcher expectedHttp=200 actualHttp=200 responseBytes=221 elapsedMs=116.809
+IF_MEASURE IF06-asset-list expectedHttp=200 actualHttp=200 responseBytes=387 elapsedMs=5.570
+IF_MEASURE IF14-unregistered-pipeline expectedHttp=400 actualHttp=400 responseBytes=71 elapsedMs=4.292
+IF_MEASURE login-driver expectedHttp=200 actualHttp=200 responseBytes=180 elapsedMs=116.862
+IF_MEASURE login-reviewer expectedHttp=200 actualHttp=200 responseBytes=210 elapsedMs=117.087
+IF_MEASURE IF07-report expectedHttp=200 actualHttp=200 responseBytes=490 elapsedMs=6.266
+IF_MEASURE IF07-insufficient expectedHttp=200 actualHttp=200 responseBytes=568 elapsedMs=3.985
+IF_MEASURE IF05-unknown-correction expectedHttp=200 actualHttp=200 responseBytes=593 elapsedMs=3.589
+IF_MEASURE IF05-reviewer-read expectedHttp=200 actualHttp=200 responseBytes=595 elapsedMs=3.633
+IF_MEASURE login-enterprise expectedHttp=200 actualHttp=200 responseBytes=223 elapsedMs=125.732
+IF_MEASURE IF13-audit expectedHttp=200 actualHttp=200 responseBytes=1146 elapsedMs=9.228
+IF_MEASURE IF13-audit-driver expectedHttp=403 actualHttp=403 responseBytes=91 elapsedMs=2.332
+IF_MEASURE IF05/07/13 job=f334b7d7-46bf-48da-bc53-e60ad09f70fd review=0e58247f-4b05-401e-9651-ebf927a55574 actorAssigned="b8aec705-bc70-475b-895a-951e25a8cb9d" originalRetained=true
+IF_MEASURE login-researcher expectedHttp=200 actualHttp=200 responseBytes=221 elapsedMs=116.639
+IF_MEASURE IF12-expired-read expectedHttp=403 actualHttp=403 responseBytes=91 elapsedMs=3.795
+IF_MEASURE IF12-clean job=994a8344-2b7e-4ee1-ada8-3145d0e6ee4f asset=effe144a-3b18-4c95-8144-7a6c43cf05ec originalBytes=4 outputBytes=2 elapsedMs=7.286 deferredWhileProcessing=true clearedAfterCompletion=true
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.803 s -- in com.drivescope.InterfaceConfirmationTests
+[INFO] Running com.drivescope.StorageGuardrailTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in com.drivescope.StorageGuardrailTests
+[INFO] Running com.drivescope.AsyncUnavailablePersistenceTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T00:35:59.440-05:00  WARN 61954 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-06T00:35:59.453-05:00  WARN 61954 --- [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: [redacted]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.977 s -- in com.drivescope.AsyncUnavailablePersistenceTests
+[INFO] Running com.drivescope.service.WorkerResultContractTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.drivescope.service.WorkerResultContractTests
+[INFO] Running com.drivescope.DriveScopeApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T00:36:01.369-05:00  WARN 61954 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-06T00:36:01.376-05:00  WARN 61954 --- [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: [redacted]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.706 s -- in com.drivescope.DriveScopeApplicationTests
+[INFO] Running com.drivescope.AuthAndRoleTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.277 s -- in com.drivescope.AuthAndRoleTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ drivescope-backend ---
+[INFO] Building jar: /private/tmp/team10-governance-clean/backend/target/drivescope-backend-0.1.0.jar
+[INFO] 
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ drivescope-backend ---
+[INFO] Replacing main artifact /private/tmp/team10-governance-clean/backend/target/drivescope-backend-0.1.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /private/tmp/team10-governance-clean/backend/target/drivescope-backend-0.1.0.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  19.560 s
+[INFO] Finished at: 2026-12-06T00:36:03-05:00
+[INFO] ------------------------------------------------------------------------

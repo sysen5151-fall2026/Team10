@@ -1,0 +1,1565 @@
+{
+  "testedApplicationCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+  "generatedUtc": "2026-12-06T05:53:21.962741+00:00",
+  "notes": "Original campaign evidence remains in the December 5 manifest at its recorded revision. Artifact modification times mark file writes. Run timestamps, when available, come from the harness. Packaging revision is the Git commit containing this manifest.",
+  "files": [
+    {
+      "path": "docs/ch13/CH13_Completion_Summary.md",
+      "sha256": "429167f85402a3494913119bb183d1c13b1d757d4f35d76733f3b46e8fb44787",
+      "bytes": 4120,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "submission material associated with tested source",
+      "artifactMtimeUtc": "2026-12-06T05:53:20.593335+00:00"
+    },
+    {
+      "path": "docs/ch13/Chapter_13_Report_Replacement.docx",
+      "sha256": "41b3e0faf43e09265b8974ab3cea514b23be5711bb6aad959ede5dfa4065cd1c",
+      "bytes": 413184,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "submission material associated with tested source",
+      "artifactMtimeUtc": "2026-12-06T05:53:21.708407+00:00"
+    },
+    {
+      "path": "docs/ch13/Team10_Ch13_Integrated_Final.docx",
+      "sha256": "eb88d1776f2348530da7e81870f53a9e7b4f661b1517e8c368904de8cead0330",
+      "bytes": 736250,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "submission material associated with tested source",
+      "artifactMtimeUtc": "2026-12-06T05:53:21.785472+00:00"
+    },
+    {
+      "path": "docs/ch13/clean_build_and_demo.md",
+      "sha256": "95c7b7022d603d2583ad08ffc9e89fb5df6fa8f65cb08605fac93b8ad6250fc9",
+      "bytes": 9469,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "submission material associated with tested source",
+      "artifactMtimeUtc": "2026-12-06T05:52:33.747935+00:00"
+    },
+    {
+      "path": "docs/ch13/consolidated_traceability.csv",
+      "sha256": "8094cd2f206541ae8f0ad1a16ccafadd33aab3d71b42744b65e3219d5306a83c",
+      "bytes": 21051,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "submission material associated with tested source",
+      "artifactMtimeUtc": "2026-12-06T05:52:33.747616+00:00"
+    },
+    {
+      "path": "docs/ch13/current_code_review.md",
+      "sha256": "572c497ba825758e2277fefee43980b8d093c9eeafd1edb87cf369ad99d1d0ba",
+      "bytes": 5105,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "submission material associated with tested source",
+      "artifactMtimeUtc": "2026-12-06T05:52:21.562581+00:00"
+    },
+    {
+      "path": "docs/ch13/defect_register.csv",
+      "sha256": "25573d9a314dad413486168f284b294e831316f4d8ab8850208dc398dada20da",
+      "bytes": 8856,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "submission material associated with tested source",
+      "artifactMtimeUtc": "2026-12-06T05:51:22.796934+00:00"
+    },
+    {
+      "path": "docs/ch13/divergence_records.md",
+      "sha256": "b457d4cc374bfb3371316dfed973b454b85c09f4ee38b03be9a00df752d853a7",
+      "bytes": 10376,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "submission material associated with tested source",
+      "artifactMtimeUtc": "2026-12-06T05:51:22.798864+00:00"
+    },
+    {
+      "path": "docs/ch13/interface_verification.csv",
+      "sha256": "c311cc5518f66db08842c641b2ea8c6e4e18b10f4918c198e079e37238ced518",
+      "bytes": 27870,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "submission material associated with tested source",
+      "artifactMtimeUtc": "2026-12-06T05:52:33.746857+00:00"
+    },
+    {
+      "path": "docs/ch13/provenance_ch1_ch12.csv",
+      "sha256": "bc172a01940e775ed74a36e069c376da9099caad6dccc0d93e6970db8d0d63de",
+      "bytes": 7136,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "submission material associated with tested source",
+      "artifactMtimeUtc": "2026-12-06T05:46:00.996008+00:00"
+    },
+    {
+      "path": "docs/ch13/recovered_prompt_records.csv",
+      "sha256": "71891950cd9a3ce725566607a0348c5b758c13ae5547e4e069000b615c8eed42",
+      "bytes": 1359,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "submission material associated with tested source",
+      "artifactMtimeUtc": "2026-12-06T05:27:36.537465+00:00"
+    },
+    {
+      "path": "docs/ch13/supply_optional.csv",
+      "sha256": "0a0761999b1e55d6f197812c607983ea455ee36429e6ca677989f3d2f21abf68",
+      "bytes": 4500,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "submission material associated with tested source",
+      "artifactMtimeUtc": "2026-12-06T04:58:36.548301+00:00"
+    },
+    {
+      "path": "docs/ch13/supply_register.csv",
+      "sha256": "b1d0d614b3d5a5938f23b0e7011e1803da48ab3b82445e36c9b294adcad01c4c",
+      "bytes": 14632,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "submission material associated with tested source",
+      "artifactMtimeUtc": "2026-12-06T05:53:20.461531+00:00"
+    },
+    {
+      "path": "docs/innoslate-exports/innoslate-project-814-2026-12-06.xml",
+      "sha256": "5bbe28a67a96d220853e6b31d7787086cd052531b47aa54321862f0c3d06a8a6",
+      "bytes": 9772068,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "submission material associated with tested source",
+      "artifactMtimeUtc": "2026-12-06T05:52:01.343990+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-001-1f03bb58.json",
+      "sha256": "aecaa7a74ecbf390eca808eb35de01acdc78bb92767e0653fd547b03856f23c8",
+      "bytes": 1012,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:34.828263+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-002-41846611.json",
+      "sha256": "655e0b1561498662c6622242c537a18dda9923f3037dbb4aca62f77e4b8f5d3a",
+      "bytes": 1011,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:34.910206+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-003-035175cf.json",
+      "sha256": "003e41299f3cf96229fd69381477dddd0eb92472507aa4becb0be49dc1e35ee4",
+      "bytes": 1010,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:34.998109+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-004-a0b10133.json",
+      "sha256": "2b0e51b0a2c6a81ce649cbce6cab3cb2b20ea884e79a46f959a18f476c39026c",
+      "bytes": 1012,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:35.077823+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-005-65b73c05.json",
+      "sha256": "f41bdb3769a457ed873e0eb76a79c4851023c0dabb2b1391c5d999ff8da30221",
+      "bytes": 1013,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:35.156179+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-006-1db59561.json",
+      "sha256": "340e8e4e52501d187e58e5458e4595ee88e4918a9bbbbe95fe28bcac5cd7cc28",
+      "bytes": 1013,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:35.231307+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-007-e6625925.json",
+      "sha256": "362e311071dfc3d461bf240ebf2457b3471214186dfe1c049c49064263be9dc5",
+      "bytes": 1012,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:35.309623+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-008-3b48c357.json",
+      "sha256": "8faea93a0f0fc9f539dcf1ba94ad72f5bca4273ebcdff0166af989fb08ccaf4b",
+      "bytes": 1013,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:35.389069+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-009-528a0abe.json",
+      "sha256": "9955966a06c0a3f2a550dd8cd7e7c4cf9bc728bf2368c2339b246ace00481a40",
+      "bytes": 1013,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:35.468596+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-010-05bd4175.json",
+      "sha256": "67a609e179461442dca4b2a70030a383acde85852187d4d64dc24a2bb78cc4fc",
+      "bytes": 1012,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:35.548812+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-011-7d18aad3.json",
+      "sha256": "a09370028d585f3e30635f6e15408ce129f74767dc1b4180715d0392df4357fc",
+      "bytes": 1013,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:35.625750+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-012-eb5bb887.json",
+      "sha256": "4f13c5e2a6932335173b5ac06918615d6262c95645f977fbf962b1b5df7c1761",
+      "bytes": 1013,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:35.709059+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-013-412205b6.json",
+      "sha256": "6020f1b143a91b398a1c2adeb760538a599d5f4d0d4fdf1a1329a34687b7c461",
+      "bytes": 1011,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:35.787219+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-014-1b6d91b7.json",
+      "sha256": "8bc233ae5e15f286b272f90c5f87c830ca3b9e79626c0a2947635c3e1173ae02",
+      "bytes": 1010,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:35.864128+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-015-5f90e0ae.json",
+      "sha256": "0abb06aa94bbbcbc17447a2302e989643617092d162963aabac5a2a74c4ee2f0",
+      "bytes": 1012,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:35.944703+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-016-811d12d8.json",
+      "sha256": "fc1e4b9b1d69b5f0f98c9562a7a4b05ce3b9e62406b66c10f306f597bc5a88fc",
+      "bytes": 1010,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:36.029186+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-017-f808d24e.json",
+      "sha256": "7f2263ab8bbfe8db73a3a7dcbd8b0daae607795c3d94bd306e1b7a060ddd616e",
+      "bytes": 1013,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:36.114879+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-018-d99357c1.json",
+      "sha256": "0285df015a27fbd77a4bf78cd27e99d781b30d7eed2b4610ad2c3464ceebdb57",
+      "bytes": 1012,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:36.193688+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-019-6eebbdba.json",
+      "sha256": "66be9697c5f54561658ab5a81a26c863bb4693b2bcff4f434720e1c88239cf22",
+      "bytes": 1013,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:36.275904+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-020-27c2ad20.json",
+      "sha256": "079d76396a0640689ee4442cb04b790f7f78f4c5d5d323f70b2284b9f9358aba",
+      "bytes": 1012,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:36.357079+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-021-f60b07d3.json",
+      "sha256": "cacb937b2872d88a12ddca3bb9ecc3c0bcca0ac01301c7176e0b1b4e07cadbc4",
+      "bytes": 1013,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:36.955010+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-022-701ddd3d.json",
+      "sha256": "ce8a933d1489d5a32abe7bc6ae7a67fa4a4031dc696bd287eb1debd37ea00d4d",
+      "bytes": 1015,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:37.118484+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-023-1a0276f6.json",
+      "sha256": "a1c1d4973e896e1d07f8161ef4dbdb593e3007a837df103193ae821dfd2b04dd",
+      "bytes": 1013,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:37.221525+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-024-90474eb7.json",
+      "sha256": "52e977a8c5987d6a5247f1abcef2498e2b22062a7f38853130a8d0e2c6a48555",
+      "bytes": 1012,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:37.320161+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-025-dfff8851.json",
+      "sha256": "842bcecae51296c0c287dc09ee0160b4351e28a4ef96e56db32c119bc698ecb9",
+      "bytes": 1013,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:37.405526+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-026-cc4262f4.json",
+      "sha256": "bed2fd468d1957292010a33671d3d487ed61551599da0146e920e2dd3df1162e",
+      "bytes": 1013,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:37.492989+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-027-5a7a9683.json",
+      "sha256": "9d65323d7cb15d91180afeea77b989c3f29ea7b1574a46e044f89be8b2484cd0",
+      "bytes": 1013,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:37.575943+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-028-95683269.json",
+      "sha256": "0f5cbe9d8228a12483bf24d4c65d3b35a6a347160ba6ea736fa6e057126ae977",
+      "bytes": 1012,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:37.653308+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-029-a40c10a2.json",
+      "sha256": "22f9fa0dbc22d255af675f67efcf6346c36c4f2af94290b08c3d93999758291c",
+      "bytes": 1010,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:37.731032+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/MS2-030-994bd988.json",
+      "sha256": "23a8f57683a9fca8b5419856915515a15ca99c8628c16a5b25efe567ba036d11",
+      "bytes": 1013,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:37.808568+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/input-check.json",
+      "sha256": "768f16036f4bc09493443f62d3a97ae9d75d04d1e414e5a10e2fe7fa0254e355",
+      "bytes": 190,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:22.795863+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/raw.csv",
+      "sha256": "33b041cb718f0c4912c83b59b32e38115ccb9ffa10a5b0108fc504b819594d2b",
+      "bytes": 13900,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:37.808284+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign/summary.json",
+      "sha256": "1fb82545d7e8c390599b272aa82f9df36f974b4eb9915096281b681fa39f370b",
+      "bytes": 625,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:37.808929+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/campaign.log",
+      "sha256": "7d89bb753a29befb754ec6328fa489a7fbb504ef2ffb0c5bdb333dd11e907acc",
+      "bytes": 639,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:48:37.809450+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/contract/TEST-com.drivescope.service.RealWorkerContractIT.xml",
+      "sha256": "84c39f1f99ddf0b4e86947e2c3289a78e34e312232f293bfff9f42a688dee1be",
+      "bytes": 35049,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:38:22.110161+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/contract/generator.log",
+      "sha256": "094e6a19338dd24f602ddc6fa709e1bddb27829447dc74362535acebdb718a30",
+      "bytes": 872,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:38:18.036176+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/contract/maven.log",
+      "sha256": "d12597c9208180ef2d8373d7599adf2f9fe9056e817d8a5f0d3a2f67f299ec78",
+      "bytes": 3548,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:38:22.090319+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/contract/openapi.log",
+      "sha256": "4bd3ff41ff5f9b3d321de50b4676ab873641ed43c6b2360c693b7b39280aca51",
+      "bytes": 859,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:46:36.513067+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/TEST-com.drivescope.service.RealWorkerContractIT.xml",
+      "sha256": "a3f60bdd27f7d96a23fa108746ba943dcc0bdf4fa34d9972f704e34aa7a4e79c",
+      "bytes": 35041,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:13.386744+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/contract-generator.log",
+      "sha256": "c1b38f7768daae2ac8b239512582c40945ff0017adbf42ced7bf5fea80f2c465",
+      "bytes": 872,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:08.939918+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/contract-java.log",
+      "sha256": "8a398575f4b25b0c46c878f7f4ecf2b16749db272a310078756f024f638bb209",
+      "bytes": 3548,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:13.362074+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/governance/backend-after.log",
+      "sha256": "7ad7edf309747c6cde2db22f547786b25ee571915a9c7f352c7f3a573beed2b5",
+      "bytes": 6983,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:31.702992+00:00",
+      "runStartedUtc": "2026-12-06T05:51:13.667519+00:00",
+      "runEndedUtc": "2026-12-06T05:51:32.188980+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/governance/backend.log",
+      "sha256": "998e268f9d76b4b13a7f56d12bc8a90954bd5625e35f7a4ec74c60654109110d",
+      "bytes": 9941,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:23.378087+00:00",
+      "runStartedUtc": "2026-12-06T05:51:13.667519+00:00",
+      "runEndedUtc": "2026-12-06T05:51:32.188980+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/governance/original.json",
+      "sha256": "6b7b8c9e6528e9878f56332bd17c2d43ad1a3065dd22a3d8ce39ef3f0f2ace27",
+      "bytes": 3490,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:28.914100+00:00",
+      "runStartedUtc": "2026-12-06T05:51:13.667519+00:00",
+      "runEndedUtc": "2026-12-06T05:51:32.188980+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/governance/replay.json",
+      "sha256": "650c3a0d03504d3ab9a3eae67c5453f363292ad99805bbfc20872a8cad2a3207",
+      "bytes": 3629,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:28.914361+00:00",
+      "runStartedUtc": "2026-12-06T05:51:13.667519+00:00",
+      "runEndedUtc": "2026-12-06T05:51:32.188980+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/governance/run.json",
+      "sha256": "e3864c415edc79c0c71458acc4a0bb865da4dcb4486c824253e701a6ffbaac1d",
+      "bytes": 8204,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:32.190064+00:00",
+      "runStartedUtc": "2026-12-06T05:51:13.667519+00:00",
+      "runEndedUtc": "2026-12-06T05:51:32.188980+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/governance/worker-different-version.log",
+      "sha256": "14a501cab7b2ea0b00df69766761a3f5c00f8d5dadba44c87aec5123bdab4f48",
+      "bytes": 189,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:31.452324+00:00",
+      "runStartedUtc": "2026-12-06T05:51:13.667519+00:00",
+      "runEndedUtc": "2026-12-06T05:51:32.188980+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/governance/worker.log",
+      "sha256": "0195271e0c81c78f8cb131dc3fe11cb87c5728bdf01390d581544b9bbda6199a",
+      "bytes": 836,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:28.925478+00:00",
+      "runStartedUtc": "2026-12-06T05:51:13.667519+00:00",
+      "runEndedUtc": "2026-12-06T05:51:32.188980+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/live/backend-restart.log",
+      "sha256": "9d28015f75c3e9c8f963abb0b9a2c578a7ece2c14aba4e1843a0dc43b8864eac",
+      "bytes": 7069,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:52:45.609145+00:00",
+      "runStartedUtc": "2026-12-06T05:51:49.180853+00:00",
+      "runEndedUtc": "2026-12-06T05:52:45.796246+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/live/backend.log",
+      "sha256": "42113c41422d7f65ad5f9c9257b3d870f8da2f9d3f71dfdeec818096a68a91f2",
+      "bytes": 23449,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:52:35.759635+00:00",
+      "runStartedUtc": "2026-12-06T05:51:49.180853+00:00",
+      "runEndedUtc": "2026-12-06T05:52:45.796246+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/live/browser-requests.json",
+      "sha256": "1eff82e91dc3e670d5fc5d61063c43d900100109916b953264483c3d3a3dd1f8",
+      "bytes": 14195,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:52:45.796212+00:00",
+      "runStartedUtc": "2026-12-06T05:51:49.180853+00:00",
+      "runEndedUtc": "2026-12-06T05:52:45.796246+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/live/chrome.log",
+      "sha256": "ce30ac18c8543225842550aef2be58ed4923d592bbff1a14eed900c214cc4d7d",
+      "bytes": 12066,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:52:46.048430+00:00",
+      "runStartedUtc": "2026-12-06T05:51:49.180853+00:00",
+      "runEndedUtc": "2026-12-06T05:52:45.796246+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/live/driver-result.json",
+      "sha256": "5491106cf5dafeebd1c8acfd342ebd2a8c3567de0e02c004481248af9af6f87c",
+      "bytes": 4277,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:52:33.877926+00:00",
+      "runStartedUtc": "2026-12-06T05:51:49.180853+00:00",
+      "runEndedUtc": "2026-12-06T05:52:45.796246+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/live/driver-visible.txt",
+      "sha256": "53c1dccb701db8db41edc8400457a16acbb62b6c2d35afb61f28f78a892b7e7f",
+      "bytes": 776,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:52:33.879628+00:00",
+      "runStartedUtc": "2026-12-06T05:51:49.180853+00:00",
+      "runEndedUtc": "2026-12-06T05:52:45.796246+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/live/driver.png",
+      "sha256": "3da239a9c7eb7300fe66c5a57287815780055b1d0171d1d679e98bd681424439",
+      "bytes": 199746,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:52:34.039515+00:00",
+      "runStartedUtc": "2026-12-06T05:51:49.180853+00:00",
+      "runEndedUtc": "2026-12-06T05:52:45.796246+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/live/review-after-restart.json",
+      "sha256": "c4a7f36c167504c6765b63fa344ab9dd29a258d468e4369dc21d192bf5750741",
+      "bytes": 730,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:52:45.152670+00:00",
+      "runStartedUtc": "2026-12-06T05:51:49.180853+00:00",
+      "runEndedUtc": "2026-12-06T05:52:45.796246+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/live/review-after-restart.png",
+      "sha256": "e046c4ca42531a7b8ee0f798a5c5ff2291fa2e4e16cebbef26b17245047ff395",
+      "bytes": 206025,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:52:45.384732+00:00",
+      "runStartedUtc": "2026-12-06T05:51:49.180853+00:00",
+      "runEndedUtc": "2026-12-06T05:52:45.796246+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/live/reviewer-original.json",
+      "sha256": "50110de24264fae478565833f755eb0eae457a66a3933f491b22f46d5f6796ca",
+      "bytes": 8005,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:52:35.262412+00:00",
+      "runStartedUtc": "2026-12-06T05:51:49.180853+00:00",
+      "runEndedUtc": "2026-12-06T05:52:45.796246+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/live/run.json",
+      "sha256": "f25358982984ac480916853b009f0ffc445d6ec956d29eb7e5299ccfe46e0468",
+      "bytes": 7077,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:52:45.796528+00:00",
+      "runStartedUtc": "2026-12-06T05:51:49.180853+00:00",
+      "runEndedUtc": "2026-12-06T05:52:45.796246+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/live/vite.log",
+      "sha256": "d374c5f8da41aa853d90ced166b456b6fff47611dc594f7375aacc0e29b938a4",
+      "bytes": 73,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:58.239457+00:00",
+      "runStartedUtc": "2026-12-06T05:51:49.180853+00:00",
+      "runEndedUtc": "2026-12-06T05:52:45.796246+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/live/worker.log",
+      "sha256": "f86ac163e0b82e8f1ec409a0bb7d8066ea00d7f4a0e9c240a6ec79a05a374adb",
+      "bytes": 391,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:52:32.937645+00:00",
+      "runStartedUtc": "2026-12-06T05:51:49.180853+00:00",
+      "runEndedUtc": "2026-12-06T05:52:45.796246+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/maven.log",
+      "sha256": "e4ad6fafb1e03dc2b021beff7e4934980cc19c19517fe924394ab81a6843fbda",
+      "bytes": 9295,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:05.717760+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/openapi.log",
+      "sha256": "4bd3ff41ff5f9b3d321de50b4676ab873641ed43c6b2360c693b7b39280aca51",
+      "bytes": 859,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:09.544885+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/python.log",
+      "sha256": "4b953c4a621441f3ced84e9e36a821bdb78a7c90e0871da3a27cf665af18c49f",
+      "bytes": 235,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:50:52.038745+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/python.xml",
+      "sha256": "0f325bb0061302733939be7ec393be7bb135f297d7ed90aedc7f775594b8b31e",
+      "bytes": 5097,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:50:51.508646+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/quarantine/backend-after.log",
+      "sha256": "6b8f5ad2539134c6e970cdd2934a3e48cadd8de28b99a1edaedf5da9a17963eb",
+      "bytes": 5169,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:48.934863+00:00",
+      "runStartedUtc": "2026-12-06T05:51:32.493565+00:00",
+      "runEndedUtc": "2026-12-06T05:51:49.044555+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/quarantine/backend-before.log",
+      "sha256": "c913527c169b492d1f7853c267f1c325128728886b7208059a078e9fb1bea362",
+      "bytes": 12060,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:43.077695+00:00",
+      "runStartedUtc": "2026-12-06T05:51:32.493565+00:00",
+      "runEndedUtc": "2026-12-06T05:51:49.044555+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/quarantine/black.png",
+      "sha256": "9dc4cc56725962c0385497886bf951c1246c657650e73b5c92e62ea438460cda",
+      "bytes": 708,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:42.377491+00:00",
+      "runStartedUtc": "2026-12-06T05:51:32.493565+00:00",
+      "runEndedUtc": "2026-12-06T05:51:49.044555+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/quarantine/provider-response.json",
+      "sha256": "c5835a0e4bdb5555ef78a98164824b78d31105210ba4c24a808d65ee504440f8",
+      "bytes": 1562,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:42.741914+00:00",
+      "runStartedUtc": "2026-12-06T05:51:32.493565+00:00",
+      "runEndedUtc": "2026-12-06T05:51:49.044555+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/quarantine/review-after-restart.json",
+      "sha256": "30533dfd6ce0ea6beeb4fa9542f951775bf9b598e677ed3e4c20b5b3ad24179a",
+      "bytes": 771,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:48.710094+00:00",
+      "runStartedUtc": "2026-12-06T05:51:32.493565+00:00",
+      "runEndedUtc": "2026-12-06T05:51:49.044555+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/quarantine/reviewer-original.json",
+      "sha256": "b5fc61aa4b0a560f2dfc2f7ba225cd510e1764acb330616a76750a6b7d663eb3",
+      "bytes": 6038,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:42.750580+00:00",
+      "runStartedUtc": "2026-12-06T05:51:32.493565+00:00",
+      "runEndedUtc": "2026-12-06T05:51:49.044555+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/quarantine/steps.json",
+      "sha256": "a8b3e88028e1d948f80628de3d9568b29d519577598cd693c22d321e6c840ed8",
+      "bytes": 11799,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:49.045168+00:00",
+      "runStartedUtc": "2026-12-06T05:51:32.493565+00:00",
+      "runEndedUtc": "2026-12-06T05:51:49.044555+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/quarantine/worker.log",
+      "sha256": "7cddfafed74e439d2edba37d32e5a3254382441721520d8b73b3a8d207f64457",
+      "bytes": 678,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:42.535496+00:00",
+      "runStartedUtc": "2026-12-06T05:51:32.493565+00:00",
+      "runEndedUtc": "2026-12-06T05:51:49.044555+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/regression-junit/TEST-com.drivescope.AsyncUnavailablePersistenceTests.xml",
+      "sha256": "de3d1bffae825cc616fda35da861d9fef1c09ef78682c3b506ec14d5e5d5781d",
+      "bytes": 29774,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:05.766235+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/regression-junit/TEST-com.drivescope.AuthAndRoleTests.xml",
+      "sha256": "60864bf2f924bb5b5e2987c23d6a695fb181f2dcc6b43dd6404d9a6845fba446",
+      "bytes": 29183,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:05.765779+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/regression-junit/TEST-com.drivescope.BusinessWorkflowTests.xml",
+      "sha256": "b8f1e4c0cdc3579330628088b522aa27c004769dac16fe4c7a14b259a0fffa78",
+      "bytes": 30555,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:05.765121+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/regression-junit/TEST-com.drivescope.DriveScopeApplicationTests.xml",
+      "sha256": "6a9772c492c5aa7b53a554f930ce514bfb90936cfb9a1e787e8ae65b520712c8",
+      "bytes": 29721,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:05.767700+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/regression-junit/TEST-com.drivescope.InterfaceConfirmationTests.xml",
+      "sha256": "4963c8de060a77976129ffbf4308a3501b5ba1464da813117838107211e1e714",
+      "bytes": 31310,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:05.767884+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/regression-junit/TEST-com.drivescope.LlmAccessTests.xml",
+      "sha256": "80b60def53032135de907e55698c8a3f30831c0d24c8d90f070036f8d00a2920",
+      "bytes": 29836,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:05.763635+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/regression-junit/TEST-com.drivescope.StartupReadinessTests.xml",
+      "sha256": "ae1231f13e4a27531ee3a98bfee6714820e538ecacd21afb41e401a118c25f68",
+      "bytes": 29111,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:05.767502+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/regression-junit/TEST-com.drivescope.StorageGuardrailTests.xml",
+      "sha256": "8b73a8cb711d541c4a2d2bf12c6429f69e5e56230948fdde2e2f05eceaac7df9",
+      "bytes": 29351,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:05.766703+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/regression-junit/TEST-com.drivescope.service.WorkerResultContractTests.xml",
+      "sha256": "26ad16d7c2629301a878e1fe349261a851876f6d6807719b361906d77e50512f",
+      "bytes": 29514,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:05.766032+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/regression-junit/com.drivescope.AsyncUnavailablePersistenceTests.txt",
+      "sha256": "994cbbffa623224fc86032e74c3910fa60a4a5b35b979a2ab8a559c2803f3dc8",
+      "bytes": 344,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:05.764110+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/regression-junit/com.drivescope.AuthAndRoleTests.txt",
+      "sha256": "4dcfe39027ab25b081fb0cb6e03bf9e5c0427e53774cfb7452e9f48bf5f332b1",
+      "bytes": 312,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:05.765583+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/regression-junit/com.drivescope.BusinessWorkflowTests.txt",
+      "sha256": "55b320acb285dbd43638cda0b9b2b5ac7584b0dca41a7463f53a49b8f3cf2cf3",
+      "bytes": 322,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:05.763906+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/regression-junit/com.drivescope.DriveScopeApplicationTests.txt",
+      "sha256": "0646c2297e775c2326d5cdea823dc8f0830144f775213dca06067596367a21b7",
+      "bytes": 332,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:05.763240+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/regression-junit/com.drivescope.InterfaceConfirmationTests.txt",
+      "sha256": "71201edebcf3205e7e0233e5c71ef6b41ee667fbba63142723c97f55281d8a62",
+      "bytes": 332,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:05.764284+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/regression-junit/com.drivescope.LlmAccessTests.txt",
+      "sha256": "9c08bdf9cc912915e69e85ebcf23cc160da1c9161d8a1fdbbec9c60fc698d6ac",
+      "bytes": 308,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:05.768124+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/regression-junit/com.drivescope.StartupReadinessTests.txt",
+      "sha256": "9160e659295b1c61d8c12c0d68c0a6bbf2adb4ec99afce272b1a544e6515363b",
+      "bytes": 322,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:05.766509+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/regression-junit/com.drivescope.StorageGuardrailTests.txt",
+      "sha256": "6158cd265b17f658eb1a7b7342d28da3f082df277c95f64193cb99c2865f9515",
+      "bytes": 322,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:05.766895+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/regression-junit/com.drivescope.service.WorkerResultContractTests.txt",
+      "sha256": "d01d96171a88899cb1bf0078bcb24a6b5a1543370104e987d8c4ec3d756dda33",
+      "bytes": 346,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:05.765390+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/final/worker-packages.txt",
+      "sha256": "4000e1fe3818d556a700c180082bae1dba5dafd230eb07e3c0a4ea26957d872b",
+      "bytes": 737,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:50:53.268878+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/governance-1/backend-after.log",
+      "sha256": "ba4e711e0aedb4d3007bd9ccfb0d5dadfc28d5c1cbd40b33a18b79cee54eef31",
+      "bytes": 6762,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:35:41.794075+00:00",
+      "runStartedUtc": "2026-12-06T05:35:24.416547+00:00",
+      "runEndedUtc": "2026-12-06T05:35:42.268338+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/governance-1/backend.log",
+      "sha256": "4d9fe60a0a51b87d68ce759e0fcb07654a1e12d980585a5b0248033266c14080",
+      "bytes": 9976,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:35:36.034437+00:00",
+      "runStartedUtc": "2026-12-06T05:35:24.416547+00:00",
+      "runEndedUtc": "2026-12-06T05:35:42.268338+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/governance-1/original.json",
+      "sha256": "3207adb91660eae3b8d21c1ee53fbe64e6fa167a69715f0b671f86ab80aeedda",
+      "bytes": 3490,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:35:41.553464+00:00",
+      "runStartedUtc": "2026-12-06T05:35:24.416547+00:00",
+      "runEndedUtc": "2026-12-06T05:35:42.268338+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/governance-1/replay.json",
+      "sha256": "8d06d04d1be83ebbbe5cfcdee6555ce89e240258353ba1087e8c2bc84aba4124",
+      "bytes": 3629,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:35:41.553708+00:00",
+      "runStartedUtc": "2026-12-06T05:35:24.416547+00:00",
+      "runEndedUtc": "2026-12-06T05:35:42.268338+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/governance-1/run.json",
+      "sha256": "7a20e35f17d285cc550621576b69a468906b240ace250eb7a7c2773beacb8883",
+      "bytes": 7539,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:35:42.268782+00:00",
+      "runStartedUtc": "2026-12-06T05:35:24.416547+00:00",
+      "runEndedUtc": "2026-12-06T05:35:42.268338+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/governance-1/worker.log",
+      "sha256": "e9c244416d2a47f5cb692bac30b94f24aea4983845af476278342bf12b31c164",
+      "bytes": 1037,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:35:41.566302+00:00",
+      "runStartedUtc": "2026-12-06T05:35:24.416547+00:00",
+      "runEndedUtc": "2026-12-06T05:35:42.268338+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/governance-2/backend-after.log",
+      "sha256": "f45afff34efb96c38e53c3805f4d352a5bd8a8e90f3c9a8fa811b6fddf1c1f05",
+      "bytes": 7021,
+      "sourceCommit": "80e1e21205b48b4150a4fa1f3e5c0d9406f43577",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:38:18.160005+00:00",
+      "runStartedUtc": "2026-12-06T05:37:48.081170+00:00",
+      "runEndedUtc": "2026-12-06T05:38:18.594971+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/governance-2/backend.log",
+      "sha256": "13837dda4c430e5057aa8a5a77e241b0c2cffa29d0a7d304c3a2399ce057d296",
+      "bytes": 10186,
+      "sourceCommit": "80e1e21205b48b4150a4fa1f3e5c0d9406f43577",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:38:07.466862+00:00",
+      "runStartedUtc": "2026-12-06T05:37:48.081170+00:00",
+      "runEndedUtc": "2026-12-06T05:38:18.594971+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/governance-2/original.json",
+      "sha256": "b4cb7449ffa57de77223ca481d3147a2452736ec587a5bc14d4fedd77a2aa8b3",
+      "bytes": 3491,
+      "sourceCommit": "80e1e21205b48b4150a4fa1f3e5c0d9406f43577",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:38:13.887915+00:00",
+      "runStartedUtc": "2026-12-06T05:37:48.081170+00:00",
+      "runEndedUtc": "2026-12-06T05:38:18.594971+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/governance-2/replay.json",
+      "sha256": "c6e83ad641c0e808eca1543c56d1b9a2cb32d65c3340ce08d1f78a45dc19a6c5",
+      "bytes": 3630,
+      "sourceCommit": "80e1e21205b48b4150a4fa1f3e5c0d9406f43577",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:38:13.888175+00:00",
+      "runStartedUtc": "2026-12-06T05:37:48.081170+00:00",
+      "runEndedUtc": "2026-12-06T05:38:18.594971+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/governance-2/run.json",
+      "sha256": "5e3b1fed39d13fc4112876d1b8ec9faa2b73de2c71e76b2c01c14890df571a2a",
+      "bytes": 8232,
+      "sourceCommit": "80e1e21205b48b4150a4fa1f3e5c0d9406f43577",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:38:18.595567+00:00",
+      "runStartedUtc": "2026-12-06T05:37:48.081170+00:00",
+      "runEndedUtc": "2026-12-06T05:38:18.594971+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/governance-2/worker-different-version.log",
+      "sha256": "7ae9d527d1177b889196e910b3d1774d04b83ef341f5be7d72833406abc6598b",
+      "bytes": 668,
+      "sourceCommit": "80e1e21205b48b4150a4fa1f3e5c0d9406f43577",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:38:17.897480+00:00",
+      "runStartedUtc": "2026-12-06T05:37:48.081170+00:00",
+      "runEndedUtc": "2026-12-06T05:38:18.594971+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/governance-2/worker.log",
+      "sha256": "dfe8b688a08ae0658c3141e10a04a168df2cd8bab0497a5363c42c0c5a97a7be",
+      "bytes": 1037,
+      "sourceCommit": "80e1e21205b48b4150a4fa1f3e5c0d9406f43577",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:38:13.902485+00:00",
+      "runStartedUtc": "2026-12-06T05:37:48.081170+00:00",
+      "runEndedUtc": "2026-12-06T05:38:18.594971+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live/backend-restart.log",
+      "sha256": "2c1d17e814ae0e38f44a5e3e3966c137901e0613cecb12edb07a5cb9b0820b45",
+      "bytes": 7068,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:38:00.488390+00:00",
+      "runStartedUtc": "2026-12-06T05:36:47.201182+00:00",
+      "runEndedUtc": "2026-12-06T05:38:00.781427+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live/backend.log",
+      "sha256": "2e7a6744d0e3b64168f329a92bc752638df6feaf8ef9b5c0129d79aef1aa0031",
+      "bytes": 26432,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:37:49.099904+00:00",
+      "runStartedUtc": "2026-12-06T05:36:47.201182+00:00",
+      "runEndedUtc": "2026-12-06T05:38:00.781427+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live/browser-requests.json",
+      "sha256": "a3209f0928a7b55a0214a2095fa7ae01ac0bd9f56678caa32dafb16ce29996f4",
+      "bytes": 16577,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:38:00.781372+00:00",
+      "runStartedUtc": "2026-12-06T05:36:47.201182+00:00",
+      "runEndedUtc": "2026-12-06T05:38:00.781427+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live/chrome.log",
+      "sha256": "19c570ebeeac7655c9d193d542e5874d4d0c8f827490fbc4d106df8f61c879ce",
+      "bytes": 12066,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:37:48.126620+00:00",
+      "runStartedUtc": "2026-12-06T05:36:47.201182+00:00",
+      "runEndedUtc": "2026-12-06T05:38:00.781427+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live/driver-result.json",
+      "sha256": "5a11f0798f991dbbbf3a0a5c6458f9acaddc3510bfd0c26f9c953ce3bf08048f",
+      "bytes": 4277,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:37:47.095326+00:00",
+      "runStartedUtc": "2026-12-06T05:36:47.201182+00:00",
+      "runEndedUtc": "2026-12-06T05:38:00.781427+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live/driver-visible.txt",
+      "sha256": "a303e967c6588e561cc1f5b62fdbffb65beffebc490943bef3dd1c1777e7dfa5",
+      "bytes": 776,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:37:47.099010+00:00",
+      "runStartedUtc": "2026-12-06T05:36:47.201182+00:00",
+      "runEndedUtc": "2026-12-06T05:38:00.781427+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live/driver.png",
+      "sha256": "3cad4d08e65ae57f10e39c77acb92af4d3a789104751c81a330459065e2427e8",
+      "bytes": 200731,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:37:47.268549+00:00",
+      "runStartedUtc": "2026-12-06T05:36:47.201182+00:00",
+      "runEndedUtc": "2026-12-06T05:38:00.781427+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live/review-after-restart.json",
+      "sha256": "4418f8aa9393403293d627123b5dbd27d868c0769d8f6037c23a89df6544b505",
+      "bytes": 730,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:37:59.751724+00:00",
+      "runStartedUtc": "2026-12-06T05:36:47.201182+00:00",
+      "runEndedUtc": "2026-12-06T05:38:00.781427+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live/review-after-restart.png",
+      "sha256": "aff9e0633a281ef3f63d8e904e2d52fcfa29ac991cd0bfcb5afd801294e9fbfd",
+      "bytes": 206117,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:38:00.145930+00:00",
+      "runStartedUtc": "2026-12-06T05:36:47.201182+00:00",
+      "runEndedUtc": "2026-12-06T05:38:00.781427+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live/reviewer-original.json",
+      "sha256": "64f00c17e19c46ce74afadea7e71670716fafc71f17124b0e228b31f93a04d3a",
+      "bytes": 8005,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:37:48.574657+00:00",
+      "runStartedUtc": "2026-12-06T05:36:47.201182+00:00",
+      "runEndedUtc": "2026-12-06T05:38:00.781427+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live/run.json",
+      "sha256": "bb69400a61f66939de1ab13d24d790d59b8b52edb091e1570c40ddce04621068",
+      "bytes": 7076,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:38:00.781808+00:00",
+      "runStartedUtc": "2026-12-06T05:36:47.201182+00:00",
+      "runEndedUtc": "2026-12-06T05:38:00.781427+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live/vite.log",
+      "sha256": "bd82f384c17fe26c54bf46a78cd5af715df1547f5703949de7adaf34cc433ad9",
+      "bytes": 73,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:36:57.213022+00:00",
+      "runStartedUtc": "2026-12-06T05:36:47.201182+00:00",
+      "runEndedUtc": "2026-12-06T05:38:00.781427+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live/worker.log",
+      "sha256": "46391b75b6915c82c34078113486bfc0dd18a3bf2076bc18b65d6d74880d0063",
+      "bytes": 391,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:37:46.337481+00:00",
+      "runStartedUtc": "2026-12-06T05:36:47.201182+00:00",
+      "runEndedUtc": "2026-12-06T05:38:00.781427+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live-final/backend-restart.log",
+      "sha256": "d2017a1d53731127284737675b6fe7de76616f556de2433cd55d22c9b64b252e",
+      "bytes": 7067,
+      "sourceCommit": "37c1591703ad8b738f594d8e5f8939aca60d5759",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:01.094820+00:00",
+      "runStartedUtc": "2026-12-06T05:49:43.929159+00:00",
+      "runEndedUtc": "2026-12-06T05:51:01.322198+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live-final/backend.log",
+      "sha256": "877103b210b9c55548ff35b0cefff41142272380cda57bc0c401d90b28ed660c",
+      "bytes": 25615,
+      "sourceCommit": "37c1591703ad8b738f594d8e5f8939aca60d5759",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:50:51.875690+00:00",
+      "runStartedUtc": "2026-12-06T05:49:43.929159+00:00",
+      "runEndedUtc": "2026-12-06T05:51:01.322198+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live-final/browser-requests.json",
+      "sha256": "ed8144a888b39d2aac93a6eaf3f5f415a161afa2389092bb5007ded5375082f5",
+      "bytes": 15739,
+      "sourceCommit": "37c1591703ad8b738f594d8e5f8939aca60d5759",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:01.322153+00:00",
+      "runStartedUtc": "2026-12-06T05:49:43.929159+00:00",
+      "runEndedUtc": "2026-12-06T05:51:01.322198+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live-final/chrome.log",
+      "sha256": "e2e9d8ad6111fbcc7ff9985b62ea49a2875fea925e8550b050f3d67b8d5630b1",
+      "bytes": 12900,
+      "sourceCommit": "37c1591703ad8b738f594d8e5f8939aca60d5759",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:00.690053+00:00",
+      "runStartedUtc": "2026-12-06T05:49:43.929159+00:00",
+      "runEndedUtc": "2026-12-06T05:51:01.322198+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live-final/driver-result.json",
+      "sha256": "2d43988bca76130a5c9360a2b4a793449ee7500d338ddb74b9f6f7f9dca531ff",
+      "bytes": 4277,
+      "sourceCommit": "37c1591703ad8b738f594d8e5f8939aca60d5759",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:50:49.482744+00:00",
+      "runStartedUtc": "2026-12-06T05:49:43.929159+00:00",
+      "runEndedUtc": "2026-12-06T05:51:01.322198+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live-final/driver-visible.txt",
+      "sha256": "3d6465024bbe6983785c99464f102a42dc3cd69e907b2ffce1a38a3ea4fc6ed5",
+      "bytes": 776,
+      "sourceCommit": "37c1591703ad8b738f594d8e5f8939aca60d5759",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:50:49.486151+00:00",
+      "runStartedUtc": "2026-12-06T05:49:43.929159+00:00",
+      "runEndedUtc": "2026-12-06T05:51:01.322198+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live-final/driver.png",
+      "sha256": "3da239a9c7eb7300fe66c5a57287815780055b1d0171d1d679e98bd681424439",
+      "bytes": 199746,
+      "sourceCommit": "37c1591703ad8b738f594d8e5f8939aca60d5759",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:50:49.838505+00:00",
+      "runStartedUtc": "2026-12-06T05:49:43.929159+00:00",
+      "runEndedUtc": "2026-12-06T05:51:01.322198+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live-final/review-after-restart.json",
+      "sha256": "842f9943e442d22441450b537af08750e78afb3720f600132da0c9d31c7c66bf",
+      "bytes": 730,
+      "sourceCommit": "37c1591703ad8b738f594d8e5f8939aca60d5759",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:00.686376+00:00",
+      "runStartedUtc": "2026-12-06T05:49:43.929159+00:00",
+      "runEndedUtc": "2026-12-06T05:51:01.322198+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live-final/review-after-restart.png",
+      "sha256": "f7c848ea323658053a44305e261e1358cd04e95867f82c4db616bf90b979c3fc",
+      "bytes": 206015,
+      "sourceCommit": "37c1591703ad8b738f594d8e5f8939aca60d5759",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:00.864814+00:00",
+      "runStartedUtc": "2026-12-06T05:49:43.929159+00:00",
+      "runEndedUtc": "2026-12-06T05:51:01.322198+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live-final/reviewer-original.json",
+      "sha256": "e2a78a9dc84aa8c9fa1e73e2314391729be5459cc8d525e3f7ca1886c86771b3",
+      "bytes": 8005,
+      "sourceCommit": "37c1591703ad8b738f594d8e5f8939aca60d5759",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:50:51.320098+00:00",
+      "runStartedUtc": "2026-12-06T05:49:43.929159+00:00",
+      "runEndedUtc": "2026-12-06T05:51:01.322198+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live-final/run.json",
+      "sha256": "b2a1c78d80a46c82bdbd61439858be6642213785fffd7de37eb3952c9d893010",
+      "bytes": 7075,
+      "sourceCommit": "37c1591703ad8b738f594d8e5f8939aca60d5759",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:51:01.322462+00:00",
+      "runStartedUtc": "2026-12-06T05:49:43.929159+00:00",
+      "runEndedUtc": "2026-12-06T05:51:01.322198+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live-final/vite.log",
+      "sha256": "077c8ed7a755044f76895090f3ef2c1cde4ecdd8bf2d47bbc3bc79742860b6fa",
+      "bytes": 73,
+      "sourceCommit": "37c1591703ad8b738f594d8e5f8939aca60d5759",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:49:54.913595+00:00",
+      "runStartedUtc": "2026-12-06T05:49:43.929159+00:00",
+      "runEndedUtc": "2026-12-06T05:51:01.322198+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/live-final/worker.log",
+      "sha256": "5f73126d00b64279d89cbefa548ea0cd3b02b4dd789785ac191192ffc92f8fd0",
+      "bytes": 391,
+      "sourceCommit": "37c1591703ad8b738f594d8e5f8939aca60d5759",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:50:48.083604+00:00",
+      "runStartedUtc": "2026-12-06T05:49:43.929159+00:00",
+      "runEndedUtc": "2026-12-06T05:51:01.322198+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/model-audit.json",
+      "sha256": "270a91212b4bd8200a4061a7fa7b9523d55876365ebac91997c75c570b2159e8",
+      "bytes": 1562,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "submission material associated with tested source",
+      "artifactMtimeUtc": "2026-12-06T05:52:33.951100+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/module-allocation.csv",
+      "sha256": "b479e9ad0afc78ee659f35673a3d6fa86f63aefdbfe2fb0934e73d06503e989f",
+      "bytes": 16948,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "submission material associated with tested source",
+      "artifactMtimeUtc": "2026-12-06T05:51:22.798329+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/package.log",
+      "sha256": "aa4451db298a3b35e20cf5e682e1973ac4edfc429cfca8fcce4824e87fb2c431",
+      "bytes": 2709,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "pre-commit working-tree package of application sources later committed as 9ace641",
+      "artifactMtimeUtc": "2026-12-06T05:33:23.519115+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/project-814-permissions.txt",
+      "sha256": "b96a5faf0df12933d36a0672823955e0aeb8b983bb9492f7953132eb3569d904",
+      "bytes": 689,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "submission material associated with tested source",
+      "artifactMtimeUtc": "2026-12-06T05:48:54.105383+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/quarantine/backend-after.log",
+      "sha256": "87ae64b21ed193776733949c562268d19b7ea4ec9b913fddff2ad099d9ad1b8d",
+      "bytes": 5380,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:37:57.172894+00:00",
+      "runStartedUtc": "2026-12-06T05:37:13.042863+00:00",
+      "runEndedUtc": "2026-12-06T05:37:57.742349+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/quarantine/backend-before.log",
+      "sha256": "5bfc9f05a2cbdb8f78fed6a0ee3c5e6e76438b95f8e13df21e7e649eb0514be4",
+      "bytes": 13732,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:37:47.314783+00:00",
+      "runStartedUtc": "2026-12-06T05:37:13.042863+00:00",
+      "runEndedUtc": "2026-12-06T05:37:57.742349+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/quarantine/black.png",
+      "sha256": "9dc4cc56725962c0385497886bf951c1246c657650e73b5c92e62ea438460cda",
+      "bytes": 708,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:37:46.534982+00:00",
+      "runStartedUtc": "2026-12-06T05:37:13.042863+00:00",
+      "runEndedUtc": "2026-12-06T05:37:57.742349+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/quarantine/provider-response.json",
+      "sha256": "c5835a0e4bdb5555ef78a98164824b78d31105210ba4c24a808d65ee504440f8",
+      "bytes": 1562,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:37:46.915840+00:00",
+      "runStartedUtc": "2026-12-06T05:37:13.042863+00:00",
+      "runEndedUtc": "2026-12-06T05:37:57.742349+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/quarantine/review-after-restart.json",
+      "sha256": "48d537b4b1aa4e1d53f97e4e1b5985b42ad6f41daf9b50e56c0a54a3835a5765",
+      "bytes": 771,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:37:56.922147+00:00",
+      "runStartedUtc": "2026-12-06T05:37:13.042863+00:00",
+      "runEndedUtc": "2026-12-06T05:37:57.742349+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/quarantine/reviewer-original.json",
+      "sha256": "10c63bef0ad557b1405e3bfbed21ff362e471b09e15f90417399f45e68ac5fe8",
+      "bytes": 6039,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:37:46.935551+00:00",
+      "runStartedUtc": "2026-12-06T05:37:13.042863+00:00",
+      "runEndedUtc": "2026-12-06T05:37:57.742349+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/quarantine/steps.json",
+      "sha256": "99e94e105c339bd8fc7146149a851d21bc4a69c80a50730f56b3a441ec545b73",
+      "bytes": 11802,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:37:57.744594+00:00",
+      "runStartedUtc": "2026-12-06T05:37:13.042863+00:00",
+      "runEndedUtc": "2026-12-06T05:37:57.742349+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/quarantine/worker.log",
+      "sha256": "4530cb0b7294bb14b2ddbe9f32945a8322585f150a599bbc1c7b751b250c4799",
+      "bytes": 679,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:37:46.705588+00:00",
+      "runStartedUtc": "2026-12-06T05:37:13.042863+00:00",
+      "runEndedUtc": "2026-12-06T05:37:57.742349+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/regression/TEST-com.drivescope.AsyncUnavailablePersistenceTests.xml",
+      "sha256": "de6e439c4c6df3ca6c808fa35bded9cdf50c61edebb8bd7b465e93dc4c7089bd",
+      "bytes": 30076,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:46:00.944942+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/regression/TEST-com.drivescope.AuthAndRoleTests.xml",
+      "sha256": "eb69c2f030f9da2e3c59cb184427f8d3bd8d0135b8acc4b48f35953158f64183",
+      "bytes": 29183,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:46:00.944593+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/regression/TEST-com.drivescope.BusinessWorkflowTests.xml",
+      "sha256": "13f28084ff670d7bd84e691e5034daeb668110dd2c02b3853f049ee726e6310f",
+      "bytes": 30854,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:46:00.944036+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/regression/TEST-com.drivescope.DriveScopeApplicationTests.xml",
+      "sha256": "308f738ce3da158673575a3e844ec9ab8c8d589f66244ec0c31a6eb7d867e00d",
+      "bytes": 30022,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:46:00.945430+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/regression/TEST-com.drivescope.InterfaceConfirmationTests.xml",
+      "sha256": "20d993b3f56ae5692227f3b4c41d527fc252276c108ff930737449b2a916af33",
+      "bytes": 31301,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:46:00.945571+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/regression/TEST-com.drivescope.LlmAccessTests.xml",
+      "sha256": "32ca7aaa792b171954bac5da06a4b5cca87ff483dd49bea0ca7bd735245812b0",
+      "bytes": 30136,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:46:00.943807+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/regression/TEST-com.drivescope.StartupReadinessTests.xml",
+      "sha256": "0109fec3e06c4f8cab367bcbb98f1f83baedc808a994bb8a20452ab8bd826195",
+      "bytes": 29111,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:46:00.945246+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/regression/TEST-com.drivescope.StorageGuardrailTests.xml",
+      "sha256": "3c45d73fc99bcd5961e6bb3988aa1a23341c5da630eada0c00d224a4ea2a3ae5",
+      "bytes": 29350,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:46:00.945096+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/regression/TEST-com.drivescope.service.RealWorkerContractIT.xml",
+      "sha256": "84c39f1f99ddf0b4e86947e2c3289a78e34e312232f293bfff9f42a688dee1be",
+      "bytes": 35049,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:46:00.944427+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/regression/TEST-com.drivescope.service.WorkerResultContractTests.xml",
+      "sha256": "a61005fad8214ad432967f460067d43053126af5c1e08ef2bd52565a6060397b",
+      "bytes": 29514,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:46:00.944764+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/regression/environment.txt",
+      "sha256": "1e1e7f2229cf5f5f31c557059ae163abc57689f3a536582e34566ea93a0bce85",
+      "bytes": 669,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:46:37.160424+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/regression/frontend-final.log",
+      "sha256": "8e811313a67f9df5781daf0a9ae600e506085652078e6705728a8d5f8c7f2262",
+      "bytes": 562,
+      "sourceCommit": "37c1591703ad8b738f594d8e5f8939aca60d5759",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:49:43.790846+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/regression/frontend-retest.log",
+      "sha256": "a62245a5cd0889656b82e6042c60aa943a8a2d8eed3e301fe862a9430abaa91d",
+      "bytes": 2985,
+      "sourceCommit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:49:57.587868+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/regression/frontend.log",
+      "sha256": "836164ccd4fd6fd3c158ed2f2c70c81efb5e9db7cbed6df8e415862e503670d5",
+      "bytes": 3741,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:46:00.894798+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/regression/maven.log",
+      "sha256": "a29f6e2fe234682ddd9225f1949451aab050471b8560861655d49347f469184d",
+      "bytes": 10423,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:46:00.943383+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/regression/requirements.log",
+      "sha256": "c67a5e47fc65d34b08867e74452f1ad34cdc845c9b4f334f09bc84a90a850a9c",
+      "bytes": 230,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:46:35.764514+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/regression/requirements.xml",
+      "sha256": "42ab35f397b4330930151ac3d13091f5dbd94ad2bf2447aee02e0be46d669a79",
+      "bytes": 863,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:46:35.498538+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/worker-tests.log",
+      "sha256": "61aa1d79c86478fbd59b01055db681ace7ae8d5611586b8343249cea754aaa50",
+      "bytes": 228,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:38:07.384950+00:00"
+    },
+    {
+      "path": "evidence/ch13/2026-12-06/worker.xml",
+      "sha256": "7fef50c95abebfd783b7fbac75a2a8c01dea95585e4e7b4d5e87e074a088afd0",
+      "bytes": 4479,
+      "sourceCommit": "9ace64101ea63e95855883c447978581bfda9377",
+      "kind": "execution artifact",
+      "artifactMtimeUtc": "2026-12-06T05:38:07.065956+00:00"
+    }
+  ]
+}

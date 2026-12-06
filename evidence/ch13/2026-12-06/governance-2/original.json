@@ -1,0 +1,29 @@
+{
+  "job": {
+    "id": "18f98f1e-9798-47ef-874d-fc964b6079e1",
+    "assetId": "f293bcce-6f35-4a6b-99d3-ca5246bf5dc7",
+    "assetName": "dashboard-result.png",
+    "status": "COMPLETED",
+    "modelKey": "ms2-yolov8n",
+    "modelVersion": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "requestedBy": "Algorithm Researcher",
+    "organization": "Demo Automotive Group",
+    "resultJson": "{\"schemaVersion\":\"drivescope-worker-result-v1\",\"inputSha256\":\"12c5241bd41dddb9bbec7f22ff9ae33fb66418b2f10e7e65781c05fd38ab2828\",\"mode\":\"ms2-parallel-yolo-inference\",\"modelVersion\":\"yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36\",\"detections\":[],\"detectedVehicles\":[],\"warnings\":[{\"level\":\"MEDIUM\",\"code\":\"LANE_AREA_UNAVAILABLE\",\"message\":\"Lane-line evidence is insufficient to estimate a reliable lane corridor.\"}],\"detectionCounts\":{},\"processedFrames\":1,\"totalFrames\":1,\"samplingMode\":\"all-frames\",\"samplingCoverage\":\"complete\",\"roadGeometry\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"method\":\"classical-lane-boundary-estimate-v1\",\"reason\":\"Both lane-boundary sides were not visible enough for a conservative road-corridor estimate.\",\"laneSegmentsDetected\":0},\"tracking\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"method\":\"same-class-centroid-association-v1\",\"reason\":\"Tracks require at least two nearby observations of the same class.\",\"tracks\":[]},\"trajectoryPrediction\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"method\":\"constant-image-velocity-v1\",\"reason\":\"At least three nearby same-object observations are required; projections are image-plane estimates, not physical trajectories.\",\"predictions\":[]},\"visualAttentionRisk\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"level\":\"UNKNOWN\",\"reason\":\"No supported object evidence was detected.\",\"method\":\"visual-attention-rules-v1\"},\"evidenceLink\":{\"inputReference\":\"/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ms2-http-om2ehtt6/storage/uploads/d58a0ab7-28ff-4e8b-a016-4e5b372d931e/2026/12/f293bcce-6f35-4a6b-99d3-ca5246bf5dc7/original.png\",\"modelVersion\":\"yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36\"},\"elapsedSeconds\":0.138,\"notice\":\"MS2 parallel branches: road-user detection/tracking branch and drivable-area estimation branch overlap. Advisory only.\",\"timing\":{\"clock\":\"process-local time.monotonic seconds\",\"input_validation\":0.033745,\"road_user_detection_tracking_branch\":0.101316,\"drivable_area_estimation_branch\":0.023329,\"parallel_branch_wall_time\":0.101934,\"sync_wait_join\":4.0E-6,\"trajectory_risk\":0.001391,\"result_integration\":0.001131,\"end_to_end_worker\":0.1385}}",
+    "outputUrl": "/api/files/jobs/18f98f1e-9798-47ef-874d-fc964b6079e1",
+    "errorMessage": null,
+    "createdAt": "2026-12-06T05:38:06.776732Z",
+    "completedAt": "2026-12-06T05:38:06.974361Z"
+  },
+  "assetId": "f293bcce-6f35-4a6b-99d3-ca5246bf5dc7",
+  "inputSha256": "12c5241bd41dddb9bbec7f22ff9ae33fb66418b2f10e7e65781c05fd38ab2828",
+  "releaseId": "4f8682a3-4252-4f3d-8c8b-8cebdaf10cdf",
+  "configuration": {
+    "pipeline": "ms2-yolov8n",
+    "detector": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "device": "cpu",
+    "confidence": 0.25,
+    "imageSize": 640,
+    "workerCodeSha256": "64f363a8f812d8b6243a84f6b4d5ec95285c397f5db6dfc64274ceb61d35159e"
+  },
+  "replayOf": null
+}

@@ -1,0 +1,241 @@
+{
+  "schemaVersion": "drivescope-worker-result-v1",
+  "inputSha256": "c02019c4979c191eb739ddd944445ef408dad5679acab6fd520ef9d434bfbc63",
+  "mode": "yolo-inference",
+  "modelVersion": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "detections": [
+    {
+      "label": "bus",
+      "confidence": 0.8734,
+      "bbox": [
+        22.87,
+        231.28,
+        805.0,
+        756.84
+      ],
+      "frame": 0,
+      "trackId": 1
+    },
+    {
+      "label": "person",
+      "confidence": 0.8657,
+      "bbox": [
+        48.55,
+        398.55,
+        245.35,
+        902.7
+      ],
+      "frame": 0,
+      "trackId": 2
+    },
+    {
+      "label": "person",
+      "confidence": 0.8528,
+      "bbox": [
+        669.47,
+        392.19,
+        809.72,
+        877.04
+      ],
+      "frame": 0,
+      "trackId": 3
+    },
+    {
+      "label": "person",
+      "confidence": 0.8252,
+      "bbox": [
+        221.52,
+        405.8,
+        344.97,
+        857.54
+      ],
+      "frame": 0,
+      "trackId": 4
+    },
+    {
+      "label": "person",
+      "confidence": 0.2611,
+      "bbox": [
+        0.0,
+        550.53,
+        63.01,
+        873.44
+      ],
+      "frame": 0,
+      "trackId": 5
+    },
+    {
+      "label": "stop sign",
+      "confidence": 0.2551,
+      "bbox": [
+        0.06,
+        254.46,
+        32.56,
+        324.87
+      ],
+      "frame": 0,
+      "trackId": 6
+    }
+  ],
+  "frameSummaries": [
+    {
+      "frame": 0,
+      "detections": 6,
+      "labels": {
+        "bus": 1,
+        "person": 4,
+        "stop sign": 1
+      },
+      "averageConfidence": 0.6555,
+      "roadGeometryStatus": "INSUFFICIENT_EVIDENCE"
+    }
+  ],
+  "detectionCounts": {
+    "bus": 1,
+    "person": 4,
+    "stop sign": 1
+  },
+  "detectedVehicles": [
+    {
+      "type": "bus",
+      "count": 1
+    }
+  ],
+  "warnings": [
+    {
+      "level": "MEDIUM",
+      "code": "LANE_AREA_UNAVAILABLE",
+      "message": "Lane-line evidence is insufficient to estimate a reliable lane corridor."
+    },
+    {
+      "level": "HIGH",
+      "code": "VULNERABLE_ROAD_USER",
+      "message": "A pedestrian, cyclist, or motorcycle is visible. Confirm distance and direction before changing lanes."
+    }
+  ],
+  "processedFrames": 1,
+  "totalFrames": 1,
+  "samplingMode": "all-frames",
+  "samplingCoverage": "complete",
+  "roadGeometry": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "method": "classical-lane-boundary-estimate-v1",
+    "reason": "Detected line geometry did not form a plausible forward road corridor.",
+    "laneSegmentsDetected": 213
+  },
+  "tracking": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "method": "same-class-centroid-association-v1",
+    "reason": "Tracks require at least two nearby observations of the same class.",
+    "tracks": []
+  },
+  "trajectoryPrediction": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "method": "constant-image-velocity-v1",
+    "reason": "At least three nearby same-object observations are required; projections are image-plane estimates, not physical trajectories.",
+    "predictions": []
+  },
+  "visualAttentionRisk": {
+    "status": "AVAILABLE",
+    "level": "HIGH",
+    "reason": "A vulnerable road user occupies the lower image region.",
+    "method": "visual-attention-rules-v1",
+    "limitations": "This is not a collision probability, control decision, or validated safety score."
+  },
+  "evidenceLink": {
+    "inputReference": "/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-live-zy4qoc6q/storage/temporary/65a65ea9-e59f-4c1a-b968-56982b93b66a/2026/12/a0836b79-d887-47a0-a8d5-b66c46735b70/original.jpg",
+    "modelVersion": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "methods": {
+      "roadGeometry": "classical-lane-boundary-estimate-v1",
+      "tracking": "same-class-centroid-association-v1",
+      "trajectory": "constant-image-velocity-v1"
+    }
+  },
+  "elapsedSeconds": 0.159,
+  "frameLatencyP95Seconds": 0.154,
+  "detectionDetailsTruncated": false,
+  "notice": "Real YOLO detection + LLM scene interpretation for sampled frames. Use LLM status to judge endpoint success; this is not autonomous-driving control or deterministic risk prediction.",
+  "llm": {
+    "status": "COMPLETED",
+    "provider": "ollama",
+    "model": "gemma3:4b",
+    "requestedModel": "gemma3:4b",
+    "sampledFrames": 1,
+    "elapsedSeconds": 31.885,
+    "verificationStatus": "UNVERIFIED",
+    "rawAnswer": {
+      "summary": "A blue bus is present on a city street with several pedestrians.",
+      "observations": [
+        "Bus displays 'M150 SEVILLA'",
+        "Several pedestrians are visible.",
+        "A person is standing near the bus.",
+        "Bus has 'ceros emisiones' branding.",
+        "A person is walking on the sidewalk.",
+        "A person is standing near a trash can."
+      ],
+      "concerns": [
+        "Potential pedestrian-vehicle interaction."
+      ],
+      "limitations": [
+        "No motion detected in the image.",
+        "Unable to assess speed or distance."
+      ],
+      "directions": {
+        "left": [
+          "Empty sidewalk",
+          "Building facade"
+        ],
+        "front": [
+          "Bus",
+          "Pedestrian"
+        ],
+        "right": [
+          "Empty sidewalk",
+          "Person"
+        ],
+        "rear": [
+          "Empty sidewalk",
+          "Building facade"
+        ]
+      },
+      "cutInConcerns": [
+        "Potential for pedestrian to enter roadway."
+      ],
+      "riskAssessment": {
+        "overallLevel": "LOW",
+        "overallReason": "Pedestrians are present, but no immediate risk of collision is apparent.",
+        "directions": {
+          "left": {
+            "level": "UNKNOWN",
+            "reasons": [
+              "Risk was not assessed"
+            ]
+          },
+          "front": {
+            "level": "UNKNOWN",
+            "reasons": [
+              "Risk was not assessed"
+            ]
+          },
+          "right": {
+            "level": "UNKNOWN",
+            "reasons": [
+              "Risk was not assessed"
+            ]
+          },
+          "rear": {
+            "level": "UNKNOWN",
+            "reasons": [
+              "Risk was not assessed"
+            ]
+          }
+        }
+      }
+    },
+    "rawResponse": "{\n  \"summary\": \"A blue bus is present on a city street with several pedestrians.\",\n  \"observations\": [\n    \"Bus displays 'M150 SEVILLA'\",\n    \"Several pedestrians are visible.\",\n    \"A person is standing near the bus.\",\n    \"Bus has 'ceros emisiones' branding.\",\n    \"A person is walking on the sidewalk.\",\n    \"A person is standing near a trash can.\"\n  ],\n  \"concerns\": [\n    \"Potential pedestrian-vehicle interaction.\"\n  ],\n  \"limitations\": [\n    \"No motion detected in the image.\",\n    \"Unable to assess speed or distance.\"\n  ],\n  \"directions\": {\n    \"left\": [\n      \"Empty sidewalk\",\n      \"Building facade\"\n    ],\n    \"front\": [\n      \"Bus\",\n      \"Pedestrian\"\n    ],\n    \"right\": [\n      \"Empty sidewalk\",\n      \"Person\"\n    ],\n    \"rear\": [\n      \"Empty sidewalk\",\n      \"Building facade\"\n    ]\n  },\n  \"cutInConcerns\": [\n    \"Potential for pedestrian to enter roadway.\"\n  ],\n  \"riskAssessment\": {\n    \"overallLevel\": \"LOW\",\n    \"overallReason\": \"Pedestrians are present, but no immediate risk of collision is apparent.\",\n    \"left\": {\n      \"level\": \"LOW\",\n      \"reasons\": [\n        \"Clear sidewalk with no immediate hazards.\"\n      ]\n    },\n    \"front\": {\n      \"level\": \"LOW\",\n      \"reasons\": [\n        \"Bus is stationary.\"\n      ]\n    },\n    \"right\": {\n      \"level\": \"LOW\",\n      \"reasons\": [\n        \"Pedestrian is observing the scene.\"\n      ]\n    },\n    \"rear\": {\n      \"level\": \"LOW\",\n      \"reasons\": [\n        \"Clear sidewalk with no immediate hazards.\"\n      ]\n    }\n  }\n}",
+    "usage": {
+      "prompt_tokens": 514,
+      "completion_tokens": 448
+    }
+  }
+}
