@@ -1,5 +1,9 @@
 # Chapter 13 model reconciliation, December 6
 
+## Final online readback, 2026-12-06 07:46:41 UTC
+
+D9: verified the final native export and new native PNG diagrams for INT13 (320368) and I² (309955). Online descriptions updated and read back: IF06, IF08, IF13, IF14, INT13, requirements 3.1.2 (254317), 3.3.2 (254326) and 3.6.5 (254338). The 15 conduits retained their component endpoints. Additional proposed requirement edges were not asserted as newly created. Earlier worksheet descriptions below are historical. See evidence/ch13/final-report-audit/native-model-readback.json.
+
 ## Interface recheck at f4d250e (local change list)
 
 The following entries are pending model-owner review. The native snapshot below predates this recheck. No online entities or relationships were changed during this run.

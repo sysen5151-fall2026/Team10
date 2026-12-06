@@ -8,9 +8,10 @@ Use Java 17, Maven 3.9, Node 24 and npm 11. The exercised machine and complete P
 
 ```sh
 # The fresh macOS run used /usr/bin/python3 (3.9.6) on arm64.
-python3 -m venv worker/.venv
-worker/.venv/bin/python -m pip install --index-url https://pypi.org/simple torch==2.8.0 torchvision==0.23.0 numpy==1.26.4 ultralytics==8.4.155 opencv-python-headless==4.10.0.84
-worker/.venv/bin/python -m pip install pytest==8.4.2 pytest-subtests==0.15.0 PyYAML jsonschema requests websocket-client==1.8.0
+/usr/bin/python3 -c 'import platform; assert platform.machine()=="arm64" and platform.python_version()=="3.9.6"'
+/usr/bin/python3 -m venv worker/.venv
+worker/.venv/bin/python -m pip install -r docs/ch13/locks/macos-arm64-cpython39.txt
+worker/.venv/bin/python -m pip check
 (cd frontend && npm ci)
 mvn -B -f backend/pom.xml package
 ```

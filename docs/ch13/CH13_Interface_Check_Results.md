@@ -51,6 +51,6 @@ On 6 December 2026 the team adopted single-workstation, single-operator classroo
 
 [真实 Driver 截图](../../evidence/ch13/interface-recheck-01/verified/live/driver.png) · [重启后复核截图](../../evidence/ch13/interface-recheck-01/verified/live/review-after-restart.png) · [ResearchLab 丢失轮询](../../evidence/ch13/interface-recheck-01/verified/research-browser/poll-error.png) · [同一实验恢复](../../evidence/ch13/interface-recheck-01/verified/research-browser/restored-snapshot.png)
 
-现有 20 项缺陷，18 项关闭。主因分布为代码 12、接口规范 4、需求 3、集成步骤 1。
+后续 378abf1 版本共登记 21 项缺陷，20 项关闭。DEF-04 完成共享页面五角色六状态复测。新增 DEF-21 为缺失 MIME 的错误处理，保留失败和复测日志。主因分布为代码 13、接口规范 4、需求 3、集成步骤 1。
 
 [本轮测试证据](../../evidence/ch13/local-closure-02/final/run.json)

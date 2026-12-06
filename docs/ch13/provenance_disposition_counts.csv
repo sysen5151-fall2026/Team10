@@ -1,0 +1,13 @@
+chapter,retained_register_rows,documented_assumption_to_requirement_events,documented_formal_rejected_generation_events,documented_edit_requests_removing_material,actual_promotions,actual_formal_rejections,evidence
+1,2,0,0,1,unknown,unknown,docs/prompt-log.md | commit 7ec8ffe | docs/prompt-log.md | docs/team10-business-mission-analysis.pdf | commit ff857f6
+2,1,0,0,0,unknown,unknown,846947b | README.md | scripts/run.py
+3,1,0,0,0,unknown,unknown,7ec8ffe | 846947b | SPEC.md
+4,3,0,0,0,unknown,unknown,"37cd4d0 | 026ca85 | docs/implementation-traceability.md | evidence/ch13/2026-12-05/interfaces/peer-worksheet-source.txt | docs/innoslate-exports/innoslate-project-814-2026-11-22.xml | comment IDs 269,306,307,308,331–334,351–358"
+5,1,0,0,0,unknown,unknown,dff78fe | e8b9270 | e4a5edf | .github/workflows/tests.yml
+6,1,0,0,0,unknown,unknown,dff78fe | docs/route-table.md
+7,1,0,0,0,unknown,unknown,dff78fe | f2c8269 | contracts/api-v1.yaml
+8,1,0,0,0,unknown,unknown,c071c16 | worker/llm_adapter.py
+9,1,0,0,0,unknown,unknown,9854f6e | 37cd4d0 | 3958137 | docs/implementation-traceability.md
+10,1,0,0,0,unknown,unknown,DriveScope_R1_Evidence_Report.txt | 0143042 | scripts/run_ms2_worker_campaign.py | docs/ch13/recovered_prompt_records.csv
+11,1,0,0,0,unknown,unknown,MS2 entity 307136 | docs/innoslate-exports/innoslate-project-814-2026-11-22.xml | worker/server.py | docs/ch13/recovered_prompt_records.csv
+12,1,0,0,0,unknown,unknown,886d9db | b9340b3 | d9beab2 | worker/tests/test_independent_guardrails.py | docs/ch13/recovered_prompt_records.csv

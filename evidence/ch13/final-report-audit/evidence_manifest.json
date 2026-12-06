@@ -1,0 +1,18 @@
+{
+  "source_commit": "378abf14d4e2fe5c6f6aefe758666b9e73bf583b",
+  "note": "storage-before.log predates the MIME repair. Model readback and owner attestation were recorded after the source commit.",
+  "sha256": {
+    "evidence/ch13/final-report-audit/I2-interfaces.png": "4d0d50b8ace3c0d9cd071cb4959e4efb2b843234de94c03141d8e184f6832aee",
+    "evidence/ch13/final-report-audit/INT13-action.png": "4a2d233e72802bb7cb750cb905d81ded1df9e8d6498d5f0b6dc83cbed593657d",
+    "evidence/ch13/final-report-audit/analysis-role-outcomes.log": "b0385dd8b3213d72ce9b3b7e17965b29b3497fa358467549cd54e9ea4b16dc1d",
+    "evidence/ch13/final-report-audit/locked-full.log": "1df214c59d96f89862a232450b041118248572eb32a6b7d29cad00fc7e189663",
+    "evidence/ch13/final-report-audit/locked-full.xml": "5ea169d4ab295045435d272fde75c554ce89de77ba70ad3de3bfb6ce051f0150",
+    "evidence/ch13/final-report-audit/locked-install.log": "1266907f63afeade291313641a10d3acef386e0705a64e678197de2aadc6e662",
+    "evidence/ch13/final-report-audit/locked-media.log": "2ff8d09fed5b40c665bb72eda70f43bf80063a5efee568740275ebf8c3e1b056",
+    "evidence/ch13/final-report-audit/locked-media.xml": "81da9556404b3eda827cccfbb61389e0c02b304763cd7e129afe9dd98e36490a",
+    "evidence/ch13/final-report-audit/native-model-readback.json": "01b4a2abf465bfcf1233992baefe86c70af5697df869cfc2c4c5470aa1afd6fc",
+    "evidence/ch13/final-report-audit/storage-after.log": "06b79bb546c444897bddc799b4fedea69ab5762aa789e08d6b1187dc041d03aa",
+    "evidence/ch13/final-report-audit/storage-before.log": "e69964566f1983ab4a8a65b1a5deee144ec10fece0713c86b314dbd3870f3993",
+    "evidence/ch13/final-report-audit/vue-build.log": "8d242cc149d2264768492f022e2d99a4923db1f2bc9ce696420f0d4f641cc58d"
+  }
+}
