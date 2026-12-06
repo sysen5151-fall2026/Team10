@@ -16,6 +16,7 @@ import requests
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--source', required=True, type=Path, help='Checked-out application with a packaged backend JAR')
 parser.add_argument('--out', required=True, type=Path)
+parser.add_argument('--interface-checks',action='store_true')
 args = parser.parse_args()
 root, out = args.source.resolve(), args.out.resolve()
 sys.path.insert(0, str(root / 'scripts/ch13'))
@@ -79,6 +80,9 @@ try:
         assert call('POST',path+'/approve','reviewer')['status']=='APPROVED'
         published = call('POST',path+'/publish','admin')
         assert published['status']=='PUBLISHED'
+        if args.interface_checks:
+            from interface_workloads import serial_image_campaign
+            state['campaign']=serial_image_campaign(call,vehicle['id'],version,out)
         def complete(job):
             deadline=time.monotonic()+120
             while job['status'] not in ('COMPLETED','FAILED') and time.monotonic()<deadline:
@@ -128,10 +132,23 @@ try:
         from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
         from threading import Event, Thread
         inference_received=Event()
+        fixture=json.loads((tmp/'storage'/'outputs'/original/'result.json').read_text())
+        boundary_payload=[None]
+        block_write=[False]
         class SilentWorker(BaseHTTPRequestHandler):
             def do_GET(self):
                 time.sleep(10)
             def do_POST(self):
+                if boundary_payload[0] is not None:
+                    request=json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+                    if block_write[0]:
+                        (tmp/'storage'/'outputs'/request['jobId']/'result.json').mkdir(parents=True)
+                    payload=boundary_payload[0]
+                    self.send_response(200)
+                    self.send_header('Content-Length',str(len(payload)))
+                    self.end_headers()
+                    self.wfile.write(payload)
+                    return
                 inference_received.set()
                 time.sleep(10)
         stalled=ThreadingHTTPServer(('127.0.0.1',worker_port),SilentWorker)
@@ -139,6 +156,29 @@ try:
         stack.callback(stalled.server_close)
         stack.callback(stalled.shutdown)
         call('POST',route+'/replay','researcher',expected=400)
+        if args.interface_checks:
+            call('GET','/llm/status','admin',expected=503)
+            state['resultBoundary']=[]
+            for length,io_failure in [(900000,False),(900001,False),(900000,True)]:
+                fixture['boundaryPadding']=''
+                encoded=json.dumps(fixture,separators=(',',':')).encode()
+                fixture['boundaryPadding']='x'*(length-len(encoded))
+                boundary_payload[0]=json.dumps(fixture,separators=(',',':')).encode()
+                assert len(boundary_payload[0])==length
+                block_write[0]=io_failure
+                job=call('POST','/jobs','driver',json=body)
+                limit=time.monotonic()+30
+                while job['status'] not in ('COMPLETED','FAILED') and time.monotonic()<limit:
+                    time.sleep(.15)
+                    job=call('GET','/jobs/'+job['id'],'reviewer')
+                expected='FAILED' if io_failure or length>900000 else 'COMPLETED'
+                assert job['status']==expected,(job['status'],job.get('errorMessage'))
+                if expected=='FAILED':
+                    assert job['resultJson'] is None
+                if io_failure:
+                    (tmp/'storage'/'outputs'/job['id']/'result.json').rmdir()
+                state['resultBoundary'].append(dict(chars=length,ioFailure=io_failure,status=job['status'],jobId=job['id'],error=job.get('errorMessage')))
+            boundary_payload[0]=None
         interrupted=call('POST','/jobs','driver',json=body)['id']
         assert inference_received.wait(8)
         restarted.kill()
