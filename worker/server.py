@@ -6,6 +6,7 @@ import logging
 import os
 import secrets
 import threading
+import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
 from collections import Counter, OrderedDict
@@ -23,13 +24,26 @@ try:
 except ImportError:
     import llm_adapter
 
+def read_or_create_worker_token(path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.exists():
+        # Publish a complete, owner-only token even if another worker starts concurrently.
+        with tempfile.NamedTemporaryFile(mode='w', dir=path.parent, prefix='.worker-token-', delete=False) as tmp:
+            tmp.write(secrets.token_urlsafe(32))
+        try:
+            os.link(tmp.name, path)
+        except FileExistsError:
+            pass
+        finally:
+            Path(tmp.name).unlink()
+    token = path.read_text().strip()
+    if not token:
+        raise ValueError('The configured worker token file is empty')
+    return token
+
+
 TOKEN_FILE = ROOT / '.local/worker.token'
-TOKEN_FILE.parent.mkdir(parents=True, exist_ok=True)
-if not TOKEN_FILE.exists():
-    fd = os.open(TOKEN_FILE, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    with os.fdopen(fd, 'w') as token_file:
-        token_file.write(secrets.token_urlsafe(32))
-WORKER_TOKEN = os.environ.get('DRIVESCOPE_WORKER_TOKEN') or TOKEN_FILE.read_text().strip()
+WORKER_TOKEN = os.environ.get('DRIVESCOPE_WORKER_TOKEN') or read_or_create_worker_token(TOKEN_FILE)
 
 STORAGE = Path(os.environ.get('DRIVESCOPE_STORAGE_ROOT', ROOT / 'backend/data/storage')).resolve()
 WEIGHTS = Path(os.environ.get('DRIVESCOPE_YOLO_WEIGHTS', ROOT / 'worker/models/yolov8n.pt')).resolve()

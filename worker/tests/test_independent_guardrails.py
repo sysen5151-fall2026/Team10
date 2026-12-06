@@ -180,6 +180,22 @@ class ProviderAndArtifactTests(unittest.TestCase):
             self.assertEqual(status, 422)
             self.assertIn("missing", payload["error"].lower())
 
+    def test_concurrent_first_start_publishes_one_complete_worker_token(self):
+        from concurrent.futures import ThreadPoolExecutor
+        with tempfile.TemporaryDirectory() as tmp:
+            token_file = Path(tmp) / ".local" / "worker.token"
+            ready = threading.Barrier(12)
+            def start_worker(_):
+                ready.wait(timeout=10)
+                return worker.read_or_create_worker_token(token_file)
+            with ThreadPoolExecutor(max_workers=12) as pool:
+                tokens = list(pool.map(start_worker, range(12)))
+            self.assertEqual(len(set(tokens)), 1)
+            self.assertGreaterEqual(len(tokens[0]), 40)
+            self.assertEqual(token_file.read_text(), tokens[0])
+            self.assertEqual(token_file.stat().st_mode & 0o777, 0o600)
+            self.assertEqual(list(token_file.parent.iterdir()), [token_file])
+
     def test_infer_request_fields_and_cache_pipeline_identity(self):
         import cv2
         with tempfile.TemporaryDirectory() as tmp:
