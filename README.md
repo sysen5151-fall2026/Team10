@@ -1,5 +1,9 @@
 # DriveScope Live
 
+## Chapter 13 submission
+Use branch `ch13/integration-evidence` and fixed application commit `8b7e7461ded4207b75f60f5cf116ea12b222943f`. See [installation and demonstration](docs/ch13/clean_build_and_demo.md) and the [final Word report](docs/ch13/Team10_Ch13_Integrated_Final.docx). The commands and report distinguish this delivery from historical test revisions.
+
+
 SYSEN 5151 — Team 10: Yuting Zhang, Yaqi Hu, Yirui Chen, Yunzhu Qiu, and Hanjie Li.
 
 DriveScope Live is a runnable road-scene analysis and evidence-management prototype. It connects Driver media analysis, enterprise vehicle/model administration, independent review, researcher comparison, approved notices, and auditable platform administration. It is advisory software only: it does not control a vehicle or establish collision probability, liability, or insurance decisions.
@@ -17,7 +21,7 @@ Repository documentation preserves the model identifiers instead of inventing a 
 - **Implementation crosswalk:** requirement/diagram → UI → API → code → evidence in [docs/implementation-traceability.md](docs/implementation-traceability.md).
 - **Original report:** [Team 10 Business and Mission Analysis](docs/team10-business-mission-analysis.pdf).
 
-The latest retained native export for Chapter 13 is [the November 22 project snapshot](docs/innoslate-exports/innoslate-project-814-2026-11-22.xml), with 1,413 entities and 9,568 relationships. The [Chapter 13 model decisions](docs/ch13/divergence_records.md) identify missing later integration actions and distinguish direct model relations from implementation allocations. Recheck the submitted crosswalk with `python3 scripts/ch13/audit_model.py`.
+The historical native export used by the earlier architecture crosswalk is [the November 22 project snapshot](docs/innoslate-exports/innoslate-project-814-2026-11-22.xml), with 1,413 entities and 9,568 relationships. The [Chapter 13 model decisions](docs/ch13/divergence_records.md) identify missing later integration actions and distinguish direct model relations from implementation allocations. Recheck the submitted crosswalk with `python3 scripts/ch13/audit_model.py`.
 
 ## Implemented workflow
 
@@ -52,33 +56,7 @@ Browser → Spring Boot API → authenticated storage / H2
 
 ## Prerequisites and first-time setup
 
-Install Java 17, Maven, Node.js/npm, and Python 3.10+. Ollama is optional.
-
-```bash
-git clone https://github.com/ZHANGYUTING02/5151DriveScope_Live.git
-cd 5151DriveScope_Live
-
-cd frontend
-npm ci
-npm run build
-
-cd ../backend
-mvn -Dmaven.repo.local=.m2 test
-
-cd ..
-python3 -m venv worker/.venv
-worker/.venv/bin/python -m pip install -r worker/requirements.txt
-```
-
-The repository includes `worker/models/yolov8n.pt`. It intentionally excludes database files, uploads, videos, API keys, logs, virtual environments, Maven caches, `node_modules`, and the nuScenes dataset.
-
-Optional simulated six-camera data: place `v1.0-mini.tar` in the parent directory and run:
-
-```bash
-python scripts/prepare_dataset.py
-```
-
-Without that optional dataset, uploaded images/videos and camera/local-video realtime analysis still work.
+Use the [Chapter 13 installation and demonstration guide](docs/ch13/clean_build_and_demo.md). It clones the course repository on `ch13/integration-evidence`, checks out `8b7e7461ded4207b75f60f5cf116ea12b222943f`, installs the macOS arm64 CPython 3.9.6 lock, builds the frontend and API, and starts the real YOLO/Gemma demonstration. Java 17, Maven 3.9, Node 24, npm 11, Ollama and Chrome are required for that demonstrated configuration. Optional CLRNet and nuScenes are not prerequisites for the primary demonstration.
 
 ## Start, stop, and URLs
 
