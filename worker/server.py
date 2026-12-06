@@ -382,6 +382,27 @@ def analyze_ms2(path, lane_model='classical'):
         'end_to_end_worker':round(time.monotonic()-overall,6)}}
     return result
 
+def runtime_config(key):
+    cfg = dict(pipeline=key, detector=VERSION, device='cpu', confidence=0.25, imageSize=640,
+               workerCodeSha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+    if key in OLLAMA_MODEL_BY_PIPELINE:
+        settings = llm_adapter.config()
+        if not settings.get('enabled') or settings['provider'] != 'ollama':
+            raise ValueError('A versioned local Ollama model is required for experiment replay')
+        import urllib.request
+        with urllib.request.urlopen('http://127.0.0.1:11434/api/tags', timeout=3) as response:
+            entries = json.load(response)['models']
+        model = OLLAMA_MODEL_BY_PIPELINE[key]
+        digest = next((m['digest'] for m in entries if m['name'] == model), None)
+        if not digest:
+            raise ValueError('Model digest unavailable')
+        cfg.update(provider='ollama', model=model, digest=digest, temperature=0.0, numPredict=2200,
+                   adapterCodeSha256=hashlib.sha256(Path(llm_adapter.__file__).read_bytes()).hexdigest())
+    elif key not in ('yolov8n', 'ms2-yolov8n'):
+        raise ValueError('No reproducible configuration for this pipeline')
+    return cfg
+
+
 class Handler(BaseHTTPRequestHandler):
     def respond(self, status, payload):
         data = json.dumps(payload, ensure_ascii=False).encode()
@@ -393,6 +414,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path != '/health' and not secrets.compare_digest(self.headers.get('X-Worker-Token', ''), WORKER_TOKEN):
             return self.respond(403, {'error': 'Worker authentication required'})
+        if self.path.startswith('/runtime/'):
+            try:
+                return self.respond(200, runtime_config(self.path.split('/')[-1]))
+            except (OSError, ValueError, KeyError) as exc:
+                return self.respond(422, {'error': str(exc)})
         if self.path == '/llm/status':
             return self.respond(200, llm_adapter.status())
         if self.path != '/health':
@@ -430,8 +456,20 @@ class Handler(BaseHTTPRequestHandler):
             model_key = request.get('modelKey', 'yolov8n')
             if not isinstance(model_key, str) or model_key not in {'yolov8n', 'ms2-yolov8n', 'clrnet-yolov8n', *OLLAMA_MODEL_BY_PIPELINE}:
                 raise ValueError('Unsupported worker modelKey')
+            if 'expectedModelVersion' in request and request['expectedModelVersion'] != VERSION:
+                raise ValueError('Active detector differs from approved release')
             use_llm = model_key in OLLAMA_MODEL_BY_PIPELINE
             key = (job_id, str(path), path.stat().st_mtime_ns, model_key)
+            release = request.get('releaseConfiguration')
+            if release is not None:
+                if runtime_config(model_key) != release:
+                    raise ValueError('Installed pipeline differs from published configuration')
+                key += (json.dumps(release, sort_keys=True),)
+            snapshot = None
+            if request.get('experimentConfig'):
+                snapshot = runtime_config(model_key)
+                if snapshot != request['experimentConfig'] or hashlib.sha256(path.read_bytes()).hexdigest() != request.get('experimentInput'):
+                    raise ValueError('Experiment model/configuration or input hash changed')
             result = CACHE.get(key)
             if result is None:
                 lane_model = 'clrnet' if model_key == 'clrnet-yolov8n' else 'classical'
@@ -448,6 +486,10 @@ class Handler(BaseHTTPRequestHandler):
                 while len(CACHE) > 32:
                     CACHE.popitem(last=False)
             logging.info('request_id=%s job_id=%s frames=%s elapsed=%s', request.get('requestId'), job_id, result['processedFrames'], result['elapsedSeconds'])
+            if release is not None and runtime_config(model_key) != release:
+                raise ValueError("Published configuration changed during inference")
+            if snapshot is not None and (runtime_config(model_key) != snapshot or result["inputSha256"] != request["experimentInput"]):
+                raise ValueError("Experiment configuration or input changed during inference")
             self.respond(200, result)
         except (ValueError, KeyError, OSError) as exc:
             self.respond(422, {'error': str(exc)})

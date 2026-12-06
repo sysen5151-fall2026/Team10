@@ -48,7 +48,7 @@ class AsyncUnavailablePersistenceTests {
             when(worker.token()).thenReturn("test-token"); when(storage.resolve("uploads/input.jpg")).thenReturn(input); when(storage.outputPath(any())).thenReturn(output); when(storage.resolve("")).thenReturn(input.getParent());
             var saved = new CopyOnWriteArrayList<AnalysisJob>(); when(jobs.save(any())).thenAnswer(inv -> { saved.add(inv.getArgument(0)); return inv.getArgument(0); });
             MediaAsset asset = new MediaAsset(); asset.setRelativePath("uploads/input.jpg"); asset.setType(AssetType.IMAGE); asset.setOriginalName("input.jpg"); asset.setContentType("image/jpeg");
-            AnalysisJob job = new AnalysisJob(); job.setId(UUID.randomUUID()); job.setAsset(asset); job.setModelKey("yolov8n");
+            AnalysisJob job = new AnalysisJob(); job.setId(UUID.randomUUID()); job.setAsset(asset); job.setModelKey("yolov8n");job.setApprovedModelVersion("yolov8n-sha256:test");job.setReleaseConfiguration("{}");
             service.analyze(job);
             long deadline=System.currentTimeMillis()+7000; while(System.currentTimeMillis()<deadline && job.getStatus()!=JobStatus.COMPLETED) Thread.sleep(50);
             assertEquals(JobStatus.COMPLETED, job.getStatus(), job.getErrorMessage()); assertTrue(saved.stream().anyMatch(j -> j.getResultJson()!=null && j.getResultJson().contains("clrnet-unavailable-classical-fallback-v1")));

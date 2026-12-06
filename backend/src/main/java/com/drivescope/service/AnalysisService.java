@@ -29,7 +29,15 @@ public class AnalysisService {
    if(job.getModelKey().equals("dataset-ground-truth")) result=dataset.summary(job.getAsset().getSceneToken());
    else {
     Path input=job.getAsset().getType()==AssetType.NUSCENES_SCENE?dataset.firstCamera(job.getAsset().getSceneToken()):storage.resolve(job.getAsset().getRelativePath());
-    String body=mapper.writeValueAsString(Map.of("modelKey",job.getModelKey(),"path",input.toString(),"requestId",Objects.requireNonNullElse(job.getRequestId(),job.getId().toString()),"jobId",job.getId().toString()));
+    Map<String,Object> payload=new HashMap<>();
+    payload.put("modelKey",job.getModelKey());payload.put("path",input.toString());
+    payload.put("jobId",job.getId().toString());payload.put("requestId",Objects.requireNonNullElse(job.getRequestId(),job.getId().toString()));
+    payload.put("expectedModelVersion",Objects.requireNonNull(job.getApprovedModelVersion(),"Missing approved model version"));
+    payload.put("releaseConfiguration",mapper.readTree(job.getReleaseConfiguration()));
+    if(job.getExperimentConfig()!=null){
+     payload.put("experimentConfig",mapper.readTree(job.getExperimentConfig()));payload.put("experimentInput",job.getExperimentInput());
+    }
+    String body=mapper.writeValueAsString(payload);
     HttpClient client=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build();HttpResponse<String> response=null;
     for(int attempt=1;attempt<=3;attempt++){
      job.setAttempts(attempt);jobs.save(job);
@@ -41,6 +49,7 @@ public class AnalysisService {
     if(response.body().length()>900000)throw new IllegalArgumentException("Model result exceeds size limit");
     result=mapper.readTree(response.body());
     validateModelResult(result);
+    if(!job.getApprovedModelVersion().equals(result.path("modelVersion").asText())) throw new IllegalArgumentException("Worker version differs from approved release");
    }
    boolean reviewRequired = LlmEvidence.quarantine(result);
    String json = mapper.writeValueAsString(result);

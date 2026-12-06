@@ -21,6 +21,8 @@ public class RealtimeController {
     private final AssetAccessService access;
     private final StorageService storage;
     private final WorkerClient worker;
+    private final com.fasterxml.jackson.databind.ObjectMapper mapper;
+    private final com.drivescope.repository.ModelReleaseRepository releases;
 
     public record FrameRequest(UUID assetId) {}
 
@@ -29,12 +31,14 @@ public class RealtimeController {
         var asset = assets.findById(request.assetId()).orElseThrow();
         access.requireRead(CurrentUser.require(), asset);
         var input = storage.resolve(asset.getRelativePath());
+        var release=releases.findFirstByPipelineAndStatusOrderByPublishedAtDesc("yolov8n","PUBLISHED").orElseThrow(()->new IllegalArgumentException("No published detector"));
         JsonNode result = worker.request("/infer", Map.of(
-                "modelKey", "yolov8n",
+                "modelKey", "yolov8n", "expectedModelVersion",release.modelVersion,"releaseConfiguration",mapper.readTree(release.configuration),
                 "path", input.toString(),
                 "requestId", UUID.randomUUID().toString(),
                 "jobId", UUID.randomUUID().toString()));
         AnalysisService.validateModelResult(result);
+        if(!release.modelVersion.equals(result.path("modelVersion").asText())) throw new IllegalArgumentException("Unexpected detector version");
         return result;
     }
 }

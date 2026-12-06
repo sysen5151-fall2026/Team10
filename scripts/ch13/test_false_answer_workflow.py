@@ -57,6 +57,8 @@ def start_worker(worker_port, config_file, provider_port):
     sys.path.insert(0, str(ROOT / 'worker'))
     import server
     # Override only the local provider address/config path, using the production worker and adapter.
+    real_config = server.runtime_config
+    server.runtime_config = lambda key: dict(real_config('yolov8n'), pipeline=key, provider='loopback-test-fixture', model='false-claim-fixture')
     server.llm_adapter.CONFIG_FILE = Path(config_file)
     server.llm_adapter.PROVIDERS['local'] = ('Test local provider', f'http://127.0.0.1:{provider_port}/v1')
     ThreadingHTTPServer(('127.0.0.1', int(worker_port)), server.Handler).serve_forever()
@@ -164,6 +166,8 @@ def run(out, jar):
                 return response.json() if response.content else None
             for role in ('driver', 'reviewer', 'researcher'):
                 tokens[role] = call('POST', '/auth/login', json={'username':role,'password':'12345'})['token']
+            from release_fixture import publish
+            record['release']=publish(base,'yolo-llm','yolov8n-sha256:'+hashlib.sha256((ROOT/'worker/models/yolov8n.pt').read_bytes()).hexdigest())
             vehicle = call('GET','/vehicles','driver')[0]
             image_path = out/'black.png'
             cv2.imwrite(str(image_path),np.zeros((240,320,3),np.uint8))

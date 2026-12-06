@@ -15,6 +15,12 @@ public class AnalysisJob {
     @ManyToOne(optional = false) private MediaAsset asset;
     @Enumerated(EnumType.STRING) private JobStatus status = JobStatus.QUEUED;
     private String modelKey;
+    private UUID releaseId;
+    @Column(length=4000) private String releaseConfiguration;
+    private UUID replayOf;
+    @Column(length=4000) private String experimentConfig;
+    private String experimentInput;
+    private String approvedModelVersion;
     @Column(length = 1000000) private String resultJson;
     private String outputRelativePath;
     private String errorMessage;

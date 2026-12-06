@@ -5,22 +5,22 @@ import { analysisApi, assetApi } from '../../api'
 
 vi.mock('../../api', () => ({
   assetApi: { list: vi.fn(), upload: vi.fn() },
-  analysisApi: { create: vi.fn(), get: vi.fn() },
+  analysisApi: { experiment: vi.fn(), get: vi.fn() },
 }))
 
 describe('ResearchLab behavioral guardrails', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     vi.mocked(assetApi.list).mockResolvedValue([{ id: 'asset-1', originalName: 'scene.jpg', type: 'IMAGE', sizeBytes: 10 } as any])
-    vi.mocked(analysisApi.create).mockResolvedValue({ id: 'job-1', assetName: 'scene.jpg', modelKey: 'yolov8n', status: 'COMPLETED', resultJson: '{"detectionCounts":{"car":2}}' } as any)
+    vi.mocked(analysisApi.experiment).mockResolvedValue({ id: 'job-1', assetName: 'scene.jpg', modelKey: 'yolov8n', status: 'COMPLETED', resultJson: '{"detectionCounts":{"car":2}}' } as any)
   })
 
   it('loads existing media and starts only an enabled registered pipeline', async () => {
     const wrapper = mount(ResearchLab)
     await vi.waitFor(() => expect(wrapper.find('select').element.value).toBe('asset-1'))
     await wrapper.get('button.primary').trigger('click')
-    await vi.waitFor(() => expect(analysisApi.create).toHaveBeenCalled())
-    expect(vi.mocked(analysisApi.create).mock.calls[0]).toEqual(['asset-1', 'yolov8n'])
+    await vi.waitFor(() => expect(analysisApi.experiment).toHaveBeenCalled())
+    expect(vi.mocked(analysisApi.experiment).mock.calls[0]).toEqual(['asset-1', 'yolov8n'])
     expect(wrapper.text()).toContain('pipeline runs')
   })
 
@@ -29,7 +29,7 @@ describe('ResearchLab behavioral guardrails', () => {
       verificationStatus: 'UNVERIFIED', status: 'COMPLETED',
       rawAnswer: { summary: 'A red car is visible', riskAssessment: { overallLevel: 'HIGH' } },
     } }
-    vi.mocked(analysisApi.create).mockResolvedValue({
+    vi.mocked(analysisApi.experiment).mockResolvedValue({
       id: 'blind-test', assetName: 'black.png', modelKey: 'yolo-llm', status: 'COMPLETED',
       resultJson: JSON.stringify(result),
     } as any)

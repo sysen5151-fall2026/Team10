@@ -199,6 +199,8 @@ def main():
                               "--window-size=1400,1100", "--remote-debugging-port="+str(ports[3]), "about:blank"], state)
             browser = Browser(debug, site)
             cleanup.callback(browser.ws.close)
+            from release_fixture import publish
+            record["release"]=publish(api+"/api","yolo-llm","yolov8n-sha256:"+record["yoloSha256"])
             browser.login("driver")
             browser.nav("/app/analysis", "form input[type=file]")
             browser.wait("document.querySelector('main form select')?.options.length > 0")
