@@ -1,0 +1,44 @@
+{
+  "job": {
+    "id": "40f36e0c-22f9-4934-b10d-6860bb23d0dd",
+    "assetId": "9f5131bc-e0ae-4af5-9661-cdf515bfd7ac",
+    "assetName": "dashboard-result.png",
+    "status": "COMPLETED",
+    "modelKey": "ms2-yolov8n",
+    "modelVersion": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "requestedBy": "Algorithm Researcher",
+    "organization": "Demo Automotive Group",
+    "resultJson": "{\"schemaVersion\":\"drivescope-worker-result-v1\",\"inputSha256\":\"12c5241bd41dddb9bbec7f22ff9ae33fb66418b2f10e7e65781c05fd38ab2828\",\"mode\":\"ms2-parallel-yolo-inference\",\"modelVersion\":\"yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36\",\"detections\":[],\"detectedVehicles\":[],\"warnings\":[{\"level\":\"MEDIUM\",\"code\":\"LANE_AREA_UNAVAILABLE\",\"message\":\"Lane-line evidence is insufficient to estimate a reliable lane corridor.\"}],\"detectionCounts\":{},\"processedFrames\":1,\"totalFrames\":1,\"samplingMode\":\"all-frames\",\"samplingCoverage\":\"complete\",\"roadGeometry\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"method\":\"classical-lane-boundary-estimate-v1\",\"reason\":\"Both lane-boundary sides were not visible enough for a conservative road-corridor estimate.\",\"laneSegmentsDetected\":0},\"tracking\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"method\":\"same-class-centroid-association-v1\",\"reason\":\"Tracks require at least two nearby observations of the same class.\",\"tracks\":[]},\"trajectoryPrediction\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"method\":\"constant-image-velocity-v1\",\"reason\":\"At least three nearby same-object observations are required; projections are image-plane estimates, not physical trajectories.\",\"predictions\":[]},\"visualAttentionRisk\":{\"status\":\"INSUFFICIENT_EVIDENCE\",\"level\":\"UNKNOWN\",\"reason\":\"No supported object evidence was detected.\",\"method\":\"visual-attention-rules-v1\"},\"evidenceLink\":{\"inputReference\":\"/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ms2-http-umm1bakv/storage/uploads/cf0ef9cf-98d7-4044-9a79-2b44b7f035d3/2026/12/9f5131bc-e0ae-4af5-9661-cdf515bfd7ac/original.png\",\"modelVersion\":\"yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36\"},\"elapsedSeconds\":0.069,\"notice\":\"MS2 parallel branches: road-user detection/tracking branch and drivable-area estimation branch overlap. Advisory only.\",\"timing\":{\"clock\":\"process-local time.monotonic seconds\",\"input_validation\":0.023916,\"road_user_detection_tracking_branch\":0.043982,\"drivable_area_estimation_branch\":0.011673,\"parallel_branch_wall_time\":0.044138,\"sync_wait_join\":2.0E-6,\"trajectory_risk\":1.7E-5,\"result_integration\":6.84E-4,\"end_to_end_worker\":0.06881}}",
+    "outputUrl": "/api/files/jobs/40f36e0c-22f9-4934-b10d-6860bb23d0dd",
+    "errorMessage": null,
+    "createdAt": "2026-12-06T06:50:01.756277Z",
+    "completedAt": "2026-12-06T06:50:01.856608Z",
+    "analysisOutcome": "INCOMPLETE"
+  },
+  "assetId": "9f5131bc-e0ae-4af5-9661-cdf515bfd7ac",
+  "inputSha256": "12c5241bd41dddb9bbec7f22ff9ae33fb66418b2f10e7e65781c05fd38ab2828",
+  "researchPermission": {
+    "datasetVersion": "integration-fixture-v1",
+    "permittedUse": "Synthetic test record for this isolated run only",
+    "authorityReference": "Test fixture in scripts/ch13/governance_workflow.py",
+    "assetId": "9f5131bc-e0ae-4af5-9661-cdf515bfd7ac",
+    "revision": 1,
+    "recordedBy": "4dd24c43-1c51-41b4-bae1-4538e3b3cfd6",
+    "recordedAt": "2026-12-06T06:49:48.692576Z"
+  },
+  "releaseId": "868d30e9-9998-4d0b-ba7d-ea1972dd0b27",
+  "configuration": {
+    "pipeline": "ms2-yolov8n",
+    "detector": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "device": "cpu",
+    "confidence": 0.25,
+    "imageSize": 640,
+    "workerCodeSha256": "2d2977e7f472515aa27b251eadb21a93182c17e6900ecf0bfc711492d27c3419"
+  },
+  "replayOf": "c473db1f-8270-4712-abab-6c3c16532d04",
+  "changedResultFields": [
+    "elapsedSeconds",
+    "timing"
+  ],
+  "rawProviderResponseChanged": false
+}

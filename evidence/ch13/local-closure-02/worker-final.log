@@ -1,0 +1,26 @@
+/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv/lib/python3.9/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+......[mov,mp4,m4a,3gp,3g2,mj2 @ 0x327c1fa90] moov atom not found
+OpenCV: Couldn't read video stream from file "/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/tmp2rp4yti_/corrupt.mp4"
+.127.0.0.1 - - [06/Dec/2026 01:49:58] "POST /infer HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:49:58] "POST /infer HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:49:58] "POST /infer HTTP/1.1" 422 -
+127.0.0.1 - - [06/Dec/2026 01:49:58] "POST /infer HTTP/1.1" 422 -
+127.0.0.1 - - [06/Dec/2026 01:49:58] "POST /infer HTTP/1.1" 422 -
+127.0.0.1 - - [06/Dec/2026 01:49:58] "POST /infer HTTP/1.1" 422 -
+127.0.0.1 - - [06/Dec/2026 01:49:58] "POST /infer HTTP/1.1" 422 -
+127.0.0.1 - - [06/Dec/2026 01:49:58] "POST /infer HTTP/1.1" 422 -
+127.0.0.1 - - [06/Dec/2026 01:49:58] "POST /infer HTTP/1.1" 422 -
+127.0.0.1 - - [06/Dec/2026 01:49:58] "POST /infer HTTP/1.1" 422 -
+...127.0.0.1 - - [06/Dec/2026 01:49:58] "POST /infer HTTP/1.1" 403 -
+127.0.0.1 - - [06/Dec/2026 01:49:58] "POST /infer HTTP/1.1" 403 -
+.127.0.0.1 - - [06/Dec/2026 01:49:58] "POST /infer HTTP/1.1" 422 -
+.127.0.0.1 - - [06/Dec/2026 01:49:58] "POST /infer HTTP/1.1" 422 -
+.127.0.0.1 - - [06/Dec/2026 01:49:58] "POST /infer HTTP/1.1" 422 -
+...................
+----------------------------------------------------------------------
+Ran 32 tests in 4.383s
+
+OK
+VR14.3/5 adapter cases=200 escapes=0 oneSided95Upper= 0.014867039231272083 seconds= 0.11353204099999914
+VR14.8 positive=100 negative=100 maxAxisErrorPixels= 0.049767689037039986 seconds= 0.0011394169999991988

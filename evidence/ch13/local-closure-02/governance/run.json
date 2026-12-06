@@ -1,0 +1,200 @@
+{
+  "test": "IF08_release_and_IF14_replay",
+  "startedUTC": "2026-12-06T06:46:42.908509+00:00",
+  "jarSha256": "7cc53f7761b442b1d9377ede699f9222d72c2b62b01055157dee5071847f9dcb",
+  "input": "verification/dashboard-result.png",
+  "inputSha256": "12c5241bd41dddb9bbec7f22ff9ae33fb66418b2f10e7e65781c05fd38ab2828",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": null,
+      "status": 200,
+      "requestId": "65ccf3e2-5f55-4492-b842-c9f6e5a9593a",
+      "seconds": 0.20081
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": null,
+      "status": 200,
+      "requestId": "98b798eb-c6a0-4174-995b-dc48cd2f2769",
+      "seconds": 0.12138
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": null,
+      "status": 200,
+      "requestId": "34951225-bdcf-41a1-a7a7-96d2726150a7",
+      "seconds": 0.12167
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": null,
+      "status": 200,
+      "requestId": "162c3b33-9b76-4a6d-bf25-5ce31d4d93a6",
+      "seconds": 0.12108
+    },
+    {
+      "method": "GET",
+      "path": "/vehicles",
+      "role": "driver",
+      "status": 200,
+      "requestId": "6f8a3ac8-4e58-4729-aec2-f5d6d53baf88",
+      "seconds": 0.01691
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "2f59957f-d33a-43f0-a98a-ea873474de00",
+      "seconds": 0.04037
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 400,
+      "requestId": "03172e23-d53a-48d9-a73f-55603e908695",
+      "seconds": 0.01838,
+      "message": "{\"timestamp\":\"2026-12-06T06:46:53.417095Z\",\"error\":\"No approved published release for this pipeline\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/releases",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "ba39577f-704a-4549-ad79-eef0d14ae20e",
+      "seconds": 0.16468
+    },
+    {
+      "method": "POST",
+      "path": "/releases/21f58245-8757-4e89-a206-75acab5a62e3/evaluation",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "a39da8bb-01a5-4ebd-a1a8-6c831095671e",
+      "seconds": 0.021
+    },
+    {
+      "method": "POST",
+      "path": "/releases",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "3ab67985-1cc6-454f-838a-3a18902a0c6b",
+      "seconds": 0.01285
+    },
+    {
+      "method": "POST",
+      "path": "/releases/f934341a-f21f-4a25-96de-24699646da86/reject",
+      "role": "driver",
+      "status": 403,
+      "requestId": "ebebe489-2665-4e3d-adcb-92d0de7ff2de",
+      "seconds": 0.01124,
+      "message": "{\"timestamp\":\"2026-12-06T06:46:53.634579Z\",\"error\":\"No permission to access this resource\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/releases/f934341a-f21f-4a25-96de-24699646da86/reject",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "8d9c1dd7-eb6a-409b-b5a0-d1d9a9e7f35a",
+      "seconds": 0.02206
+    },
+    {
+      "method": "POST",
+      "path": "/releases/f934341a-f21f-4a25-96de-24699646da86/publish",
+      "role": "admin",
+      "status": 400,
+      "requestId": "915f3a87-64bd-4924-8a27-3034f8ea6a50",
+      "seconds": 0.0062,
+      "message": "{\"timestamp\":\"2026-12-06T06:46:53.663481Z\",\"error\":\"Independent approval required before publication\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/experiments/permissions/89df173e-fc66-4161-93d2-1c068c9d54f7",
+      "role": "driver",
+      "status": 403,
+      "requestId": "dd7739dc-09f8-41f0-8ed1-c0c5004d4d06",
+      "seconds": 0.00657,
+      "message": "{\"timestamp\":\"2026-12-06T06:46:53.670180Z\",\"error\":\"No permission to access this resource\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/experiments/permissions/89df173e-fc66-4161-93d2-1c068c9d54f7",
+      "role": "admin",
+      "status": 200,
+      "requestId": "f365908b-1206-4457-a16f-c479704f3340",
+      "seconds": 0.0189
+    },
+    {
+      "method": "POST",
+      "path": "/releases/21f58245-8757-4e89-a206-75acab5a62e3/publish",
+      "role": "admin",
+      "status": 400,
+      "requestId": "7c09662d-656f-488e-a7b3-4eb3cd6f3647",
+      "seconds": 0.00888,
+      "message": "{\"timestamp\":\"2026-12-06T06:46:53.697983Z\",\"error\":\"Independent approval required before publication\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/releases/21f58245-8757-4e89-a206-75acab5a62e3/approve",
+      "role": "driver",
+      "status": 403,
+      "requestId": "6c8c55ef-99ad-4718-8016-225d8d638ce3",
+      "seconds": 0.00615,
+      "message": "{\"timestamp\":\"2026-12-06T06:46:53.704237Z\",\"error\":\"No permission to access this resource\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/releases/21f58245-8757-4e89-a206-75acab5a62e3/approve",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "f3b68e9f-abeb-4734-9412-f89ac1a0b283",
+      "seconds": 0.00847
+    },
+    {
+      "method": "POST",
+      "path": "/releases/21f58245-8757-4e89-a206-75acab5a62e3/publish",
+      "role": "admin",
+      "status": 200,
+      "requestId": "8aef847a-eb0f-4744-b501-2f73a883230f",
+      "seconds": 0.01205
+    },
+    {
+      "method": "POST",
+      "path": "/releases",
+      "role": "researcher",
+      "status": 409,
+      "requestId": "7784a4d2-5313-4f2f-934c-db5d317eda2c",
+      "seconds": 0.01569
+    }
+  ],
+  "processes": [
+    {
+      "log": "worker.log",
+      "pid": 9513,
+      "command": [
+        "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv/bin/python",
+        "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/server.py"
+      ],
+      "healthUrl": "http://127.0.0.1:54066/health"
+    },
+    {
+      "log": "backend.log",
+      "pid": 9555,
+      "command": [
+        "java",
+        "-jar",
+        "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/backend/target/drivescope-backend-0.1.0.jar"
+      ],
+      "healthUrl": "http://127.0.0.1:54067/api/health"
+    }
+  ],
+  "result": "FAIL",
+  "failure": "AssertionError(('/releases', 200, 409, '{\"error\":\"Data was modified or duplicated. Refresh and try again.\"}'))",
+  "endedUTC": "2026-12-06T06:46:54.291220+00:00",
+  "elapsedSeconds": 11.3405
+}

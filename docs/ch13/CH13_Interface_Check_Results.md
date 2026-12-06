@@ -1,6 +1,6 @@
 # Chapter 13 接口复核结果
 
-**可交付代码版本** `f4d250e4d9a31d11a3aa1209d17645e261388e59`。复核覆盖 15 个接口、60 项确认，结果为 **43 PASS、17 PARTIAL、0 FAIL**。统计只针对最终矩阵。历史失败和中间修复失败独立保留。完整逐行记录见 [interface_verification.csv](interface_verification.csv)，其中包含输入、预期、实际、测试名、证据、版本及每一项的剩余差异。
+**上一轮完整回归代码** `f4d250e4d9a31d11a3aa1209d17645e261388e59`。本轮补测代码 0c8d527c782d7e8af5be4eef1e56c2e415c967e8。复核覆盖 15 个接口、60 项确认，结果为 **50 PASS、10 PARTIAL、0 FAIL**。统计只针对最终矩阵。历史失败和中间修复失败独立保留。完整逐行记录见 [interface_verification.csv](interface_verification.csv)，其中包含输入、预期、实际、测试名、证据、版本及每一项的剩余差异。
 
 ## 仓库与版本
 
@@ -23,43 +23,36 @@
 | Interface | A · Format | B · Faults | C · Time / volume | D · Ownership |
 | --- | --- | --- | --- | --- |
 | IF01 Perception Exchange | PASS | PASS | PARTIAL | PASS |
-| IF02 Scene Dynamics | PASS | PASS | PARTIAL | PASS |
-| IF03 Risk Exchange | PASS | PASS | PARTIAL | PASS |
+| IF02 Scene Dynamics | PASS | PASS | PASS | PASS |
+| IF03 Risk Exchange | PASS | PASS | PASS | PASS |
 | IF04 Evidence Exchange | PASS | PASS | PASS | PASS |
-| IF05 Review Evidence | PASS | PASS | PARTIAL | PASS |
-| IF06 Evaluation Evidence | PARTIAL | PASS | PARTIAL | PASS |
-| IF07 Review Workflow | PASS | PASS | PARTIAL | PASS |
-| IF08 Model Release Gate | PARTIAL | PASS | PARTIAL | PASS |
+| IF05 Review Evidence | PASS | PASS | PASS | PASS |
+| IF06 Evaluation Evidence | PASS | PASS | PARTIAL | PASS |
+| IF07 Review Workflow | PASS | PASS | PASS | PASS |
+| IF08 Model Release Gate | PASS | PASS | PARTIAL | PASS |
 | IF09 Access and Control | PASS | PASS | PARTIAL | PASS |
 | IF10 Perception Control | PASS | PASS | PARTIAL | PASS |
 | IF11 Risk Control | PASS | PASS | PARTIAL | PASS |
 | IF12 Evidence Lifecycle | PASS | PASS | PARTIAL | PASS |
-| IF13 Review Governance | PASS | PASS | PARTIAL | PARTIAL |
+| IF13 Review Governance | PASS | PASS | PARTIAL | PASS |
 | IF14 Experiment Governance | PASS | PASS | PARTIAL | PASS |
 | IF15 Research Workflow | PASS | PASS | PARTIAL | PASS |
 
 ## 剩余事项逐项说明
 
 
-| 接口 | 类别 | 未通过的原因或待确认条件 |
-| --- | --- | --- |
-| IF01 | C | VR14.6 image limit (60 s, 30/30) met in this specified reconstruction. Original protocol file identity and a video latency limit were not established; video 验收标准待确认. |
-| IF02 | C | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
-| IF03 | C | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
-| IF05 | C | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
-| IF06 | A | Native IF06 also describes approved dataset/permitted-use metadata. No independently versioned dataset permission record was demonstrated. |
-| IF06 | C | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
-| IF07 | C | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
-| IF08 | A | No separately attached evaluation manifest or durable candidate-rejection decision was exercised. |
-| IF08 | C | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
-| IF09 | C | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
-| IF10 | C | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
-| IF11 | C | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
-| IF12 | C | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
-| IF13 | C | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
-| IF13 | D | Per-case evidence covers authenticated MVC denials. Audit completeness across all pre-controller security denials is unverified. |
-| IF14 | C | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
-| IF15 | C | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
+| 接口 | 实际运行范围 | 未决验收条件 |
+|---|---|---|
+| IF01 | 30/30 valid serial jobs; median 0.1399 s, p95 0.1695 s, maximum 0.2708 s. Exact lower bound 0.904966. Combined fixture-process peak RSS 462077952 bytes. AVI and photo completed. | VR14.6 image limit (60 s, 30/30) met in this specified reconstruction. Original protocol file identity and a video latency limit were not established; video 验收标准待确认. |
+| IF06 | Two results persisted; changed fields: elapsedSeconds, timing. HTTP durations recorded per request. | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
+| IF08 | All role-specific HTTP durations and request IDs recorded in the governance run. | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
+| IF09 | 344 response bytes in 2.504 ms (MockMvc). All 20 observations in matrix. | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
+| IF10 | 2534.991 ms; 6549796 checkpoint bytes. OS caches uncontrolled. | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
+| IF11 | 0.799 ms; 373 serialized status bytes. | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
+| IF12 | 75 response bytes in 5.242 ms (MockMvc). 74 response bytes in 9.708 ms (MockMvc). | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
+| IF13 | 1569 response bytes in 13.249 ms (MockMvc). | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
+| IF14 | Governance suite duration 56.836 s includes other work; individual HTTP times recorded separately. | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
+| IF15 | Vue timings are component-test measurements; actual MS2 HTTP times and results are recorded separately. | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
 
 ## 模型交付
 
@@ -73,9 +66,6 @@
 
 [真实 Driver 截图](../../evidence/ch13/interface-recheck-01/verified/live/driver.png) · [重启后复核截图](../../evidence/ch13/interface-recheck-01/verified/live/review-after-restart.png) · [ResearchLab 丢失轮询](../../evidence/ch13/interface-recheck-01/verified/research-browser/poll-error.png) · [同一实验恢复](../../evidence/ch13/interface-recheck-01/verified/research-browser/restored-snapshot.png)
 
-19 个已登记缺陷中 17 个已关闭，DEF-04 与 DEF-05 保留为部分完成。按同一主因分类计数如下。
+现有 20 项缺陷，18 项关闭。主因分布为代码 12、接口规范 4、需求 3、集成步骤 1。
 
-- Code：11/19（57.9%）
-- Interface specification：4/19（21.1%）
-- Requirements：3/19（15.8%）
-- Integration procedure：1/19（5.3%）
+[本轮测试证据](../../evidence/ch13/local-closure-02/final/run.json)

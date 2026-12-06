@@ -1,0 +1,1896 @@
+{
+  "test": "IF08_release_and_IF14_replay",
+  "startedUTC": "2026-12-06T06:49:37.335176+00:00",
+  "jarSha256": "5af7f03f47aeec09e5db36be1d3bb5385a3f43191222e4c64f7db4a3046d600c",
+  "input": "verification/dashboard-result.png",
+  "inputSha256": "12c5241bd41dddb9bbec7f22ff9ae33fb66418b2f10e7e65781c05fd38ab2828",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": null,
+      "status": 200,
+      "requestId": "8720f21a-5c99-458b-9082-9cd09f5ffff2",
+      "seconds": 0.19211
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": null,
+      "status": 200,
+      "requestId": "01ea823a-27a5-47c7-a1a0-efc2edd9eefb",
+      "seconds": 0.12316
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": null,
+      "status": 200,
+      "requestId": "3d3ecdaf-d23e-4a73-8e0f-3f9089a23b5e",
+      "seconds": 0.12875
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": null,
+      "status": 200,
+      "requestId": "343a0d47-700b-401c-9c7c-8872354e5343",
+      "seconds": 0.12296
+    },
+    {
+      "method": "GET",
+      "path": "/vehicles",
+      "role": "driver",
+      "status": 200,
+      "requestId": "215c1814-d833-49e1-9f94-179ab9049848",
+      "seconds": 0.01963
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "65499b47-1331-4749-9216-f58786218a83",
+      "seconds": 0.0371
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 400,
+      "requestId": "66f428a8-9b70-4878-95c7-67b2e15846f7",
+      "seconds": 0.01493,
+      "message": "{\"error\":\"No approved published release for this pipeline\",\"timestamp\":\"2026-12-06T06:49:48.509173Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/releases",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "a3f7d538-2d25-4097-8917-a647512f4687",
+      "seconds": 0.13209
+    },
+    {
+      "method": "POST",
+      "path": "/releases/868d30e9-9998-4d0b-ba7d-ea1972dd0b27/evaluation",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "e1bd8f22-52b3-4d18-9b01-819cbe42577b",
+      "seconds": 0.0191
+    },
+    {
+      "method": "POST",
+      "path": "/experiments/permissions/9f5131bc-e0ae-4af5-9661-cdf515bfd7ac",
+      "role": "driver",
+      "status": 403,
+      "requestId": "3c8a26ae-30b4-46ee-ba04-d4aa38c09c99",
+      "seconds": 0.00823,
+      "message": "{\"error\":\"No permission to access this resource\",\"timestamp\":\"2026-12-06T06:49:48.675217Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/experiments/permissions/9f5131bc-e0ae-4af5-9661-cdf515bfd7ac",
+      "role": "admin",
+      "status": 200,
+      "requestId": "f03dc9c2-bdde-447f-a5f3-df7d8f19fc33",
+      "seconds": 0.02045
+    },
+    {
+      "method": "POST",
+      "path": "/releases/868d30e9-9998-4d0b-ba7d-ea1972dd0b27/publish",
+      "role": "admin",
+      "status": 400,
+      "requestId": "747af3ce-f3c2-4cc8-8a41-191fdf862d57",
+      "seconds": 0.00841,
+      "message": "{\"error\":\"Independent approval required before publication\",\"timestamp\":\"2026-12-06T06:49:48.704238Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/releases/868d30e9-9998-4d0b-ba7d-ea1972dd0b27/approve",
+      "role": "driver",
+      "status": 403,
+      "requestId": "51caf956-0a30-4967-92aa-e9c9d959d2ff",
+      "seconds": 0.01914,
+      "message": "{\"error\":\"No permission to access this resource\",\"timestamp\":\"2026-12-06T06:49:48.723376Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/releases/868d30e9-9998-4d0b-ba7d-ea1972dd0b27/approve",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "49cbc626-073f-431b-b6b9-624cbc3cdf01",
+      "seconds": 0.00966
+    },
+    {
+      "method": "POST",
+      "path": "/releases/868d30e9-9998-4d0b-ba7d-ea1972dd0b27/publish",
+      "role": "admin",
+      "status": 200,
+      "requestId": "3818086b-c113-4418-8642-aa5991473087",
+      "seconds": 0.0075
+    },
+    {
+      "method": "POST",
+      "path": "/releases",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "a11e7b4d-3a00-4cea-b27d-a7dbf24a8753",
+      "seconds": 0.00976
+    },
+    {
+      "method": "POST",
+      "path": "/releases/66848fb6-22e2-47eb-8d3d-7e0bc9bdb0a5/approve",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "fa953951-c9ab-4bd9-8299-5d849d5ec74d",
+      "seconds": 0.00722
+    },
+    {
+      "method": "POST",
+      "path": "/releases/66848fb6-22e2-47eb-8d3d-7e0bc9bdb0a5/publish",
+      "role": "admin",
+      "status": 200,
+      "requestId": "8a6cdbaa-8b0e-4c33-a7fb-ee0d9e3af9e5",
+      "seconds": 0.00628
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "49ca1c78-f0eb-4ab1-aaec-e158d8983e87",
+      "seconds": 0.01466
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "8c7a02ee-832b-49f5-996a-2d8eba4ca0fd",
+      "seconds": 0.01822
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/b1258939-cfdd-44b7-9ce7-bef7d2f70435",
+      "role": "driver",
+      "status": 200,
+      "requestId": "7ce0ecc2-1c61-4589-89d4-b58f9253a8eb",
+      "seconds": 0.00835
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/b1258939-cfdd-44b7-9ce7-bef7d2f70435",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "1b3ed541-14dd-485a-8e54-c9f4356e1ade",
+      "seconds": 0.00683
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "118d4341-a00e-43f1-b7e6-ff25eed709d3",
+      "seconds": 0.01187
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "e2aa6c4f-2ad2-4021-90c2-61089466b63b",
+      "seconds": 0.00959
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/cf0c51b7-0166-4394-9642-082ad0b8ff0b",
+      "role": "driver",
+      "status": 200,
+      "requestId": "550a26ef-ebd9-4923-9789-aca56416e00d",
+      "seconds": 0.0074
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/cf0c51b7-0166-4394-9642-082ad0b8ff0b",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "55e43873-9852-4add-b63f-7d7ff2efcca6",
+      "seconds": 0.00641
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "d8904a3c-4923-47fd-bc3b-aae31b666a16",
+      "seconds": 0.01144
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "507c4f83-274b-4124-9965-3da92c5ced72",
+      "seconds": 0.00952
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/0af215aa-2fd0-49ee-9440-f91a40497707",
+      "role": "driver",
+      "status": 200,
+      "requestId": "f0464f8b-aaaf-43d5-ba08-9b8c29daa769",
+      "seconds": 0.00674
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/0af215aa-2fd0-49ee-9440-f91a40497707",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "c1221ec4-81b0-4295-8d84-8c0544f536e3",
+      "seconds": 0.00773
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "e43c9572-92fd-4cb4-be19-40a7917061f7",
+      "seconds": 0.01165
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "24aa9d06-135b-4ebf-b6c6-4a26402b2297",
+      "seconds": 0.00919
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/1de43863-088d-4158-b6e0-43250c1cd0c6",
+      "role": "driver",
+      "status": 200,
+      "requestId": "691cd685-eca0-4273-93a7-707aba79e759",
+      "seconds": 0.00684
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/1de43863-088d-4158-b6e0-43250c1cd0c6",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "426e792e-6656-42ae-a66c-24016f94d728",
+      "seconds": 0.0058
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "9c950877-9b24-42c8-b765-5a17296f3675",
+      "seconds": 0.01165
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "16ebab3e-bcc1-4019-a1d4-7a6c1e0cc34f",
+      "seconds": 0.00958
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/cb4697ce-bdf3-422d-96dd-c74416b89d33",
+      "role": "driver",
+      "status": 200,
+      "requestId": "2c7bef74-fd1a-413f-9ade-81f66c23517f",
+      "seconds": 0.00678
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/cb4697ce-bdf3-422d-96dd-c74416b89d33",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "8af264f2-7384-4dea-94bb-919f774ce35c",
+      "seconds": 0.00627
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "8ee5f34b-e542-4fdb-8598-afa018f21a06",
+      "seconds": 0.01223
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "df910ec7-14e3-43a9-96bd-b6383d06d442",
+      "seconds": 0.00978
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/20a15c94-742f-4045-83a4-af20f642e2d7",
+      "role": "driver",
+      "status": 200,
+      "requestId": "655fa615-49e2-4011-9cde-6180a4090191",
+      "seconds": 0.00679
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/20a15c94-742f-4045-83a4-af20f642e2d7",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "08fbd8b8-7773-437b-b7c8-dda185cb365d",
+      "seconds": 0.0064
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "5029b495-c319-4b0a-ab66-94192a0a4b0a",
+      "seconds": 0.01179
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "2f07f6c7-ea16-47d7-b4c4-35556f0b1e8d",
+      "seconds": 0.00907
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/f54c1e67-58ea-48a7-83ba-49be5cae5143",
+      "role": "driver",
+      "status": 200,
+      "requestId": "160227c7-6e6c-437a-a01a-3b926f0676f4",
+      "seconds": 0.00615
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/f54c1e67-58ea-48a7-83ba-49be5cae5143",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "5e7f1ea0-3b3e-49a0-b3fe-d02b6a2097ad",
+      "seconds": 0.00531
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "841a116a-461a-4063-91ad-a9fb14e0af87",
+      "seconds": 0.01078
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "46746a1f-ee3a-45c9-aeff-ce0c368fc2f0",
+      "seconds": 0.00939
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/039fbad3-eb25-4491-a684-28eae1892485",
+      "role": "driver",
+      "status": 200,
+      "requestId": "79aac80f-5f0c-4cf2-baea-a4c2fa1013b6",
+      "seconds": 0.00781
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/039fbad3-eb25-4491-a684-28eae1892485",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "bddf06c8-9a49-46c2-985c-557ada32acf1",
+      "seconds": 0.0056
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "b078bb66-5f69-4dc0-83ce-2908c81ed601",
+      "seconds": 0.01079
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "1ce79414-f5be-4fb7-b61e-998e3b724e88",
+      "seconds": 0.00837
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/5bceab76-b0e0-4170-85db-ef74d107317d",
+      "role": "driver",
+      "status": 200,
+      "requestId": "8ab1165f-ace3-4193-b852-2ed227cddaed",
+      "seconds": 0.00694
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/5bceab76-b0e0-4170-85db-ef74d107317d",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "f5b9e1cb-6979-47ce-abdc-2b40ad19fc68",
+      "seconds": 0.00587
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "e511d3a0-c731-4c03-913a-8b865c9fe50a",
+      "seconds": 0.01206
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "03cc39cb-3078-44ba-aea8-713e2d29560e",
+      "seconds": 0.00982
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/2d46f880-36bb-4952-91b4-70fcb1c1e977",
+      "role": "driver",
+      "status": 200,
+      "requestId": "ed4ef8d8-7f6f-48ee-a431-a43e2aa3f629",
+      "seconds": 0.00689
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/2d46f880-36bb-4952-91b4-70fcb1c1e977",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "c5060753-f3ab-437d-a7b2-18f84795632b",
+      "seconds": 0.00548
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "52c5c213-a2e1-419c-a032-463086ac8892",
+      "seconds": 0.01069
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "28e16273-aa3f-4110-9e5d-c2f7a141d4f8",
+      "seconds": 0.00943
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/0231c286-7f35-4015-96c4-7b773c5f93f8",
+      "role": "driver",
+      "status": 200,
+      "requestId": "7207e388-9bc9-466e-a92d-086132f19fa4",
+      "seconds": 0.00762
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/0231c286-7f35-4015-96c4-7b773c5f93f8",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "a383fa08-3bcf-4541-aef5-b3309d514524",
+      "seconds": 0.00591
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "07580c25-2c1f-4f3f-971a-0774dedceda9",
+      "seconds": 0.01124
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "a7a820ee-cfeb-4f54-95d5-47defbecf4e1",
+      "seconds": 0.01069
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/b83d9f9c-7916-42e0-b121-ca408b1b3e11",
+      "role": "driver",
+      "status": 200,
+      "requestId": "30c9c6e8-3886-4353-9db7-0ecb96b05498",
+      "seconds": 0.00623
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/b83d9f9c-7916-42e0-b121-ca408b1b3e11",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "793ba7a7-8550-4bfb-b601-afa75a6831e7",
+      "seconds": 0.00518
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "2dcc6c2e-a927-4aa9-918c-16d8c7555ec3",
+      "seconds": 0.01125
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "58233cbf-0fcf-404a-9b1f-87806025b14d",
+      "seconds": 0.00867
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/fd56bbf6-e823-483e-961c-a5ab18035789",
+      "role": "driver",
+      "status": 200,
+      "requestId": "89faab94-e58d-4eb5-92dd-6c765efb3281",
+      "seconds": 0.00662
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/fd56bbf6-e823-483e-961c-a5ab18035789",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "bcbd76fe-f66a-4a33-bc6c-c512c5102cf3",
+      "seconds": 0.00552
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "55c9eb3e-1a78-44f8-b5ff-a8dd785902e1",
+      "seconds": 0.01631
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "6d075399-3e38-41b0-b261-1ba430ba3ac2",
+      "seconds": 0.01209
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/e12045d3-f928-41a0-a1be-96c615f8c80a",
+      "role": "driver",
+      "status": 200,
+      "requestId": "9d8ba6ea-7a65-4442-b033-91c4c1d9c977",
+      "seconds": 0.01161
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/e12045d3-f928-41a0-a1be-96c615f8c80a",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "bb2dfe0e-3746-4220-96d6-4aafe94096b7",
+      "seconds": 0.01669
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "4d5dda57-6a7f-4df0-a425-086735599a92",
+      "seconds": 0.0253
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "347f3700-c686-4780-aee5-16526d2dbdd5",
+      "seconds": 0.01472
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/9eb8fc2b-9adc-4145-8694-6264b3f3e01b",
+      "role": "driver",
+      "status": 200,
+      "requestId": "d14f1da1-b251-43c5-947b-3beeaf82908f",
+      "seconds": 0.00717
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/9eb8fc2b-9adc-4145-8694-6264b3f3e01b",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "e3150944-17d5-4f3b-9e05-4f5b0b0fda5d",
+      "seconds": 0.00695
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "9917606a-03cb-4bf6-a115-e32e22f1da90",
+      "seconds": 0.01452
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "2f05e88a-71e2-4a57-b16a-bfddbef665a8",
+      "seconds": 0.01138
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/6919b6db-0a62-460d-af47-afc6e22a94ee",
+      "role": "driver",
+      "status": 200,
+      "requestId": "a5de1316-63f1-48ba-b020-e8d38ddae530",
+      "seconds": 0.00755
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/6919b6db-0a62-460d-af47-afc6e22a94ee",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "2dd5ce88-943c-4f5e-81d1-e560d35cf98e",
+      "seconds": 0.01051
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "2d96695b-e520-4607-8395-c3d87ea09b14",
+      "seconds": 0.01156
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "b509b7a9-d9e8-49ee-a70e-e793d544397e",
+      "seconds": 0.00895
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/112e719b-dc08-4418-a8cd-338997f8eb38",
+      "role": "driver",
+      "status": 200,
+      "requestId": "2d6ab696-c829-407b-bb8b-a5fa0c7ff924",
+      "seconds": 0.00783
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/112e719b-dc08-4418-a8cd-338997f8eb38",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "615c4fe8-4225-4e73-8ae0-cd7393ea701e",
+      "seconds": 0.00696
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "b3107316-2390-49e0-9efa-9d6203bec2c7",
+      "seconds": 0.01217
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "2571f553-5949-48b7-88e4-9d0aa46d64ed",
+      "seconds": 0.01053
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/b63460f6-de17-4692-a2c6-0fd2e439e4c1",
+      "role": "driver",
+      "status": 200,
+      "requestId": "00ff83cc-e844-487a-9587-b3675460ecb9",
+      "seconds": 0.00636
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/b63460f6-de17-4692-a2c6-0fd2e439e4c1",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "02c9246a-e468-4e71-b620-74643b2869bf",
+      "seconds": 0.00578
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "ed6f9769-e1ca-44b6-be83-8d71cb764237",
+      "seconds": 0.01071
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "81c12e2e-99c4-48a2-9858-b07b7b6f1125",
+      "seconds": 0.00872
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/68c2f282-ff22-437b-9a90-5258f6c5ffbf",
+      "role": "driver",
+      "status": 200,
+      "requestId": "657263fd-7d36-4a2b-8f84-57f88b3dd1ed",
+      "seconds": 0.00645
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/68c2f282-ff22-437b-9a90-5258f6c5ffbf",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "0fdaf2c9-6584-4e14-a067-5f4f7f92ffbd",
+      "seconds": 0.00505
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "eb9d4107-030a-460a-b7bf-6d73d2ebff0b",
+      "seconds": 0.02392
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "0b7b47a3-c992-450d-8e21-cb3cb52a56db",
+      "seconds": 0.01443
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/a8f3c9ff-3167-45d1-b30f-e4fb530457d8",
+      "role": "driver",
+      "status": 200,
+      "requestId": "443baf69-c346-480d-8043-20712566ecd3",
+      "seconds": 0.0062
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/a8f3c9ff-3167-45d1-b30f-e4fb530457d8",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "428c0f74-d4f3-4ef5-b2b8-d20308a9501e",
+      "seconds": 0.0052
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "44d4ee52-eeee-42fe-9d2c-2c90aeffcd3d",
+      "seconds": 0.00996
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "d783af6e-7b97-4a00-9850-58154fc69ba8",
+      "seconds": 0.00799
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/196f204a-bef7-4974-bd7c-5cfae9b78826",
+      "role": "driver",
+      "status": 200,
+      "requestId": "df15b146-b6a6-45b4-96d5-dc30e49a81fd",
+      "seconds": 0.00669
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/196f204a-bef7-4974-bd7c-5cfae9b78826",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "67b8b697-5113-4090-a9ed-f2681057d92c",
+      "seconds": 0.00498
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "1caf19b2-7b58-4dea-9ba4-426779c0672f",
+      "seconds": 0.01002
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "1d5716d9-8bed-43ec-b081-b29e2c58f1e5",
+      "seconds": 0.00785
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/8b2d7f21-5357-4567-a27d-07b237043224",
+      "role": "driver",
+      "status": 200,
+      "requestId": "cf3581bf-ef0f-414f-ac2e-a5c7ba2332d2",
+      "seconds": 0.00728
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/8b2d7f21-5357-4567-a27d-07b237043224",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "4dc2d4ca-d865-4076-bfd4-c549898241eb",
+      "seconds": 0.00495
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "cdfb284c-d7d2-4a55-bbfe-23aa50ac6964",
+      "seconds": 0.0114
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "81453a5b-747f-4caa-9d53-7a76d2828a0a",
+      "seconds": 0.00887
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/697cca01-02b5-440a-86ca-b40e86e51771",
+      "role": "driver",
+      "status": 200,
+      "requestId": "da5ac08c-897b-4096-8a8a-a960a413dc93",
+      "seconds": 0.00623
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/697cca01-02b5-440a-86ca-b40e86e51771",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "b9355d70-1737-43a8-bef0-e2413be28e6b",
+      "seconds": 0.00522
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "0dc2484a-169b-4da6-b72f-0bd9acd1a6ee",
+      "seconds": 0.01151
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "3c7251ae-53a6-4255-ba2e-e90bcbccc284",
+      "seconds": 0.00821
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/d6d2be35-f074-41a3-a207-e25dcfb28dea",
+      "role": "driver",
+      "status": 200,
+      "requestId": "3fdf8875-70a4-40e3-93a4-8bfaef912c08",
+      "seconds": 0.00592
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/d6d2be35-f074-41a3-a207-e25dcfb28dea",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "1c013c3b-4d49-4232-8b8a-00435bf7fe32",
+      "seconds": 0.00474
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "6fcf2a94-78c5-4706-a411-0bde35dfaaf5",
+      "seconds": 0.01007
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "08476c27-cbbf-410b-9b22-9630a3b848e5",
+      "seconds": 0.0084
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/b9172bc7-7514-4958-8fa2-0e0b10c3115d",
+      "role": "driver",
+      "status": 200,
+      "requestId": "b1eb3119-123c-4d95-8460-4b50618c842e",
+      "seconds": 0.00587
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/b9172bc7-7514-4958-8fa2-0e0b10c3115d",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "64f19257-097f-4a53-89fd-91f46e466607",
+      "seconds": 0.00469
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "3c55814e-5415-4c3e-bf73-6387bfb7f029",
+      "seconds": 0.00947
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "3bbc3159-0a8c-4bd0-b9df-6d4a807860d8",
+      "seconds": 0.00861
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/0f015f88-2cdd-470a-bda7-b020e10141a6",
+      "role": "driver",
+      "status": 200,
+      "requestId": "3513ff3f-9249-4e5b-bba5-b7491fa18129",
+      "seconds": 0.00603
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/0f015f88-2cdd-470a-bda7-b020e10141a6",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "15012270-3d50-427e-b38f-fdb3eb2515ad",
+      "seconds": 0.00505
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "1b1c517c-6fe7-48fa-b334-3cf27a82d588",
+      "seconds": 0.0101
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "0175dfe8-f332-4978-b52f-63117f235630",
+      "seconds": 0.00705
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/7ab31be1-bb9d-4d36-b014-c2fcc08b9705",
+      "role": "driver",
+      "status": 200,
+      "requestId": "25441af4-74f5-4036-88c9-0aa498214d2f",
+      "seconds": 0.00572
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/7ab31be1-bb9d-4d36-b014-c2fcc08b9705",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "864bb350-37e6-4bf6-8f0c-858cd671941a",
+      "seconds": 0.00445
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "0594e7a2-37df-489a-91a9-be12249d3678",
+      "seconds": 0.00965
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "a031e328-477d-4fa8-bf08-b021362f30d6",
+      "seconds": 0.00807
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/9fe7d92a-f38d-485a-8de1-c1327bdbbb66",
+      "role": "driver",
+      "status": 200,
+      "requestId": "7d76ca5a-97d7-4ca6-a48d-ff0a0dd0e657",
+      "seconds": 0.00585
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/9fe7d92a-f38d-485a-8de1-c1327bdbbb66",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "ef7a2bba-7968-48f6-ab0e-88639d79b444",
+      "seconds": 0.00449
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "60e8b384-3ecf-48f8-bb13-3708f5762b03",
+      "seconds": 0.01149
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "d726b5ae-0fa6-4703-9499-6798c5a860ae",
+      "seconds": 0.00972
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/91af2541-20c7-4c40-b647-e46214576b5d",
+      "role": "driver",
+      "status": 200,
+      "requestId": "0d7adf77-e8e1-48b2-92a3-07d147c24c77",
+      "seconds": 0.00617
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/91af2541-20c7-4c40-b647-e46214576b5d",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "7bc7f3fc-d4b8-44d6-8fd3-2a27add03f7f",
+      "seconds": 0.00725
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "8db1e10c-6ae3-47e8-b2eb-12e51f17368e",
+      "seconds": 0.01389
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "ff1f389c-2314-48b1-8c58-a7184b31dc43",
+      "seconds": 0.00929
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/b4746754-d697-4399-86fb-70f3c533c698",
+      "role": "driver",
+      "status": 200,
+      "requestId": "23be2409-c711-40f6-b872-a57b42d9239a",
+      "seconds": 0.00672
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/b4746754-d697-4399-86fb-70f3c533c698",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "90721cb1-0614-4c9b-a1ee-8195e783a343",
+      "seconds": 0.00559
+    },
+    {
+      "method": "POST",
+      "path": "/reviews",
+      "role": "driver",
+      "status": 200,
+      "requestId": "e1227873-a1af-4b86-b921-0b3e05d6a6f7",
+      "seconds": 0.02301
+    },
+    {
+      "method": "PUT",
+      "path": "/reviews/504907b9-e6f6-4ec9-bb84-8df8e7054240/correction",
+      "role": "driver",
+      "status": 403,
+      "requestId": "8245bc0c-63b7-40d9-8e2c-7de2c424e65c",
+      "seconds": 0.01017,
+      "message": "{\"error\":\"No permission to access this resource\",\"timestamp\":\"2026-12-06T06:49:53.132637Z\"}"
+    },
+    {
+      "method": "PUT",
+      "path": "/reviews/504907b9-e6f6-4ec9-bb84-8df8e7054240/correction",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "26b02da4-a8ad-45b0-8599-523c6870af77",
+      "seconds": 0.00881
+    },
+    {
+      "method": "GET",
+      "path": "/reviews/504907b9-e6f6-4ec9-bb84-8df8e7054240/support",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "18866576-42e3-4073-abcb-dd8bc9855427",
+      "seconds": 0.0127
+    },
+    {
+      "method": "GET",
+      "path": "/reviews/504907b9-e6f6-4ec9-bb84-8df8e7054240/support",
+      "role": "driver",
+      "status": 403,
+      "requestId": "64bc3017-b8c8-48fa-af37-887f5e4e5ada",
+      "seconds": 0.00448,
+      "message": "{\"error\":\"No permission to access this resource\",\"timestamp\":\"2026-12-06T06:49:53.160119Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/reviews",
+      "role": "driver",
+      "status": 200,
+      "requestId": "5413f74c-2a22-4fa0-b8ce-84ac1970a02e",
+      "seconds": 0.00878
+    },
+    {
+      "method": "PUT",
+      "path": "/reviews/ef0c36aa-50fe-4d71-9488-6c2d5a6febdf/correction",
+      "role": "driver",
+      "status": 403,
+      "requestId": "cca37064-1e0e-4147-bdc0-3f1a849726c8",
+      "seconds": 0.00624,
+      "message": "{\"error\":\"No permission to access this resource\",\"timestamp\":\"2026-12-06T06:49:53.174186Z\"}"
+    },
+    {
+      "method": "PUT",
+      "path": "/reviews/ef0c36aa-50fe-4d71-9488-6c2d5a6febdf/correction",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "aed93349-e75e-4533-8560-1bd61be1bc3c",
+      "seconds": 0.00714
+    },
+    {
+      "method": "GET",
+      "path": "/reviews/ef0c36aa-50fe-4d71-9488-6c2d5a6febdf/support",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "e36bc78a-4bd3-486e-ba20-153f8d2b334d",
+      "seconds": 0.00436
+    },
+    {
+      "method": "GET",
+      "path": "/reviews/ef0c36aa-50fe-4d71-9488-6c2d5a6febdf/support",
+      "role": "driver",
+      "status": 403,
+      "requestId": "aa4760ba-3a45-4285-b3df-ad02d90a71cd",
+      "seconds": 0.00409,
+      "message": "{\"error\":\"No permission to access this resource\",\"timestamp\":\"2026-12-06T06:49:53.191276Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/reviews",
+      "role": "driver",
+      "status": 200,
+      "requestId": "cffd1d06-827b-4564-ac7c-e9986dd45098",
+      "seconds": 0.00836
+    },
+    {
+      "method": "PUT",
+      "path": "/reviews/9b6dfceb-fa10-4bb7-9296-ccde239e948e/correction",
+      "role": "driver",
+      "status": 403,
+      "requestId": "8ca55288-df1a-481e-b6ce-f511f32ebdea",
+      "seconds": 0.00624,
+      "message": "{\"error\":\"No permission to access this resource\",\"timestamp\":\"2026-12-06T06:49:53.205018Z\"}"
+    },
+    {
+      "method": "PUT",
+      "path": "/reviews/9b6dfceb-fa10-4bb7-9296-ccde239e948e/correction",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "522bcb6e-2ea8-4e75-bb2d-c8e02cbfb425",
+      "seconds": 0.00818
+    },
+    {
+      "method": "GET",
+      "path": "/reviews/9b6dfceb-fa10-4bb7-9296-ccde239e948e/support",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "40740808-b43e-48ef-acaa-2cdc72fe6b44",
+      "seconds": 0.00542
+    },
+    {
+      "method": "GET",
+      "path": "/reviews/9b6dfceb-fa10-4bb7-9296-ccde239e948e/support",
+      "role": "driver",
+      "status": 403,
+      "requestId": "c5184a4a-7ba5-421f-8f5f-ec86dae4e60b",
+      "seconds": 0.00548,
+      "message": "{\"error\":\"No permission to access this resource\",\"timestamp\":\"2026-12-06T06:49:53.225477Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/reviews",
+      "role": "driver",
+      "status": 200,
+      "requestId": "400f1a13-8880-4f33-83f6-66659c7fa3a9",
+      "seconds": 0.00972
+    },
+    {
+      "method": "PUT",
+      "path": "/reviews/a0ed4073-034a-45f2-89fe-0fe0d4116de6/correction",
+      "role": "driver",
+      "status": 403,
+      "requestId": "e4b67c3a-91e9-4066-9f69-65fc7ce996bb",
+      "seconds": 0.01026,
+      "message": "{\"error\":\"No permission to access this resource\",\"timestamp\":\"2026-12-06T06:49:53.244235Z\"}"
+    },
+    {
+      "method": "PUT",
+      "path": "/reviews/a0ed4073-034a-45f2-89fe-0fe0d4116de6/correction",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "95a94cec-db74-46b2-b3f9-24ca6c9fa0b5",
+      "seconds": 0.00797
+    },
+    {
+      "method": "GET",
+      "path": "/reviews/a0ed4073-034a-45f2-89fe-0fe0d4116de6/support",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "dfd13530-5b10-4e43-bf7e-94318727c6aa",
+      "seconds": 0.00548
+    },
+    {
+      "method": "GET",
+      "path": "/reviews/a0ed4073-034a-45f2-89fe-0fe0d4116de6/support",
+      "role": "driver",
+      "status": 403,
+      "requestId": "25d3a08b-0e5e-411e-9cf4-4d029513ff9c",
+      "seconds": 0.00433,
+      "message": "{\"error\":\"No permission to access this resource\",\"timestamp\":\"2026-12-06T06:49:53.263963Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/reviews",
+      "role": "driver",
+      "status": 200,
+      "requestId": "cdaa4880-00c9-4345-a169-c5adb8e8b305",
+      "seconds": 0.00888
+    },
+    {
+      "method": "PUT",
+      "path": "/reviews/78620993-7ad1-4591-af01-f35e6c2a1409/correction",
+      "role": "driver",
+      "status": 403,
+      "requestId": "7088f9c6-0a9a-405a-831f-207413dafbe8",
+      "seconds": 0.00562,
+      "message": "{\"error\":\"No permission to access this resource\",\"timestamp\":\"2026-12-06T06:49:53.278178Z\"}"
+    },
+    {
+      "method": "PUT",
+      "path": "/reviews/78620993-7ad1-4591-af01-f35e6c2a1409/correction",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "55b1ae4f-59b1-450c-a85f-dab0bb320187",
+      "seconds": 0.0059
+    },
+    {
+      "method": "GET",
+      "path": "/reviews/78620993-7ad1-4591-af01-f35e6c2a1409/support",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "798705e4-a7e5-49bf-9370-e5a58cd0b0f4",
+      "seconds": 0.00407
+    },
+    {
+      "method": "GET",
+      "path": "/reviews/78620993-7ad1-4591-af01-f35e6c2a1409/support",
+      "role": "driver",
+      "status": 403,
+      "requestId": "4126da4b-0443-420c-b3ef-6e3a57a90f29",
+      "seconds": 0.00421,
+      "message": "{\"error\":\"No permission to access this resource\",\"timestamp\":\"2026-12-06T06:49:53.293194Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/experiments",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "97cf3429-c0cd-46ca-bcb5-515cdc384de6",
+      "seconds": 0.02082
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/c473db1f-8270-4712-abab-6c3c16532d04",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "9fc102a6-7ca8-4de6-a83f-d25b7603f63f",
+      "seconds": 0.00943
+    },
+    {
+      "method": "GET",
+      "path": "/experiments/c473db1f-8270-4712-abab-6c3c16532d04",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "a8a88a83-40cd-4f4c-9545-9a926317ca20",
+      "seconds": 0.00711
+    },
+    {
+      "method": "POST",
+      "path": "/experiments",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "14d61ff1-940b-406b-b6de-f092473ffe3c",
+      "seconds": 0.01799
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/231a9e2c-3ef7-4bb6-b926-ca78b848cdc1",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "d170f1b0-3a1d-4c49-ac6c-57b90166ffd2",
+      "seconds": 0.00915
+    },
+    {
+      "method": "GET",
+      "path": "/releases",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "07709b2a-8020-4470-ac2b-1c46ce550f51",
+      "seconds": 0.03303
+    },
+    {
+      "method": "GET",
+      "path": "/experiments/c473db1f-8270-4712-abab-6c3c16532d04",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "baa2fd44-977f-4824-a204-c099ff5f26cb",
+      "seconds": 0.02862
+    },
+    {
+      "method": "POST",
+      "path": "/experiments/231a9e2c-3ef7-4bb6-b926-ca78b848cdc1/replay",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "6e714ec4-bb18-42b3-bcb9-34f6d93739ee",
+      "seconds": 0.20998
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/5a1eb696-3f97-4ef4-9871-e5162df7ae5c",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "06ee6e75-e401-4bd9-95a0-7a899fbc39fe",
+      "seconds": 0.02602
+    },
+    {
+      "method": "GET",
+      "path": "/experiments/5a1eb696-3f97-4ef4-9871-e5162df7ae5c",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "f79eaf04-1416-4be4-8fd7-7c771d992911",
+      "seconds": 0.01875
+    },
+    {
+      "method": "GET",
+      "path": "/reviews",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "504f2529-10f6-468b-86e4-a7ef97339068",
+      "seconds": 0.01846
+    },
+    {
+      "method": "POST",
+      "path": "/experiments/c473db1f-8270-4712-abab-6c3c16532d04/replay",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "a55dd06f-234f-4d94-89a5-cab08429e3f6",
+      "seconds": 0.02715
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/40f36e0c-22f9-4934-b10d-6860bb23d0dd",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "1c739a6b-e0e3-4153-b463-6835f9556b15",
+      "seconds": 0.0199
+    },
+    {
+      "method": "GET",
+      "path": "/experiments/40f36e0c-22f9-4934-b10d-6860bb23d0dd",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "e5040f58-ec5f-49b8-93c3-70acfbd5b622",
+      "seconds": 0.01042
+    },
+    {
+      "method": "POST",
+      "path": "/experiments/permissions/9f5131bc-e0ae-4af5-9661-cdf515bfd7ac",
+      "role": "admin",
+      "status": 200,
+      "requestId": "5776545a-0756-4f14-aa4d-3160eb0f6aee",
+      "seconds": 0.03366
+    },
+    {
+      "method": "POST",
+      "path": "/experiments/c473db1f-8270-4712-abab-6c3c16532d04/replay",
+      "role": "researcher",
+      "status": 400,
+      "requestId": "17eb8694-8f2d-4462-bf79-324f5bce31f8",
+      "seconds": 0.01951,
+      "message": "{\"error\":\"Experiment permission revision changed\",\"timestamp\":\"2026-12-06T06:50:02.264496Z\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/experiments/c473db1f-8270-4712-abab-6c3c16532d04",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "404d2cb6-0b2a-4e04-b029-c62497c4b733",
+      "seconds": 0.00812
+    },
+    {
+      "method": "POST",
+      "path": "/experiments/c473db1f-8270-4712-abab-6c3c16532d04/replay",
+      "role": "researcher",
+      "status": 400,
+      "requestId": "33286ec9-ba11-4e27-80e4-ccb6b5c7d38c",
+      "seconds": 0.01503,
+      "message": "{\"error\":\"Experiment input, release or runtime configuration changed\",\"timestamp\":\"2026-12-06T06:50:02.296953Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/experiments/c473db1f-8270-4712-abab-6c3c16532d04/replay",
+      "role": "researcher",
+      "status": 400,
+      "requestId": "2e82f75d-e2cb-46a4-91da-b97f6c935588",
+      "seconds": 0.01092,
+      "message": "{\"error\":\"Experiment configuration or input unavailable\",\"timestamp\":\"2026-12-06T06:50:02.308443Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/experiments/c473db1f-8270-4712-abab-6c3c16532d04/replay",
+      "role": "researcher",
+      "status": 400,
+      "requestId": "b79bfaf2-2949-4073-ab41-91ebf992cc5b",
+      "seconds": 0.01196,
+      "message": "{\"error\":\"Published detector differs from runtime\",\"timestamp\":\"2026-12-06T06:50:05.660382Z\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/experiments/00000000-0000-0000-0000-000000000000",
+      "role": "researcher",
+      "status": 400,
+      "requestId": "1d52ce7d-044f-4b90-8666-200d77a9a37d",
+      "seconds": 0.00557,
+      "message": "{\"error\":\"No value present\",\"timestamp\":\"2026-12-06T06:50:05.666205Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/experiments/c473db1f-8270-4712-abab-6c3c16532d04/replay",
+      "role": "researcher",
+      "status": 400,
+      "requestId": "a16936b6-dfc5-4e09-9cfd-7a9967d6189f",
+      "seconds": 0.00952,
+      "message": "{\"error\":\"Published detector differs from runtime\",\"timestamp\":\"2026-12-06T06:50:05.675961Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/releases",
+      "role": "researcher",
+      "status": 200,
+      "requestId": "8b64e2a0-34b8-4590-9cef-fd738e2c521c",
+      "seconds": 0.01293
+    },
+    {
+      "method": "POST",
+      "path": "/releases/3ce68edb-bb8f-494d-b87f-ccc0ac578f85/reject",
+      "role": "driver",
+      "status": 403,
+      "requestId": "c6c933da-ce59-4e7d-b3ba-acc79306569a",
+      "seconds": 0.00674,
+      "message": "{\"error\":\"No permission to access this resource\",\"timestamp\":\"2026-12-06T06:50:05.701489Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/releases/3ce68edb-bb8f-494d-b87f-ccc0ac578f85/reject",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "1d625ba0-ec36-47c5-ba9e-99327a1ce740",
+      "seconds": 0.00796
+    },
+    {
+      "method": "POST",
+      "path": "/releases/3ce68edb-bb8f-494d-b87f-ccc0ac578f85/publish",
+      "role": "admin",
+      "status": 400,
+      "requestId": "da6e02c7-ef6f-45a5-a796-a86858079452",
+      "seconds": 0.00565,
+      "message": "{\"error\":\"Independent approval required before publication\",\"timestamp\":\"2026-12-06T06:50:05.715396Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/experiments/c473db1f-8270-4712-abab-6c3c16532d04/replay",
+      "role": "researcher",
+      "status": 400,
+      "requestId": "f1ce04d0-90a9-48a6-be16-8059467f0a81",
+      "seconds": 8.01382,
+      "message": "{\"error\":\"Experiment configuration or input unavailable\",\"timestamp\":\"2026-12-06T06:50:13.750812Z\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/llm/status",
+      "role": "admin",
+      "status": 503,
+      "requestId": "e55bfe1a-00c9-4dbc-b182-38380bb42ca2",
+      "seconds": 8.01156,
+      "message": "{\"error\":\"Model service is temporarily unavailable. Check Worker status.\",\"ready\":false}"
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "d0104d17-d76f-4ee5-bf8e-df1d8d098216",
+      "seconds": 0.02806
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/92b7a905-fd05-419f-b7a5-ef7658d6b2b5",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "05d43b78-299c-472f-b332-086648653128",
+      "seconds": 0.03273
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "cfe6f3f9-4632-4a7a-a180-8e3e1831f472",
+      "seconds": 0.01134
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/1a9bdfd6-a0d2-44f5-8e82-989400f308aa",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "ed757614-d4f7-4cdc-84bf-56bf8d723bbd",
+      "seconds": 0.00722
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "29473f12-1b28-4656-92e3-3625475fc69c",
+      "seconds": 0.01168
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/25a3d5f3-0c31-4ee0-b3d3-7aa81f02847c",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "a45a9da1-09a1-450b-83f6-80773202b1a5",
+      "seconds": 0.00675
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "3d1b5a8d-1e7f-46ee-bff3-dcf15513fdbd",
+      "seconds": 0.0093
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/7601346c-f56f-4744-a15d-55c241a42beb",
+      "role": "driver",
+      "status": 200,
+      "requestId": "d5a6b33d-a90a-4ad5-9ae1-3f7da76bd9db",
+      "seconds": 0.03905
+    },
+    {
+      "method": "POST",
+      "path": "/reviews",
+      "role": "driver",
+      "status": 200,
+      "requestId": "371a504d-e40c-46e4-9b96-b15f5d0172e0",
+      "seconds": 0.10105
+    },
+    {
+      "method": "GET",
+      "path": "/reviews/b52c0568-f4b5-47e0-a820-3e7c9496c803/support",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "9538cf13-c847-4676-a6a2-f21cb2a43212",
+      "seconds": 0.00938
+    },
+    {
+      "method": "POST",
+      "path": "/reviews/b52c0568-f4b5-47e0-a820-3e7c9496c803/decision",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "b8e46bed-7c09-438a-8b35-ea43eb1947c7",
+      "seconds": 0.02599
+    },
+    {
+      "method": "POST",
+      "path": "/reviews/b52c0568-f4b5-47e0-a820-3e7c9496c803/decision",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "d8cb56f1-6845-4c5b-8b04-bc2232442b3a",
+      "seconds": 0.00994
+    },
+    {
+      "method": "POST",
+      "path": "/assets/9f5131bc-e0ae-4af5-9661-cdf515bfd7ac/disposition/ARCHIVE",
+      "role": "driver",
+      "status": 403,
+      "requestId": "2888e821-103f-4b52-a226-c646cb90750c",
+      "seconds": 0.01562,
+      "message": "{\"error\":\"No permission to access this resource\",\"timestamp\":\"2026-12-06T06:50:28.046646Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/assets/9f5131bc-e0ae-4af5-9661-cdf515bfd7ac/disposition/ARCHIVE",
+      "role": "admin",
+      "status": 200,
+      "requestId": "3df499ec-88da-4c01-bb07-5be8344332d2",
+      "seconds": 0.01763
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/c473db1f-8270-4712-abab-6c3c16532d04",
+      "role": "reviewer",
+      "status": 404,
+      "requestId": "99a1090e-2c41-4025-b9d0-af62e7f4186c",
+      "seconds": 0.00908,
+      "message": ""
+    },
+    {
+      "method": "POST",
+      "path": "/assets/9f5131bc-e0ae-4af5-9661-cdf515bfd7ac/disposition/DELETE",
+      "role": "admin",
+      "status": 503,
+      "requestId": "9c5ebd84-a6f4-4113-944d-1e8bef5b8e51",
+      "seconds": 0.02342,
+      "message": "{\"disposition\":\"DELETE_PENDING\",\"error\":\"Deletion authorized; storage cleanup will retry\",\"assetId\":\"9f5131bc-e0ae-4af5-9661-cdf515bfd7ac\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/experiments/c473db1f-8270-4712-abab-6c3c16532d04",
+      "role": "researcher",
+      "status": 403,
+      "requestId": "d9620d24-5048-48a7-b7a8-d58266eb8888",
+      "seconds": 0.00733,
+      "message": "{\"error\":\"No permission to access this resource\",\"timestamp\":\"2026-12-06T06:50:28.108136Z\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/releases",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "1c15b5e8-be94-4f70-bcb0-ae3b92302815",
+      "seconds": 0.03005
+    }
+  ],
+  "processes": [
+    {
+      "log": "worker.log",
+      "pid": 11575,
+      "command": [
+        "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv/bin/python",
+        "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/server.py"
+      ],
+      "healthUrl": "http://127.0.0.1:54691/health"
+    },
+    {
+      "log": "backend.log",
+      "pid": 11619,
+      "command": [
+        "java",
+        "-jar",
+        "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/backend/target/drivescope-backend-0.1.0.jar"
+      ],
+      "healthUrl": "http://127.0.0.1:54692/api/health"
+    },
+    {
+      "log": "backend-after.log",
+      "pid": 11759,
+      "command": [
+        "java",
+        "-jar",
+        "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/backend/target/drivescope-backend-0.1.0.jar"
+      ],
+      "healthUrl": "http://127.0.0.1:54692/api/health"
+    },
+    {
+      "log": "worker-different-version.log",
+      "pid": 11864,
+      "command": [
+        "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv/bin/python",
+        "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/server.py"
+      ],
+      "healthUrl": "http://127.0.0.1:54691/health"
+    },
+    {
+      "log": "backend-recovery.log",
+      "pid": 12078,
+      "command": [
+        "java",
+        "-jar",
+        "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/backend/target/drivescope-backend-0.1.0.jar"
+      ],
+      "healthUrl": "http://127.0.0.1:54692/api/health"
+    },
+    {
+      "log": "backend-delete-recovery.log",
+      "pid": 12143,
+      "command": [
+        "java",
+        "-jar",
+        "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/backend/target/drivescope-backend-0.1.0.jar"
+      ],
+      "healthUrl": "http://127.0.0.1:54692/api/health"
+    }
+  ],
+  "campaign": {
+    "seed": 515115,
+    "n": 30,
+    "width": 320,
+    "height": 240,
+    "median": 0.13792212499999934,
+    "p95": 0.1556169046499999,
+    "maximum": 0.16962325000000078,
+    "lower95": 0.9049661471446958
+  },
+  "serialReplay": {
+    "original": "231a9e2c-3ef7-4bb6-b926-ca78b848cdc1",
+    "replay": "5a1eb696-3f97-4ef4-9871-e5162df7ae5c"
+  },
+  "restartReviewCases": [
+    {
+      "jobId": "b1258939-cfdd-44b7-9ce7-bef7d2f70435",
+      "reviewId": "504907b9-e6f6-4ec9-bb84-8df8e7054240",
+      "digest": "5e853c98ff83ec34f73fb9747add26913971b2b857fea44d34dedb676ff24852",
+      "summary": "Independent synthetic review b1258939-cfdd-44b7-9ce7-bef7d2f70435"
+    },
+    {
+      "jobId": "cf0c51b7-0166-4394-9642-082ad0b8ff0b",
+      "reviewId": "ef0c36aa-50fe-4d71-9488-6c2d5a6febdf",
+      "digest": "d7aada21eca7cb430aa141147c7f2a8ac493dcd8a9fdf1309c27eeb637ca9d7f",
+      "summary": "Independent synthetic review cf0c51b7-0166-4394-9642-082ad0b8ff0b"
+    },
+    {
+      "jobId": "0af215aa-2fd0-49ee-9440-f91a40497707",
+      "reviewId": "9b6dfceb-fa10-4bb7-9296-ccde239e948e",
+      "digest": "8f74c54d2ea65ff2bdd170d3675d729661c785204c237d5d157439550e867a51",
+      "summary": "Independent synthetic review 0af215aa-2fd0-49ee-9440-f91a40497707"
+    },
+    {
+      "jobId": "1de43863-088d-4158-b6e0-43250c1cd0c6",
+      "reviewId": "a0ed4073-034a-45f2-89fe-0fe0d4116de6",
+      "digest": "15c4782ecf2c12adc8158bbbae8444bdc410afbc013dcc70444d543adf5e35ba",
+      "summary": "Independent synthetic review 1de43863-088d-4158-b6e0-43250c1cd0c6"
+    },
+    {
+      "jobId": "cb4697ce-bdf3-422d-96dd-c74416b89d33",
+      "reviewId": "78620993-7ad1-4591-af01-f35e6c2a1409",
+      "digest": "e40c39ada88687eaf1af898d1fc0a5d679831b090e77fbb30e298185a577b6e7",
+      "summary": "Independent synthetic review cb4697ce-bdf3-422d-96dd-c74416b89d33"
+    }
+  ],
+  "permissionRevision": 1,
+  "resultBoundary": [
+    {
+      "chars": 900000,
+      "ioFailure": false,
+      "status": "COMPLETED",
+      "jobId": "92b7a905-fd05-419f-b7a5-ef7658d6b2b5",
+      "error": null
+    },
+    {
+      "chars": 900001,
+      "ioFailure": false,
+      "status": "FAILED",
+      "jobId": "1a9bdfd6-a0d2-44f5-8e82-989400f308aa",
+      "error": "Model result exceeds size limit"
+    },
+    {
+      "chars": 900000,
+      "ioFailure": true,
+      "status": "FAILED",
+      "jobId": "25a3d5f3-0c31-4ee0-b3d3-7aa81f02847c",
+      "error": "Evidence storage or transport unavailable"
+    }
+  ],
+  "failureSupport": {
+    "analysisId": "7601346c-f56f-4744-a15d-55c241a42beb",
+    "reviewId": "b52c0568-f4b5-47e0-a820-3e7c9496c803",
+    "analysisStatus": "FAILED",
+    "issue": "Interrupted inference",
+    "failure": "Service restart interrupted this job. Please submit it again.",
+    "responsibleFunction": "F4 Support Enterprise Follow-up and Independent Review"
+  },
+  "interruptedJobId": "7601346c-f56f-4744-a15d-55c241a42beb",
+  "rejectedRelease": {
+    "id": "3ce68edb-bb8f-494d-b87f-ccc0ac578f85",
+    "revision": 1,
+    "pipeline": "yolov8n",
+    "modelVersion": "yolov8n-sha256:b186c0ab37f081e0e3ad7699f9348b091d6d07b32d536776a4ef623094ce72ae",
+    "configuration": "{\"pipeline\":\"yolov8n\",\"detector\":\"yolov8n-sha256:b186c0ab37f081e0e3ad7699f9348b091d6d07b32d536776a4ef623094ce72ae\",\"device\":\"cpu\",\"confidence\":0.25,\"imageSize\":640,\"workerCodeSha256\":\"2d2977e7f472515aa27b251eadb21a93182c17e6900ecf0bfc711492d27c3419\"}",
+    "configurationHash": "0d83a46b7059afa46cae7d6f7b870a2b36087eeea89b16a1e8d7f36ca22dbcbd",
+    "evaluationManifest": null,
+    "rejectedBy": "6ef0895a-094e-4b0b-a477-4894ab398452",
+    "rejectedAt": "2026-12-06T06:50:05.707654Z",
+    "rejectionReason": "Test candidate has no attached evaluation",
+    "status": "REJECTED",
+    "nominatedBy": "2fc1040c-39b4-461a-9c0c-573af8c5f499",
+    "approvedBy": null,
+    "publishedBy": null,
+    "nominatedAt": "2026-12-06T06:50:05.688238Z",
+    "approvedAt": null,
+    "publishedAt": null
+  },
+  "authorizedDeleteRecovered": true,
+  "result": "PASS",
+  "release": {
+    "id": "868d30e9-9998-4d0b-ba7d-ea1972dd0b27",
+    "revision": 3,
+    "pipeline": "ms2-yolov8n",
+    "modelVersion": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "configuration": "{\"pipeline\":\"ms2-yolov8n\",\"detector\":\"yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36\",\"device\":\"cpu\",\"confidence\":0.25,\"imageSize\":640,\"workerCodeSha256\":\"2d2977e7f472515aa27b251eadb21a93182c17e6900ecf0bfc711492d27c3419\"}",
+    "configurationHash": "39c2c50acc5879f454f5f1ddc693c7fd4d453beadc156a9994c6e6d2ba12fc45",
+    "evaluationManifest": "{\"evidencePath\":\"evidence/ch13/interface-recheck-01/verified/contract.log\",\"sha256\":\"90d66974c26012106ed594929c1b10f18b6f9cb4b7c40d6eb1a2efe22f8a513b\",\"conclusion\":\"Prior worker contract run. Scope limited to the cases in this log.\"}",
+    "rejectedBy": null,
+    "rejectedAt": null,
+    "rejectionReason": null,
+    "status": "PUBLISHED",
+    "nominatedBy": "2fc1040c-39b4-461a-9c0c-573af8c5f499",
+    "approvedBy": "6ef0895a-094e-4b0b-a477-4894ab398452",
+    "publishedBy": "4dd24c43-1c51-41b4-bae1-4538e3b3cfd6",
+    "nominatedAt": "2026-12-06T06:49:48.523513Z",
+    "approvedAt": "2026-12-06T06:49:48.730542Z",
+    "publishedAt": "2026-12-06T06:49:48.739566Z"
+  },
+  "experimentId": "c473db1f-8270-4712-abab-6c3c16532d04",
+  "replayId": "40f36e0c-22f9-4934-b10d-6860bb23d0dd",
+  "changedFields": [
+    "elapsedSeconds",
+    "timing"
+  ],
+  "endedUTC": "2026-12-06T06:50:34.388062+00:00",
+  "elapsedSeconds": 57.016
+}

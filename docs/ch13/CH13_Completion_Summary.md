@@ -1,6 +1,6 @@
 # Chapter 13 implementation and integration
 
-**Latest local interface verification.** Application f4d250e passed the final interface regression. See [the recheck, all 60 outcomes and outstanding criteria](CH13_Interface_Check_Results.md). The historical evidence below remains tied to its original revision.
+**Latest local interface verification.** Follow-up product 0c8d527c782d7e8af5be4eef1e56c2e415c967e8 has 50 PASS and 10 PARTIAL interface confirmations and 19 verified prototype requirements out of 31. Previous full-stack evidence is pinned to f4d250e. See [the recheck, all 60 outcomes and outstanding criteria](CH13_Interface_Check_Results.md). The historical evidence below remains tied to its original revision.
 
 ## Earlier submission at d1da058
 

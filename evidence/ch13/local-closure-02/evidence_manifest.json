@@ -1,0 +1,172 @@
+{
+  "tested_commit": "0c8d527c782d7e8af5be4eef1e56c2e415c967e8",
+  "recorded_utc": "2026-12-06T06:51:48.838167+00:00",
+  "note": "Intermediate governance/ and retest/ and development failures predate the final product commit. Final workflow timestamps and per-request wall time are in final/run.json. Maven generated passwords and disposable tokens were redacted.",
+  "files": [
+    {
+      "path": "evidence/ch13/local-closure-02/final/backend-after.log",
+      "sha256": "efe92be5db9f0dbfa22bc9387122d804e89403b97b9c47dc6adccf074f90d0d8",
+      "tested_commit": "0c8d527c782d7e8af5be4eef1e56c2e415c967e8"
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/final/backend-delete-recovery.log",
+      "sha256": "5e5e5407ea28a73260eb3133326c919d8faa785ac0aa0685a68950a6c32ceaa7",
+      "tested_commit": "0c8d527c782d7e8af5be4eef1e56c2e415c967e8"
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/final/backend-recovery.log",
+      "sha256": "8b02f719f73513c935e15f49a93986c1d502af4a5d51406f74ca9bfa60c204c9",
+      "tested_commit": "0c8d527c782d7e8af5be4eef1e56c2e415c967e8"
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/final/backend.log",
+      "sha256": "c108f533ce633ba6c39f8bc2c72733fe756dda1ad949130133b9b7a41b32b871",
+      "tested_commit": "0c8d527c782d7e8af5be4eef1e56c2e415c967e8"
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/final/image-episodes.json",
+      "sha256": "1443d41e380feb32ea88dd2ad93b81259a1d0be2b40eb9930cc7d5c78ef7da18",
+      "tested_commit": "0c8d527c782d7e8af5be4eef1e56c2e415c967e8"
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/final/original.json",
+      "sha256": "01fc063860559f631f69d4e670e2417c678555d36b2cf9d53b65948e8d68b427",
+      "tested_commit": "0c8d527c782d7e8af5be4eef1e56c2e415c967e8"
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/final/replay.json",
+      "sha256": "a96d7ea14a1a4ffd51d696e27bdb5f2ff6a502cd6e366fb40458d85c8e1b9adb",
+      "tested_commit": "0c8d527c782d7e8af5be4eef1e56c2e415c967e8"
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/final/run.json",
+      "sha256": "52629f5552acf5f81670fb3cec74be07fac89290201226d47e43febebb65095d",
+      "tested_commit": "0c8d527c782d7e8af5be4eef1e56c2e415c967e8"
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/final/worker-different-version.log",
+      "sha256": "6e92b2973df0cdb30460381582bc00377bf292f994f40bc604228119213cc0f9",
+      "tested_commit": "0c8d527c782d7e8af5be4eef1e56c2e415c967e8"
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/final/worker.log",
+      "sha256": "83ecd8ee1ac43368539c4472d3917cfcad4fedd3aeeca74ed33a41dc38b69660",
+      "tested_commit": "0c8d527c782d7e8af5be4eef1e56c2e415c967e8"
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/functional-final.log",
+      "sha256": "106360c1d50667c95e8e76a7b27e3569cd656e15996ec24673243d427d42f65b",
+      "tested_commit": "0c8d527c782d7e8af5be4eef1e56c2e415c967e8"
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/functional.log",
+      "sha256": "c927b62b14fccb4808a50759e801fda9ea85bbd54f1a8410b2c18dbb4c9474c0",
+      "tested_commit": null
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/governance/backend.log",
+      "sha256": "684a8fb4590f4011a0f7c9a115640b9e0109b20d27cedd88531298e23a08b308",
+      "tested_commit": null
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/governance/run.json",
+      "sha256": "feab93d557f33f6a37e4756d80f6b0be800db67679e880c0ad1da509dd1d9e51",
+      "tested_commit": null
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/governance/worker.log",
+      "sha256": "e25c54a565d30fa3d98cd0492ea43e88bbfb943a8edf3a8ec6881e75f1b892d6",
+      "tested_commit": null
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/maven-final.log",
+      "sha256": "288c0e27fc04e4baa61c9d22eb7efcb4339f95132b2a981504957565aa7999e4",
+      "tested_commit": "0c8d527c782d7e8af5be4eef1e56c2e415c967e8"
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/native-after.log",
+      "sha256": "a76965b52a242f983964ff382510e7979e11a2926df2387b2c955066b81addd4",
+      "tested_commit": "0c8d527c782d7e8af5be4eef1e56c2e415c967e8"
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/native-before.log",
+      "sha256": "7826b537e201e3d35d2aa74fa429def7e07870871fd06b28a445eef3ca4b0cf5",
+      "tested_commit": null
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/offline-clean-failure.log",
+      "sha256": "8875b1a5c225c7562692f32cacd7d3d7225c3fb1610d6f42130c1f3c6073fc7c",
+      "tested_commit": null
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/restricted-maven-failure.log",
+      "sha256": "92e6a828035a3b547b1f602324b4bf4d9a929ebec646e3eeec4adc37dd917a23",
+      "tested_commit": null
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/retest/backend-after.log",
+      "sha256": "d03e15fd10bfaebbc32bafa17752084a9128b739e6ff18634d3218666c8ce8d9",
+      "tested_commit": null
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/retest/backend-delete-recovery.log",
+      "sha256": "8370e4d412db91aab7354cfa9cf4149ed15640e9b2bfe1c043c9211f48fe665d",
+      "tested_commit": null
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/retest/backend-recovery.log",
+      "sha256": "9c3a2c514b9195a21854b0164ba8e4768deb892820e2a6a5c165e7312c8686e5",
+      "tested_commit": null
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/retest/backend.log",
+      "sha256": "9b2faf6d861ed3759f1a0c782c6a9fe0632b3ba8077358cef7aea5ffc487fc00",
+      "tested_commit": null
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/retest/image-episodes.json",
+      "sha256": "4d75f7ed956c62338e28fc2c41f4009fff627c2156ebfe085b1918ec9236ae6f",
+      "tested_commit": null
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/retest/original.json",
+      "sha256": "54ba5e10a92c00cae2dfc4c00dfb93c1e52ffddc491f01494a8a133e2a2729fc",
+      "tested_commit": null
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/retest/replay.json",
+      "sha256": "366643bae8951c9e0309f373d35e26f57df3405a92ace816fa038dcf7bc8458b",
+      "tested_commit": null
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/retest/run.json",
+      "sha256": "17df78d0a301dc2c7685d3115b9a433d354f185d4b6fe907cf85aae427738240",
+      "tested_commit": null
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/retest/worker-different-version.log",
+      "sha256": "ff5b216ed3b1bbfc369d56a390517c3b1808d842da8401b4cc94c9ea4008a1f5",
+      "tested_commit": null
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/retest/worker.log",
+      "sha256": "e123996f556abfe81a909986c012603c802dd8d1e24b836422ab7ea0c87f3b56",
+      "tested_commit": null
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/vue.log",
+      "sha256": "dc916e1bfe58697949004089f0158a7710f30bb24b861c734eb7b7542c1e2af7",
+      "tested_commit": "0c8d527c782d7e8af5be4eef1e56c2e415c967e8"
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/worker-final.log",
+      "sha256": "69df1686557711fbbd9e18e9d153c1004b75850f988e13f84093f3d57b8134ef",
+      "tested_commit": "0c8d527c782d7e8af5be4eef1e56c2e415c967e8"
+    },
+    {
+      "path": "evidence/ch13/local-closure-02/worker.log",
+      "sha256": "d7743fa5f3bc537077a2e5305fefa136fd450c5ccc8a1bde0924e38f40f9f8e2",
+      "tested_commit": null
+    }
+  ]
+}

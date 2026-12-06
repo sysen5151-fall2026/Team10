@@ -1,0 +1,9 @@
+/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv/lib/python3.9/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.090s
+
+OK
+VR14.3/5 adapter cases=200 escapes=0 oneSided95Upper= 0.014867039231272083 seconds= 0.08876575000000031
+VR14.8 positive=100 negative=100 maxAxisErrorPixels= 0.049767689037039986 seconds= 0.0009644170000000507

@@ -106,3 +106,15 @@ mvn -f backend/pom.xml -Dtest=RealWorkerContractIT test
 ```
 
 With local Ollama/Gemma started, run the browser demo described above. The governance command uses disposable file H2 and storage. It kills only its own test JVM, injects a filesystem error in that directory and verifies readback in replacement JVMs. The 30 sequential image test records one request/response series per fresh job. The test uses the native image dimensions and seed; the original hashed November protocol file was not identified in this repository. Config and provider probes are archived as runnable Python scripts in the dated interface recheck evidence directory.
+
+## Local follow-up workloads
+
+From the repository root, run the following after provisioning the dependencies and weights above. The integration fixture uses a fresh database and storage directory on each invocation. Supply a new output path.
+
+```sh
+(cd backend && mvn package)
+worker/.venv/bin/python -m unittest discover -s worker/tests
+worker/.venv/bin/python -m unittest discover -s tests -p test_functional_requirements.py
+(cd frontend && npm test && npm run build)
+worker/.venv/bin/python scripts/ch13/governance_workflow.py --source . --out /tmp/drivescope-local-followup-01 --interface-checks
+```

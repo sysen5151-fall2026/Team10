@@ -62,3 +62,7 @@ The reverse allocation inventory covers tracked first-party production Java, fro
 2. For reported INT13.1 through .6 verify the mechanism sequence C.1.1, C.1.2, C.1.1, C.1.1, C.1 platform 219949 and C.1 platform 219949. Verify the reported receives-input, generates-output and performed-by-asset relations. Resolve the actual IDs of INT13.IF1–IF6 from that export.
 3. Compare each leaf’s direct stakeholder links with `need_crosswalk`, preserve the two catalogs and check the current-code artifact links. Record model-owner decisions for changed relationships. Retain partial or planned V3.x acceptance separately from the submitted prototype tests.
 4. Save the model revision or export timestamp and exact SHA-256, rerun the relation audit and archive the old snapshot. No online edit was made by this review.
+
+## Local follow-up 0c8d527
+
+Update IF02/VR14.8 with the three-observation gap regression, IF06/IF14 with the permission revision, IF08 with the evaluation and rejection routes, and IF13 with pre-controller denial records. F4 support returns the job status and issue on an authorized report. The local XML remains the December 6 export.
