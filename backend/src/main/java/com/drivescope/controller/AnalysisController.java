@@ -12,6 +12,7 @@ import java.util.*;
 public class AnalysisController {
     private final AnalysisJobRepository jobs; private final MediaAssetRepository assets; private final OrganizationRepository organizations; private final AssetAccessService access; private final AnalysisService analysis;
     private final ModelReleaseRepository releases;
+    private final org.springframework.transaction.support.TransactionTemplate transaction;
     private final WorkerClient worker;
     private final StorageService storage;
     private final com.fasterxml.jackson.databind.ObjectMapper mapper;
@@ -31,7 +32,13 @@ public class AnalysisController {
                 job.setReplayOf(previous==null?null:previous.getId());job.setExperimentConfig(config);job.setExperimentInput(input);
             }catch(IllegalArgumentException e){throw e;}catch(Exception e){throw new IllegalArgumentException("Experiment configuration or input unavailable",e);}
         }
-        jobs.save(job);JobView submitted=JobView.from(job,user);try{analysis.analyze(job);}catch(org.springframework.core.task.TaskRejectedException e){job.setStatus(JobStatus.FAILED);job.setCompletedAt(java.time.Instant.now());job.setErrorMessage("Job queue is full. Try again later.");jobs.save(job);return JobView.from(job,user);}return submitted; }
+        transaction.executeWithoutResult(status -> {
+            var current=assets.lockById(asset.getId()).orElseThrow();
+            access.requireRead(user,current);
+            if(!"RETAINED".equals(current.getDisposition()))throw new IllegalArgumentException("Evidence is closed to new analysis");
+            jobs.save(job);
+        });
+        JobView submitted=JobView.from(job,user);try{analysis.analyze(job);}catch(org.springframework.core.task.TaskRejectedException e){job.setStatus(JobStatus.FAILED);job.setCompletedAt(java.time.Instant.now());job.setErrorMessage("Job queue is full. Try again later.");jobs.save(job);return JobView.from(job,user);}return submitted; }
     private String defaultModel(MediaAsset asset){if(asset.getVehicle()!=null&&asset.getVehicle().getVehicleModel()!=null){String override=asset.getVehicle().getVehicleModel().getAnalysisModelKey();if(override!=null&&!override.isBlank()&&!override.equals("organization-default"))return override;}return organizations.findAll().stream().filter(o->Objects.equals(o.getName(),asset.getOrganization())).findFirst().map(Organization::getAnalysisModelKey).orElse("yolo-llm");}
     @GetMapping public List<JobView> list() {
         AppUser user = CurrentUser.require();

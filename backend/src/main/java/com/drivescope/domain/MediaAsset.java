@@ -24,4 +24,8 @@ public class MediaAsset {
     private String sceneToken;
     private Instant createdAt = Instant.now();
     private Instant expiresAt;
+    // Existing rows predate disposition tracking.
+    private String disposition;
+    public String getDisposition() { return disposition == null ? "RETAINED" : disposition; }
+    public boolean isWithdrawn() { return getDisposition().startsWith("DELET"); }
 }

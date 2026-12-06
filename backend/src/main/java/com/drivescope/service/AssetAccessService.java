@@ -8,6 +8,7 @@ import java.util.Set;
 @Service
 public class AssetAccessService {
  public boolean canRead(AppUser u,MediaAsset a){
+  if(a.isWithdrawn())return false;
   if(a.getExpiresAt()!=null&&!a.getExpiresAt().isAfter(Instant.now()))return false;
   if(Set.of(UserRole.ADMIN,UserRole.REVIEWER,UserRole.RESEARCHER).contains(u.getRole())||a.getScope()==AssetScope.BUILTIN)return true;
   if(a.getOwner()!=null&&a.getOwner().getId().equals(u.getId()))return true;

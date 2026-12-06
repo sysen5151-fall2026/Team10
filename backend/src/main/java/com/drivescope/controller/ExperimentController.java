@@ -11,6 +11,7 @@ import java.util.*;
 
 @RestController @RequestMapping("/api/experiments") @RequiredArgsConstructor
 public class ExperimentController {
+    private final com.drivescope.service.AssetAccessService assetAccess;
     private final BusinessAccess access;
     private final AnalysisController analysis;
     private final AnalysisJobRepository jobs;
@@ -21,6 +22,7 @@ public class ExperimentController {
     private AnalysisJob experiment(UUID id){
         var actor=access.role(UserRole.RESEARCHER);
         var job=jobs.findById(id).orElseThrow();
+        assetAccess.requireRead(actor,job.getAsset());
         if(job.getExperimentConfig()==null || !job.getRequestedBy().getId().equals(actor.getId()))
             throw new IllegalArgumentException("No accessible experiment");
         return job;

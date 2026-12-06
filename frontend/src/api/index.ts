@@ -25,7 +25,7 @@ export const analysisApi = {
   snapshot: (id:string) => request<Record<string,unknown>>('/experiments/'+encodeURIComponent(id)),
   list: () => request<Job[]>('/jobs'),
   create: (assetId: string, modelKey: string) => request<Job>('/jobs', { method: 'POST', body: JSON.stringify({ assetId, modelKey }) }),
-  get: (id: string) => request<Job>(`/jobs/${id}`),
+  get: (id: string, signal?: AbortSignal) => request<Job>(`/jobs/${id}`, {signal}),
 }
 export const realtimeApi = {
   frame: (assetId: string) => request<any>('/realtime/frame', { method: 'POST', body: JSON.stringify({ assetId }) }),

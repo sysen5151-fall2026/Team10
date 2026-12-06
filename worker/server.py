@@ -47,6 +47,8 @@ WORKER_TOKEN = os.environ.get('DRIVESCOPE_WORKER_TOKEN') or read_or_create_worke
 
 STORAGE = Path(os.environ.get('DRIVESCOPE_STORAGE_ROOT', ROOT / 'backend/data/storage')).resolve()
 WEIGHTS = Path(os.environ.get('DRIVESCOPE_YOLO_WEIGHTS', ROOT / 'worker/models/yolov8n.pt')).resolve()
+if not WEIGHTS.is_file():
+    raise FileNotFoundError(f"Configured YOLO checkpoint is missing: {WEIGHTS}")
 MODEL = YOLO(str(WEIGHTS))
 VERSION = 'yolov8n-sha256:' + hashlib.sha256(WEIGHTS.read_bytes()).hexdigest()
 SCHEMA_VERSION = 'drivescope-worker-result-v1'

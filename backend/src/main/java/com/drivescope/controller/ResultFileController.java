@@ -17,7 +17,7 @@ public class ResultFileController {
     @GetMapping("/{id}") public ResponseEntity<String> result(@PathVariable UUID id) throws IOException {
         var job=jobs.findById(id).orElseThrow();var user=CurrentUser.require();
         access.requireJob(user,job);
-        if(job.getOutputRelativePath()==null)return ResponseEntity.notFound().build();
+        if(job.getOutputRelativePath()==null || !Files.isRegularFile(storage.resolve(job.getOutputRelativePath())))return ResponseEntity.notFound().build();
         return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).body(LlmEvidence.forViewer(Files.readString(storage.resolve(job.getOutputRelativePath())),user));
     }
 }

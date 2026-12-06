@@ -8,7 +8,13 @@ import org.springframework.stereotype.Service;
 public class AuditService {
  private final AuditEventRepository events;
  public void record(AppUser user,String org,String action,Object id,String detail) {
+  save(user,org,action,id,detail,"SUCCESS");
+ }
+ public void rejected(AppUser user,String action,Object id,int status) {
+  save(user,user.getOrganization(),action,id,"HTTP "+status,"REJECTED");
+ }
+ private void save(AppUser user,String org,String action,Object id,String detail,String outcome) {
   AuditEvent e=new AuditEvent(); e.setActorId(user.getId()); e.setActorName(user.getUsername());e.setOrganization(org);
-  e.setAction(action);e.setResourceId(String.valueOf(id));e.setDetail(detail);e.setRequestId(MDC.get("requestId"));events.save(e);
+  e.setOutcome(outcome);e.setAction(action);e.setResourceId(String.valueOf(id));e.setDetail(detail);e.setRequestId(MDC.get("requestId"));events.save(e);
  }
 }

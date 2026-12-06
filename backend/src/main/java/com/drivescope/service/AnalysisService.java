@@ -19,6 +19,7 @@ import java.util.*;
 public class AnalysisService {
  private final WorkerClient worker;private final AnalysisJobRepository jobs;private final StorageService storage;private final NuScenesImportService dataset;private final ObjectMapper mapper;
  @Value("${drivescope.worker-url:http://127.0.0.1:8090}") private String workerUrl;
+ @Value("${drivescope.inference-timeout:PT5M}") private Duration inferenceTimeout;
  private final ReviewCaseRepository reviews;
  private final TransactionTemplate transaction;
  private static final Logger log=LoggerFactory.getLogger(AnalysisService.class);
@@ -41,11 +42,11 @@ public class AnalysisService {
     HttpClient client=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build();HttpResponse<String> response=null;
     for(int attempt=1;attempt<=3;attempt++){
      job.setAttempts(attempt);jobs.save(job);
-     try {response=client.send(HttpRequest.newBuilder(URI.create(workerUrl+"/infer")).timeout(Duration.ofMinutes(5)).header("X-Worker-Token",worker.token()).header("Content-Type","application/json").POST(HttpRequest.BodyPublishers.ofString(body)).build(),HttpResponse.BodyHandlers.ofString());if(response.statusCode()<500)break;}
+     try {response=client.send(HttpRequest.newBuilder(URI.create(workerUrl+"/infer")).timeout(inferenceTimeout).header("X-Worker-Token",worker.token()).header("Content-Type","application/json").POST(HttpRequest.BodyPublishers.ofString(body)).build(),HttpResponse.BodyHandlers.ofString());if(response.statusCode()<500)break;}
      catch(java.io.IOException e){if(attempt==3)throw new IllegalStateException("Inference service is unavailable. Check Worker.",e);}
      if(attempt<3)Thread.sleep(attempt==1?1000:3000);
     }
-    if(response==null||response.statusCode()!=200)throw new IllegalStateException("Inference failed: "+(response==null?"no response":response.body().substring(0,Math.min(180,response.body().length()))));
+    if(response==null||response.statusCode()!=200)throw new IllegalStateException("Inference failed: "+(response==null?"no response":"worker HTTP "+response.statusCode()));
     if(response.body().length()>900000)throw new IllegalArgumentException("Model result exceeds size limit");
     result=mapper.readTree(response.body());
     validateModelResult(result);

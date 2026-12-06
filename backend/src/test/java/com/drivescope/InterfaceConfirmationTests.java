@@ -34,6 +34,8 @@ class InterfaceConfirmationTests {
     @Autowired AnalysisJobRepository jobs;
     @Autowired StorageService storage;
     @Autowired TemporaryAssetCleaner cleaner;
+    @Autowired AuditEventRepository events;
+    @Autowired AuthSessionRepository sessions;
 
     private JsonNode perform(String label, MockHttpServletRequestBuilder request, int expected) throws Exception {
         long start = System.nanoTime();
@@ -55,6 +57,30 @@ class InterfaceConfirmationTests {
         // Exercise storage and retention rules on a byte payload. Image decoding is a separate worker test.
         var input = new MockMultipartFile("file", "interface.png", "image/png", new byte[]{1, 2, 3, 4});
         return storage.store(input, users.findByUsername(owner).orElseThrow(), AssetScope.TEMPORARY, null);
+    }
+
+    @Test void listAndIdVisibilityAcrossFiveRoles() throws Exception {
+        var asset=storeTemporary("driver");
+        var job=new AnalysisJob();job.setAsset(asset);job.setRequestedBy(asset.getOwner());jobs.save(job);
+        for(String role:java.util.List.of("driver","enterprise","researcher","reviewer","admin")){
+            String auth=login(role);
+            for(String ownership:java.util.List.of("own-org","foreign-org")){
+                asset.setOrganization(ownership.equals("own-org")?users.findByUsername("enterprise").orElseThrow().getOrganization():"Foreign org");
+                assets.save(asset);
+                boolean allowed=!role.equals("enterprise") || ownership.equals("own-org");
+                var list=perform("IF09-list-"+role+"-"+ownership,get("/api/jobs").header("Authorization",auth),200);
+                assertEquals(allowed,list.findValuesAsText("id").contains(job.getId().toString()));
+                perform("IF09-id-"+role+"-"+ownership,get("/api/jobs/"+job.getId()).header("Authorization",auth),allowed?200:403);
+            }
+        }
+        perform("IF09-anonymous",get("/api/jobs"),403);
+        String auth=login("driver");
+        var session=sessions.findByToken(auth.substring(7)).orElseThrow();session.setExpiresAt(Instant.now().minusSeconds(1));sessions.save(session);
+        perform("IF09-expired",get("/api/jobs").header("Authorization",auth),403);
+        auth=login("driver");var user=users.findByUsername("driver").orElseThrow();
+        user.setEnabled(false);users.save(user);
+        try{perform("IF09-disabled",get("/api/jobs").header("Authorization",auth),403);}
+        finally{user.setEnabled(true);users.save(user);}
     }
 
     @Test
@@ -82,12 +108,30 @@ class InterfaceConfirmationTests {
         jobs.save(job);
         long start = System.nanoTime();
         cleaner.clean();
+        assertTrue(Files.exists(original),"expiry alone cannot authorize governed deletion");
+        String url="/api/assets/"+asset.getId()+"/disposition/";
+        String admin=login("admin");
+        var decision=mapper.writeValueAsBytes(Map.of("reason","Course retention decision"));
+        perform("IF12-deny",post(url+"DELETE").header("Authorization",token).contentType(MediaType.APPLICATION_JSON).content(decision),403);
+        perform("IF12-archive",post(url+"ARCHIVE").header("Authorization",admin).contentType(MediaType.APPLICATION_JSON).content(decision),200);
+        assertEquals("ARCHIVED",assets.findById(asset.getId()).orElseThrow().getDisposition());
+        var exported=mvc.perform(post(url+"EXPORT").header("Authorization",admin).contentType(MediaType.APPLICATION_JSON).content(decision)).andReturn().getResponse();
+        assertEquals(200,exported.getStatus());
+        try(var zip=new java.util.zip.ZipInputStream(new java.io.ByteArrayInputStream(exported.getContentAsByteArray()))){
+            assertEquals("original",zip.getNextEntry().getName());assertArrayEquals(Files.readAllBytes(original),zip.readAllBytes());
+            assertEquals("jobs/"+job.getId()+".json",zip.getNextEntry().getName());assertEquals("{}",new String(zip.readAllBytes()));
+        }
+        perform("IF12-delete",post(url+"DELETE").header("Authorization",admin).contentType(MediaType.APPLICATION_JSON).content(decision),200);
+        assertEquals("DELETED",assets.findById(asset.getId()).orElseThrow().getDisposition());
+        var actions=events.findAll().stream().filter(e->asset.getId().toString().equals(e.getResourceId())).toList();
+        assertTrue(actions.stream().anyMatch(e->"REJECTED".equals(e.getOutcome())));
+        assertEquals(3,actions.stream().filter(e->"SUCCESS".equals(e.getOutcome())).count());
         assertFalse(Files.exists(original));
         assertFalse(Files.exists(output));
         var persisted = jobs.findById(job.getId()).orElseThrow();
         assertNull(persisted.getResultJson());
         assertNull(persisted.getOutputRelativePath());
-        System.out.printf(Locale.ROOT, "IF_MEASURE IF12-clean job=%s asset=%s originalBytes=4 outputBytes=2 elapsedMs=%.3f deferredWhileProcessing=true clearedAfterCompletion=true%n",
+        System.out.printf(Locale.ROOT, "IF_MEASURE IF12-clean job=%s asset=%s originalBytes=4 outputBytes=2 elapsedMs=%.3f deferredWhileProcessing=true clearedAfterAuthorizedDelete=true%n",
             job.getId(), asset.getId(), (System.nanoTime() - start) / 1e6);
     }
 

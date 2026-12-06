@@ -17,15 +17,19 @@ import java.time.Instant;
 
 @Component @RequiredArgsConstructor
 public class JobRecovery implements CommandLineRunner {
+    private final com.drivescope.service.StorageService storage;
     private final AnalysisJobRepository jobs;
     private final ReviewCaseRepository reviews;
     private final ObjectMapper mapper;
     private static final Logger log = LoggerFactory.getLogger(JobRecovery.class);
 
     @Override @Transactional
-    public void run(String... args) {
+    public void run(String... args) throws java.io.IOException {
         for (var job : jobs.findAll()) {
             if (job.getStatus() == JobStatus.QUEUED || job.getStatus() == JobStatus.PROCESSING) {
+                java.nio.file.Files.deleteIfExists(storage.resolve("outputs/"+job.getId()+"/result.json"));
+                job.setOutputRelativePath(null);
+                job.setResultJson(null);
                 job.setStatus(JobStatus.FAILED);
                 job.setCompletedAt(Instant.now());
                 job.setErrorMessage("Service restart interrupted this job. Please submit it again.");

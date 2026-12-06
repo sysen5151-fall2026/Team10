@@ -91,7 +91,7 @@ try:
         snapshot=call('GET',route,'researcher')
         assert snapshot['inputSha256']==state['inputSha256']
         stop(backend)
-        launch(boot,'backend-after.log',api+'/health')
+        restarted=launch(boot,'backend-after.log',api+'/health')
         assert published in call('GET','/releases','reviewer')
         assert snapshot==call('GET',route,'researcher')
         replay=complete(call('POST',route+'/replay','researcher'))
@@ -103,13 +103,74 @@ try:
         stored.write_bytes(stored.read_bytes()+b'changed')
         call('POST',route+'/replay','researcher',expected=400)
         stored.write_bytes(image.read_bytes())
+        moved=stored.with_suffix('.held')
+        stored.rename(moved)
+        try:
+            call('POST',route+'/replay','researcher',expected=400)
+            assert 'configuration or input unavailable' in state['requests'][-1]['message']
+        finally:
+            moved.rename(stored)
         stop(worker)
         altered = tmp/'version-mismatch.pt'
         altered.write_bytes(weights.read_bytes()+b'checkpoint-identity-test')
         env['DRIVESCOPE_YOLO_WEIGHTS']=str(altered)
-        launch([sys.executable,str(root/'worker/server.py')], 'worker-different-version.log', worker_url+'/health')
+        changed_worker=launch([sys.executable,str(root/'worker/server.py')], 'worker-different-version.log', worker_url+'/health')
         call('POST',route+'/replay','researcher',expected=400)
         assert 'Published detector differs' in state['requests'][-1]['message']
+        call('GET','/experiments/00000000-0000-0000-0000-000000000000','researcher',expected=400)
+        missing=stored.with_suffix('.held')
+        stored.rename(missing)
+        try:
+            call('POST',route+'/replay','researcher',expected=400)
+        finally:
+            missing.rename(stored)
+        stop(changed_worker)
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+        from threading import Event, Thread
+        inference_received=Event()
+        class SilentWorker(BaseHTTPRequestHandler):
+            def do_GET(self):
+                time.sleep(10)
+            def do_POST(self):
+                inference_received.set()
+                time.sleep(10)
+        stalled=ThreadingHTTPServer(('127.0.0.1',worker_port),SilentWorker)
+        Thread(target=stalled.serve_forever,daemon=True).start()
+        stack.callback(stalled.server_close)
+        stack.callback(stalled.shutdown)
+        call('POST',route+'/replay','researcher',expected=400)
+        interrupted=call('POST','/jobs','driver',json=body)['id']
+        assert inference_received.wait(8)
+        restarted.kill()
+        restarted.wait()
+        residue=tmp/'storage'/'outputs'/interrupted/'result.json'
+        residue.parent.mkdir(parents=True,exist_ok=True)
+        residue.write_text('incomplete output fixture')
+        recovered=launch(boot,'backend-recovery.log',api+'/health')
+        job=call('GET','/jobs/'+interrupted,'driver')
+        assert job['status']=='FAILED' and not residue.exists() and job['resultJson'] is None
+        state['interruptedJobId']=interrupted
+        decision={'reason':'Governance integration test'}
+        disposition='/assets/'+asset['id']+'/disposition/'
+        call('POST',disposition+'ARCHIVE','driver',expected=403,json=decision)
+        call('POST',disposition+'ARCHIVE','admin',json=decision)
+        output=tmp/'storage'/'outputs'/original/'result.json'
+        output.unlink()
+        call('GET','/files/jobs/'+original,'reviewer',expected=404)
+        output.mkdir()
+        blocker=output/'injected-file-failure'
+        blocker.touch()
+        call('POST',disposition+'DELETE','admin',expected=500,json=decision)
+        call('GET',route,'researcher',expected=403)
+        stop(recovered)
+        blocker.unlink()
+        output.rmdir()
+        launch(boot,'backend-delete-recovery.log',api+'/health')
+        deadline=time.monotonic()+15
+        while stored.exists() and time.monotonic()<deadline:
+            time.sleep(.1)
+        assert not stored.exists()
+        state['authorizedDeleteRecovered']=True
         state.update(result='PASS',release=published,experimentId=original,replayId=replay,changedFields=repeat['changedResultFields'])
 except Exception as error:
     state.update(result='FAIL',failure=repr(error))

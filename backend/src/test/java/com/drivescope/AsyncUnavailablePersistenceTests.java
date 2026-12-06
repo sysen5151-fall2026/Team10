@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-@SpringBootTest(properties = "drivescope.worker-url=http://127.0.0.1:18090")
+@SpringBootTest(properties = {"drivescope.worker-url=http://127.0.0.1:18090","drivescope.inference-timeout=PT0.5S"})
 class AsyncUnavailablePersistenceTests {
     @Autowired AnalysisService service;
     @Autowired ObjectMapper mapper;
@@ -30,6 +30,27 @@ class AsyncUnavailablePersistenceTests {
     @MockBean WorkerClient worker;
     @MockBean StorageService storage;
     @MockBean NuScenesImportService dataset;
+
+    @Test void workerTimeoutStopsAfterThreeAttemptsWithSameJobId() throws Exception {
+        var calls=new CopyOnWriteArrayList<String>();
+        var server=HttpServer.create(new InetSocketAddress("127.0.0.1",18090),0);
+        server.createContext("/infer", exchange -> {
+            calls.add(mapper.readTree(exchange.getRequestBody()).path("jobId").asText());
+            try {Thread.sleep(800);} catch(InterruptedException e){Thread.currentThread().interrupt();}
+            exchange.close();
+        });
+        server.start();
+        try {
+            var asset=new MediaAsset();asset.setRelativePath("test.png");asset.setType(AssetType.IMAGE);
+            var job=new AnalysisJob();job.setAsset(asset);job.setModelKey("yolov8n");
+            job.setApprovedModelVersion("fixture");job.setReleaseConfiguration("{}");
+            when(worker.token()).thenReturn("fixture");when(storage.resolve("test.png")).thenReturn(Path.of("test.png"));
+            service.analyze(job);
+            verify(jobs,timeout(12000).atLeastOnce()).save(argThat(j->j.getStatus()==JobStatus.FAILED));
+            assertEquals(java.util.Collections.nCopies(3,job.getId().toString()),calls);
+            assertEquals(3,job.getAttempts());assertNull(job.getResultJson());
+        } finally {server.stop(0);}
+    }
 
     @Test void asyncAnalysisPersistsCompletedJobWithClrnetUnavailable() throws Exception {
         Path input = Files.createTempFile("drivescope-e2e", ".jpg");
