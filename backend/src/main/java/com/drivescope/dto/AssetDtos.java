@@ -20,7 +20,7 @@ public final class AssetDtos {
     public record CreateJobRequest(UUID assetId, String modelKey) {}
     public record JobView(UUID id, UUID assetId, String assetName, JobStatus status, String modelKey, String modelVersion,
                           String requestedBy, String organization, String resultJson, String outputUrl,
-                          String errorMessage, Instant createdAt, Instant completedAt) {
+                          String errorMessage, Instant createdAt, Instant completedAt, String analysisOutcome) {
         public static JobView from(AnalysisJob job, AppUser viewer) {
             boolean driver = viewer != null && viewer.getRole() == UserRole.DRIVER;
             String result = LlmEvidence.forViewer(job.getResultJson(), viewer);
@@ -28,7 +28,7 @@ public final class AssetDtos {
                     job.getStatus(), driver ? null : job.getModelKey(), driver ? null : job.getModelVersion(), job.getRequestedBy().getDisplayName(),
                     job.getAsset().getOrganization(), result,
                     job.getOutputRelativePath() == null ? null : "/api/files/jobs/" + job.getId(),
-                    job.getErrorMessage(), job.getCreatedAt(), job.getCompletedAt());
+                    job.getErrorMessage(), job.getCreatedAt(), job.getCompletedAt(), LlmEvidence.outcome(job.getStatus(),job.getResultJson()));
         }
     }
 }

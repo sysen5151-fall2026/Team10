@@ -35,6 +35,11 @@ public class AnalysisController {
         transaction.executeWithoutResult(status -> {
             var current=assets.lockById(asset.getId()).orElseThrow();
             access.requireRead(user,current);
+            if(experiment) {
+                if(previous!=null && !Objects.equals(previous.getExperimentPermission(),current.getResearchPermission()))
+                    throw new IllegalArgumentException("Experiment permission revision changed");
+                job.setExperimentPermission(current.getResearchPermission());
+            }
             if(!"RETAINED".equals(current.getDisposition()))throw new IllegalArgumentException("Evidence is closed to new analysis");
             jobs.save(job);
         });

@@ -13,6 +13,10 @@ public class ModelRelease {
     @Column(nullable=false) public String modelVersion;
     @Column(nullable=false,length=4000) public String configuration;
     @Column(nullable=false) public String configurationHash;
+    @Lob public String evaluationManifest;
+    public UUID rejectedBy;
+    public Instant rejectedAt;
+    @Column(length=1000) public String rejectionReason;
     public String status = "CANDIDATE";
     public UUID nominatedBy, approvedBy, publishedBy;
     public Instant nominatedAt = Instant.now(), approvedAt, publishedAt;

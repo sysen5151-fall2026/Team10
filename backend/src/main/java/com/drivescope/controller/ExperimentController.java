@@ -16,6 +16,27 @@ public class ExperimentController {
     private final AnalysisController analysis;
     private final AnalysisJobRepository jobs;
     private final ObjectMapper mapper;
+    private final com.drivescope.repository.MediaAssetRepository assets;
+    public record Permission(String datasetVersion, String permittedUse, String authorityReference) {}
+    @org.springframework.transaction.annotation.Transactional
+    @PostMapping("/permissions/{id}")
+    public JsonNode recordPermission(@PathVariable UUID id, @RequestBody Permission permission) {
+        var actor = access.role(UserRole.ADMIN);
+        var asset = assets.lockById(id).orElseThrow();
+        assetAccess.requireRead(actor, asset);
+        if (java.util.stream.Stream.of(permission.datasetVersion(),permission.permittedUse(),permission.authorityReference())
+                .anyMatch(s -> s==null || s.isBlank() || s.length()>1000))
+            throw new IllegalArgumentException("Dataset version, permitted use and authority reference required");
+        var record = mapper.valueToTree(permission);
+        var object = (com.fasterxml.jackson.databind.node.ObjectNode)record;
+        object.put("assetId", id.toString());
+        object.put("revision", asset.getPermissionRevision()+1);
+        object.put("recordedBy", actor.getId().toString());
+        object.put("recordedAt", java.time.Instant.now().toString());
+        asset.setPermissionRevision(asset.getPermissionRevision()+1);
+        asset.setResearchPermission(object.toString());
+        return object;
+    }
     @PostMapping public JobView create(@RequestBody CreateJobRequest input){
         access.role(UserRole.RESEARCHER);return analysis.submit(input,null,true);
     }
@@ -32,6 +53,7 @@ public class ExperimentController {
         var data=new LinkedHashMap<String,Object>();
         var view=JobView.from(job,access.role(UserRole.RESEARCHER));
         data.put("job",view);data.put("assetId",job.getAsset().getId());data.put("inputSha256",job.getExperimentInput());
+        data.put("researchPermission", job.getExperimentPermission()==null?null:mapper.readTree(job.getExperimentPermission()));
         data.put("releaseId",job.getReleaseId());data.put("configuration",mapper.readTree(job.getExperimentConfig()));
         data.put("replayOf",job.getReplayOf());
         if(job.getReplayOf()!=null && view.resultJson()!=null){

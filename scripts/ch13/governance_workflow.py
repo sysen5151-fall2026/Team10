@@ -75,6 +75,16 @@ try:
         version = 'yolov8n-sha256:'+hashlib.sha256(weights.read_bytes()).hexdigest()
         candidate = call('POST','/releases','researcher',json={'pipeline':body['modelKey'],'modelVersion':version})
         path = '/releases/'+candidate['id']
+        evidence = root/'evidence/ch13/interface-recheck-01/verified/contract.log'
+        manifest = dict(evidencePath=str(evidence.relative_to(root)),sha256=hashlib.sha256(evidence.read_bytes()).hexdigest(),
+                        conclusion='Prior worker contract run. Scope limited to the cases in this log.')
+        assert json.loads(call('POST',path+'/evaluation','researcher',json=manifest)['evaluationManifest'])==manifest
+        permission_path='/experiments/permissions/'+asset['id']
+        permission=dict(datasetVersion='integration-fixture-v1',permittedUse='Synthetic test record for this isolated run only',
+                        authorityReference='Test fixture in scripts/ch13/governance_workflow.py')
+        call('POST',permission_path,'driver',expected=403,json=permission)
+        first_permission=call('POST',permission_path,'admin',json=permission)
+        assert first_permission['revision']==1
         call('POST',path+'/publish','admin',expected=400)
         call('POST',path+'/approve','driver',expected=403)
         assert call('POST',path+'/approve','reviewer')['status']=='APPROVED'
@@ -83,6 +93,22 @@ try:
         if args.interface_checks:
             from interface_workloads import serial_image_campaign
             state['campaign']=serial_image_campaign(call,vehicle['id'],version,out)
+            cases=[]
+            for episode in json.loads((out/'image-episodes.json').read_text())[:5]:
+                job_id=episode['jobId']
+                file=tmp/'storage'/'outputs'/job_id/'result.json'
+                digest=hashlib.sha256(file.read_bytes()).hexdigest()
+                reason='Check insufficient visual evidence for '+job_id
+                review=call('POST','/reviews','driver',json=dict(jobId=job_id,feedbackType='OTHER',reason=reason))
+                url='/reviews/'+review['id']
+                correction=dict(summary='Independent synthetic review '+job_id,riskLevel='UNKNOWN')
+                call('PUT',url+'/correction','driver',expected=403,json=correction)
+                saved=call('PUT',url+'/correction','reviewer',json=correction)
+                support=call('GET',url+'/support','reviewer')
+                call('GET',url+'/support','driver',expected=403)
+                assert (support['issue'],support['analysisId'],support['analysisStatus'])==(reason,job_id,'COMPLETED')
+                assert support['responsibleFunction'].startswith('F4 ') and saved['correctedSummary']==correction['summary']
+                cases.append(dict(jobId=job_id,reviewId=review['id'],digest=digest,summary=correction['summary']))
         def complete(job):
             deadline=time.monotonic()+120
             while job['status'] not in ('COMPLETED','FAILED') and time.monotonic()<deadline:
@@ -94,15 +120,37 @@ try:
         route='/experiments/'+original
         snapshot=call('GET',route,'researcher')
         assert snapshot['inputSha256']==state['inputSha256']
+        if args.interface_checks:
+            serial_id=complete(call('POST','/experiments','researcher',json=dict(assetId=asset['id'],modelKey='yolov8n')))
         stop(backend)
         restarted=launch(boot,'backend-after.log',api+'/health')
-        assert published in call('GET','/releases','reviewer')
+        releases=call('GET','/releases','reviewer')
+        assert published in releases
+        assert snapshot['researchPermission']==first_permission
         assert snapshot==call('GET',route,'researcher')
+        if args.interface_checks:
+            serial_replay=complete(call('POST','/experiments/'+serial_id+'/replay','researcher'))
+            serial_snapshot=call('GET','/experiments/'+serial_replay,'researcher')
+            assert serial_snapshot['replayOf']==serial_id and serial_snapshot['researchPermission']==first_permission
+            state['serialReplay']=dict(original=serial_id,replay=serial_replay)
+            reviews={r['id']:r for r in call('GET','/reviews','reviewer')}
+            for case in cases:
+                file=tmp/'storage'/'outputs'/case['jobId']/'result.json'
+                assert hashlib.sha256(file.read_bytes()).hexdigest()==case['digest']
+                assert reviews[case['reviewId']]['correctedSummary']==case['summary']
+            state['restartReviewCases']=cases
         replay=complete(call('POST',route+'/replay','researcher'))
         repeat=call('GET','/experiments/'+replay,'researcher')
         assert repeat['replayOf']==original and isinstance(repeat['changedResultFields'],list)
         save(out/'original.json',snapshot)
         save(out/'replay.json',repeat)
+        assert repeat['researchPermission']==first_permission
+        permission['datasetVersion']='integration-fixture-v2'
+        assert call('POST',permission_path,'admin',json=permission)['revision']==2
+        call('POST',route+'/replay','researcher',expected=400)
+        assert 'permission revision changed' in state['requests'][-1]['message']
+        assert call('GET',route,'researcher')['researchPermission']==first_permission
+        state.update(permissionRevision=1)
         stored=next(p for p in (tmp/'storage').rglob('*') if p.is_file() and p.suffix=='.png' and hashlib.sha256(p.read_bytes()).hexdigest()==state['inputSha256'])
         stored.write_bytes(stored.read_bytes()+b'changed')
         call('POST',route+'/replay','researcher',expected=400)
@@ -128,6 +176,12 @@ try:
             call('POST',route+'/replay','researcher',expected=400)
         finally:
             missing.rename(stored)
+        second = call('POST','/releases','researcher',json={'pipeline':'yolov8n','modelVersion':'yolov8n-sha256:'+hashlib.sha256(altered.read_bytes()).hexdigest()})
+        other='/releases/'+second['id']
+        call('POST',other+'/reject','driver',expected=403,json={'reason':'Test decision'})
+        rejected=call('POST',other+'/reject','reviewer',json={'reason':'Test candidate has no attached evaluation'})
+        assert rejected['status']=='REJECTED' and rejected['rejectedBy'] and rejected['rejectedAt']
+        call('POST',other+'/publish','admin',expected=400)
         stop(changed_worker)
         from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
         from threading import Event, Thread
@@ -189,6 +243,14 @@ try:
         recovered=launch(boot,'backend-recovery.log',api+'/health')
         job=call('GET','/jobs/'+interrupted,'driver')
         assert job['status']=='FAILED' and not residue.exists() and job['resultJson'] is None
+        assert job['analysisOutcome']=='FAILED'
+        ticket=call('POST','/reviews','driver',json=dict(jobId=interrupted,feedbackType='OTHER',reason='Interrupted inference'))
+        ticket_path='/reviews/'+ticket['id']
+        support=call('GET',ticket_path+'/support','reviewer')
+        assert support['analysisId']==interrupted and support['analysisStatus']=='FAILED' and support['failure']==job['errorMessage']
+        state['failureSupport']=support
+        for status in ('CONFIRMED','CLOSED'):
+            call('POST',ticket_path+'/decision','reviewer',json=dict(status=status,resolution='Test fault accounted for'))
         state['interruptedJobId']=interrupted
         decision={'reason':'Governance integration test'}
         disposition='/assets/'+asset['id']+'/disposition/'
@@ -210,6 +272,8 @@ try:
         while stored.exists() and time.monotonic()<deadline:
             time.sleep(.1)
         assert not stored.exists()
+        assert rejected in call('GET','/releases','reviewer')
+        state['rejectedRelease']=rejected
         state['authorizedDeleteRecovered']=True
         state.update(result='PASS',release=published,experimentId=original,replayId=replay,changedFields=repeat['changedResultFields'])
 except Exception as error:

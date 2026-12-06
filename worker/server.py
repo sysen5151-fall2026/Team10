@@ -213,7 +213,7 @@ def trajectory_summary(tracks, sampled):
             points=track['points']
             if len(points)<3 or track['label'] not in ROAD_USERS: continue
             a,b=points[-2],points[-1]; gap=b['frame']-a['frame']
-            if gap <= 0 or gap > 5: continue
+            if not (0 < gap <= 5 and 0 < a['frame'] - points[-3]['frame'] <= 5): continue
             vx=(b['center'][0]-a['center'][0])/gap; vy=(b['center'][1]-a['center'][1])/gap
             predictions.append({'trackId':track_id,'label':track['label'],'basisObservations':len(points),'horizonFrames':min(30,max(5,gap*6)),'projectedCenter':[round(b['center'][0]+vx*min(30,max(5,gap*6)),1),round(b['center'][1]+vy*min(30,max(5,gap*6)),1)],'method':'constant-image-velocity-v1'})
     return {'status':'AVAILABLE' if predictions else 'INSUFFICIENT_EVIDENCE','method':'constant-image-velocity-v1','reason':('Representative sampling does not provide continuous motion evidence.' if sampled else 'At least three nearby same-object observations are required; projections are image-plane estimates, not physical trajectories.'),'predictions':predictions[:50]}

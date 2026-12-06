@@ -59,6 +59,32 @@ class InterfaceConfirmationTests {
         return storage.store(input, users.findByUsername(owner).orElseThrow(), AssetScope.TEMPORARY, null);
     }
 
+    @Test void outcomeUsesStoredEvidenceAndJobState() throws Exception {
+        var result=mapper.createObjectNode();
+        for(String key:java.util.List.of("roadGeometry","tracking","trajectoryPrediction","visualAttentionRisk"))
+            result.putObject(key).put("status","AVAILABLE");
+        assertEquals("VALID",com.drivescope.dto.LlmEvidence.outcome(JobStatus.COMPLETED,result.toString()));
+        result.withObject("/tracking").put("status","INSUFFICIENT_EVIDENCE");
+        assertEquals("INCOMPLETE",com.drivescope.dto.LlmEvidence.outcome(JobStatus.COMPLETED,result.toString()));
+        result.withObject("/tracking").put("status","UNSUPPORTED");
+        assertEquals("UNSUPPORTED",com.drivescope.dto.LlmEvidence.outcome(JobStatus.COMPLETED,result.toString()));
+        result.putObject("llm").put("rawResponse","claim");
+        assertEquals("LOW_CONFIDENCE",com.drivescope.dto.LlmEvidence.outcome(JobStatus.COMPLETED,result.toString()));
+        assertEquals("PENDING",com.drivescope.dto.LlmEvidence.outcome(JobStatus.PROCESSING,null));
+        assertEquals("FAILED",com.drivescope.dto.LlmEvidence.outcome(JobStatus.FAILED,null));
+    }
+    @Test void securityFilterDenialsReachPersistentAudit() throws Exception {
+        for (String actor : java.util.List.of("anonymous","driver")) {
+            String path = actor.equals("driver") ? "/h2-console/test" : "/api/reviews/"+UUID.randomUUID();
+            var request = get(path);
+            if (actor.equals("driver")) request.header("Authorization",login("driver"));
+            perform("IF13-filter-"+actor,request,403);
+            var found=events.findAll().stream().filter(e -> path.equals(e.getResourceId()) && actor.equals(e.getActorName())).findFirst().orElseThrow();
+            assertEquals("GET",found.getAction());
+            assertEquals("REJECTED",found.getOutcome());
+            assertNotNull(found.getCreatedAt());
+        }
+    }
     @Test void listAndIdVisibilityAcrossFiveRoles() throws Exception {
         var asset=storeTemporary("driver");
         var job=new AnalysisJob();job.setAsset(asset);job.setRequestedBy(asset.getOwner());jobs.save(job);

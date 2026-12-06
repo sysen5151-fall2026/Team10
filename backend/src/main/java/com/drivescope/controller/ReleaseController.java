@@ -28,6 +28,31 @@ public class ReleaseController {
         row.configurationHash=HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(row.configuration.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
         return releases.save(row);
     }
+    public record Evaluation(String evidencePath, String sha256, String conclusion) {}
+    public record Rejection(String reason) {}
+    @Transactional @PostMapping("/{id}/evaluation")
+    public ModelRelease attach(@PathVariable UUID id, @RequestBody Evaluation evaluation) throws Exception {
+        access.role(UserRole.RESEARCHER);
+        var row = releases.findById(id).orElseThrow();
+        if (!"CANDIDATE".equals(row.status) || evaluation.evidencePath()==null || evaluation.evidencePath().isBlank()
+                || evaluation.sha256()==null || !evaluation.sha256().matches("[0-9a-f]{64}")
+                || evaluation.conclusion()==null || evaluation.conclusion().isBlank())
+            throw new IllegalArgumentException("Pending candidate, evidence reference, SHA-256 and conclusion required");
+        row.evaluationManifest = new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(evaluation);
+        return row;
+    }
+    @Transactional @PostMapping("/{id}/reject")
+    public ModelRelease reject(@PathVariable UUID id, @RequestBody Rejection decision) {
+        var actor = access.role(UserRole.REVIEWER);
+        var row = releases.findById(id).orElseThrow();
+        if (!"CANDIDATE".equals(row.status) || decision.reason()==null || decision.reason().isBlank() || decision.reason().length()>1000)
+            throw new IllegalArgumentException("Pending candidate and rejection reason required");
+        row.status="REJECTED";
+        row.rejectedBy=actor.getId();
+        row.rejectedAt=Instant.now();
+        row.rejectionReason=decision.reason();
+        return row;
+    }
     @Transactional @PostMapping("/{id}/approve") public ModelRelease approve(@PathVariable UUID id){
         var actor=access.role(UserRole.REVIEWER);var row=releases.findById(id).orElseThrow();
         if(!row.status.equals("CANDIDATE")) throw new IllegalArgumentException("Expected a pending candidate");

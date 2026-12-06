@@ -23,6 +23,30 @@ public final class LlmEvidence {
         return true;
     }
 
+    /** Categorical result quality, separate from asynchronous execution state. */
+    public static String outcome(com.drivescope.domain.JobStatus state, String json) {
+        if (state == com.drivescope.domain.JobStatus.FAILED) return "FAILED";
+        if (state != com.drivescope.domain.JobStatus.COMPLETED) return "PENDING";
+        if (json == null) return "INCOMPLETE";
+        try {
+            var result = JSON.readTree(json);
+            if (result == null || !result.isObject()) return "INCOMPLETE";
+            if ("dataset-ground-truth".equals(result.path("mode").asText())) return "UNSUPPORTED";
+            var provider = result.path("llm");
+            if (provider.hasNonNull("rawResponse") || provider.hasNonNull("rawAnswer") || provider.hasNonNull("answer")
+                    || "UNVERIFIED".equals(provider.path("verificationStatus").asText())) return "LOW_CONFIDENCE";
+            if (!provider.isMissingNode() && !"COMPLETED".equals(provider.path("status").asText())) return "INCOMPLETE";
+            for (String key : List.of("roadGeometry","tracking","trajectoryPrediction","visualAttentionRisk")) {
+                String status = result.path(key).path("status").asText();
+                if ("UNSUPPORTED".equals(status)) return "UNSUPPORTED";
+                if (!"AVAILABLE".equals(status)) return "INCOMPLETE";
+            }
+            return "VALID";
+        } catch (JsonProcessingException e) {
+            return "INCOMPLETE";
+        }
+    }
+
     public static String forViewer(String json, AppUser viewer) {
         if (json == null) return null;
         try {
