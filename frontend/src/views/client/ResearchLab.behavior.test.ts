@@ -19,7 +19,7 @@ describe('ResearchLab behavioral guardrails', () => {
   it('loads existing media and starts only an enabled registered pipeline', async () => {
     const wrapper = mount(ResearchLab)
     await vi.waitFor(() => expect(wrapper.find('select').element.value).toBe('asset-1'))
-    expect(wrapper.get('input[type=checkbox][disabled]').exists()).toBe(true)
+    expect(wrapper.find('input[type=checkbox][disabled]').exists()).toBe(true)
     await wrapper.get('button.primary').trigger('click')
     await vi.waitFor(() => expect(analysisApi.experiment).toHaveBeenCalled())
     expect(vi.mocked(analysisApi.experiment).mock.calls[0]).toEqual(['asset-1', 'yolov8n'])
