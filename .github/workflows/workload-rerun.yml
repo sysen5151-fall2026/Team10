@@ -4,7 +4,7 @@ name: workload-rerun
 on:
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/workload-rerun.yml']
+    paths: ['.github/workflows/workload-rerun.yml', 'scripts/ch13/governance_workflow.py']
 defaults:
   run: {shell: bash}
 jobs:
