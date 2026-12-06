@@ -8,8 +8,11 @@ import org.springframework.stereotype.Component;
 import org.springframework.core.annotation.Order;
 @Component @Order(1) @RequiredArgsConstructor
 public class DataInitializer implements CommandLineRunner {
+    private final com.drivescope.security.InstallationGate installation;
  private final UserRepository users;private final VehicleRepository vehicles;private final VehicleModelRepository vehicleModels;private final OrganizationRepository organizations;private final PasswordEncoder encoder;
  public void run(String... args) {
+    if (installation.closing()) return;
+
   Organization org=users.findByUsername("enterprise").map(AppUser::getEnterprise).filter(java.util.Objects::nonNull).orElseGet(()->organizations.findAll().stream().filter(o->o.getName().equals("Demo Automotive Group")).findFirst().orElseGet(()->{Organization o=new Organization();o.setName("Demo Automotive Group");return organizations.save(o);}));
   organizations.findAll().stream().filter(o->o.getAnalysisModelKey()==null||o.getAnalysisModelKey().isBlank()).forEach(o->{o.setAnalysisModelKey("yolo-llm");organizations.save(o);});
   create("admin","Administrator",UserRole.ADMIN,null);

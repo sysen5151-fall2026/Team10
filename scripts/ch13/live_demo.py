@@ -110,6 +110,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--worker-python", required=True, type=Path)
     parser.add_argument("--input", required=True, type=Path)
+    parser.add_argument("--captured-at", required=True, help="Capture timestamp with UTC offset")
+    parser.add_argument("--source-id", required=True, help="Capture device, dataset record or simulated source identifier")
     parser.add_argument("--correction", required=True, help="Independent annotation for the selected fixture")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--port-base", type=int, default=18381, help="First of four private loopback ports")
@@ -157,7 +159,8 @@ def main():
             height, width = json.loads(info)
             model_info = json.loads(get(LOOPBACK+":11434/api/tags"))
             model = next(m for m in model_info["models"] if m["name"] == "gemma3:4b")
-            record.update(input=dict(name=media.name, sha256=hashlib.sha256(media.read_bytes()).hexdigest(),
+            record.update(input=dict(name=media.name, capturedAt=args.captured_at, sourceId=args.source_id,
+                                     sha256=hashlib.sha256(media.read_bytes()).hexdigest(),
                                      bytes=media.stat().st_size, width=width, height=height, stillFrames=1),
                           gemma=model, ollama=json.loads(get(LOOPBACK+":11434/api/version")),
                           yoloSha256=hashlib.sha256((ROOT/"worker/models/yolov8n.pt").read_bytes()).hexdigest())
@@ -210,10 +213,17 @@ def main():
             root = browser.call("DOM.getDocument")["root"]["nodeId"]
             file_node = browser.call("DOM.querySelector", dict(nodeId=root, selector="input[type=file]"))["nodeId"]
             browser.call("DOM.setFileInputFiles", dict(nodeId=file_node, files=[str(media)]))
+            browser.wait("!!document.querySelector('input[name=capturedAt]')")
+            metadata = {"capturedAt": args.captured_at, "sourceId": args.source_id}
+            browser.js("Object.entries(" + json.dumps(metadata) + """).forEach(([name,value]) => {
+                const field=document.querySelector('input[name="'+name+'"]');
+                field.value=value; field.dispatchEvent(new Event('input',{bubbles:true}));
+            })""")
             browser.js("""const pipe=document.querySelectorAll('main form select')[1];pipe.value='yolo-llm';
                 pipe.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('main form button.primary').click()""")
             browser.wait("!!document.querySelector('.job-grid article')", 30)
-            browser.wait("['COMPLETED','FAILED'].includes(document.querySelector('.job-grid article .pill')?.textContent)", 400)
+            browser.wait("(async()=>{const r=await fetch('/api/jobs',{headers:{Authorization:'Bearer '+localStorage.getItem('token')}});"
+                         "return r.ok && ['COMPLETED','FAILED'].includes((await r.json())[0]?.status)})()", 400)
             job = browser.api("jobs")[0]
             assert job["assetName"] == media.name and job["status"] == "COMPLETED", (job["status"],job["errorMessage"])
             record["jobId"], record["assetId"] = job["id"], job["assetId"]

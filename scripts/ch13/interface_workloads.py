@@ -2,6 +2,7 @@
 import hashlib
 import json
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 import cv2
@@ -21,7 +22,9 @@ def serial_image_campaign(call, vehicle_id, version, out):
         assert encoded
         payload = data.tobytes()
         start = time.monotonic()
-        asset = call('POST','/assets/upload','driver',params={'vehicleId':vehicle_id},
+        metadata = {'vehicleId': vehicle_id, 'capturedAt': datetime.now(timezone.utc).isoformat(),
+                    'sourceId': f'synthetic:seed-515115:episode-{number}'}
+        asset = call('POST','/assets/upload','driver',params=metadata,
                      files={'file':(f'episode-{number}.png',payload,'image/png')})
         job = call('POST','/jobs','driver',json={'assetId':asset['id'],'modelKey':'yolov8n'})
         while job['status'] not in ('COMPLETED','FAILED') and time.monotonic()-start<65:

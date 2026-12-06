@@ -223,6 +223,30 @@ class ProviderAndArtifactTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 worker.analyze(corrupt)
 
+    def test_validated_media_digest_is_checked_before_cache_reuse_and_after_inference(self):
+        import cv2
+        import os
+        with tempfile.TemporaryDirectory() as tmp, patch.object(worker, "STORAGE", Path(tmp).resolve()):
+            image = Path(tmp) / "one.png"
+            cv2.imwrite(str(image), np.zeros((48, 48, 3), np.uint8))
+            initial = image.stat()
+            digest = hashlib.sha256(image.read_bytes()).hexdigest()
+            body = dict(path=str(image), jobId="digest", requestId="digest", validatedInputSha256=digest)
+            status, result = self.request_worker(body, worker.WORKER_TOKEN)
+            self.assertEqual(status, 200)
+            self.assertEqual(result["inputSha256"], digest)
+
+            cv2.imwrite(str(image), np.full((48, 48, 3), 255, np.uint8))
+            os.utime(image, ns=(initial.st_atime_ns, initial.st_mtime_ns))
+            with patch.object(worker, "analyze") as analyze:
+                self.assertEqual(self.request_worker(body, worker.WORKER_TOKEN)[0], 422)
+                analyze.assert_not_called()
+                body["validatedInputSha256"] = hashlib.sha256(image.read_bytes()).hexdigest()
+                analyze.return_value = dict(inputSha256=digest)
+                status, error = self.request_worker(body, worker.WORKER_TOKEN)
+                self.assertEqual(status, 422)
+                self.assertIn("changed during inference", error["error"])
+
     def test_timeout_returns_failed_without_provider_body(self):
         with tempfile.TemporaryDirectory() as tmp:
             config = patch.object(llm, "CONFIG_FILE", Path(tmp) / "llm.json")

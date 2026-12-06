@@ -52,7 +52,7 @@ Browser → Spring Boot API → authenticated storage / H2
 
 ## Prerequisites and first-time setup
 
-Install Java 17, Maven, Node.js/npm, and Python 3.10+. Ollama is optional.
+Install Java 17, Maven, Node.js/npm and Python 3.10+. Media admission uses `ffprobe` to decode every submitted frame before accepting an upload. Install FFmpeg and make `ffprobe` and `ffmpeg` available on the PATH of the backend and its tests. You can also set `DRIVESCOPE_FFPROBE` to the executable path for the backend. The media matrix was exercised with FFmpeg 7.1.1. Ollama is optional.
 
 ```bash
 git clone https://github.com/ZHANGYUTING02/5151DriveScope_Live.git
@@ -104,6 +104,14 @@ Local demo password for every seeded account is `12345`:
 | `researcher` | RESEARCHER | reproducible pipeline comparison |
 
 These credentials are local demonstrations only and must not be used for deployment.
+
+## Media intake and account retirement
+
+Local uploads require the original capture time with a UTC offset and a source identifier. The upload API returns a state and reason code. The Analysis, Research and Realtime screens collect those fields. Dataset selections use the source record. [Upload contract](road_media_sources/README.md)
+
+Platform administrators can deactivate a user on **Admin → Users**. Deactivation invalidates all of that account’s sessions and preserves its evidence for an authorized custodian. The same page opens the installation retirement inventory. Review evidence dispositions and outstanding tasks, enter the decision and custodian, and complete retirement. The receipt is stored at `retirement-receipt.json` under the installation storage root. The user-facing API and authenticated worker endpoints close for that installation.
+
+Start the matching worker at least once before retirement so it can inventory its configured provider credentials. For each provider credential listed under **External provider credentials**, record the issuer's revocation reference or the handover record that transfers responsibility to the named custodian. Use the record identifier supplied by the issuer or custodian. Entering a reference records the operator's decision. The provider handles changes to its own account. A local installation with an empty worker credential inventory requires no provider tickets.
 
 ## Media and model behavior
 

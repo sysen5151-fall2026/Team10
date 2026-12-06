@@ -51,7 +51,17 @@ try:
     assert js("document.documentElement.scrollWidth<=innerWidth"), 'Desktop overflow'
     shot=send('Page.captureScreenshot', {'format':'png'})
     (ROOT/'verification/dashboard-desktop.png').write_bytes(base64.b64decode(shot['data']))
-    assert js("(async()=>{const img=document.querySelector('.scene-image img');const blob=await(await fetch(img.src)).blob();const transfer=new DataTransfer();transfer.items.add(new File([blob],'dashboard-check.jpg',{type:'image/jpeg'}));const input=document.querySelector('input[type=file]');input.files=transfer.files;input.dispatchEvent(new Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,300));document.querySelector('.start-analysis').click();return true})()")
+    assert js("""(() => {
+        const front = [...document.querySelectorAll('.six-camera-grid article')]
+            .find(card => card.querySelector('b').textContent === 'CAM_FRONT');
+        front.querySelector('button').click();
+        return true;
+    })()""")
+    for _ in range(40):
+        if js("!!document.querySelector('input[name=sourceId]')?.value"): break
+        time.sleep(.25)
+    assert js("!!document.querySelector('input[name=capturedAt]')?.value"), 'Dataset capture time is required'
+    js("document.querySelector('.start-analysis').click()")
     for _ in range(100):
         if js("document.querySelectorAll('.recent-table tbody tr').length===1"):break
         if js("!!document.querySelector('.dashboard-error')"):raise AssertionError(js("document.querySelector('.dashboard-error').textContent"))

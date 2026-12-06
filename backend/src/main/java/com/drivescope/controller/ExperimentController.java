@@ -17,6 +17,7 @@ public class ExperimentController {
     private final AnalysisJobRepository jobs;
     private final ObjectMapper mapper;
     private final com.drivescope.repository.MediaAssetRepository assets;
+    private final com.drivescope.service.AuditService audit;
     public record Permission(String datasetVersion, String permittedUse, String authorityReference) {}
     @org.springframework.transaction.annotation.Transactional
     @PostMapping("/permissions/{id}")
@@ -35,6 +36,7 @@ public class ExperimentController {
         object.put("recordedAt", java.time.Instant.now().toString());
         asset.setPermissionRevision(asset.getPermissionRevision()+1);
         asset.setResearchPermission(object.toString());
+        audit.record(actor, asset.getOrganization(), "RESEARCH_PERMISSION_CHANGE", id, "revision=" + asset.getPermissionRevision());
         return object;
     }
     @PostMapping public JobView create(@RequestBody CreateJobRequest input){

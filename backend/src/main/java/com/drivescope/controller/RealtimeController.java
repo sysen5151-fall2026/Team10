@@ -4,7 +4,7 @@ import com.drivescope.repository.MediaAssetRepository;
 import com.drivescope.security.CurrentUser;
 import com.drivescope.service.AssetAccessService;
 import com.drivescope.service.AnalysisService;
-import com.drivescope.service.StorageService;
+import com.drivescope.service.MediaAdmission;
 import com.drivescope.service.WorkerClient;
 import com.fasterxml.jackson.databind.JsonNode;
 import lombok.RequiredArgsConstructor;
@@ -19,7 +19,7 @@ import java.util.UUID;
 public class RealtimeController {
     private final MediaAssetRepository assets;
     private final AssetAccessService access;
-    private final StorageService storage;
+    private final MediaAdmission admission;
     private final WorkerClient worker;
     private final com.fasterxml.jackson.databind.ObjectMapper mapper;
     private final com.drivescope.repository.ModelReleaseRepository releases;
@@ -30,11 +30,12 @@ public class RealtimeController {
     public JsonNode frame(@RequestBody FrameRequest request) throws Exception {
         var asset = assets.findById(request.assetId()).orElseThrow();
         access.requireRead(CurrentUser.require(), asset);
-        var input = storage.resolve(asset.getRelativePath());
+        var input = admission.verify(asset);
         var release=releases.findFirstByPipelineAndStatusOrderByPublishedAtDesc("yolov8n","PUBLISHED").orElseThrow(()->new IllegalArgumentException("No published detector"));
         JsonNode result = worker.request("/infer", Map.of(
                 "modelKey", "yolov8n", "expectedModelVersion",release.modelVersion,"releaseConfiguration",mapper.readTree(release.configuration),
-                "path", input.toString(),
+                "path", input.path().toString(),
+                "validatedInputSha256", input.sha256(),
                 "requestId", UUID.randomUUID().toString(),
                 "jobId", UUID.randomUUID().toString()));
         AnalysisService.validateModelResult(result);

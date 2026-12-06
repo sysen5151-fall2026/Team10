@@ -16,6 +16,7 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 @Service @Order(2) @RequiredArgsConstructor
 public class NuScenesImportService implements CommandLineRunner {
+    private final com.drivescope.security.InstallationGate installation;
  private final StorageProperties properties;private final MediaAssetRepository assets;private final ObjectMapper mapper;
  private static final Logger log=LoggerFactory.getLogger(NuScenesImportService.class);
  private final Map<String,Map<String,JsonNode>> tables=new HashMap<>();
@@ -35,17 +36,49 @@ public class NuScenesImportService implements CommandLineRunner {
   for(JsonNode n:tables.get("sample_annotation").values()) annotations.computeIfAbsent(n.path("sample_token").asText(),k->new ArrayList<>()).add(n);
   loaded=true;log.info("dataset=v1.0-mini scenes={} samples={}",tables.get("scene").size(),tables.get("sample").size());
  }
- public void run(String... args)throws Exception{if(Files.isRegularFile(root().resolve("v1.0-mini/scene.json")))importMini();}
+ public void run(String... args)throws Exception{
+    if (installation.closing()) return;
+if(Files.isRegularFile(root().resolve("v1.0-mini/scene.json")))importMini();}
  public synchronized int importMini()throws IOException{
-  load();int created=0;Set<String> existing=new HashSet<>();assets.findAll().stream().filter(a->"v1.0-mini".equals(a.getDatasetVersion())).forEach(a->existing.add(a.getSceneToken()));
-  for(JsonNode scene:tables.get("scene").values())if(!existing.contains(scene.path("token").asText())){MediaAsset a=new MediaAsset();a.setOriginalName(scene.path("name").asText());a.setRelativePath("builtin/nuscenes/v1.0-mini/scenes/"+scene.path("token").asText());a.setContentType("application/x-nuscenes-scene");a.setType(AssetType.NUSCENES_SCENE);a.setScope(AssetScope.BUILTIN);a.setDatasetVersion("v1.0-mini");a.setSceneToken(scene.path("token").asText());assets.save(a);created++;}return created;
+  load();
+  Map<String,MediaAsset> existing = new HashMap<>();
+  for (var asset : assets.findByScopeOrderByCreatedAtDesc(AssetScope.BUILTIN)) {
+   if ("v1.0-mini".equals(asset.getDatasetVersion())) existing.put(asset.getSceneToken(), asset);
+  }
+  int created = 0;
+  for (JsonNode scene : tables.get("scene").values()) {
+   String token = scene.path("token").asText();
+   MediaAsset asset = existing.get(token);
+   if (asset == null) {
+    asset = new MediaAsset();
+    asset.setOriginalName(scene.path("name").asText());
+    asset.setRelativePath("builtin/nuscenes/v1.0-mini/scenes/" + token);
+    asset.setContentType("application/x-nuscenes-scene");
+    asset.setType(AssetType.NUSCENES_SCENE);
+    asset.setScope(AssetScope.BUILTIN);
+    asset.setDatasetVersion("v1.0-mini");
+    asset.setSceneToken(token);
+    created++;
+   } else if (asset.getCapturedAt() != null && asset.getSourceId() != null) {
+    continue;
+   }
+   JsonNode sample = tables.get("sample").get(scene.path("first_sample_token").asText());
+   JsonNode timestamp = sample == null ? null : sample.get("timestamp");
+   if (timestamp != null && timestamp.isIntegralNumber() && timestamp.canConvertToLong() && timestamp.asLong() > 0) {
+    long micros = timestamp.asLong();
+    asset.setCapturedAt(java.time.Instant.ofEpochSecond(micros / 1_000_000, (micros % 1_000_000) * 1_000));
+   }
+   if (!token.isBlank()) asset.setSourceId("nuScenes/v1.0-mini/" + token);
+   assets.save(asset);
+  }
+  return created;
  }
  public List<JsonNode> scenes()throws IOException{load();return List.copyOf(tables.get("scene").values());}
  public JsonNode get(String table,String token)throws IOException{load();JsonNode n=tables.get(table).get(token);if(n==null)throw new NoSuchElementException("Data record does not exist");return n;}
  public List<JsonNode> frames(String token)throws IOException{get("scene",token);return List.copyOf(frames.getOrDefault(token,List.of()));}
  public ObjectNode sample(String token)throws IOException {
   JsonNode original=get("sample",token);ObjectNode out=original.deepCopy();ArrayNode cams=out.putArray("cameras");
-  for(JsonNode n:cameras.getOrDefault(token,List.of())){JsonNode cal=get("calibrated_sensor",n.path("calibrated_sensor_token").asText());ObjectNode camera=cams.addObject();camera.put("token",n.path("token").asText());camera.put("channel",get("sensor",cal.path("sensor_token").asText()).path("channel").asText());camera.put("url","/api/datasets/media/"+n.path("token").asText());camera.put("width",n.path("width").asInt());camera.put("height",n.path("height").asInt());}
+  for(JsonNode n:cameras.getOrDefault(token,List.of())){JsonNode cal=get("calibrated_sensor",n.path("calibrated_sensor_token").asText());ObjectNode camera=cams.addObject();camera.put("token",n.path("token").asText());camera.set("timestamp",n.get("timestamp"));camera.put("channel",get("sensor",cal.path("sensor_token").asText()).path("channel").asText());camera.put("url","/api/datasets/media/"+n.path("token").asText());camera.put("width",n.path("width").asInt());camera.put("height",n.path("height").asInt());}
   ArrayNode sensors=out.putArray("sensors");for(JsonNode n:sensorData.getOrDefault(token,List.of())){JsonNode cal=get("calibrated_sensor",n.path("calibrated_sensor_token").asText());String channel=get("sensor",cal.path("sensor_token").asText()).path("channel").asText();if(channel.startsWith("RADAR")||channel.equals("LIDAR_TOP")){ObjectNode sensor=sensors.addObject();sensor.put("token",n.path("token").asText());sensor.put("channel",channel);sensor.put("url","/api/datasets/media/"+n.path("token").asText());sensor.put("timestamp",n.path("timestamp").asLong());}}
   ArrayNode anns=out.putArray("annotations");for(JsonNode n:annotations.getOrDefault(token,List.of())){ObjectNode ann=n.deepCopy();String category=get("instance",n.path("instance_token").asText()).path("category_token").asText();ann.put("category",get("category",category).path("name").asText());anns.add(ann);}
   out.put("source","nuScenes ground truth - dataset labels, not model predictions");return out;

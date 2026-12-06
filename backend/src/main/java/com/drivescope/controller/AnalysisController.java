@@ -14,22 +14,23 @@ public class AnalysisController {
     private final ModelReleaseRepository releases;
     private final org.springframework.transaction.support.TransactionTemplate transaction;
     private final WorkerClient worker;
-    private final StorageService storage;
+    private final MediaAdmission admission;
     private final com.fasterxml.jackson.databind.ObjectMapper mapper;
     @PostMapping public JobView create(@RequestBody CreateJobRequest r) { return submit(r,null,false); }
-    JobView submit(CreateJobRequest r,AnalysisJob previous,boolean experiment) { AppUser user=CurrentUser.require(); MediaAsset asset=assets.findById(r.assetId()).orElseThrow();access.requireRead(user,asset);AnalysisJob job=new AnalysisJob();job.setRequestedBy(user);job.setAsset(asset);String key=Objects.requireNonNullElse(r.modelKey(),"organization-default");if(key.equals("organization-default"))key=defaultModel(asset);job.setModelKey(key);job.setRequestId(org.slf4j.MDC.get("requestId"));if(!java.util.Set.of("yolov8n","ms2-yolov8n","clrnet-yolov8n","yolo-llm","yolo-llm-gemma3","yolo-llm-qwen25vl","dataset-ground-truth").contains(job.getModelKey()))throw new IllegalArgumentException("Unsupported model");if(job.getModelKey().equals("dataset-ground-truth")&&asset.getType()!=AssetType.NUSCENES_SCENE)throw new IllegalArgumentException("Label statistics only apply to simulated scenes");if(!key.equals("dataset-ground-truth")){var release=releases.findFirstByPipelineAndStatusOrderByPublishedAtDesc(key,"PUBLISHED").orElseThrow(()->new IllegalArgumentException("No approved published release for this pipeline"));job.setReleaseId(release.id);job.setReleaseConfiguration(release.configuration);job.setApprovedModelVersion(release.modelVersion);}
+    JobView submit(CreateJobRequest r,AnalysisJob previous,boolean experiment) {
+        AppUser user = CurrentUser.require();
+        MediaAsset asset = assets.findById(r.assetId()).orElseThrow();
+        access.requireRead(user, asset);
+        var input = admission.verify(asset);
+        AnalysisJob job=new AnalysisJob();job.setRequestedBy(user);job.setAsset(asset);String key=Objects.requireNonNullElse(r.modelKey(),"organization-default");if(key.equals("organization-default"))key=defaultModel(asset);job.setModelKey(key);job.setRequestId(org.slf4j.MDC.get("requestId"));if(!java.util.Set.of("yolov8n","ms2-yolov8n","clrnet-yolov8n","yolo-llm","yolo-llm-gemma3","yolo-llm-qwen25vl","dataset-ground-truth").contains(job.getModelKey()))throw new IllegalArgumentException("Unsupported model");if(job.getModelKey().equals("dataset-ground-truth")&&asset.getType()!=AssetType.NUSCENES_SCENE)throw new IllegalArgumentException("Label statistics only apply to simulated scenes");if(!key.equals("dataset-ground-truth")){var release=releases.findFirstByPipelineAndStatusOrderByPublishedAtDesc(key,"PUBLISHED").orElseThrow(()->new IllegalArgumentException("No approved published release for this pipeline"));job.setReleaseId(release.id);job.setReleaseConfiguration(release.configuration);job.setApprovedModelVersion(release.modelVersion);}
+        job.setValidatedInputSha256(input.sha256());
         if(experiment){
             try {
                 String config=worker.request("/runtime/"+key,null).toString();
                 if(!mapper.readTree(config).equals(mapper.readTree(job.getReleaseConfiguration())))throw new IllegalArgumentException("Published detector differs from runtime");
-                var digest=java.security.MessageDigest.getInstance("SHA-256");
-                try(var stream=new java.security.DigestInputStream(java.nio.file.Files.newInputStream(storage.resolve(asset.getRelativePath())),digest)){
-                    stream.transferTo(java.io.OutputStream.nullOutputStream());
-                }
-                String input=HexFormat.of().formatHex(digest.digest());
-                if(previous!=null && (!input.equals(previous.getExperimentInput()) || !mapper.readTree(config).equals(mapper.readTree(previous.getExperimentConfig())) || !Objects.equals(previous.getReleaseId(),job.getReleaseId())))
+                if(previous!=null && (!input.sha256().equals(previous.getExperimentInput()) || !mapper.readTree(config).equals(mapper.readTree(previous.getExperimentConfig())) || !Objects.equals(previous.getReleaseId(),job.getReleaseId())))
                     throw new IllegalArgumentException("Experiment input, release or runtime configuration changed");
-                job.setReplayOf(previous==null?null:previous.getId());job.setExperimentConfig(config);job.setExperimentInput(input);
+                job.setReplayOf(previous==null?null:previous.getId());job.setExperimentConfig(config);job.setExperimentInput(input.sha256());
             }catch(IllegalArgumentException e){throw e;}catch(Exception e){throw new IllegalArgumentException("Experiment configuration or input unavailable",e);}
         }
         transaction.executeWithoutResult(status -> {

@@ -28,12 +28,16 @@ public class EvidenceDispositionService {
             throw new IllegalArgumentException("A decision reason of 1 to 500 characters is required");
         MediaAsset asset = assets.lockById(id).orElseThrow();
         List<AnalysisJob> linked = jobs.findByAssetId(id);
-        if (asset.getScope() == AssetScope.BUILTIN || linked.isEmpty() || asset.isWithdrawn())
+        if (asset.getScope() == AssetScope.BUILTIN || asset.isWithdrawn())
             throw new IllegalArgumentException("No eligible governed evidence");
         if (linked.stream().anyMatch(j -> j.getStatus()==JobStatus.QUEUED || j.getStatus()==JobStatus.PROCESSING))
             throw new IllegalArgumentException("Analysis is still active");
         switch (action) {
-            case "ARCHIVE" -> asset.setDisposition("ARCHIVED");
+            case "ARCHIVE" -> {
+                if (!Files.isRegularFile(storage.resolve(asset.getRelativePath())))
+                    throw new IllegalArgumentException("Original evidence is missing and cannot be archived");
+                asset.setDisposition("ARCHIVED");
+            }
             case "DELETE" -> {
                 if (reviews.existsByJobAssetIdAndStatusNot(id,"CLOSED"))
                     throw new IllegalArgumentException("Evidence has an open review");

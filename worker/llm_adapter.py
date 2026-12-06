@@ -13,7 +13,7 @@ from pathlib import Path
 import cv2
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG_FILE = ROOT / '.local/llm.json'
+CONFIG_FILE = Path(os.environ.get('DRIVESCOPE_LLM_CONFIG_FILE', ROOT / '.local/llm.json'))
 PROVIDERS = {
     'openai': ('OpenAI', 'https://api.openai.com/v1'),
     'ollama': ('Ollama (local)', 'http://127.0.0.1:11434/v1'),

@@ -9,6 +9,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Entity @Getter @Setter @NoArgsConstructor
+@org.hibernate.annotations.DynamicUpdate
 @Table(name = "app_users")
 public class AppUser {
     @Id private UUID id = UUID.randomUUID();

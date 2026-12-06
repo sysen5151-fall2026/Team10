@@ -66,7 +66,10 @@ try:
         for role in ['driver','reviewer','researcher','admin']:
             tokens[role] = call('POST','/auth/login',json={'username':role,'password':'12345'})['token']
         vehicle = call('GET','/vehicles','driver')[0]
-        asset = call('POST','/assets/upload','driver',params={'vehicleId':vehicle['id']},
+        # This scenario replays repository pixels as a simulated source at a fixed scenario time.
+        metadata = {'vehicleId': vehicle['id'], 'capturedAt': '2026-12-01T12:00:00Z',
+                    'sourceId': 'simulated:dashboard-result-replay'}
+        asset = call('POST','/assets/upload','driver',params=metadata,
                      files={'file':(image.name,image.read_bytes(),'image/png')})
         assert asset['vehicleId'] == vehicle['id']
         body = {'assetId':asset['id'], 'modelKey':'ms2-yolov8n'}

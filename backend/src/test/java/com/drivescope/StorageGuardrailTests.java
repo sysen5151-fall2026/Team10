@@ -13,42 +13,46 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 
 class StorageGuardrailTests {
+    private static final com.drivescope.domain.CaptureMetadata CAPTURE =
+            com.drivescope.domain.CaptureMetadata.parse("2025-03-15T12:34:56Z", "test-camera");
     @TempDir Path root;
 
     @Test void rejectsProductLevelOversizeMediaBeforeWriting() throws Exception {
         var service = new StorageService(new StorageProperties(root.toString(), 1, "http://localhost", 4), mock(), mock());
         var file = new MockMultipartFile("file", "scene.mp4", "video/mp4", new byte[]{1,2,3,4,5});
-        assertThrows(IllegalArgumentException.class, () -> service.store(file, null, null, null));
+        assertThrows(IllegalArgumentException.class, () -> service.store(file, null, null, null, CAPTURE));
         assertEquals(0, countFiles(root));
     }
 
     @Test void missingMimeRejectedBeforeWriting() throws Exception {
         var service = new StorageService(new StorageProperties(root.toString(), 1, "http://localhost", 4), mock(), mock());
         var file = new MockMultipartFile("file","scene.png",null,new byte[]{1});
-        assertThrows(IllegalArgumentException.class, () -> service.store(file,null,null,null));
+        assertThrows(IllegalArgumentException.class, () -> service.store(file,null,null,null,CAPTURE));
         assertEquals(0,countFiles(root));
     }
 
     @Test void exactLimitPreservesUploadMetadataAndBytes() throws Exception {
         var repository=mock(com.drivescope.repository.MediaAssetRepository.class);
         org.mockito.Mockito.when(repository.save(org.mockito.ArgumentMatchers.any())).thenAnswer(call -> call.getArgument(0));
-        var service=new StorageService(new StorageProperties(root.toString(),1,"http://localhost",4),repository,mock());
+        var file = MediaTestFixture.png();
+        var service=new StorageService(new StorageProperties(root.toString(),1,"http://localhost",file.getSize()),repository,mock());
         var owner=new com.drivescope.domain.AppUser();
-        byte[] bytes={1,2,3,4};
-        var file=new MockMultipartFile("file","scene.png","image/png",bytes);
-        var asset=service.store(file,owner,com.drivescope.domain.AssetScope.TEMPORARY,null);
+        byte[] bytes = file.getBytes();
+        var asset=service.store(file,owner,com.drivescope.domain.AssetScope.TEMPORARY,null,CAPTURE);
         assertEquals(owner,asset.getOwner());
         assertNotNull(asset.getCreatedAt());
-        assertEquals("scene.png",asset.getOriginalName());
+        assertEquals(CAPTURE.capturedAt(), asset.getCapturedAt());
+        assertEquals(CAPTURE.sourceId(), asset.getSourceId());
+        assertEquals(file.getOriginalFilename(),asset.getOriginalName());
         assertEquals("image/png",asset.getContentType());
-        assertEquals(4,asset.getSizeBytes());
+        assertEquals(bytes.length,asset.getSizeBytes());
         assertArrayEquals(bytes,Files.readAllBytes(service.resolve(asset.getRelativePath())));
     }
 
     @Test void rejectsMimeMismatchAndUnsupportedMedia() {
         var service = new StorageService(new StorageProperties(root.toString(), 1, "http://localhost", 100), mock(), mock());
         var file = new MockMultipartFile("file", "scene.mp4", "application/octet-stream", new byte[]{1});
-        assertThrows(IllegalArgumentException.class, () -> service.store(file, null, null, null));
+        assertThrows(IllegalArgumentException.class, () -> service.store(file, null, null, null, CAPTURE));
     }
 
     @Test void rejectsSymlinkEscapeAndNormalizedTraversal() throws Exception {

@@ -29,6 +29,7 @@ public class AnalysisJob {
     private String modelVersion;
     private String schemaVersion;
     private String inputSha256;
+    @Column(length = 64) private String validatedInputSha256;
     @Column(length = 10000) private String evidenceLinkJson;
     private int attempts;
     private Instant startedAt;

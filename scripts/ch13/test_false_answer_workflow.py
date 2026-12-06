@@ -170,10 +170,12 @@ def run(out, jar):
             record['release']=publish(base,'yolo-llm','yolov8n-sha256:'+hashlib.sha256((ROOT/'worker/models/yolov8n.pt').read_bytes()).hexdigest())
             vehicle = call('GET','/vehicles','driver')[0]
             image_path = out/'black.png'
+            captured_at = now()
             cv2.imwrite(str(image_path),np.zeros((240,320,3),np.uint8))
             image = image_path.read_bytes()
             digest = hashlib.sha256(image).hexdigest()
-            asset = call('POST','/assets/upload','driver',params={'vehicleId':vehicle['id']},
+            metadata = {'vehicleId': vehicle['id'], 'capturedAt': captured_at, 'sourceId': 'synthetic:all-zero-rgb'}
+            asset = call('POST','/assets/upload','driver',params=metadata,
                          files={'file':('black.png',image,'image/png')})
             check('authenticated_upload','driver, bound vehicle, all-zero 320x240 RGB PNG','asset linked to selected vehicle',
                   {'assetId':asset['id'],'vehicleId':asset['vehicleId'],'sha256':digest}, asset['vehicleId']==vehicle['id'])

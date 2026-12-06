@@ -1,6 +1,7 @@
 package com.drivescope.controller;
 import com.drivescope.domain.*;
 import com.drivescope.dto.AssetDtos.AssetView;
+import com.drivescope.dto.AssetDtos.UploadView;
 import com.drivescope.repository.MediaAssetRepository;
 import com.drivescope.repository.VehicleRepository;
 import com.drivescope.security.CurrentUser;
@@ -17,14 +18,17 @@ import java.util.*;
 public class AssetController {
     private final MediaAssetRepository assets; private final VehicleRepository vehicles; private final StorageService storage; private final AssetAccessService access;
     @PostMapping(value="/upload",consumes=MediaType.MULTIPART_FORM_DATA_VALUE)
-    public AssetView upload(@RequestPart("file") MultipartFile file, @RequestParam(defaultValue="false") boolean temporary,
-                            @RequestParam(required=false) UUID vehicleId) throws IOException {
+    public UploadView upload(@RequestPart("file") MultipartFile file, @RequestParam(defaultValue="false") boolean temporary,
+                            @RequestParam(required=false) UUID vehicleId,
+                            @RequestParam(required=false) String capturedAt,
+                            @RequestParam(required=false) String sourceId) throws IOException {
         AppUser user = CurrentUser.require();
         Vehicle vehicle = vehicleId == null ? null : vehicles.findById(vehicleId).orElseThrow();
         if (vehicle != null && user.getRole() != UserRole.ADMIN && !vehicle.getOwner().getId().equals(user.getId()))
             throw new org.springframework.security.access.AccessDeniedException("This vehicle does not belong to the current user");
         if (user.getRole()==UserRole.DRIVER && vehicle==null) throw new IllegalArgumentException("Drivers must select a bound vehicle first");
-        return AssetView.from(storage.store(file, user, temporary ? AssetScope.TEMPORARY : AssetScope.USER_UPLOAD, vehicle));
+        var capture = CaptureMetadata.parse(capturedAt, sourceId);
+        return UploadView.accepted(storage.store(file, user, temporary ? AssetScope.TEMPORARY : AssetScope.USER_UPLOAD, vehicle, capture));
     }
     @GetMapping public List<AssetView> list() {
         AppUser user=CurrentUser.require();

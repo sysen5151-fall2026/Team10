@@ -17,7 +17,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
-import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
@@ -54,9 +53,9 @@ class InterfaceConfirmationTests {
     }
 
     private MediaAsset storeTemporary(String owner) throws Exception {
-        // Exercise storage and retention rules on a byte payload. Image decoding is a separate worker test.
-        var input = new MockMultipartFile("file", "interface.png", "image/png", new byte[]{1, 2, 3, 4});
-        return storage.store(input, users.findByUsername(owner).orElseThrow(), AssetScope.TEMPORARY, null);
+        var input = MediaTestFixture.png();
+        return storage.store(input, users.findByUsername(owner).orElseThrow(), AssetScope.TEMPORARY, null,
+                new CaptureMetadata(Instant.now(), "interface-test-generator"));
     }
 
     @Test void outcomeUsesStoredEvidenceAndJobState() throws Exception {
@@ -114,7 +113,7 @@ class InterfaceConfirmationTests {
         var asset = storeTemporary("researcher");
         var token = login("researcher");
         assertTrue(asset.getExpiresAt().isAfter(Instant.now()));
-        assertEquals(4, Files.size(storage.resolve(asset.getRelativePath())));
+        assertEquals(MediaTestFixture.png().getSize(), Files.size(storage.resolve(asset.getRelativePath())));
         asset.setExpiresAt(Instant.now().minusSeconds(1));
         assets.save(asset);
         perform("IF12-expired-read", get("/api/assets/{id}/content", asset.getId()).header("Authorization", token), 403);
@@ -160,8 +159,8 @@ class InterfaceConfirmationTests {
         var persisted = jobs.findById(job.getId()).orElseThrow();
         assertNull(persisted.getResultJson());
         assertNull(persisted.getOutputRelativePath());
-        System.out.printf(Locale.ROOT, "IF_MEASURE IF12-clean job=%s asset=%s originalBytes=4 outputBytes=2 elapsedMs=%.3f deferredWhileProcessing=true clearedAfterAuthorizedDelete=true%n",
-            job.getId(), asset.getId(), (System.nanoTime() - start) / 1e6);
+        System.out.printf(Locale.ROOT, "IF_MEASURE IF12-clean job=%s asset=%s originalBytes=%d outputBytes=2 elapsedMs=%.3f deferredWhileProcessing=true clearedAfterAuthorizedDelete=true%n",
+            job.getId(), asset.getId(), asset.getSizeBytes(), (System.nanoTime() - start) / 1e6);
     }
 
     @Test
@@ -196,7 +195,7 @@ class InterfaceConfirmationTests {
         String reviewId = created.get("id").asText();
         String url = "/api/reviews/" + reviewId;
         var photo=mvc.perform(get("/api/assets/"+asset.getId()+"/content").header("Authorization",reviewer)).andReturn().getResponse();
-        assertEquals(200,photo.getStatus());assertArrayEquals(new byte[]{1,2,3,4},photo.getContentAsByteArray());
+        assertEquals(200,photo.getStatus());assertArrayEquals(MediaTestFixture.png().getBytes(),photo.getContentAsByteArray());
         perform("IF05-missing",get("/api/assets/"+UUID.randomUUID()+"/content").header("Authorization",reviewer),400);
         perform("IF12-review-hold",post("/api/assets/"+asset.getId()+"/disposition/DELETE").header("Authorization",login("admin"))
             .contentType(MediaType.APPLICATION_JSON).content("{\"reason\":\"Open review test\"}"),400);

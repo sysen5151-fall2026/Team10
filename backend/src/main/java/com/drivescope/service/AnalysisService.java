@@ -31,6 +31,7 @@ public class AnalysisService {
    else {
     Path input=job.getAsset().getType()==AssetType.NUSCENES_SCENE?dataset.firstCamera(job.getAsset().getSceneToken()):storage.resolve(job.getAsset().getRelativePath());
     Map<String,Object> payload=new HashMap<>();
+    if (job.getValidatedInputSha256() != null) payload.put("validatedInputSha256", job.getValidatedInputSha256());
     payload.put("modelKey",job.getModelKey());payload.put("path",input.toString());
     payload.put("jobId",job.getId().toString());payload.put("requestId",Objects.requireNonNullElse(job.getRequestId(),job.getId().toString()));
     payload.put("expectedModelVersion",Objects.requireNonNull(job.getApprovedModelVersion(),"Missing approved model version"));

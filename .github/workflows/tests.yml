@@ -30,5 +30,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
+      - name: Prepare media validation tools
+        run: |
+          if ! command -v ffprobe || ! command -v ffmpeg; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
       - run: mvn test -q
         working-directory: backend

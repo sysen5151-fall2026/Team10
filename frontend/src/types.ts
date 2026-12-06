@@ -1,6 +1,6 @@
 export type Role='ADMIN'|'DRIVER'|'ENTERPRISE_ADMIN'|'RESEARCHER'|'REVIEWER';
-export interface User{id:string;username:string;displayName:string;role:Role;organization?:string}
+export interface User{id:string;username:string;displayName:string;role:Role;organization?:string;enabled:boolean}
 export interface Vehicle{id:string;vehicleCode:string;modelName:string;manufacturer:string;ownerName:string;ownerId:string;vin?:string;licensePlate?:string;brand?:string;modelYear?:number;operationalStatus?:string;notes?:string;createdAt:string;vehicleModelId?:string;modelCode?:string}
 export interface VehicleModel{id:string;modelCode:string;brand:string;modelName:string;modelYear?:number;bodyStyle?:string;powertrain?:string;seats?:number;analysisModelKey:string;notes?:string;vehicleCount:number;driverCount:number}
-export interface Asset{id:string;originalName:string;contentType:string;sizeBytes:number;type:string;scope:string;datasetVersion?:string;sceneToken?:string;ownerName:string;organization?:string;vehicleId?:string;vehicleCode?:string;createdAt:string;expiresAt?:string}
+export interface Asset{id:string;originalName:string;contentType:string;sizeBytes:number;type:string;scope:string;datasetVersion?:string;sceneToken?:string;ownerName:string;organization?:string;vehicleId?:string;vehicleCode?:string;createdAt:string;expiresAt?:string;capturedAt?:string|null;sourceId?:string|null}
 export interface Job{analysisOutcome?:string;id:string;assetId:string;assetName:string;status:string;modelKey:string;modelVersion?:string;requestedBy:string;organization?:string;resultJson?:string;outputUrl?:string;errorMessage?:string;createdAt:string;completedAt?:string}

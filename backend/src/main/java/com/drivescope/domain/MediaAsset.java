@@ -18,12 +18,20 @@ public class MediaAsset {
     @Column(nullable = false, unique = true) private String relativePath;
     @Column(nullable = false) private String contentType;
     private long sizeBytes;
+    @Column(length = 64) private String validatedSha256;
     @Enumerated(EnumType.STRING) private AssetType type;
     @Enumerated(EnumType.STRING) private AssetScope scope;
     @Lob private String researchPermission;
     private long permissionRevision;
     private String datasetVersion;
     private String sceneToken;
+    private Instant capturedAt;
+    private String sourceId;
+
+    public CaptureMetadata requireCaptureMetadata() {
+        return new CaptureMetadata(capturedAt, sourceId);
+    }
+
     private Instant createdAt = Instant.now();
     private Instant expiresAt;
     // Existing rows predate disposition tracking.

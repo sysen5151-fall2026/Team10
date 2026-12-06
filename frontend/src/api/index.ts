@@ -1,4 +1,5 @@
 import type { Asset, Job, User, Vehicle, VehicleModel } from '../types'
+import type { CaptureMetadata } from '../captureMetadata'
 import { request } from './request'
 
 export const authApi = {
@@ -8,9 +9,11 @@ export const authApi = {
 export const workspaceApi = { get: () => request<{ role: string; modules: string[]; organization: string }>('/workspace') }
 export const assetApi = {
   list: () => request<Asset[]>('/assets'),
-  upload: (file: File, temporary = false, vehicleId = '') => {
+  upload: (file: File, capture: CaptureMetadata, temporary = false, vehicleId = '') => {
     const form = new FormData()
     form.append('file', file)
+    form.append('capturedAt', capture.capturedAt)
+    form.append('sourceId', capture.sourceId)
     const vehicleQuery = vehicleId ? `&vehicleId=${vehicleId}` : ''
     return request<Asset>(`/assets/upload?temporary=${temporary}${vehicleQuery}`, { method: 'POST', body: form })
   },
@@ -33,5 +36,6 @@ export const realtimeApi = {
 export const adminApi = {
   overview: () => request<Record<string, number | string>>('/admin/overview'),
   users: () => request<User[]>('/admin/users'),
+  deactivateUser: (id: string) => request<User>(`/admin/users/${encodeURIComponent(id)}/deactivate`, { method: 'PUT' }),
 }
 export const vehicleApi = { list: () => request<Vehicle[]>('/vehicles'), models: () => request<VehicleModel[]>('/vehicles/models') }

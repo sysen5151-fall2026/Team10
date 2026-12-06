@@ -4,7 +4,7 @@ Use the code commit recorded in CH13_Completion_Summary.md or its evidence-only 
 
 ## Dependencies and data
 
-Use Java 17, Maven 3.9, Node 24 and npm 11. The exercised machine and complete Python package inventory are in the evidence configuration directory. The worker uses native wheels for PyTorch and OpenCV. For the primary CPU path on macOS install the worker in a virtual environment. On Linux install the matching CPU torch and torchvision wheels first from the official CPU index. The repository CI workflow documents the extra build steps for optional CLRNet. The primary test uses Ultralytics' bundled bus photograph, the committed YOLOv8n checkpoint and the built-in vehicle. It has no nuScenes download prerequisite.
+Use Java 17, Maven 3.9, Node 24 and npm 11. Install FFmpeg and make ffprobe and ffmpeg available on PATH for media validation and its fixtures. The input matrix used FFmpeg 7.1.1. The exercised machine and complete Python package inventory are in the evidence configuration directory. The worker uses native wheels for PyTorch and OpenCV. For the primary CPU path on macOS install the worker in a virtual environment. On Linux install the matching CPU torch and torchvision wheels first from the official CPU index. The repository CI workflow documents the extra build steps for optional CLRNet. The primary test uses Ultralytics' bundled bus photograph, the committed YOLOv8n checkpoint and the built-in vehicle. It has no nuScenes download prerequisite.
 
 ```sh
 # The fresh macOS run used /usr/bin/python3 (3.9.6) on arm64.
@@ -52,10 +52,13 @@ curl -fsS http://127.0.0.1:11434/api/tags
 
 Set local Ollama and gemma3:4b in the Administrator LLM configuration if your checkout already has a different provider configured. Start from the repository root. A local Chrome installation is required. Set --chrome to its executable if it is outside the default macOS or Linux location. The evidence driver launches the worker on 18382, the packaged Java application on 18381, Vite on 18383 and Chrome DevTools on 18384. It starts and stops only the processes it creates. Leave those ports free. It retains logs and screenshots in the output directory and disposes of the temporary DB after the second Java process has read it back.
 
+The demo models a bus-camera replay at the scenario time below. For recorded road media, enter the capture time with its UTC offset and the source identifier from the acquisition record. Local uploads require both values.
+
 ```sh
 PY=worker/.venv/bin/python
 IMAGE=$("$PY" -c 'from pathlib import Path; import ultralytics; print(Path(ultralytics.__file__).parent / "assets" / "bus.jpg")')
 "$PY" scripts/ch13/live_demo.py --worker-python "$PWD/$PY" --input "$IMAGE" \
+  --captured-at '2026-12-01T12:00:00Z' --source-id 'simulated:ultralytics-bus-replay' \
   --correction 'A blue and white bus and pedestrians are visible. A single photograph cannot establish their motion.' \
   --output "$RUN/live"
 ```

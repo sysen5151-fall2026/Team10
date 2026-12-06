@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 import json,time,urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlencode
 ROOT=Path(__file__).resolve().parents[1]
 BASE='http://127.0.0.1:8080/api'
 def api(path,token='',data=None,raw=None,content_type='application/json'):
@@ -33,7 +35,11 @@ driver=api('/auth/login',data={'username':'driver','password':'12345'})['token']
 vehicles=api('/vehicles',driver);assert vehicles
 boundary='DriveScopeBoundaryTest'
 raw=(f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="nuscenes-live-test.jpg"\r\nContent-Type: image/jpeg\r\n\r\n'.encode()+picture+f'\r\n--{boundary}--\r\n'.encode())
-a=api('/assets/upload?temporary=true&vehicleId='+vehicles[0]['id'],driver,raw=raw,content_type='multipart/form-data; boundary='+boundary)
+camera=sample['cameras'][0]
+captured_at=datetime(1970,1,1,tzinfo=timezone.utc)+timedelta(microseconds=camera['timestamp'])
+metadata=urlencode({'temporary':'true','vehicleId':vehicles[0]['id'],
+                    'capturedAt':captured_at.isoformat(),'sourceId':'nuscenes:'+camera['token']})
+a=api('/assets/upload?'+metadata,driver,raw=raw,content_type='multipart/form-data; boundary='+boundary)
 driver_result=await_job(driver,api('/jobs',driver,{'assetId':a['id'],'modelKey':'yolov8n'}));assert driver_result['mode']=='yolo-inference'
 enterprise=api('/auth/login',data={'username':'enterprise','password':'12345'});assert enterprise['user']['role']=='ENTERPRISE_ADMIN'
 report={'sceneCount':len(scenes),'keyFrames':sum(s['nbr_samples'] for s in scenes),'cameraCount':len(sample['cameras']),'annotationCountFirstFrame':len(sample['annotations']),'groundTruthFrames':summary['frameCount'],'yoloDetections':len(yolo['detections']),'yoloSeconds':yolo['elapsedSeconds'],'driverUploadSeconds':driver_result['elapsedSeconds'],'modelVersion':yolo['modelVersion'],'result':'PASS'}

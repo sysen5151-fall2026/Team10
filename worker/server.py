@@ -10,6 +10,7 @@ import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
 from collections import Counter, OrderedDict
+from contextlib import ExitStack, contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -405,6 +406,76 @@ def runtime_config(key):
     return cfg
 
 
+class WorkerAccess:
+    """Keep a shared cross-process lease until the last protected response finishes."""
+    def __init__(self):
+        self.mutex = threading.Lock()
+        self.active = 0
+        self.handle = None
+
+    @contextmanager
+    def lease(self, storage, wait=False):
+        with self.mutex:
+            if self.active == 0:
+                storage.mkdir(parents=True, exist_ok=True)
+                handle = (storage / '.worker-access.lock').open('a+b')
+                try:
+                    if os.name == 'nt':
+                        import msvcrt
+                        handle.seek(0)
+                        msvcrt.locking(handle.fileno(), msvcrt.LK_RLCK if wait else msvcrt.LK_NBRLCK, 1)
+                    else:
+                        import fcntl
+                        fcntl.lockf(handle, fcntl.LOCK_SH if wait else fcntl.LOCK_SH | fcntl.LOCK_NB)
+                    # Check under the same lock that the backend holds to publish retirement.
+                    if os.path.lexists(storage / '.retired'):
+                        raise PermissionError('Retired installation')
+                except BaseException:
+                    handle.close()
+                    raise
+                self.handle = handle
+            self.active += 1
+        try:
+            yield
+        finally:
+            with self.mutex:
+                self.active -= 1
+                if self.active == 0:
+                    self.handle.close()
+                    self.handle = None
+
+
+WORKER_ACCESS = WorkerAccess()
+
+
+def publish_provider_inventory():
+    """Publish identifiers only. Include dormant saved credentials and every supported deployment key."""
+    providers = {name + ':environment' for name in ('ark', 'openai', 'qwen', 'nvidia')
+                 if os.environ.get(name.upper() + '_API_KEY')}
+    if os.path.lexists(llm_adapter.CONFIG_FILE):
+        saved = json.loads(llm_adapter.CONFIG_FILE.read_text())
+        if not isinstance(saved, dict):
+            raise ValueError('Invalid provider credential configuration')
+        if saved.get('apiKey'):
+            provider = saved.get('provider')
+            if provider not in llm_adapter.PROVIDERS:
+                raise ValueError('Unknown saved credential provider')
+            providers.add(provider + ':saved-config')
+    with tempfile.NamedTemporaryFile(mode='w', dir=STORAGE, delete=False) as staged:
+        staged_name = Path(staged.name)
+        try:
+            json.dump(sorted(providers), staged)
+            staged.flush()
+            os.fsync(staged.fileno())
+        except BaseException:
+            staged_name.unlink(missing_ok=True)
+            raise
+    try:
+        os.replace(staged_name, STORAGE / '.provider-credentials.json')
+    finally:
+        staged_name.unlink(missing_ok=True)
+
+
 class Handler(BaseHTTPRequestHandler):
     def respond(self, status, payload):
         data = json.dumps(payload, ensure_ascii=False).encode()
@@ -414,8 +485,26 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
     def do_GET(self):
-        if self.path != '/health' and not secrets.compare_digest(self.headers.get('X-Worker-Token', ''), WORKER_TOKEN):
+        if self.path == '/health':
+            if os.path.lexists(STORAGE / '.retired'):
+                return self.respond(200, {'status': 'RETIRED'})
+            return self.respond(200, {'status': 'UP', 'modelVersion': VERSION, 'device': 'cpu'})
+        self.protected_request(self.protected_get)
+
+    def do_POST(self):
+        self.protected_request(self.protected_post)
+
+    def protected_request(self, operation):
+        if not secrets.compare_digest(self.headers.get('X-Worker-Token', ''), WORKER_TOKEN):
             return self.respond(403, {'error': 'Worker authentication required'})
+        with ExitStack() as stack:
+            try:
+                stack.enter_context(WORKER_ACCESS.lease(STORAGE))
+            except OSError:
+                return self.respond(403, {'error': 'Worker service access is unavailable'})
+            return operation()
+
+    def protected_get(self):
         if self.path.startswith('/runtime/'):
             try:
                 return self.respond(200, runtime_config(self.path.split('/')[-1]))
@@ -423,20 +512,27 @@ class Handler(BaseHTTPRequestHandler):
                 return self.respond(422, {'error': str(exc)})
         if self.path == '/llm/status':
             return self.respond(200, llm_adapter.status())
-        if self.path != '/health':
-            return self.respond(404, {'error': 'Not found'})
-        self.respond(200, {'status': 'UP', 'modelVersion': VERSION, 'device': 'cpu'})
-    def do_POST(self):
-        if not secrets.compare_digest(self.headers.get('X-Worker-Token', ''), WORKER_TOKEN):
-            return self.respond(403, {'error': 'Worker authentication required'})
+        return self.respond(404, {'error': 'Not found'})
+
+    def protected_post(self):
         if self.path == '/llm/config':
             try:
                 length = int(self.headers.get('Content-Length', 0))
                 if not 0 < length < 10000:
                     raise ValueError('Invalid config size')
-                return self.respond(200, llm_adapter.save_config(json.loads(self.rfile.read(length))))
+                config = json.loads(self.rfile.read(length))
+                with llm_adapter.CONFIG_LOCK:
+                    # A crash after changing a credential must never leave an older, valid inventory.
+                    (STORAGE / '.provider-credentials.json').unlink(missing_ok=True)
+                    try:
+                        result = llm_adapter.save_config(config)
+                    finally:
+                        publish_provider_inventory()
+                return self.respond(200, result)
             except (ValueError, TypeError, AttributeError) as exc:
                 return self.respond(400, {'error': str(exc)})
+            except OSError:
+                return self.respond(503, {'error': 'Provider configuration or credential inventory is unavailable'})
         if self.path != '/infer':
             return self.respond(404, {'error': 'Not found'})
         if not LOCK.acquire(blocking=False):
@@ -472,6 +568,15 @@ class Handler(BaseHTTPRequestHandler):
                 snapshot = runtime_config(model_key)
                 if snapshot != request['experimentConfig'] or hashlib.sha256(path.read_bytes()).hexdigest() != request.get('experimentInput'):
                     raise ValueError('Experiment model/configuration or input hash changed')
+            expected_digest = request.get('validatedInputSha256')
+            if expected_digest is not None:
+                digest = hashlib.sha256()
+                with path.open('rb') as media:
+                    for chunk in iter(lambda: media.read(1024 * 1024), b''):
+                        digest.update(chunk)
+                if digest.hexdigest() != expected_digest:
+                    raise ValueError('Stored media changed after input validation')
+                key += (expected_digest,)
             result = CACHE.get(key)
             if result is None:
                 lane_model = 'clrnet' if model_key == 'clrnet-yolov8n' else 'classical'
@@ -484,6 +589,8 @@ class Handler(BaseHTTPRequestHandler):
                     finally:
                         LOCK.acquire()
                     result['notice'] = 'Real YOLO detection + LLM scene interpretation for sampled frames. Use LLM status to judge endpoint success; this is not autonomous-driving control or deterministic risk prediction.'
+                if expected_digest is not None and result["inputSha256"] != expected_digest:
+                    raise ValueError("Media changed during inference")
                 CACHE[key] = result
                 while len(CACHE) > 32:
                     CACHE.popitem(last=False)
@@ -503,6 +610,14 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == '__main__':
     port = int(os.environ.get('DRIVESCOPE_WORKER_PORT', '8090'))
+    if not os.path.lexists(STORAGE / '.retired'):
+        try:
+            with WORKER_ACCESS.lease(STORAGE, wait=True), llm_adapter.CONFIG_LOCK:
+                (STORAGE / '.provider-credentials.json').unlink(missing_ok=True)
+                publish_provider_inventory()
+        except PermissionError:
+            if not os.path.lexists(STORAGE / '.retired'):
+                raise
     with ThreadingHTTPServer(('127.0.0.1', port), Handler) as server:
-        print(f'YOLO worker ready on http://127.0.0.1:{port}', flush=True)
+        print(f'YOLO worker ready on http://127.0.0.1:{server.server_address[1]}', flush=True)
         server.serve_forever()

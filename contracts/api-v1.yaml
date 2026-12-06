@@ -18,6 +18,7 @@ paths:
               required: [path, jobId, requestId]
               properties:
                 path: {type: string, minLength: 1, description: Validated media path inside storage}
+                validatedInputSha256: {type: string, pattern: '^[a-f0-9]{64}$', description: Pre-dispatch digest checked again before inference}
                 jobId: {type: string, minLength: 1}
                 requestId: {type: string, minLength: 1}
                 modelKey: {type: string, default: yolov8n, enum: [yolov8n, ms2-yolov8n, clrnet-yolov8n, yolo-llm, yolo-llm-gemma3, yolo-llm-qwen25vl]}
