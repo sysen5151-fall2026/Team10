@@ -72,6 +72,11 @@ def generate(out):
         ('visualAttentionRisk/level', 8), ('notice', 1),
     ]:
         mutation('invalid-' + field.replace('/', '-') + '-' + str(len(cases)), '/' + field, value=value)
+    for name, box in [('missing', None), ('short', [0,0,1]), ('text', [0,0,'1',1])]:
+        detection = {'label':'car','confidence':0.9}
+        if box is not None:
+            detection['bbox']=box
+        mutation('bbox-'+name, '/detections', value=[detection])
     write_json(out / 'cases.json', cases)
 
 

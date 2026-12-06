@@ -23,7 +23,7 @@ paths:
                 modelKey: {type: string, default: yolov8n, enum: [yolov8n, ms2-yolov8n, clrnet-yolov8n, yolo-llm, yolo-llm-gemma3, yolo-llm-qwen25vl]}
       responses:
         '200':
-          description: Detection, tracking, trajectory and limitation evidence
+          description: Detection, tracking, trajectory and limitation evidence. Orchestration rejects response text longer than 900000 Java UTF-16 code units (INT13.3).
           content:
             application/json:
               schema: {$ref: '#/components/schemas/PerceptionResult'}
@@ -52,10 +52,16 @@ components:
           type: array
           items:
             type: object
-            required: [label, confidence]
+            required: [label, confidence, bbox]
             properties:
               label: {type: string, minLength: 1}
               confidence: {type: number, minimum: 0, maximum: 1}
+              bbox:
+                description: Image pixel coordinates in left, top, right, bottom order.
+                type: array
+                minItems: 4
+                maxItems: 4
+                items: {type: number}
         roadGeometry: {$ref: '#/components/schemas/Geometry'}
         tracking: {$ref: '#/components/schemas/Temporal'}
         trajectoryPrediction:

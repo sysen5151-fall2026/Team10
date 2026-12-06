@@ -97,6 +97,12 @@ public class AnalysisService {
   if (!detections.isArray()) throw new IllegalArgumentException("Expected detections array");
   for (JsonNode detection : detections) {
    requireText(detection, "label");
+   JsonNode box = detection.path("bbox");
+   if (!box.isArray() || box.size()!=4) throw new IllegalArgumentException("Expected four bbox pixel coordinates");
+   for (JsonNode coordinate : box) {
+    if (!coordinate.isNumber() || !Double.isFinite(coordinate.doubleValue()))
+     throw new IllegalArgumentException("Invalid bbox pixel coordinate");
+   }
    JsonNode confidence = detection.path("confidence");
    if (!confidence.isNumber() || !(confidence.doubleValue() >= 0 && confidence.doubleValue() <= 1))
     throw new IllegalArgumentException("Invalid detection confidence");
