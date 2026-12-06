@@ -106,6 +106,9 @@ class InterfaceConfirmationTests {
         Files.writeString(output, "{}");
         job.setOutputRelativePath("outputs/" + job.getId() + "/result.json");
         jobs.save(job);
+        asset.setOrganization("Demo Automotive Group");assets.save(asset);
+        var candidates=perform("IF05-expired-candidate",get("/api/reviews/candidates").header("Authorization",login("reviewer")),200);
+        assertFalse(candidates.findValuesAsText("id").contains(job.getId().toString()),"Expired input cannot expose results in reviewer candidate list");
         long start = System.nanoTime();
         cleaner.clean();
         assertTrue(Files.exists(original),"expiry alone cannot authorize governed deletion");
