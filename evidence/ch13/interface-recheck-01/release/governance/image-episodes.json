@@ -1,0 +1,272 @@
+[
+  {
+    "episode": 1,
+    "sha256": "3920068d4a46180e360ecdcb95e99e2f40663d7845f6404b2a4bce01e957229c",
+    "bytes": 231114,
+    "jobId": "f26676ff-e1ed-4230-9e69-6cfe6f616418",
+    "seconds": 0.1572913749999998,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 2,
+    "sha256": "41045fd751bf6f77389711c966efe9eed927aa9f8c7c607a9f788e5f8448f636",
+    "bytes": 231114,
+    "jobId": "6316c2e5-cf57-4540-bdc0-eb0a6ae0104d",
+    "seconds": 0.13975716700000085,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 3,
+    "sha256": "97c05e3756b1896ba09ad07284b3e7db4fa23b475e31c768440ef2359894598e",
+    "bytes": 231114,
+    "jobId": "c8b9cd00-aefb-4822-901c-310f014f118c",
+    "seconds": 0.1428465420000009,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 4,
+    "sha256": "45d8728d81fcdfb2bffa7bfaa54dffaf82a699ecda375cec9cb0e1711b0ee4a4",
+    "bytes": 231114,
+    "jobId": "492e0d58-e791-4274-bc49-23ddecea9d01",
+    "seconds": 0.1394350830000004,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 5,
+    "sha256": "b0cdde0ce9d83abb923b3db6f55f74ef7e6a4de0d2ff68ba1bd4d7f489e08da1",
+    "bytes": 231114,
+    "jobId": "a32d7062-75e1-4215-84bf-24695433ecb4",
+    "seconds": 0.13914745800000006,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 6,
+    "sha256": "8465a911b138b9b7b64f36c3a8846d6234f053d2dc6578d52ea5d7547794ce57",
+    "bytes": 231114,
+    "jobId": "cad2c32c-56d0-49ab-a39a-6eb222b47f06",
+    "seconds": 0.1357752080000001,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 7,
+    "sha256": "899aee8fe734ae0f58d703daaf450fce39d32b4b3f9f194f406313617d778681",
+    "bytes": 231114,
+    "jobId": "1fa4ea89-5113-4b4e-9fc8-91993fd54b00",
+    "seconds": 0.13544049999999963,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 8,
+    "sha256": "625b73ac6ed8a13b8f4d4bcc29a9064dc8f03cda5d0bae8cfe506ea76cde53d0",
+    "bytes": 231114,
+    "jobId": "fa6cd647-f230-4f9f-8bdb-1aa01962bf82",
+    "seconds": 0.1362965420000002,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 9,
+    "sha256": "db792d14e14c7d5938d0526c4cbf1cee160459e7eb5f3b3414477074bc22d8d7",
+    "bytes": 231114,
+    "jobId": "955768a5-0f94-4fb0-8b4c-ecb44eee8b69",
+    "seconds": 0.13605424999999904,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 10,
+    "sha256": "1b859eb815b2a59739771a3155637ce3eb580ca0126654acd5db59ca27d6670c",
+    "bytes": 231114,
+    "jobId": "db0c114c-2aef-418b-bd9b-c903a8ac4c97",
+    "seconds": 0.13669562499999977,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 11,
+    "sha256": "09a383b125bf751000e28f81951589525fc168cd7379b46832d6a812f146b928",
+    "bytes": 231114,
+    "jobId": "f5a93456-dd9c-4102-8ce5-5601c16d6345",
+    "seconds": 0.1363090420000006,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 12,
+    "sha256": "967faef5a1624de80ca2eebbf81b7bd28eca1ced1d2c39d31b78e31dd2710321",
+    "bytes": 231114,
+    "jobId": "76943e70-8c7f-4180-85cd-3a60b18ba87c",
+    "seconds": 0.13594516700000092,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 13,
+    "sha256": "592000765314bc708218ff6c20dca0b020d35481fc4191ac82cace1bfa5d74c1",
+    "bytes": 231114,
+    "jobId": "ad9b78b3-8473-4325-ae82-3bc7228fc747",
+    "seconds": 0.13270116700000045,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 14,
+    "sha256": "86755e11dd830ac206333dfc94df25d00b6a253029e398f629a2096535e477f3",
+    "bytes": 231114,
+    "jobId": "596386aa-39d0-4175-abc5-fe1aec9791b0",
+    "seconds": 0.1346856669999994,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 15,
+    "sha256": "166145c0362bbc07a36b72fb5ec3b05e5e9f8f6fce622aa2222522c730376f02",
+    "bytes": 231114,
+    "jobId": "8d4a6409-09ec-4db3-a664-7fd46de493d4",
+    "seconds": 0.1377397500000015,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 16,
+    "sha256": "28ee6eceadc7a9a246ecab45a33da67e9ae9d7295019d4a037f6fdf07d21bf4f",
+    "bytes": 231114,
+    "jobId": "c9dd767f-da90-4424-a64d-979b7f8b036e",
+    "seconds": 0.13685412499999927,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 17,
+    "sha256": "94f40ebdbb4421434658b4279e75c4059ac396ad151161ccd73e74e986fd3bce",
+    "bytes": 231114,
+    "jobId": "10625cca-99d4-4b61-ae10-640962feffc4",
+    "seconds": 0.13460374999999836,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 18,
+    "sha256": "00eb97662f8a1bdbd95351a0b20dbf2e83ec52ee69443869f37a1100192976c5",
+    "bytes": 231114,
+    "jobId": "6b5f213b-c788-4293-bd73-084fd116513c",
+    "seconds": 0.13410066599999837,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 19,
+    "sha256": "035f819701c675da4abb6c83a54d27356884f715133cb804c3c38eb620f83ccf",
+    "bytes": 231114,
+    "jobId": "57f0ab9d-5b0a-4fb1-9786-fb6c87db7c68",
+    "seconds": 0.13026408299999837,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 20,
+    "sha256": "3f0114a2a74c5fef4d3b3eba1d74581a74d11c7b8918cfd5ed8ae538a726e2a6",
+    "bytes": 231114,
+    "jobId": "9d3d4c4d-61cb-4d11-a9e8-6c15dce2700b",
+    "seconds": 0.13559766699999898,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 21,
+    "sha256": "d01d0d17df104d86d0c9e60b544272336a77a332b52fa3a9938e6ca8066cdd20",
+    "bytes": 231114,
+    "jobId": "cffe4835-6945-44ae-ab74-4c98cb7495d6",
+    "seconds": 0.13084445899999864,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 22,
+    "sha256": "0f6d61ad2bd459407b2e72ddb8d4a0023d59a27e982175fc6277fa28b0032a6b",
+    "bytes": 231114,
+    "jobId": "9544990e-cd76-4adc-bcab-5378017227da",
+    "seconds": 0.1329258339999999,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 23,
+    "sha256": "8d2f1cdd086fa385aa09b04b65ba0388e9a856096642f9993beaf07abef8cec7",
+    "bytes": 231114,
+    "jobId": "a6aabd8a-3135-4959-96f0-815b1dee1e1a",
+    "seconds": 0.1293881249999984,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 24,
+    "sha256": "288c35fcee859adf5ed6f701f005382becf2c29e4595f59a15b96c51b415263d",
+    "bytes": 231114,
+    "jobId": "eda1bcfb-fa76-4a57-852e-66afa3ea08b3",
+    "seconds": 0.13375870800000023,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 25,
+    "sha256": "88170c509052f5a3a931032c32971693a188f789d37ad652074c2e88ed674917",
+    "bytes": 231114,
+    "jobId": "57048927-2402-47b5-80c1-b692d1c47e31",
+    "seconds": 0.13113041599999953,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 26,
+    "sha256": "5a62887aefd88c416b46ef17ae04de95ff0b85370156c788b4c630f66e61766b",
+    "bytes": 231114,
+    "jobId": "9128f409-2717-433d-b1bd-fbbe3f72a883",
+    "seconds": 0.13280433299999927,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 27,
+    "sha256": "8a1fe7876a4ddd1e7c8fa0e07f0579337943b3c077eb9db0b2d6e0af2849929e",
+    "bytes": 231114,
+    "jobId": "1ba81057-cfa8-477c-8fa0-09e366b58a43",
+    "seconds": 0.13365795800000058,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 28,
+    "sha256": "cb0faff6f3278eaec35a94cc6140b3af30b636131cf7725ad18ff7f73f936fd5",
+    "bytes": 231114,
+    "jobId": "cd201924-be62-4368-b78d-b357ef161d9b",
+    "seconds": 0.13269545900000068,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 29,
+    "sha256": "05aa51dbe5d17a7642fe18f3d05d013a566787f8e212c16e99eb97f80d3f037f",
+    "bytes": 231114,
+    "jobId": "a76a49ad-fd64-4c65-9985-e26c07405b78",
+    "seconds": 0.1313109999999984,
+    "status": "COMPLETED",
+    "within60": true
+  },
+  {
+    "episode": 30,
+    "sha256": "a4ab1fe3e19f013122495a48ac46a49c0e9c8f6f980f5d3770853c95d7bf5167",
+    "bytes": 231114,
+    "jobId": "96576032-fcfc-40c6-a3a1-ea44d08d8026",
+    "seconds": 0.13142108299999933,
+    "status": "COMPLETED",
+    "within60": true
+  }
+]

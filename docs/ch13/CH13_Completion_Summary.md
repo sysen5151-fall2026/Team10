@@ -1,5 +1,9 @@
 # Chapter 13 implementation and integration
 
+**Latest local interface verification.** Application f4d250e passed the final interface regression. See [the recheck, all 60 outcomes and outstanding criteria](CH13_Interface_Check_Results.md). The historical evidence below remains tied to its original revision.
+
+## Earlier submission at d1da058
+
 **Submission verification, 6 December 2026.** Final tested application and tests: `d1da058`. The complete backend, worker, browser, gate, replay and containment workflow was repeated at this revision. The evidence packaging revision is the commit containing this report. New logs are under `evidence/ch13/2026-12-06/`. The December 5 directory preserves the earlier baseline failures and the earlier qualification campaign.
 
 | Verification | Observed result | Evidence under the December 6 directory |

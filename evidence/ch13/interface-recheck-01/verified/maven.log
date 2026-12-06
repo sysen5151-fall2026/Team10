@@ -1,0 +1,168 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< com.drivescope:drivescope-backend >------------------
+[INFO] Building DriveScope Backend 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ drivescope-backend ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ drivescope-backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 70 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ drivescope-backend ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ drivescope-backend ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 10 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] /private/tmp/team10-interface-delivery/backend/src/test/java/com/drivescope/WorkerResultContractTests.java: /private/tmp/team10-interface-delivery/backend/src/test/java/com/drivescope/WorkerResultContractTests.java使用或覆盖了已过时的 API。
+[INFO] /private/tmp/team10-interface-delivery/backend/src/test/java/com/drivescope/WorkerResultContractTests.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ drivescope-backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.drivescope.BusinessWorkflowTests
+01:32:20.176 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.drivescope.BusinessWorkflowTests]: BusinessWorkflowTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+01:32:20.333 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.drivescope.DriveScopeApplication for test class com.drivescope.BusinessWorkflowTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T01:32:26.251-05:00  WARN 99454 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.41 s -- in com.drivescope.BusinessWorkflowTests
+[INFO] Running com.drivescope.LlmAccessTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T01:32:32.216-05:00  WARN 99454 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.193 s -- in com.drivescope.LlmAccessTests
+[INFO] Running com.drivescope.StartupReadinessTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.drivescope.StartupReadinessTests
+[INFO] Running com.drivescope.InterfaceConfirmationTests
+IF_MEASURE login-researcher expectedHttp=200 actualHttp=200 responseBytes=221 elapsedMs=126.063
+IF_MEASURE IF06-asset-list expectedHttp=200 actualHttp=200 responseBytes=412 elapsedMs=14.831
+IF_MEASURE IF14-unregistered-pipeline expectedHttp=400 actualHttp=400 responseBytes=71 elapsedMs=5.622
+IF_MEASURE login-driver expectedHttp=200 actualHttp=200 responseBytes=180 elapsedMs=120.921
+IF_MEASURE login-reviewer expectedHttp=200 actualHttp=200 responseBytes=210 elapsedMs=118.220
+IF_MEASURE IF07-report expectedHttp=200 actualHttp=200 responseBytes=490 elapsedMs=10.731
+IF_MEASURE IF05-missing expectedHttp=400 actualHttp=400 responseBytes=70 elapsedMs=3.702
+IF_MEASURE login-admin expectedHttp=200 actualHttp=200 responseBytes=185 elapsedMs=123.904
+IF_MEASURE IF12-review-hold expectedHttp=400 actualHttp=400 responseBytes=81 elapsedMs=19.545
+IF_MEASURE IF07-invalid-close expectedHttp=400 actualHttp=400 responseBytes=93 elapsedMs=8.911
+IF_MEASURE IF07-insufficient expectedHttp=200 actualHttp=200 responseBytes=568 elapsedMs=11.780
+IF_MEASURE IF05-unknown-correction expectedHttp=200 actualHttp=200 responseBytes=593 elapsedMs=6.230
+IF_MEASURE IF05-reviewer-read expectedHttp=200 actualHttp=200 responseBytes=595 elapsedMs=6.205
+IF_MEASURE login-enterprise expectedHttp=200 actualHttp=200 responseBytes=223 elapsedMs=138.160
+IF_MEASURE IF13-audit expectedHttp=200 actualHttp=200 responseBytes=1569 elapsedMs=13.249
+IF_MEASURE IF13-audit-driver expectedHttp=403 actualHttp=403 responseBytes=91 elapsedMs=2.882
+IF_MEASURE IF05/07/13 job=bf115564-9288-4b18-b94f-f31c6d56615b review=b4d463dc-7905-40eb-bc13-2e6823e3fd8e actorAssigned="e153c61d-0b71-4c62-b15a-fb017d326048" originalRetained=true
+IF_MEASURE login-driver expectedHttp=200 actualHttp=200 responseBytes=180 elapsedMs=149.126
+IF_MEASURE IF09-list-driver-own-org expectedHttp=200 actualHttp=200 responseBytes=731 elapsedMs=3.917
+IF_MEASURE IF09-id-driver-own-org expectedHttp=200 actualHttp=200 responseBytes=354 elapsedMs=5.482
+IF_MEASURE IF09-list-driver-foreign-org expectedHttp=200 actualHttp=200 responseBytes=721 elapsedMs=3.676
+IF_MEASURE IF09-id-driver-foreign-org expectedHttp=200 actualHttp=200 responseBytes=344 elapsedMs=2.407
+IF_MEASURE login-enterprise expectedHttp=200 actualHttp=200 responseBytes=223 elapsedMs=124.517
+IF_MEASURE IF09-list-enterprise-own-org expectedHttp=200 actualHttp=200 responseBytes=731 elapsedMs=4.587
+IF_MEASURE IF09-id-enterprise-own-org expectedHttp=200 actualHttp=200 responseBytes=354 elapsedMs=3.062
+IF_MEASURE IF09-list-enterprise-foreign-org expectedHttp=200 actualHttp=200 responseBytes=376 elapsedMs=3.300
+IF_MEASURE IF09-id-enterprise-foreign-org expectedHttp=403 actualHttp=403 responseBytes=91 elapsedMs=2.184
+IF_MEASURE login-researcher expectedHttp=200 actualHttp=200 responseBytes=221 elapsedMs=116.634
+IF_MEASURE IF09-list-researcher-own-org expectedHttp=200 actualHttp=200 responseBytes=731 elapsedMs=3.537
+IF_MEASURE IF09-id-researcher-own-org expectedHttp=200 actualHttp=200 responseBytes=354 elapsedMs=3.065
+IF_MEASURE IF09-list-researcher-foreign-org expectedHttp=200 actualHttp=200 responseBytes=721 elapsedMs=4.763
+IF_MEASURE IF09-id-researcher-foreign-org expectedHttp=200 actualHttp=200 responseBytes=344 elapsedMs=3.976
+IF_MEASURE login-reviewer expectedHttp=200 actualHttp=200 responseBytes=210 elapsedMs=116.601
+IF_MEASURE IF09-list-reviewer-own-org expectedHttp=200 actualHttp=200 responseBytes=731 elapsedMs=3.533
+IF_MEASURE IF09-id-reviewer-own-org expectedHttp=200 actualHttp=200 responseBytes=354 elapsedMs=2.615
+IF_MEASURE IF09-list-reviewer-foreign-org expectedHttp=200 actualHttp=200 responseBytes=721 elapsedMs=2.598
+IF_MEASURE IF09-id-reviewer-foreign-org expectedHttp=200 actualHttp=200 responseBytes=344 elapsedMs=2.504
+IF_MEASURE login-admin expectedHttp=200 actualHttp=200 responseBytes=185 elapsedMs=115.828
+IF_MEASURE IF09-list-admin-own-org expectedHttp=200 actualHttp=200 responseBytes=731 elapsedMs=3.003
+IF_MEASURE IF09-id-admin-own-org expectedHttp=200 actualHttp=200 responseBytes=354 elapsedMs=2.272
+IF_MEASURE IF09-list-admin-foreign-org expectedHttp=200 actualHttp=200 responseBytes=721 elapsedMs=2.769
+IF_MEASURE IF09-id-admin-foreign-org expectedHttp=200 actualHttp=200 responseBytes=344 elapsedMs=1.654
+IF_MEASURE IF09-anonymous expectedHttp=403 actualHttp=403 responseBytes=0 elapsedMs=0.412
+IF_MEASURE login-driver expectedHttp=200 actualHttp=200 responseBytes=180 elapsedMs=124.010
+IF_MEASURE IF09-expired expectedHttp=403 actualHttp=403 responseBytes=0 elapsedMs=1.214
+IF_MEASURE login-driver expectedHttp=200 actualHttp=200 responseBytes=180 elapsedMs=115.770
+IF_MEASURE IF09-disabled expectedHttp=403 actualHttp=403 responseBytes=0 elapsedMs=1.557
+IF_MEASURE login-researcher expectedHttp=200 actualHttp=200 responseBytes=221 elapsedMs=116.116
+IF_MEASURE IF12-expired-read expectedHttp=403 actualHttp=403 responseBytes=91 elapsedMs=3.334
+IF_MEASURE login-reviewer expectedHttp=200 actualHttp=200 responseBytes=210 elapsedMs=116.658
+IF_MEASURE IF05-expired-candidate expectedHttp=200 actualHttp=200 responseBytes=2 elapsedMs=5.467
+IF_MEASURE login-admin expectedHttp=200 actualHttp=200 responseBytes=185 elapsedMs=115.706
+IF_MEASURE IF12-deny expectedHttp=403 actualHttp=403 responseBytes=91 elapsedMs=3.703
+IF_MEASURE IF12-archive expectedHttp=200 actualHttp=200 responseBytes=75 elapsedMs=5.242
+IF_MEASURE IF12-delete expectedHttp=200 actualHttp=200 responseBytes=74 elapsedMs=9.708
+IF_MEASURE IF12-clean job=4e5a202d-f9c5-42ec-abdd-fc3d004f5a63 asset=d9cb3a70-5aa2-4e3e-bb24-b70bf98247f1 originalBytes=4 outputBytes=2 elapsedMs=154.996 deferredWhileProcessing=true clearedAfterAuthorizedDelete=true
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.222 s -- in com.drivescope.InterfaceConfirmationTests
+[INFO] Running com.drivescope.StorageGuardrailTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.047 s -- in com.drivescope.StorageGuardrailTests
+[INFO] Running com.drivescope.AsyncUnavailablePersistenceTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T01:32:37.319-05:00  WARN 99454 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.888 s -- in com.drivescope.AsyncUnavailablePersistenceTests
+[INFO] Running com.drivescope.service.WorkerResultContractTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.drivescope.service.WorkerResultContractTests
+[INFO] Running com.drivescope.DriveScopeApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T01:32:45.145-05:00  WARN 99454 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.714 s -- in com.drivescope.DriveScopeApplicationTests
+[INFO] Running com.drivescope.AuthAndRoleTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.287 s -- in com.drivescope.AuthAndRoleTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ drivescope-backend ---
+[INFO] Building jar: /private/tmp/team10-interface-delivery/backend/target/drivescope-backend-0.1.0.jar
+[INFO] 
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ drivescope-backend ---
+[INFO] Replacing main artifact /private/tmp/team10-interface-delivery/backend/target/drivescope-backend-0.1.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /private/tmp/team10-interface-delivery/backend/target/drivescope-backend-0.1.0.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  33.623 s
+[INFO] Finished at: 2026-12-06T01:32:47-05:00
+[INFO] ------------------------------------------------------------------------

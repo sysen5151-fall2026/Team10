@@ -1,0 +1,37 @@
+{
+  "scope": "Only credentials in newly collected test outputs were masked for delivery. Assertion outcomes, IDs of resources and timings are preserved.",
+  "files": [
+    {
+      "path": "evidence/ch13/interface-recheck-01/baseline-java.log",
+      "sha256_before_redaction": "b7b448306eb8a76c913130d72da3e21de04d51225d4c45fe509f7a0e2ededcd0"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/duplicate-before.log",
+      "sha256_before_redaction": "935505e9347e2f57e7280ac7e0702d271237f4499de607f55d419f860a520470"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/expired-review-before.log",
+      "sha256_before_redaction": "d107c1d73a7e0a668c5e852f3441970a14e9301429ae3c69718eec349d53f613"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/repair-java-1.log",
+      "sha256_before_redaction": "b0fc514851d89d3be114aec926b3bae8677685e81f32edbe8735376a676dbbeb"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/role-matrix/backend.log",
+      "sha256_before_redaction": "989ceaaa46e57e8c98b3f4f87c887300965e0ed12cf477bc51e095a8729eceb7"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/role-actions/backend.log",
+      "sha256_before_redaction": "1a28d5ca773e175aecdcf2d303c6113e193c26bd17a8b4dbc0a34953c5266ee5"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/research-browser/backend.log",
+      "sha256_before_redaction": "db57c8314ef594cd0fa3196b406c5ded1397b00f6349a313de30beae002fe69e"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/config-probe/backend.log",
+      "sha256_before_redaction": "6de4632e46a7e69c60af3363e99b3288b415716ca1c7567b429c6d90b9835825"
+    }
+  ]
+}

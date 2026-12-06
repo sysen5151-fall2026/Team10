@@ -1,0 +1,1054 @@
+{
+  "test": "IF09-role-action-matrix",
+  "started": "2026-12-06T06:37:53.275758+00:00",
+  "requests": [
+    {
+      "role": "driver",
+      "method": "GET",
+      "path": "/vehicles",
+      "scope": "bound vehicle",
+      "expected": 200,
+      "status": 200,
+      "requestId": "1f63065c-c997-4d90-925b-bc7f663e57d5"
+    },
+    {
+      "role": "driver",
+      "method": "POST",
+      "path": "/assets/upload",
+      "scope": "own asset",
+      "expected": 200,
+      "status": 200,
+      "requestId": "2db4cfe4-07b9-4485-87e5-d7fef0658b93"
+    },
+    {
+      "role": "driver",
+      "method": "POST",
+      "path": "/releases",
+      "scope": "new candidate",
+      "expected": 403,
+      "status": 403,
+      "requestId": "f8a4ffe6-6468-4e79-8b23-fdfa6537465a"
+    },
+    {
+      "role": "enterprise",
+      "method": "POST",
+      "path": "/releases",
+      "scope": "new candidate",
+      "expected": 403,
+      "status": 403,
+      "requestId": "2ed08b84-7861-4b6b-a2f6-48197401a38d"
+    },
+    {
+      "role": "reviewer",
+      "method": "POST",
+      "path": "/releases",
+      "scope": "new candidate",
+      "expected": 403,
+      "status": 403,
+      "requestId": "690da7a2-6283-4895-b733-1fa85f47a985"
+    },
+    {
+      "role": "admin",
+      "method": "POST",
+      "path": "/releases",
+      "scope": "new candidate",
+      "expected": 403,
+      "status": 403,
+      "requestId": "f5d8ae32-2e6c-40bb-bd5b-11f2367ff11f"
+    },
+    {
+      "role": "researcher",
+      "method": "POST",
+      "path": "/releases",
+      "scope": "new candidate",
+      "expected": 200,
+      "status": 200,
+      "requestId": "eb342f97-4980-4c50-8943-62c59e477a33"
+    },
+    {
+      "role": "driver",
+      "method": "POST",
+      "path": "/releases/1018adf5-5231-4552-ba4a-a236adc7f3fe/approve",
+      "scope": "pending candidate",
+      "expected": 403,
+      "status": 403,
+      "requestId": "f4d3ef0a-3cee-4e0b-bdf7-19e1452c5216"
+    },
+    {
+      "role": "enterprise",
+      "method": "POST",
+      "path": "/releases/1018adf5-5231-4552-ba4a-a236adc7f3fe/approve",
+      "scope": "pending candidate",
+      "expected": 403,
+      "status": 403,
+      "requestId": "53ba1f6d-eda4-4dbb-8cde-a28be3de6ab6"
+    },
+    {
+      "role": "researcher",
+      "method": "POST",
+      "path": "/releases/1018adf5-5231-4552-ba4a-a236adc7f3fe/approve",
+      "scope": "pending candidate",
+      "expected": 403,
+      "status": 403,
+      "requestId": "7c4c6f5a-037a-414d-9fa6-4e369cae96e2"
+    },
+    {
+      "role": "admin",
+      "method": "POST",
+      "path": "/releases/1018adf5-5231-4552-ba4a-a236adc7f3fe/approve",
+      "scope": "pending candidate",
+      "expected": 403,
+      "status": 403,
+      "requestId": "9ed80928-30d9-412b-93ae-0f6dd8aa2c78"
+    },
+    {
+      "role": "reviewer",
+      "method": "POST",
+      "path": "/releases/1018adf5-5231-4552-ba4a-a236adc7f3fe/approve",
+      "scope": "pending candidate",
+      "expected": 200,
+      "status": 200,
+      "requestId": "d95cc2dd-9ebc-4d9e-abb0-7d8291b82937"
+    },
+    {
+      "role": "driver",
+      "method": "POST",
+      "path": "/releases/1018adf5-5231-4552-ba4a-a236adc7f3fe/publish",
+      "scope": "approved candidate",
+      "expected": 403,
+      "status": 403,
+      "requestId": "0456b38e-88c5-4b6b-81df-f48ef2c5a7bc"
+    },
+    {
+      "role": "enterprise",
+      "method": "POST",
+      "path": "/releases/1018adf5-5231-4552-ba4a-a236adc7f3fe/publish",
+      "scope": "approved candidate",
+      "expected": 403,
+      "status": 403,
+      "requestId": "756aaaf6-60bc-4dd1-bb68-774d32d36321"
+    },
+    {
+      "role": "researcher",
+      "method": "POST",
+      "path": "/releases/1018adf5-5231-4552-ba4a-a236adc7f3fe/publish",
+      "scope": "approved candidate",
+      "expected": 403,
+      "status": 403,
+      "requestId": "0990b4a5-8c9c-40ff-b2ad-379a81563b9d"
+    },
+    {
+      "role": "reviewer",
+      "method": "POST",
+      "path": "/releases/1018adf5-5231-4552-ba4a-a236adc7f3fe/publish",
+      "scope": "approved candidate",
+      "expected": 403,
+      "status": 403,
+      "requestId": "45e77bcd-ffb7-418c-a01f-1a1893716ba8"
+    },
+    {
+      "role": "admin",
+      "method": "POST",
+      "path": "/releases/1018adf5-5231-4552-ba4a-a236adc7f3fe/publish",
+      "scope": "approved candidate",
+      "expected": 200,
+      "status": 200,
+      "requestId": "c6ec6102-5277-40b9-95ff-b815cb30d0ae"
+    },
+    {
+      "role": "driver",
+      "method": "PUT",
+      "path": "/llm/config",
+      "scope": "platform policy",
+      "expected": 403,
+      "status": 403,
+      "requestId": "f9629d6e-4187-4bc5-a831-98330818ab4b"
+    },
+    {
+      "role": "enterprise",
+      "method": "PUT",
+      "path": "/llm/config",
+      "scope": "platform policy",
+      "expected": 403,
+      "status": 403,
+      "requestId": "208b45d2-5371-4b24-97b0-65f3ee1143d2"
+    },
+    {
+      "role": "researcher",
+      "method": "PUT",
+      "path": "/llm/config",
+      "scope": "platform policy",
+      "expected": 403,
+      "status": 403,
+      "requestId": "ebe407ef-bf25-496e-a5db-a7d0d72c0f09"
+    },
+    {
+      "role": "reviewer",
+      "method": "PUT",
+      "path": "/llm/config",
+      "scope": "platform policy",
+      "expected": 403,
+      "status": 403,
+      "requestId": "9f81f87f-9710-42b5-9bbd-91384a959dcc"
+    },
+    {
+      "role": "admin",
+      "method": "PUT",
+      "path": "/llm/config",
+      "scope": "platform policy",
+      "expected": 200,
+      "status": 200,
+      "requestId": "4189555e-ba14-4f64-905c-a9e224f622c9"
+    },
+    {
+      "role": "driver",
+      "method": "POST",
+      "path": "/jobs",
+      "scope": "own asset",
+      "expected": 200,
+      "status": 200,
+      "requestId": "dc0f0bef-d1f0-4800-ac5f-f41af7cdc170"
+    },
+    {
+      "role": "reviewer",
+      "method": "GET",
+      "path": "/jobs/6b8b4dc2-01cd-4a6c-bb23-eec3810de008",
+      "scope": "global review",
+      "expected": 200,
+      "status": 200,
+      "requestId": "f93f45f6-600f-497b-8709-7078870fb7a9"
+    },
+    {
+      "role": "reviewer",
+      "method": "GET",
+      "path": "/jobs/6b8b4dc2-01cd-4a6c-bb23-eec3810de008",
+      "scope": "global review",
+      "expected": 200,
+      "status": 200,
+      "requestId": "9e65b75d-4fb4-4d1a-a70f-90eefe27b369"
+    },
+    {
+      "role": "enterprise",
+      "method": "POST",
+      "path": "/jobs",
+      "scope": "readable same-organization asset",
+      "expected": 200,
+      "status": 200,
+      "requestId": "3a410406-3844-4d09-9b14-c052905453c5"
+    },
+    {
+      "role": "reviewer",
+      "method": "GET",
+      "path": "/jobs/62476a32-afd2-4ef4-98b8-06268d158a0d",
+      "scope": "global review",
+      "expected": 200,
+      "status": 200,
+      "requestId": "8fc31b77-6e18-4a79-960b-06aafbff4266"
+    },
+    {
+      "role": "reviewer",
+      "method": "GET",
+      "path": "/jobs/62476a32-afd2-4ef4-98b8-06268d158a0d",
+      "scope": "global review",
+      "expected": 200,
+      "status": 200,
+      "requestId": "1af64bb5-01f4-419e-93e6-5a88f5f5bfe3"
+    },
+    {
+      "role": "researcher",
+      "method": "POST",
+      "path": "/jobs",
+      "scope": "readable same-organization asset",
+      "expected": 200,
+      "status": 200,
+      "requestId": "8770855b-5988-448c-bdfc-4ee4339cf1ba"
+    },
+    {
+      "role": "reviewer",
+      "method": "GET",
+      "path": "/jobs/23911b97-4b16-41e0-b00c-cd817228e368",
+      "scope": "global review",
+      "expected": 200,
+      "status": 200,
+      "requestId": "48393f38-93b3-4768-836f-33b3fc47fb2c"
+    },
+    {
+      "role": "reviewer",
+      "method": "GET",
+      "path": "/jobs/23911b97-4b16-41e0-b00c-cd817228e368",
+      "scope": "global review",
+      "expected": 200,
+      "status": 200,
+      "requestId": "24476e4d-1ce4-470d-ad24-150c1b96abbe"
+    },
+    {
+      "role": "reviewer",
+      "method": "POST",
+      "path": "/jobs",
+      "scope": "readable same-organization asset",
+      "expected": 200,
+      "status": 200,
+      "requestId": "a382e5f3-3652-462c-9f05-597f8352f851"
+    },
+    {
+      "role": "reviewer",
+      "method": "GET",
+      "path": "/jobs/f3f034b9-9641-413d-b004-344d5b30961d",
+      "scope": "global review",
+      "expected": 200,
+      "status": 200,
+      "requestId": "f6f4bae2-bacf-4c3f-8f0e-9f6545590bfe"
+    },
+    {
+      "role": "reviewer",
+      "method": "GET",
+      "path": "/jobs/f3f034b9-9641-413d-b004-344d5b30961d",
+      "scope": "global review",
+      "expected": 200,
+      "status": 200,
+      "requestId": "7a9633ee-30da-46a6-9c80-6b5f41dbb7df"
+    },
+    {
+      "role": "admin",
+      "method": "POST",
+      "path": "/jobs",
+      "scope": "readable same-organization asset",
+      "expected": 200,
+      "status": 200,
+      "requestId": "f3a77dc6-2b32-4d6d-96eb-65329c199b4c"
+    },
+    {
+      "role": "reviewer",
+      "method": "GET",
+      "path": "/jobs/95a95f8c-35a0-4e70-b641-bdcfbc91c0e6",
+      "scope": "global review",
+      "expected": 200,
+      "status": 200,
+      "requestId": "1c27d73e-584f-4de9-8e74-f7e9ca07cd75"
+    },
+    {
+      "role": "reviewer",
+      "method": "GET",
+      "path": "/jobs/95a95f8c-35a0-4e70-b641-bdcfbc91c0e6",
+      "scope": "global review",
+      "expected": 200,
+      "status": 200,
+      "requestId": "7f3dc61c-0481-47b2-875c-a48ec81d5460"
+    },
+    {
+      "role": "driver",
+      "method": "GET",
+      "path": "/assets/38f45b3a-dee3-48a2-b958-0b18f7cc58d6/content",
+      "scope": "own or same organization",
+      "expected": 200,
+      "status": 200,
+      "requestId": "3fb0472a-0752-4144-93e4-7c44dd240a18"
+    },
+    {
+      "role": "driver",
+      "method": "GET",
+      "path": "/files/jobs/6b8b4dc2-01cd-4a6c-bb23-eec3810de008",
+      "scope": "own or same organization",
+      "expected": 200,
+      "status": 200,
+      "requestId": "c4a450dc-1b5c-4cae-8f4c-dc46da035aed"
+    },
+    {
+      "role": "enterprise",
+      "method": "GET",
+      "path": "/assets/38f45b3a-dee3-48a2-b958-0b18f7cc58d6/content",
+      "scope": "own or same organization",
+      "expected": 200,
+      "status": 200,
+      "requestId": "0be0b868-fa29-40f3-bc77-884782199e9b"
+    },
+    {
+      "role": "enterprise",
+      "method": "GET",
+      "path": "/files/jobs/6b8b4dc2-01cd-4a6c-bb23-eec3810de008",
+      "scope": "own or same organization",
+      "expected": 200,
+      "status": 200,
+      "requestId": "97c05c44-330d-403a-b21e-33335fc53926"
+    },
+    {
+      "role": "researcher",
+      "method": "GET",
+      "path": "/assets/38f45b3a-dee3-48a2-b958-0b18f7cc58d6/content",
+      "scope": "own or same organization",
+      "expected": 200,
+      "status": 200,
+      "requestId": "d9f7dbfb-7153-41bf-8076-bf1147088f53"
+    },
+    {
+      "role": "researcher",
+      "method": "GET",
+      "path": "/files/jobs/6b8b4dc2-01cd-4a6c-bb23-eec3810de008",
+      "scope": "own or same organization",
+      "expected": 200,
+      "status": 200,
+      "requestId": "d90fec1f-d031-45f4-827b-1e48eeb56179"
+    },
+    {
+      "role": "reviewer",
+      "method": "GET",
+      "path": "/assets/38f45b3a-dee3-48a2-b958-0b18f7cc58d6/content",
+      "scope": "own or same organization",
+      "expected": 200,
+      "status": 200,
+      "requestId": "045cf625-7ddc-4872-82bc-d15cbb84d44d"
+    },
+    {
+      "role": "reviewer",
+      "method": "GET",
+      "path": "/files/jobs/6b8b4dc2-01cd-4a6c-bb23-eec3810de008",
+      "scope": "own or same organization",
+      "expected": 200,
+      "status": 200,
+      "requestId": "ddb3e7b2-de0d-488b-8c43-14c28027c7f6"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/assets/38f45b3a-dee3-48a2-b958-0b18f7cc58d6/content",
+      "scope": "own or same organization",
+      "expected": 200,
+      "status": 200,
+      "requestId": "9d09851d-5446-4a59-8bf9-e29919ce0bee"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/files/jobs/6b8b4dc2-01cd-4a6c-bb23-eec3810de008",
+      "scope": "own or same organization",
+      "expected": 200,
+      "status": 200,
+      "requestId": "fdd30b8c-58b8-4754-b196-b0913fc3bf53"
+    },
+    {
+      "role": "driver",
+      "method": "POST",
+      "path": "/experiments",
+      "scope": "own experiment",
+      "expected": 403,
+      "status": 403,
+      "requestId": "f78f2290-32ca-4fb3-85bf-382203ba1b35"
+    },
+    {
+      "role": "enterprise",
+      "method": "POST",
+      "path": "/experiments",
+      "scope": "own experiment",
+      "expected": 403,
+      "status": 403,
+      "requestId": "6ccd41c7-6b85-4886-a7ce-be43eb78ab07"
+    },
+    {
+      "role": "reviewer",
+      "method": "POST",
+      "path": "/experiments",
+      "scope": "own experiment",
+      "expected": 403,
+      "status": 403,
+      "requestId": "b3ce8fec-7560-425f-b84b-640ab4a9de46"
+    },
+    {
+      "role": "admin",
+      "method": "POST",
+      "path": "/experiments",
+      "scope": "own experiment",
+      "expected": 403,
+      "status": 403,
+      "requestId": "5f6a0024-88b7-4d3a-a002-4d71991cbf56"
+    },
+    {
+      "role": "researcher",
+      "method": "POST",
+      "path": "/experiments",
+      "scope": "own experiment",
+      "expected": 200,
+      "status": 200,
+      "requestId": "bc6a7d77-efe8-4031-a635-142f40a84f56"
+    },
+    {
+      "role": "reviewer",
+      "method": "GET",
+      "path": "/jobs/1a0d1af9-9073-4273-8850-db859568b411",
+      "scope": "global review",
+      "expected": 200,
+      "status": 200,
+      "requestId": "3501770a-3f10-4a0a-b8c3-adb6b7aa31f1"
+    },
+    {
+      "role": "reviewer",
+      "method": "GET",
+      "path": "/jobs/1a0d1af9-9073-4273-8850-db859568b411",
+      "scope": "global review",
+      "expected": 200,
+      "status": 200,
+      "requestId": "7b253aa0-75e1-4566-942e-44d720564fbd"
+    },
+    {
+      "role": "driver",
+      "method": "GET",
+      "path": "/experiments/1a0d1af9-9073-4273-8850-db859568b411",
+      "scope": "researcher-owned experiment",
+      "expected": 403,
+      "status": 403,
+      "requestId": "c498531d-4d92-40bf-850d-153b1b646c4c"
+    },
+    {
+      "role": "enterprise",
+      "method": "GET",
+      "path": "/experiments/1a0d1af9-9073-4273-8850-db859568b411",
+      "scope": "researcher-owned experiment",
+      "expected": 403,
+      "status": 403,
+      "requestId": "0aabaf0c-942c-428b-b6b3-9d2ed75102b5"
+    },
+    {
+      "role": "researcher",
+      "method": "GET",
+      "path": "/experiments/1a0d1af9-9073-4273-8850-db859568b411",
+      "scope": "researcher-owned experiment",
+      "expected": 200,
+      "status": 200,
+      "requestId": "e5b46fab-91d3-4524-9f34-f887e816aa27"
+    },
+    {
+      "role": "reviewer",
+      "method": "GET",
+      "path": "/experiments/1a0d1af9-9073-4273-8850-db859568b411",
+      "scope": "researcher-owned experiment",
+      "expected": 403,
+      "status": 403,
+      "requestId": "efa68a85-e8ed-4eee-a83c-71dd0d17a6b0"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/experiments/1a0d1af9-9073-4273-8850-db859568b411",
+      "scope": "researcher-owned experiment",
+      "expected": 403,
+      "status": 403,
+      "requestId": "ec754894-ba17-4bdb-8c20-e5ffda6f236b"
+    },
+    {
+      "role": "driver",
+      "method": "POST",
+      "path": "/experiments/1a0d1af9-9073-4273-8850-db859568b411/replay",
+      "scope": "matching experiment",
+      "expected": 403,
+      "status": 403,
+      "requestId": "26c731fa-d390-452f-a446-70500dd5a760"
+    },
+    {
+      "role": "enterprise",
+      "method": "POST",
+      "path": "/experiments/1a0d1af9-9073-4273-8850-db859568b411/replay",
+      "scope": "matching experiment",
+      "expected": 403,
+      "status": 403,
+      "requestId": "d4c8c00d-bd3d-4867-aa13-d7227710f7af"
+    },
+    {
+      "role": "reviewer",
+      "method": "POST",
+      "path": "/experiments/1a0d1af9-9073-4273-8850-db859568b411/replay",
+      "scope": "matching experiment",
+      "expected": 403,
+      "status": 403,
+      "requestId": "a60bf77b-9ba7-4545-b153-d24723451644"
+    },
+    {
+      "role": "admin",
+      "method": "POST",
+      "path": "/experiments/1a0d1af9-9073-4273-8850-db859568b411/replay",
+      "scope": "matching experiment",
+      "expected": 403,
+      "status": 403,
+      "requestId": "ea39bb94-3a70-4c68-9b67-d0dd1d27c97a"
+    },
+    {
+      "role": "researcher",
+      "method": "POST",
+      "path": "/experiments/1a0d1af9-9073-4273-8850-db859568b411/replay",
+      "scope": "matching experiment",
+      "expected": 200,
+      "status": 200,
+      "requestId": "db565f95-d785-4a28-acd7-6d15a834192e"
+    },
+    {
+      "role": "reviewer",
+      "method": "GET",
+      "path": "/jobs/e95f3e9f-df84-4b62-81ff-ceff8d5ea918",
+      "scope": "global review",
+      "expected": 200,
+      "status": 200,
+      "requestId": "2424bc2e-77c4-4ced-b089-cb4f3432a52c"
+    },
+    {
+      "role": "reviewer",
+      "method": "GET",
+      "path": "/jobs/e95f3e9f-df84-4b62-81ff-ceff8d5ea918",
+      "scope": "global review",
+      "expected": 200,
+      "status": 200,
+      "requestId": "3ea2eb7c-705e-40c0-812f-ea666ad78144"
+    },
+    {
+      "role": "enterprise",
+      "method": "POST",
+      "path": "/reviews",
+      "scope": "own job",
+      "expected": 403,
+      "status": 403,
+      "requestId": "dbd88487-f149-434f-ab02-02a27f1c67f0"
+    },
+    {
+      "role": "researcher",
+      "method": "POST",
+      "path": "/reviews",
+      "scope": "own job",
+      "expected": 403,
+      "status": 403,
+      "requestId": "262ae4ce-0c77-4e06-9166-72586d2d0fa5"
+    },
+    {
+      "role": "reviewer",
+      "method": "POST",
+      "path": "/reviews",
+      "scope": "own job",
+      "expected": 403,
+      "status": 403,
+      "requestId": "ec152a0a-e3d0-4dd2-ac3e-d07df6b235a5"
+    },
+    {
+      "role": "admin",
+      "method": "POST",
+      "path": "/reviews",
+      "scope": "own job",
+      "expected": 403,
+      "status": 403,
+      "requestId": "99d68017-94c7-4ba7-807e-26ba09aee66b"
+    },
+    {
+      "role": "driver",
+      "method": "POST",
+      "path": "/reviews",
+      "scope": "own job",
+      "expected": 200,
+      "status": 200,
+      "requestId": "a4599914-1034-4a9c-ac4b-5d0395ffc718"
+    },
+    {
+      "role": "driver",
+      "method": "POST",
+      "path": "/reviews/417aa5d3-cca4-4536-bd48-b5b3891f70f8/decision",
+      "scope": "open case",
+      "expected": 403,
+      "status": 403,
+      "requestId": "065a3fe6-97f8-4386-960c-7a079ed125fe"
+    },
+    {
+      "role": "enterprise",
+      "method": "POST",
+      "path": "/reviews/417aa5d3-cca4-4536-bd48-b5b3891f70f8/decision",
+      "scope": "open case",
+      "expected": 403,
+      "status": 403,
+      "requestId": "0d855462-a3c4-4552-a4cc-54287c8770ee"
+    },
+    {
+      "role": "researcher",
+      "method": "POST",
+      "path": "/reviews/417aa5d3-cca4-4536-bd48-b5b3891f70f8/decision",
+      "scope": "open case",
+      "expected": 403,
+      "status": 403,
+      "requestId": "a44b3da7-0aae-4938-adea-94c71d1500b2"
+    },
+    {
+      "role": "admin",
+      "method": "POST",
+      "path": "/reviews/417aa5d3-cca4-4536-bd48-b5b3891f70f8/decision",
+      "scope": "open case",
+      "expected": 403,
+      "status": 403,
+      "requestId": "2e88d00b-7acc-4a8b-ae19-ce6e26075c03"
+    },
+    {
+      "role": "reviewer",
+      "method": "POST",
+      "path": "/reviews/417aa5d3-cca4-4536-bd48-b5b3891f70f8/decision",
+      "scope": "open case",
+      "expected": 200,
+      "status": 200,
+      "requestId": "e1ca0821-883d-48db-8682-401835e0d06c"
+    },
+    {
+      "role": "driver",
+      "method": "POST",
+      "path": "/reviews/417aa5d3-cca4-4536-bd48-b5b3891f70f8/notices",
+      "scope": "confirmed case",
+      "expected": 403,
+      "status": 403,
+      "requestId": "f4250c60-39c6-4c7e-ac53-809f191992d3"
+    },
+    {
+      "role": "enterprise",
+      "method": "POST",
+      "path": "/reviews/417aa5d3-cca4-4536-bd48-b5b3891f70f8/notices",
+      "scope": "confirmed case",
+      "expected": 403,
+      "status": 403,
+      "requestId": "b3a14389-cc66-473a-8960-d6177cdba47e"
+    },
+    {
+      "role": "researcher",
+      "method": "POST",
+      "path": "/reviews/417aa5d3-cca4-4536-bd48-b5b3891f70f8/notices",
+      "scope": "confirmed case",
+      "expected": 403,
+      "status": 403,
+      "requestId": "31db8838-5fc0-4b6c-aeb2-d573d9af88df"
+    },
+    {
+      "role": "admin",
+      "method": "POST",
+      "path": "/reviews/417aa5d3-cca4-4536-bd48-b5b3891f70f8/notices",
+      "scope": "confirmed case",
+      "expected": 403,
+      "status": 403,
+      "requestId": "970117f9-b1da-4918-847e-6cd2536ddc7e"
+    },
+    {
+      "role": "reviewer",
+      "method": "POST",
+      "path": "/reviews/417aa5d3-cca4-4536-bd48-b5b3891f70f8/notices",
+      "scope": "confirmed case",
+      "expected": 200,
+      "status": 200,
+      "requestId": "e1449789-d3ac-41b4-bbf0-bad6e58dfb73"
+    },
+    {
+      "role": "driver",
+      "method": "POST",
+      "path": "/reviews/notices/dea4c067-c314-4df8-b833-cb12b01b83ce/submit",
+      "scope": "draft",
+      "expected": 403,
+      "status": 403,
+      "requestId": "bd4c6d81-36d3-468e-8aa1-92b33924b160"
+    },
+    {
+      "role": "enterprise",
+      "method": "POST",
+      "path": "/reviews/notices/dea4c067-c314-4df8-b833-cb12b01b83ce/submit",
+      "scope": "draft",
+      "expected": 403,
+      "status": 403,
+      "requestId": "c82e857f-d29f-4d7e-b827-103103d0713c"
+    },
+    {
+      "role": "researcher",
+      "method": "POST",
+      "path": "/reviews/notices/dea4c067-c314-4df8-b833-cb12b01b83ce/submit",
+      "scope": "draft",
+      "expected": 403,
+      "status": 403,
+      "requestId": "ea64859a-ce8f-41dc-80e8-3a269e4f9799"
+    },
+    {
+      "role": "admin",
+      "method": "POST",
+      "path": "/reviews/notices/dea4c067-c314-4df8-b833-cb12b01b83ce/submit",
+      "scope": "draft",
+      "expected": 403,
+      "status": 403,
+      "requestId": "042db203-456b-4ec2-afa5-789ab3d2461a"
+    },
+    {
+      "role": "reviewer",
+      "method": "POST",
+      "path": "/reviews/notices/dea4c067-c314-4df8-b833-cb12b01b83ce/submit",
+      "scope": "draft",
+      "expected": 200,
+      "status": 200,
+      "requestId": "7c71637d-b4cf-458b-b7a5-2b2da096469b"
+    },
+    {
+      "role": "driver",
+      "method": "POST",
+      "path": "/reviews/notices/dea4c067-c314-4df8-b833-cb12b01b83ce/approve",
+      "scope": "same organization, pending revision",
+      "expected": 403,
+      "status": 403,
+      "requestId": "79217596-f941-43fb-ae24-44ab01091730"
+    },
+    {
+      "role": "researcher",
+      "method": "POST",
+      "path": "/reviews/notices/dea4c067-c314-4df8-b833-cb12b01b83ce/approve",
+      "scope": "same organization, pending revision",
+      "expected": 403,
+      "status": 403,
+      "requestId": "0cf6cee5-2d1a-48b9-8932-1d04552e434b"
+    },
+    {
+      "role": "reviewer",
+      "method": "POST",
+      "path": "/reviews/notices/dea4c067-c314-4df8-b833-cb12b01b83ce/approve",
+      "scope": "same organization, pending revision",
+      "expected": 403,
+      "status": 403,
+      "requestId": "582b86f3-384c-4092-a73b-080c4f06e02d"
+    },
+    {
+      "role": "admin",
+      "method": "POST",
+      "path": "/reviews/notices/dea4c067-c314-4df8-b833-cb12b01b83ce/approve",
+      "scope": "same organization, pending revision",
+      "expected": 403,
+      "status": 403,
+      "requestId": "3ac0f299-2616-433c-a24e-a3e65b9fa7dd"
+    },
+    {
+      "role": "enterprise",
+      "method": "POST",
+      "path": "/reviews/notices/dea4c067-c314-4df8-b833-cb12b01b83ce/approve",
+      "scope": "same organization, pending revision",
+      "expected": 200,
+      "status": 200,
+      "requestId": "38afaa68-7650-47fd-9251-0ac46f132faa"
+    },
+    {
+      "role": "driver",
+      "method": "POST",
+      "path": "/reviews/notices/dea4c067-c314-4df8-b833-cb12b01b83ce/publish",
+      "scope": "approved revision",
+      "expected": 403,
+      "status": 403,
+      "requestId": "6a82d471-7d8e-4559-8b40-f4fbdea1aef4"
+    },
+    {
+      "role": "researcher",
+      "method": "POST",
+      "path": "/reviews/notices/dea4c067-c314-4df8-b833-cb12b01b83ce/publish",
+      "scope": "approved revision",
+      "expected": 403,
+      "status": 403,
+      "requestId": "fec54571-bdcb-4346-8871-1b04394d2621"
+    },
+    {
+      "role": "reviewer",
+      "method": "POST",
+      "path": "/reviews/notices/dea4c067-c314-4df8-b833-cb12b01b83ce/publish",
+      "scope": "approved revision",
+      "expected": 403,
+      "status": 403,
+      "requestId": "f96f31e8-ad47-457b-8013-52f9863fb800"
+    },
+    {
+      "role": "admin",
+      "method": "POST",
+      "path": "/reviews/notices/dea4c067-c314-4df8-b833-cb12b01b83ce/publish",
+      "scope": "approved revision",
+      "expected": 403,
+      "status": 403,
+      "requestId": "015096e7-2ece-433b-8c34-4dafd5e887e8"
+    },
+    {
+      "role": "enterprise",
+      "method": "POST",
+      "path": "/reviews/notices/dea4c067-c314-4df8-b833-cb12b01b83ce/publish",
+      "scope": "approved revision",
+      "expected": 200,
+      "status": 200,
+      "requestId": "65b6e980-dcc8-4c06-8b15-709420c0b4a8"
+    },
+    {
+      "role": "driver",
+      "method": "POST",
+      "path": "/reviews/417aa5d3-cca4-4536-bd48-b5b3891f70f8/decision",
+      "scope": "confirmed case",
+      "expected": 403,
+      "status": 403,
+      "requestId": "0e3615f7-5c54-4d21-adc0-f255c24d87ce"
+    },
+    {
+      "role": "enterprise",
+      "method": "POST",
+      "path": "/reviews/417aa5d3-cca4-4536-bd48-b5b3891f70f8/decision",
+      "scope": "confirmed case",
+      "expected": 403,
+      "status": 403,
+      "requestId": "e74866f5-17ad-4251-b106-312561886271"
+    },
+    {
+      "role": "researcher",
+      "method": "POST",
+      "path": "/reviews/417aa5d3-cca4-4536-bd48-b5b3891f70f8/decision",
+      "scope": "confirmed case",
+      "expected": 403,
+      "status": 403,
+      "requestId": "dac98ef3-acc0-41c3-873d-ec10b761f222"
+    },
+    {
+      "role": "admin",
+      "method": "POST",
+      "path": "/reviews/417aa5d3-cca4-4536-bd48-b5b3891f70f8/decision",
+      "scope": "confirmed case",
+      "expected": 403,
+      "status": 403,
+      "requestId": "ac919fda-cad6-411c-ae6c-57d0b036791a"
+    },
+    {
+      "role": "reviewer",
+      "method": "POST",
+      "path": "/reviews/417aa5d3-cca4-4536-bd48-b5b3891f70f8/decision",
+      "scope": "confirmed case",
+      "expected": 200,
+      "status": 200,
+      "requestId": "92b588e0-d6ca-44d4-979b-0da17188586b"
+    },
+    {
+      "role": "driver",
+      "method": "POST",
+      "path": "/assets/38f45b3a-dee3-48a2-b958-0b18f7cc58d6/disposition/ARCHIVE",
+      "scope": "governed inactive, review closed",
+      "expected": 403,
+      "status": 403,
+      "requestId": "ec8b55bc-e475-468a-a876-0180451e34f9"
+    },
+    {
+      "role": "enterprise",
+      "method": "POST",
+      "path": "/assets/38f45b3a-dee3-48a2-b958-0b18f7cc58d6/disposition/ARCHIVE",
+      "scope": "governed inactive, review closed",
+      "expected": 403,
+      "status": 403,
+      "requestId": "c39b9b8b-cd06-4e04-9532-4675b968b3e3"
+    },
+    {
+      "role": "researcher",
+      "method": "POST",
+      "path": "/assets/38f45b3a-dee3-48a2-b958-0b18f7cc58d6/disposition/ARCHIVE",
+      "scope": "governed inactive, review closed",
+      "expected": 403,
+      "status": 403,
+      "requestId": "a044a0a5-c359-4dd4-b398-6b1c0f54802b"
+    },
+    {
+      "role": "reviewer",
+      "method": "POST",
+      "path": "/assets/38f45b3a-dee3-48a2-b958-0b18f7cc58d6/disposition/ARCHIVE",
+      "scope": "governed inactive, review closed",
+      "expected": 403,
+      "status": 403,
+      "requestId": "b2c8aff7-4bbd-4ad0-bf5e-f6fb0c15dbfc"
+    },
+    {
+      "role": "admin",
+      "method": "POST",
+      "path": "/assets/38f45b3a-dee3-48a2-b958-0b18f7cc58d6/disposition/ARCHIVE",
+      "scope": "governed inactive, review closed",
+      "expected": 200,
+      "status": 200,
+      "requestId": "34e5496d-a99e-4e7e-8f68-811c23694b60"
+    },
+    {
+      "role": "driver",
+      "method": "POST",
+      "path": "/assets/38f45b3a-dee3-48a2-b958-0b18f7cc58d6/disposition/EXPORT",
+      "scope": "governed inactive, review closed",
+      "expected": 403,
+      "status": 403,
+      "requestId": "af2ab0d0-4707-4ec7-b6a5-ea8b418c10cf"
+    },
+    {
+      "role": "enterprise",
+      "method": "POST",
+      "path": "/assets/38f45b3a-dee3-48a2-b958-0b18f7cc58d6/disposition/EXPORT",
+      "scope": "governed inactive, review closed",
+      "expected": 403,
+      "status": 403,
+      "requestId": "1af31c31-1991-471c-8da4-529d177022e7"
+    },
+    {
+      "role": "researcher",
+      "method": "POST",
+      "path": "/assets/38f45b3a-dee3-48a2-b958-0b18f7cc58d6/disposition/EXPORT",
+      "scope": "governed inactive, review closed",
+      "expected": 403,
+      "status": 403,
+      "requestId": "8d6b8557-12de-4eab-ab3e-7ea5c6f741d4"
+    },
+    {
+      "role": "reviewer",
+      "method": "POST",
+      "path": "/assets/38f45b3a-dee3-48a2-b958-0b18f7cc58d6/disposition/EXPORT",
+      "scope": "governed inactive, review closed",
+      "expected": 403,
+      "status": 403,
+      "requestId": "199ec2e6-ef6b-4aa5-aae0-5224d286a98c"
+    },
+    {
+      "role": "admin",
+      "method": "POST",
+      "path": "/assets/38f45b3a-dee3-48a2-b958-0b18f7cc58d6/disposition/EXPORT",
+      "scope": "governed inactive, review closed",
+      "expected": 200,
+      "status": 200,
+      "requestId": "840a1b6a-8acf-4cba-aa4c-8e83c76e26f4"
+    },
+    {
+      "role": "driver",
+      "method": "POST",
+      "path": "/assets/38f45b3a-dee3-48a2-b958-0b18f7cc58d6/disposition/DELETE",
+      "scope": "governed inactive, review closed",
+      "expected": 403,
+      "status": 403,
+      "requestId": "9340a09e-2df5-4edb-af61-67ce9f09e008"
+    },
+    {
+      "role": "enterprise",
+      "method": "POST",
+      "path": "/assets/38f45b3a-dee3-48a2-b958-0b18f7cc58d6/disposition/DELETE",
+      "scope": "governed inactive, review closed",
+      "expected": 403,
+      "status": 403,
+      "requestId": "18057a62-03f2-48d1-aba3-5934bcee7e27"
+    },
+    {
+      "role": "researcher",
+      "method": "POST",
+      "path": "/assets/38f45b3a-dee3-48a2-b958-0b18f7cc58d6/disposition/DELETE",
+      "scope": "governed inactive, review closed",
+      "expected": 403,
+      "status": 403,
+      "requestId": "0d53196a-6822-4480-9a0d-5ff1f83c9558"
+    },
+    {
+      "role": "reviewer",
+      "method": "POST",
+      "path": "/assets/38f45b3a-dee3-48a2-b958-0b18f7cc58d6/disposition/DELETE",
+      "scope": "governed inactive, review closed",
+      "expected": 403,
+      "status": 403,
+      "requestId": "c0d55c56-8f20-45e2-b98a-d1ae17ea81c8"
+    },
+    {
+      "role": "admin",
+      "method": "POST",
+      "path": "/assets/38f45b3a-dee3-48a2-b958-0b18f7cc58d6/disposition/DELETE",
+      "scope": "governed inactive, review closed",
+      "expected": 200,
+      "status": 200,
+      "requestId": "e63c267b-657b-4cb4-81a4-b0981deb1373"
+    }
+  ],
+  "result": "PASS",
+  "jobId": "6b8b4dc2-01cd-4a6c-bb23-eec3810de008",
+  "reviewId": "417aa5d3-cca4-4536-bd48-b5b3891f70f8",
+  "ended": "2026-12-06T06:38:06.583061+00:00"
+}

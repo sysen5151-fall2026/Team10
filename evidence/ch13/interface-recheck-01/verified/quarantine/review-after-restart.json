@@ -1,0 +1,21 @@
+[
+  {
+    "id": "6de733e7-4acc-430d-8bc2-5ca8a3ac7d90",
+    "jobId": "42defa2d-ff62-4a3e-8478-c75130221da2",
+    "sceneKey": "black.png",
+    "assetName": "black.png",
+    "organization": "Demo Automotive Group",
+    "reporter": "Driver",
+    "feedbackType": "LLM_REVIEW_REQUIRED",
+    "reason": "Automatically queued for independent review of unverified model output.",
+    "status": "OPEN",
+    "resolution": null,
+    "reviewerId": "c894a46c-544c-4252-af8c-fe7e31a0460d",
+    "researchNote": null,
+    "correctedSummary": "The input is entirely black. No car is visible.",
+    "correctedRiskLevel": "UNKNOWN",
+    "correctedLabels": "no visible objects",
+    "correctedDirections": "Insufficient visual evidence.",
+    "createdAt": "2026-12-06T06:34:03.930079Z"
+  }
+]

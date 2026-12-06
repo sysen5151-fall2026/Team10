@@ -1,0 +1,245 @@
+[
+  {
+    "name": "black-yolo",
+    "source": "black-yolo",
+    "valid": true
+  },
+  {
+    "name": "black-ms2",
+    "source": "black-ms2",
+    "valid": true
+  },
+  {
+    "name": "clip-yolo",
+    "source": "clip-yolo",
+    "valid": true
+  },
+  {
+    "name": "clip-ms2",
+    "source": "clip-ms2",
+    "valid": true
+  },
+  {
+    "name": "missing-schemaVersion",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/schemaVersion"
+  },
+  {
+    "name": "missing-inputSha256",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/inputSha256"
+  },
+  {
+    "name": "missing-evidenceLink",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/evidenceLink"
+  },
+  {
+    "name": "missing-mode",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/mode"
+  },
+  {
+    "name": "missing-modelVersion",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/modelVersion"
+  },
+  {
+    "name": "missing-detections",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/detections"
+  },
+  {
+    "name": "missing-roadGeometry",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/roadGeometry"
+  },
+  {
+    "name": "missing-tracking",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/tracking"
+  },
+  {
+    "name": "missing-trajectoryPrediction",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/trajectoryPrediction"
+  },
+  {
+    "name": "missing-visualAttentionRisk",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/visualAttentionRisk"
+  },
+  {
+    "name": "missing-notice",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/notice"
+  },
+  {
+    "name": "invalid-schemaVersion-15",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/schemaVersion",
+    "value": "unknown"
+  },
+  {
+    "name": "invalid-inputSha256-16",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/inputSha256",
+    "value": "short"
+  },
+  {
+    "name": "invalid-evidenceLink-17",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/evidenceLink",
+    "value": []
+  },
+  {
+    "name": "invalid-evidenceLink-inputReference-18",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/evidenceLink/inputReference",
+    "value": 42
+  },
+  {
+    "name": "invalid-evidenceLink-modelVersion-19",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/evidenceLink/modelVersion",
+    "value": false
+  },
+  {
+    "name": "invalid-mode-20",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/mode",
+    "value": "experimental"
+  },
+  {
+    "name": "invalid-modelVersion-21",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/modelVersion",
+    "value": 14
+  },
+  {
+    "name": "invalid-detections-22",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/detections",
+    "value": {}
+  },
+  {
+    "name": "invalid-detections-23",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/detections",
+    "value": [
+      {
+        "label": "car",
+        "confidence": "0.9"
+      }
+    ]
+  },
+  {
+    "name": "invalid-roadGeometry-status-24",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/roadGeometry/status",
+    "value": "unsupported"
+  },
+  {
+    "name": "invalid-tracking-method-25",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/tracking/method",
+    "value": 42
+  },
+  {
+    "name": "invalid-trajectoryPrediction-method-26",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/trajectoryPrediction/method",
+    "value": ""
+  },
+  {
+    "name": "invalid-trajectoryPrediction-method-27",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/trajectoryPrediction/method",
+    "value": "unsupported"
+  },
+  {
+    "name": "invalid-visualAttentionRisk-level-28",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/visualAttentionRisk/level",
+    "value": 8
+  },
+  {
+    "name": "invalid-notice-29",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/notice",
+    "value": 1
+  },
+  {
+    "name": "bbox-missing",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/detections",
+    "value": [
+      {
+        "label": "car",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "name": "bbox-short",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/detections",
+    "value": [
+      {
+        "label": "car",
+        "confidence": 0.9,
+        "bbox": [
+          0,
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "bbox-text",
+    "source": "black-yolo",
+    "valid": false,
+    "pointer": "/detections",
+    "value": [
+      {
+        "label": "car",
+        "confidence": 0.9,
+        "bbox": [
+          0,
+          0,
+          "1",
+          1
+        ]
+      }
+    ]
+  }
+]

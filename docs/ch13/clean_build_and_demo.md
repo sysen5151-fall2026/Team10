@@ -87,3 +87,22 @@ The December 6 verification used an offline Maven cache and npm ci in a fresh cl
 Use d1da058 for the complete tested application and governance harness. Build the frontend with both npm test and npm run build. In the Analysis and Research views, model options are derived from published releases. Reproduce the IF08 and IF14 demonstration with scripts/ch13/governance_workflow.py. It creates a disposable database and starts real worker and backend processes. It supplies a changed checkpoint only inside its temporary directory. In production-like demonstrations supply the path to the same tested model store before launching Ollama.
 
 The project-level XML was obtained with Manage Projects, the XML action on the project whose dashboard URL contains /814/, and Export as XML. A database-view export with an active search can omit most entities. The accepted export, its SHA-256 and the resolved endpoint count are in the dated model audit.
+
+## Reproduce the local interface recheck
+
+Check out f4d250e in a fresh directory and follow the dependency and local model installation steps above. Use a new evidence directory. Package the backend completely before launching any driver that uses its JAR. Generating contract fixtures after the last Maven clean keeps them available to both validators.
+
+```sh
+RUN=$(mktemp -d)
+PY=worker/.venv/bin/python
+mvn -f backend/pom.xml clean package
+(cd frontend && npm ci && npm test && npm run build)
+"$PY" -m pytest tests worker/tests --junitxml="$RUN/python.xml"
+"$PY" scripts/ch13/generate_worker_contract.py
+"$PY" scripts/ch13/check_openapi_contract.py
+mvn -f backend/pom.xml -Dtest=RealWorkerContractIT test
+"$PY" scripts/ch13/governance_workflow.py --source . --out "$RUN/governance" --interface-checks
+"$PY" scripts/ch13/test_false_answer_workflow.py --out "$RUN/quarantine"
+```
+
+With local Ollama/Gemma started, run the browser demo described above. The governance command uses disposable file H2 and storage. It kills only its own test JVM, injects a filesystem error in that directory and verifies readback in replacement JVMs. The 30 sequential image test records one request/response series per fresh job. The test uses the native image dimensions and seed; the original hashed November protocol file was not identified in this repository. Config and provider probes are archived as runnable Python scripts in the dated interface recheck evidence directory.

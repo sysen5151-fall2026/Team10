@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/private/tmp/team10-interface-check-01/worker/server.py", line 51, in <module>
+    raise FileNotFoundError(f"Configured YOLO checkpoint is missing: {WEIGHTS}")
+FileNotFoundError: Configured YOLO checkpoint is missing: /private/tmp/team10-interface-check-01/nonexistent.pt

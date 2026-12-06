@@ -1,0 +1,13 @@
+origin	https://github.com/ZHANGYUTING02/5151DriveScope_Live.git (fetch)
+origin	https://github.com/ZHANGYUTING02/5151DriveScope_Live.git (push)
+team10	https://github.com/sysen5151-fall2026/Team10.git (fetch)
+team10	https://github.com/sysen5151-fall2026/Team10.git (push)
+d1da058a1fc7975c0520fa0377eb3beeafc5eb2f	refs/heads/ch13/integration-evidence
+0143042813483ed7f3c00f1e257f2e8b91df672d	refs/heads/main
+0143042813483ed7f3c00f1e257f2e8b91df672d	refs/heads/main
+53dde12 Flush H2 commits before acknowledging evidence and job decisions
+dcd8f2b Measure sequential image workload and evidence size and I/O boundaries
+70a63f7 Govern evidence disposition, recover interrupted writes and verify interface fault handling
+457cc89 Deliver verified gate and replay evidence, synchronized native model and updated Chapter 13 report
+d1da058 Use the typed optional element lookup in release picker test
+37c1591 Limit interactive model selection to published pipelines

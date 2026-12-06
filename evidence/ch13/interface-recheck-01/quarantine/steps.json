@@ -1,0 +1,24 @@
+{
+  "test": "test_schema_valid_false_answer_provider_to_restart",
+  "startedUTC": "2026-12-06T06:21:57.966967+00:00",
+  "gitHead": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+  "jarSha256": "0de31e8f586c0e3c3e12fa804489b99e75be4cddfc9d7b82563e92698dca8788",
+  "trackedChanges": [],
+  "workerSourceSha256": {
+    "server.py": "a1855da5e21bcc4ec4fd885182e635f34f2ae9d2ac299c457f9eacfe341fb9e1",
+    "llm_adapter.py": "a49db32c002cc9d571672781ec585701d5dcc48b99634f23b6be58826a61b9f6"
+  },
+  "jobId": null,
+  "reviewId": null,
+  "provider": "loopback simulated provider response",
+  "steps": [],
+  "requests": [],
+  "result": "FAIL",
+  "failure": "Service exited 1 before readiness at http://127.0.0.1:64440/api/health. See service log.",
+  "endedUTC": "2026-12-06T06:22:03.575031+00:00",
+  "elapsedSeconds": 5.608,
+  "logs": [
+    "worker.log",
+    "backend-before.log"
+  ]
+}

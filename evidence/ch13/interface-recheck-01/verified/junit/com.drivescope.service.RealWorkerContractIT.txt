@@ -1,0 +1,37 @@
+-------------------------------------------------------------------------------
+Test set: com.drivescope.service.RealWorkerContractIT
+-------------------------------------------------------------------------------
+Tests run: 33, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.250 s <<< FAILURE! -- in com.drivescope.service.RealWorkerContractIT
+com.drivescope.service.RealWorkerContractIT.realWorkerOutputsAndMutations -- Time elapsed: 0.005 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: bbox-missing ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:39)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3131)
+	at com.drivescope.service.RealWorkerContractIT.lambda$realWorkerOutputsAndMutations$2(RealWorkerContractIT.java:39)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+com.drivescope.service.RealWorkerContractIT.realWorkerOutputsAndMutations -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: bbox-short ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:39)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3131)
+	at com.drivescope.service.RealWorkerContractIT.lambda$realWorkerOutputsAndMutations$2(RealWorkerContractIT.java:39)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+com.drivescope.service.RealWorkerContractIT.realWorkerOutputsAndMutations -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: bbox-text ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:39)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3131)
+	at com.drivescope.service.RealWorkerContractIT.lambda$realWorkerOutputsAndMutations$2(RealWorkerContractIT.java:39)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+

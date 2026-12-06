@@ -1,0 +1,72 @@
+{
+  "test": "IF15-research-browser-poll",
+  "started": "2026-12-06T06:36:13.843695+00:00",
+  "requests": [],
+  "result": "PASS",
+  "jobId": "e4ffd816-8b2b-42ff-9e64-cd2675356be4",
+  "releaseId": "aa2a6737-90e1-4956-a56c-615f5983de83",
+  "statusAfterRead": "COMPLETED",
+  "browserRequests": [
+    {
+      "utc": "2026-12-06T06:36:26.455178+00:00",
+      "path": "/api/auth/login",
+      "status": 200,
+      "requestId": "daa4d89e-b2c0-4007-bc17-dc91562ae032"
+    },
+    {
+      "utc": "2026-12-06T06:36:26.463178+00:00",
+      "path": "/api/workspace",
+      "status": 200,
+      "requestId": "acb99a6d-ea55-4edc-95ba-f1cc2e00ca80"
+    },
+    {
+      "utc": "2026-12-06T06:36:26.476968+00:00",
+      "path": "/api/auth/me",
+      "status": 200,
+      "requestId": "0430f15d-f9b5-4838-8f2a-ef32805df65c"
+    },
+    {
+      "utc": "2026-12-06T06:36:26.785449+00:00",
+      "path": "/api/auth/me",
+      "status": 200,
+      "requestId": "29c4e8e0-b6b5-4b12-85eb-0945cf99fe9d"
+    },
+    {
+      "utc": "2026-12-06T06:36:26.796421+00:00",
+      "path": "/api/releases",
+      "status": 200,
+      "requestId": "7435219e-9865-4e0d-ad2d-fea42849d2cb"
+    },
+    {
+      "utc": "2026-12-06T06:36:26.796921+00:00",
+      "path": "/api/assets",
+      "status": 200,
+      "requestId": "b540b3ac-76c8-450e-ae55-191e76eb04a8"
+    },
+    {
+      "utc": "2026-12-06T06:36:27.074889+00:00",
+      "path": "/api/assets/upload?temporary=false",
+      "status": 200,
+      "requestId": "81c0c72f-2292-4d69-b52a-b2e0ee1f2e45"
+    },
+    {
+      "utc": "2026-12-06T06:36:27.076864+00:00",
+      "path": "/api/experiments",
+      "status": 200,
+      "requestId": "98f170c2-0214-4363-a43a-f467079fd8cd"
+    },
+    {
+      "utc": "2026-12-06T06:36:27.947233+00:00",
+      "path": "/api/experiments/e4ffd816-8b2b-42ff-9e64-cd2675356be4",
+      "status": 200,
+      "requestId": "41701592-ea49-49c1-a8eb-cc79275c6511"
+    },
+    {
+      "utc": "2026-12-06T06:36:28.209119+00:00",
+      "path": "/api/experiments/e4ffd816-8b2b-42ff-9e64-cd2675356be4",
+      "status": 200,
+      "requestId": "84957ad6-9a4d-4431-a28c-d4d204a2dbc0"
+    }
+  ],
+  "ended": "2026-12-06T06:36:28.901798+00:00"
+}

@@ -1,0 +1,38 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T01:25:48.469-05:00  INFO 94083 --- [           main] com.drivescope.DriveScopeApplication     : Starting DriveScopeApplication v0.1.0 using Java 17.0.12 with PID 94083 (/private/tmp/team10-interface-check-01/backend/target/drivescope-backend-0.1.0.jar started by zzz in /private/tmp/team10-interface-check-01/backend)
+2026-12-06T01:25:48.471-05:00  INFO 94083 --- [           main] com.drivescope.DriveScopeApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-12-06T01:25:49.025-05:00  INFO 94083 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-06T01:25:49.078-05:00  INFO 94083 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 47 ms. Found 12 JPA repository interfaces.
+2026-12-06T01:25:49.589-05:00  INFO 94083 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 49816 (http)
+2026-12-06T01:25:49.600-05:00  INFO 94083 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-06T01:25:49.600-05:00  INFO 94083 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-06T01:25:49.637-05:00  INFO 94083 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-06T01:25:49.638-05:00  INFO 94083 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1132 ms
+2026-12-06T01:25:49.673-05:00  INFO 94083 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-06T01:25:49.926-05:00  INFO 94083 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:file:/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-semantic-cdye431a/db user=SA
+2026-12-06T01:25:49.927-05:00  INFO 94083 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-06T01:25:49.938-05:00  INFO 94083 --- [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:file:/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-semantic-cdye431a/db'
+2026-12-06T01:25:50.441-05:00  INFO 94083 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-06T01:25:51.441-05:00  INFO 94083 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-06T01:25:51.739-05:00  INFO 94083 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-06T01:25:52.374-05:00  INFO 94083 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-06T01:25:52.807-05:00  INFO 94083 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 49816 (http) with context path '/'
+2026-12-06T01:25:52.825-05:00  INFO 94083 --- [           main] com.drivescope.DriveScopeApplication     : Started DriveScopeApplication in 4.638 seconds (process running for 4.982)
+2026-12-06T01:25:53.037-05:00  INFO 94083 --- [.1-49816-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-06T01:25:53.038-05:00  INFO 94083 --- [.1-49816-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-06T01:25:53.039-05:00  INFO 94083 --- [.1-49816-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-06T01:25:53.092-05:00  INFO 94083 --- [.1-49816-exec-1] c.drivescope.security.RequestLogFilter   : request_id=3e16f4b1-1da2-47cf-bd01-a8236ad8ac12 method=GET path=/api/health status=200 duration_ms=34
+2026-12-06T01:25:53.137-05:00  INFO 94083 --- [.1-49816-exec-3] c.drivescope.security.RequestLogFilter   : request_id=b5cd6fb2-332f-4399-a505-634b96150002 method=GET path=/api/jobs/78712cd2-57da-4bdb-942d-6e6a6105cb91 status=200 duration_ms=37
+2026-12-06T01:25:53.152-05:00  INFO 94083 --- [.1-49816-exec-5] c.drivescope.security.RequestLogFilter   : request_id=25ce5857-54b5-48b2-854c-9d74bcdcc8e8 method=GET path=/api/reviews status=200 duration_ms=8
+2026-12-06T01:25:53.164-05:00  INFO 94083 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-06T01:25:53.165-05:00  INFO 94083 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-06T01:25:53.380-05:00  INFO 94083 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

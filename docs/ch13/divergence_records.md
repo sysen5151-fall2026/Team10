@@ -1,5 +1,20 @@
 # Chapter 13 model reconciliation, December 6
 
+## Interface recheck at f4d250e (local change list)
+
+The following entries are pending model-owner review. The native snapshot below predates this recheck. No online entities or relationships were changed during this run.
+
+| Decisions | Native entities and relationships to review | Proposed update |
+| --- | --- | --- |
+| D1, D2, D8 | IF01 220363, IF02 220515, IF03 220195, IF11 271754, INT13.1 320371 and INT13.3 320373 | Reference the 33 shared worker/Java/OpenAPI cases, bbox pixel coordinates, the actual Python 3.9 provider timeout, and the independent black-image review. Retain the distinction between pixel/frame and world speed. |
+| D3, D6 | IF04 271746, IF05 271748, IF12 271755; 3.6.2 254344, 3.6.3 254364, 3.6.4 254350; C.1.4 271683 and C.1.7 271692 | Link the disposition controller/service to the retention and disposition requirements. Record the Admin decision with reason, logical archive, export and pending-delete recovery. Confirm the governed-record scope and role policy. Relate startup recovery to the interrupted job test. |
+| D4 | IF06 271749, IF14 271757, IF15 271758 and 3.4.5 254337 | Link snapshot retrieval, stale reference rejection, real runtime timeout and UI polling evidence. Keep dataset-use permission provenance distinct from reproducible pipeline configuration. |
+| D5 | IF07 271750, IF09 271752, IF13 271756, 3.5.5 254318 | Link the role/resource matrix, duplicate feedback identity and successful/denied authenticated review events. Record the 90 representative role/resource cells, the same-author role-change test, and the boundary of pre-controller audit coverage. |
+| D7 | IF08 271751, IF10 271753, IF11 271754, 3.6.5 254338 | Retain release qualification scope. Reference missing checkpoint startup and the synthetic-key provider switch. Evaluation manifests, candidate rejection history and supplier approval remain separate. |
+| D9 | INT13 320368, INT13.1–6 320371–320376, I² 309955 and VR14.6 | Replace old test-count claims only after model review. Reference the new four-column register and 30 sequential real jobs; retain the original November protocol and distinguish its earlier run. No new limit was assigned to individual exchanges. |
+
+## Earlier synchronization
+
 The project-level XML export following three online edits is the delivery snapshot. INT13 (320368), IF08 (271751) and IF14 (271757) carry the current application and evidence references. The source export and audit are in docs/innoslate-exports/innoslate-project-814-2026-12-06.xml and evidence/ch13/2026-12-06/model-audit.json. IF08 and IF14 both appear in the I² layout. All 31 SRD-to-Need mappings and all 31 native leaf-to-code references were re-extracted from this export.
 
 | Decision | December 6 synchronization disposition |

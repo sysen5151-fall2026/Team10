@@ -1,0 +1,72 @@
+YOLO worker ready on http://127.0.0.1:50687
+127.0.0.1 - - [06/Dec/2026 01:28:48] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:29:10] "GET /runtime/ms2-yolov8n HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:29:10] "GET /runtime/yolov8n HTTP/1.1" 200 -
+2026-12-06 01:29:11,774 request_id=7f3dbe4d-e8cf-4974-bca2-3b8f158ebd58 job_id=6d697f22-7922-4606-82ae-9bbb13f47cfd frames=1 elapsed=0.666
+127.0.0.1 - - [06/Dec/2026 01:29:11] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:12,783 request_id=e9e6b7d5-27cc-42be-a42c-fbb2c960f25a job_id=53a45864-0bad-428e-b544-17ea068def83 frames=1 elapsed=0.574
+127.0.0.1 - - [06/Dec/2026 01:29:12] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:14,293 request_id=ea49cf48-c103-4ae6-9eed-6ab205ca714e job_id=44039a42-1ed4-4493-bbd5-1e8e795e3040 frames=1 elapsed=0.951
+127.0.0.1 - - [06/Dec/2026 01:29:14] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:15,008 request_id=be587454-f34d-4bb5-8939-f3f9348df3fa job_id=1e88ebee-3a96-44f4-97c0-c2a55043ef95 frames=1 elapsed=0.427
+127.0.0.1 - - [06/Dec/2026 01:29:15] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:15,815 request_id=4460ecac-ea7c-4bc5-bfb8-9057a2c96eb4 job_id=b8582722-4f95-40c6-82e2-ad0d71345d6d frames=1 elapsed=0.524
+127.0.0.1 - - [06/Dec/2026 01:29:15] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:16,564 request_id=5483b81d-fa05-4fb3-9ed0-0c36145b49a2 job_id=8a1de55d-992f-4e03-9bdd-aa36b6fb6357 frames=1 elapsed=0.433
+127.0.0.1 - - [06/Dec/2026 01:29:16] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:17,465 request_id=1c07bbc2-7719-4b24-bd1d-8f392f546bca job_id=767cb345-cf01-4e84-890b-f038131ff24c frames=1 elapsed=0.589
+127.0.0.1 - - [06/Dec/2026 01:29:17] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:18,218 request_id=43b71e0d-7098-4b27-8c07-cf200b6bf4ff job_id=3f9ec5c0-b0bd-41ef-ade6-267b83bd0618 frames=1 elapsed=0.478
+127.0.0.1 - - [06/Dec/2026 01:29:18] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:19,301 request_id=1edf4e7a-55cc-4e2f-992a-14f07eb65f74 job_id=a055f2ce-f60f-4b0f-acc7-94602b22fa10 frames=1 elapsed=0.773
+127.0.0.1 - - [06/Dec/2026 01:29:19] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:20,012 request_id=d6a368e7-4de6-4a18-9c40-d876a623ffc4 job_id=87a40d1b-8180-4142-8418-992b12692643 frames=1 elapsed=0.419
+127.0.0.1 - - [06/Dec/2026 01:29:20] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:20,745 request_id=c0978fa5-740a-45fa-9f33-3f97646f138f job_id=d56eb285-0401-4360-81aa-0ddcfbf69234 frames=1 elapsed=0.437
+127.0.0.1 - - [06/Dec/2026 01:29:20] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:21,442 request_id=ea0239d7-aa64-4aa0-b57d-cb45e5b8fad5 job_id=214d48b7-977f-4e41-9c5a-c1238cbdebab frames=1 elapsed=0.484
+127.0.0.1 - - [06/Dec/2026 01:29:21] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:22,243 request_id=0bbb68e4-2eb8-4867-b603-9f7c4373f164 job_id=6e4204b9-76a6-4475-8ed5-2c55d9d1156d frames=1 elapsed=0.505
+127.0.0.1 - - [06/Dec/2026 01:29:22] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:23,386 request_id=60a4b791-0aa9-4f39-b879-0d5586235e7f job_id=ca943e70-b49e-43d1-9e2d-a3aaba6a80ce frames=1 elapsed=0.637
+127.0.0.1 - - [06/Dec/2026 01:29:23] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:24,084 request_id=3d8d94ca-6d6e-4cd5-9618-2c2f3829a8fe job_id=228e35b6-e42a-4f3f-b346-78d529368105 frames=1 elapsed=0.453
+127.0.0.1 - - [06/Dec/2026 01:29:24] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:24,858 request_id=a32c16e4-8d42-41ad-a444-8b9dbca37179 job_id=da06eb15-7ea8-407f-b4ba-588f5ee8fc20 frames=1 elapsed=0.477
+127.0.0.1 - - [06/Dec/2026 01:29:24] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:25,526 request_id=572f0278-f75a-4aa8-b924-a849c821217b job_id=1c2a261c-94c3-420d-890a-590217c7b123 frames=1 elapsed=0.457
+127.0.0.1 - - [06/Dec/2026 01:29:25] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:26,259 request_id=3092b9f2-b499-48f0-b6c1-71ac7d518121 job_id=36919959-571b-4cb3-881d-5953ae9fffd2 frames=1 elapsed=0.397
+127.0.0.1 - - [06/Dec/2026 01:29:26] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:26,966 request_id=0a9044d3-b8db-41eb-ac00-95075359befa job_id=b9c6d5d7-7a35-43b2-9a65-90e296fd48d8 frames=1 elapsed=0.421
+127.0.0.1 - - [06/Dec/2026 01:29:26] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:27,767 request_id=f9c6697c-ed05-4a08-b3f7-f4ab4ab0d399 job_id=5949377c-9b55-4753-b5e1-8585fbaad201 frames=1 elapsed=0.614
+127.0.0.1 - - [06/Dec/2026 01:29:27] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:28,668 request_id=992ed1e0-dba1-4d26-ae58-3e80f260652f job_id=7ca4cab5-e96c-476a-b511-7d17524f2f2a frames=1 elapsed=0.642
+127.0.0.1 - - [06/Dec/2026 01:29:28] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:29,463 request_id=04d90634-df2e-41d7-8af2-31354aeef73e job_id=151d9206-1fc2-4bcd-83c5-70ffc2dcf043 frames=1 elapsed=0.546
+127.0.0.1 - - [06/Dec/2026 01:29:29] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:30,091 request_id=c08a55f1-3049-48fc-8ea6-f945a152d2b5 job_id=f93850f8-77a5-4e7c-ae1e-8fc9a98b13a6 frames=1 elapsed=0.387
+127.0.0.1 - - [06/Dec/2026 01:29:30] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:30,800 request_id=4a424e17-dd3e-40af-a4fb-87e3d8338fe4 job_id=f4631f94-4d25-4c76-99a0-28204800fcf4 frames=1 elapsed=0.437
+127.0.0.1 - - [06/Dec/2026 01:29:30] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:31,541 request_id=63859582-f8e3-46d7-b931-0264ea609b11 job_id=853d590a-cc28-4bb3-a1c7-fe86ca21284f frames=1 elapsed=0.552
+127.0.0.1 - - [06/Dec/2026 01:29:31] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:32,397 request_id=e8811eaa-02a1-4357-96f9-c4a5dfff836c job_id=fd480c30-f69c-4aeb-ae1b-3d1ad4883eff frames=1 elapsed=0.505
+127.0.0.1 - - [06/Dec/2026 01:29:32] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:33,015 request_id=92bccb2a-3318-494c-ad2b-897b673cecbb job_id=38c5919e-32ac-4283-8682-c79d33403f72 frames=1 elapsed=0.375
+127.0.0.1 - - [06/Dec/2026 01:29:33] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:33,695 request_id=0d98e415-0e27-4010-a57f-4f85bdccdf69 job_id=24b87e1a-ddcb-4326-a46b-28d6c6de44cf frames=1 elapsed=0.4
+127.0.0.1 - - [06/Dec/2026 01:29:33] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:34,453 request_id=e2d465af-9ee8-4e1a-8120-ffca16d90c55 job_id=3e0dcb62-fdd4-45d6-92fe-4f07b63924cf frames=1 elapsed=0.533
+127.0.0.1 - - [06/Dec/2026 01:29:34] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:29:35,159 request_id=9d16fedc-e80f-4db9-b8de-c978be4e9b9f job_id=2c2bda77-331b-4a34-abc3-902e9bff5f49 frames=1 elapsed=0.444
+127.0.0.1 - - [06/Dec/2026 01:29:35] "POST /infer HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:29:35] "GET /runtime/ms2-yolov8n HTTP/1.1" 200 -
+2026-12-06 01:29:35,872 request_id=e73ae94f-05f6-44f2-8374-0a751f3d193b job_id=252e0d60-eacf-4f16-8e5a-a91a6cbee235 frames=1 elapsed=0.51
+127.0.0.1 - - [06/Dec/2026 01:29:35] "POST /infer HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:29:47] "GET /runtime/ms2-yolov8n HTTP/1.1" 200 -
+2026-12-06 01:29:47,781 request_id=c3c867a2-2687-402e-9c94-e5eae10b6241 job_id=3ac5fb3b-f6ae-4f56-b72f-3a9c1b74532e frames=1 elapsed=0.271
+127.0.0.1 - - [06/Dec/2026 01:29:47] "POST /infer HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:29:47] "GET /runtime/ms2-yolov8n HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:29:47] "GET /runtime/ms2-yolov8n HTTP/1.1" 200 -
