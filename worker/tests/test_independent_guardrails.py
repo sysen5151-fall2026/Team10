@@ -86,6 +86,32 @@ class TrackingEvidenceTests(unittest.TestCase):
 
 
 class LaneGuardrailTests(unittest.TestCase):
+    def test_publishable_lane_manifest_identifies_loaded_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            onnx = Path(tmp) / "lanes.onnx"
+            pth = Path(tmp) / "absent.pth"
+            manifests = []
+            for content in (b"first export", b"second export"):
+                onnx.write_bytes(content)
+                with patch.object(worker.cv2.dnn, "readNetFromONNX") as loader:
+                    net, head, manifest = worker.load_clrnet(onnx, pth)
+                    self.assertIs(net, loader.return_value)
+                    self.assertIsNone(head)
+                    self.assertEqual(bytes(loader.call_args.args[0]), content)
+                with patch.object(worker, "CLRNET_MANIFEST", manifest):
+                    runtime = worker.runtime_config("clrnet-yolov8n")
+                    self.assertEqual(runtime["detector"], worker.VERSION)
+                    self.assertEqual(runtime["laneModel"]["weightsSha256"], hashlib.sha256(content).hexdigest())
+                    manifests.append(runtime)
+            self.assertNotEqual(*manifests)
+            with patch.object(worker.cv2.dnn, "readNetFromONNX", side_effect=ValueError("invalid weights")):
+                self.assertEqual(worker.load_clrnet(onnx, pth), (None, None, None))
+            onnx.unlink()
+            self.assertEqual(worker.load_clrnet(onnx, pth), (None, None, None))
+            with patch.object(worker, "CLRNET_MANIFEST", None):
+                with self.assertRaisesRegex(ValueError, "Install a compatible CLRNet checkpoint"):
+                    worker.runtime_config("clrnet-yolov8n")
+
     def test_blank_frame_is_insufficient(self):
         image = np.zeros((360, 640, 3), dtype=np.uint8)
         result = worker.road_geometry(image)
@@ -109,7 +135,7 @@ class LaneGuardrailTests(unittest.TestCase):
             def forward(self):
                 return np.zeros((4, 2), dtype=np.float32)
         image = np.zeros((360, 640, 3), dtype=np.uint8)
-        with patch.object(worker, "CLRNET_NET", BadNet()), patch.object(worker, "CLRNET_PTH", Path("/does/not/exist")):
+        with patch.object(worker, "CLRNET_NET", BadNet()), patch.object(worker, "CLRNET_HEAD", None):
             with self.assertRaises(ValueError):
                 worker.clrnet_geometry(image)
 
@@ -118,9 +144,9 @@ class LaneGuardrailTests(unittest.TestCase):
             def setInput(self, blob):
                 pass
             def forward(self):
-                return np.array([[[0.2, 0.2], [0.2, 0.4], [0.2, 0.6]], [[0.0, -1.0], [0.0, -1.0], [0.0, -1.0]]], dtype=np.float32)
+                return np.array([[[0.2, 0.2], [0.2, 0.4], [0.2, 0.6]]], dtype=np.float32)
         image = np.zeros((360, 640, 3), dtype=np.uint8)
-        with patch.object(worker, "CLRNET_NET", OneLaneNet()), patch.object(worker, "CLRNET_PTH", Path("/does/not/exist")):
+        with patch.object(worker, "CLRNET_NET", OneLaneNet()), patch.object(worker, "CLRNET_HEAD", None):
             result = worker.clrnet_geometry(image)
         self.assertEqual(result["status"], "INSUFFICIENT_EVIDENCE")
         self.assertEqual(result["method"], "clrnet-onnx-v1")

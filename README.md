@@ -19,14 +19,14 @@ Repository documentation preserves the model identifiers instead of inventing a 
 - **Implementation crosswalk:** requirement/diagram → UI → API → code → evidence in [docs/implementation-traceability.md](docs/implementation-traceability.md).
 - **Original report:** [Team 10 Business and Mission Analysis](docs/team10-business-mission-analysis.pdf).
 
-The latest retained native export for Chapter 13 is [the November 22 project snapshot](docs/innoslate-exports/innoslate-project-814-2026-11-22.xml), with 1,413 entities and 9,568 relationships. The [Chapter 13 model decisions](docs/ch13/divergence_records.md) identify missing later integration actions and distinguish direct model relations from implementation allocations. Recheck the submitted crosswalk with `python3 scripts/ch13/audit_model.py`.
+The [final December 6 project snapshot](docs/innoslate-exports/innoslate-project-814-2026-12-06-final.xml) and the [Chapter 13 model decisions](docs/ch13/divergence_records.md) document the model used for delivery. The dated snapshots are retained for comparison.
 
 ## Implemented workflow
 
 1. A Driver binds an enterprise vehicle, uploads an image/video or selects a local video for continuous sampling, and runs YOLO or YOLO + a configured vision LLM.
 2. Every analysis retains media, vehicle/enterprise context, model key/version, status, structured output, and limitations.
 3. The Driver can report an incorrect result or danger event without seeing internal reviewer corrections.
-4. A Reviewer can independently inspect the complete scene, open a case without Driver feedback, correct labels/directional risk, and record a decision.
+4. A Reviewer can inspect a case's original media and linked runs, open a case without Driver feedback, correct labels and directional risk, and record a decision.
 5. A Researcher can run registered pipelines against the same evidence and compare outputs.
 6. An Enterprise Admin manages vehicle-model catalogs, physical vehicles, VIN/plate records, bindings, organization model policy, members, review notices, and publication.
 7. A Platform Admin manages users and global configuration and can inspect system-wide records.
@@ -57,8 +57,8 @@ Browser → Spring Boot API → authenticated storage / H2
 Install Java 17, Maven, Node.js/npm and Python 3.10+. Media admission uses `ffprobe` to decode every submitted frame before accepting an upload. Install FFmpeg and make `ffprobe` and `ffmpeg` available on the PATH of the backend and its tests. You can also set `DRIVESCOPE_FFPROBE` to the executable path for the backend. The media matrix was exercised with FFmpeg 7.1.1. Ollama is optional.
 
 ```bash
-git clone https://github.com/ZHANGYUTING02/5151DriveScope_Live.git
-cd 5151DriveScope_Live
+git clone --branch ch13/verified-delivery-20261206 https://github.com/sysen5151-fall2026/Team10.git
+cd Team10
 
 cd frontend
 npm ci
@@ -80,7 +80,7 @@ Optional simulated six-camera data: place `v1.0-mini.tar` in the parent director
 python scripts/prepare_dataset.py
 ```
 
-Without that optional dataset, uploaded images/videos and camera/local-video realtime analysis still work.
+Uploaded images and videos can use a published model without installing nuScenes. Realtime Analysis samples frames from a local video file selected in the browser.
 
 ## Start, stop, and URLs
 
@@ -129,7 +129,7 @@ Configure LLM access as `admin` at <http://127.0.0.1:5173/admin/llm>. Secrets ar
 
 ### CLRNet and local LLM setup
 
-CLRNet source and its license are included under `worker/third_party/CLRNet`. Download the official CULane DLA34 checkpoint using the links in [the upstream README](worker/third_party/CLRNet/README.md), and place it at `worker/models/clrnet/culane_dla34.pth`. This large weight file is not included in Git. Restart the worker after installing it.
+CLRNet source and its license are included under `worker/third_party/CLRNet`. Download the official CULane DLA34 checkpoint using the links in [the upstream README](worker/third_party/CLRNet/README.md), place it at `worker/models/clrnet/culane_dla34.pth`, and restart the worker. Before running lane analysis, nominate `clrnet-yolov8n` through the release API as Researcher, approve it as Reviewer and publish it as Admin. The release records the installed model's configuration and weights digest.
 
 For local image interpretation, install Ollama and download a vision model:
 
@@ -143,8 +143,8 @@ In the admin LLM settings, select Ollama, set `gemma3:4b`, and enable it. During
 
 1. Show this README and the repository, then log in as `driver` and select a bound demonstration vehicle.
 2. Open Realtime Analysis, choose a local road video, and start analysis. Show the playing video with YOLO vehicle boxes and confidence scores.
-3. Scroll to Sampled Lane Frames. Show timestamps, CLRNet lane predictions and status, and the completed local LLM English summary.
-4. Open Simulated Scenes to inspect synchronized six-camera nuScenes imagery when the optional local dataset and prepared artifacts are installed. Prepared artifacts are generated locally and are not included in Git.
+3. Scroll to Sampled Lane Frames to inspect each frame's timestamp and the status of its lane and language-model analyses. A published, configured pipeline shows its output when it completes.
+4. Open Simulated Scenes to inspect the selected frame's six camera views and reference annotations in the local nuScenes dataset. The optional precomputed preview and front-view detection apply to the scene's first frame. Reference Statistics aggregates the whole scene.
 5. Briefly show researcher comparison and the feedback/review workflow. Identify working features and remaining limits, including CPU latency and uncertain lane or language-model predictions.
 
 ## Verification

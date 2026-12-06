@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Local YOLO worker. Only accepts paths under DriveScope storage; optional explicitly enabled vision LLM."""
 import hashlib
+import io
 import json
 import logging
 import os
@@ -62,15 +63,19 @@ ROAD_USERS = {'car', 'truck', 'bus', 'motorcycle', 'bicycle', 'person'}
 OLLAMA_MODEL_BY_PIPELINE = {'yolo-llm': 'gemma3:4b', 'yolo-llm-gemma3': 'gemma3:4b', 'yolo-llm-qwen25vl': 'qwen2.5vl:3b'}
 CLRNET_ONNX = Path(os.environ.get('DRIVESCOPE_CLRNET_ONNX', ROOT / 'worker/models/clrnet.onnx')).resolve()
 CLRNET_PTH = Path(os.environ.get('DRIVESCOPE_CLRNET_PTH', ROOT / 'worker/models/clrnet/culane_dla34.pth')).resolve()
-CLRNET_NET = None
-CLRNET_HEAD = None
-if CLRNET_ONNX.exists():
+
+def load_clrnet(onnx_path, pth_path):
+    """Describe the same bytes used to initialize the optional lane model."""
+    weights = onnx_path if onnx_path.is_file() else pth_path
+    if not weights.is_file():
+        return None, None, None
     try:
-        CLRNET_NET = cv2.dnn.readNetFromONNX(str(CLRNET_ONNX))
-    except Exception as exc:
-        logging.warning('CLRNet model could not be loaded: %s', exc)
-elif CLRNET_PTH.exists():
-    try:
+        contents = weights.read_bytes()
+        digest = hashlib.sha256(contents).hexdigest()
+        if weights == onnx_path:
+            net = cv2.dnn.readNetFromONNX(np.frombuffer(contents, dtype=np.uint8))
+            return net, None, dict(format='onnx', weightsSha256=digest, opencvVersion=cv2.__version__)
+
         import sys
         import torch
         sys.path.insert(0, str(ROOT / 'worker/third_party/CLRNet'))
@@ -78,15 +83,22 @@ elif CLRNET_PTH.exists():
         from clrnet.models.registry import build_net
         clr_cfg = Config.fromfile(str(ROOT / 'worker/third_party/CLRNet/configs/clrnet/clr_dla34_culane.py'))
         clr_cfg.backbone.pretrained = False
-        CLRNET_NET = torch.nn.DataParallel(build_net(clr_cfg), device_ids=[])
-        checkpoint = torch.load(str(CLRNET_PTH), map_location='cpu')
+        net = torch.nn.DataParallel(build_net(clr_cfg), device_ids=[])
+        checkpoint = torch.load(io.BytesIO(contents), map_location='cpu')
         state = checkpoint.get('net', checkpoint)
-        CLRNET_NET.load_state_dict(state, strict=False)
-        CLRNET_NET.eval()
-        CLRNET_HEAD = clr_cfg
-        logging.info('CLRNet CPU model loaded from %s', CLRNET_PTH)
+        missing = net.load_state_dict(state, strict=False).missing_keys
+        if set(missing).intersection(dict(net.named_parameters())):
+            raise ValueError('The checkpoint is missing trained CLRNet parameters')
+        net.eval()
+        return net, clr_cfg, dict(format='pth-dla34-culane', weightsSha256=digest,
+                                  configSha256=hashlib.sha256(clr_cfg.text.encode()).hexdigest(),
+                                  torchVersion=str(torch.__version__), opencvVersion=cv2.__version__)
     except Exception as exc:
-        logging.warning('CLRNet PTH model could not be loaded: %s', exc)
+        logging.warning('CLRNet model at %s could not be loaded: %s', weights, exc)
+        return None, None, None
+
+
+CLRNET_NET, CLRNET_HEAD, CLRNET_MANIFEST = load_clrnet(CLRNET_ONNX, CLRNET_PTH)
 
 def road_geometry(image):
     """Return a conservative classical lane/road corridor estimate, or insufficient evidence."""
@@ -131,10 +143,10 @@ def clrnet_geometry(image):
         fallback = road_geometry(image)
         fallback['status'] = 'UNAVAILABLE'
         fallback['method'] = 'clrnet-unavailable-classical-fallback-v1'
-        fallback['warning'] = 'CLRNet weights are not installed; this is a classical lane-boundary fallback.'
+        fallback['warning'] = 'CLRNet could not be loaded. Showing the classical lane-boundary fallback.'
         return fallback
     height, width = image.shape[:2]
-    if CLRNET_PTH.exists() and CLRNET_HEAD is not None:
+    if CLRNET_HEAD is not None:
         import torch
         # Match the checkpoint's validation pipeline: crop sky, resize BGR,
         # then scale to [0, 1]. get_lanes restores crop coordinates itself.
@@ -156,7 +168,9 @@ def clrnet_geometry(image):
         return {'status':'INSUFFICIENT_EVIDENCE','method':'clrnet-pth-dla34-v1','reason':'CLRNet returned fewer than two usable lane lines; any individual predictions are displayed.','laneCount':len(points),'lanes':points}
     blob = cv2.dnn.blobFromImage(cv2.resize(image, (800, 320)), 1/255.0, (800, 320), swapRB=True)
     CLRNET_NET.setInput(blob)
-    raw = np.asarray(CLRNET_NET.forward()).squeeze()
+    raw = np.asarray(CLRNET_NET.forward())
+    if raw.ndim == 4 and raw.shape[0] == 1:
+        raw = raw[0]
     if raw.ndim != 3 or raw.shape[-1] < 2:
         raise ValueError('CLRNet ONNX output must be [lanes, points, 2] normalized lane points')
     lanes = []
@@ -219,10 +233,10 @@ def trajectory_summary(tracks, sampled):
             predictions.append({'trackId':track_id,'label':track['label'],'basisObservations':len(points),'horizonFrames':min(30,max(5,gap*6)),'projectedCenter':[round(b['center'][0]+vx*min(30,max(5,gap*6)),1),round(b['center'][1]+vy*min(30,max(5,gap*6)),1)],'method':'constant-image-velocity-v1'})
     return {'status':'AVAILABLE' if predictions else 'INSUFFICIENT_EVIDENCE','method':'constant-image-velocity-v1','reason':('Representative sampling does not provide continuous motion evidence.' if sampled else 'At least three nearby same-object observations are required; projections are image-plane estimates, not physical trajectories.'),'predictions':predictions[:50]}
 
-def attention_risk(frame_detections, geometry, trajectories):
+def attention_risk(frame_detections, image_height, trajectories):
     if not frame_detections:
         return {'status':'INSUFFICIENT_EVIDENCE','level':'UNKNOWN','reason':'No supported object evidence was detected.','method':'visual-attention-rules-v1'}
-    high = any(d['label'] in {'person','bicycle','motorcycle'} and d['bbox'][3] > geometry.get('imageHeight',999)*.62 for d in frame_detections)
+    high = any(d['label'] in {'person','bicycle','motorcycle'} and d['bbox'][3] > image_height*.62 for d in frame_detections)
     dynamic = len(trajectories.get('predictions',[]))>0
     level='HIGH' if high else 'MEDIUM' if dynamic else 'LOW'
     return {'status':'AVAILABLE','level':level,'reason':('A vulnerable road user occupies the lower image region.' if high else 'At least one continuous track has a short image-plane projection.' if dynamic else 'Objects are visible, but no supported immediate visual-attention cue was found.'),'method':'visual-attention-rules-v1','limitations':'This is not a collision probability, control decision, or validated safety score.'}
@@ -280,6 +294,7 @@ def analyze(path, lane_model='classical'):
             attach_tracks(frame_detections, current_frame, tracks, next_track)
             if len(detections) < 500: detections.extend(frame_detections[:500-len(detections)])
             last_frame_detections, last_geometry = frame_detections, geometry_fn(image)
+            last_frame_height = image.shape[0]
             frame_summaries.append({'frame': current_frame, 'detections': len(frame_detections), 'labels': dict(Counter(item['label'] for item in frame_detections)), 'averageConfidence': round(float(np.mean([item['confidence'] for item in frame_detections])), 4) if frame_detections else 0, 'roadGeometryStatus': last_geometry.get('status')})
             frames += 1
             timings.append(time.monotonic() - frame_start)
@@ -291,7 +306,7 @@ def analyze(path, lane_model='classical'):
     if frames == 0:
         raise ValueError('No decodable frames')
     sampled = sample_indices is not None
-    tracking=track_summary(tracks,sampled); trajectories=trajectory_summary(tracks,sampled); risk=attention_risk(last_frame_detections,last_geometry or {},trajectories); vehicles,warnings=warnings_and_vehicle_info(last_frame_detections,last_geometry or {},trajectories)
+    tracking=track_summary(tracks,sampled); trajectories=trajectory_summary(tracks,sampled); risk=attention_risk(last_frame_detections,last_frame_height,trajectories); vehicles,warnings=warnings_and_vehicle_info(last_frame_detections,last_geometry or {},trajectories)
     return {'schemaVersion': SCHEMA_VERSION, 'inputSha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'mode': 'yolo-inference', 'modelVersion': VERSION, 'detections': detections, 'frameSummaries': frame_summaries, 'detectionCounts': dict(counts), 'detectedVehicles':vehicles, 'warnings':warnings, 'processedFrames': frames, 'totalFrames': total_frames, 'samplingMode': 'uniform' if sampled else 'all-frames', 'samplingCoverage': 'full-video' if sampled else 'complete', 'roadGeometry':last_geometry,'tracking':tracking,'trajectoryPrediction':trajectories,'visualAttentionRisk':risk,'evidenceLink': {'inputReference': str(path), 'modelVersion': VERSION, 'methods': {'roadGeometry': last_geometry.get('method'), 'tracking': tracking.get('method'), 'trajectory': trajectories.get('method')}},'elapsedSeconds': round(time.monotonic() - start, 3), 'frameLatencyP95Seconds': round(float(np.percentile(timings, 95)), 3), 'detectionDetailsTruncated': sum(counts.values()) > 500, 'notice': ('Long video analyzed using uniformly sampled frames across the full recording; counts are cumulative over sampled frames, not unique objects. Per-frame output is available in frameSummaries.' if sampled else 'YOLO detection with per-frame summaries, lane-area estimation, same-class image tracking, and short image-plane projection when temporal evidence is sufficient. It is advisory only, not a driving-control or calibrated collision-risk system.')}
 
 def _read_frames(path):
@@ -370,7 +385,7 @@ def analyze_ms2(path, lane_model='classical'):
     risk_start = time.monotonic()
     last_items = detections[-1][2]
     last_geometry = geometries[-1][1]
-    risk = attention_risk(last_items, last_geometry, trajectory); vehicles,warnings=warnings_and_vehicle_info(last_items,last_geometry,trajectory)
+    risk = attention_risk(last_items, frames[-1][1].shape[0], trajectory); vehicles,warnings=warnings_and_vehicle_info(last_items,last_geometry,trajectory)
     risk_seconds = time.monotonic() - risk_start
     integration_start = time.monotonic()
     result = {'schemaVersion': SCHEMA_VERSION, 'inputSha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'mode':'ms2-parallel-yolo-inference','modelVersion':VERSION,'detections':flat[:500], 'detectedVehicles':vehicles,'warnings':warnings,
@@ -401,6 +416,10 @@ def runtime_config(key):
             raise ValueError('Model digest unavailable')
         cfg.update(provider='ollama', model=model, digest=digest, temperature=0.0, numPredict=2200,
                    adapterCodeSha256=hashlib.sha256(Path(llm_adapter.__file__).read_bytes()).hexdigest())
+    elif key == 'clrnet-yolov8n':
+        if CLRNET_MANIFEST is None:
+            raise ValueError('CLRNet is unavailable. Install a compatible CLRNet checkpoint and restart the worker before publishing this pipeline.')
+        cfg['laneModel'] = dict(CLRNET_MANIFEST)
     elif key not in ('yolov8n', 'ms2-yolov8n'):
         raise ValueError('No reproducible configuration for this pipeline')
     return cfg

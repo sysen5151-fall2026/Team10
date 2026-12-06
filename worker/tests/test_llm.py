@@ -34,6 +34,15 @@ class LlmTests(unittest.TestCase):
         for key in ['observations','concerns','limitations','cutInConcerns']:
             bad=dict(base); bad[key]=[]
             with self.assertRaises(ValueError): llm.validate_output(json.dumps(bad))
+        for path in [('riskAssessment',), ('riskAssessment','overallLevel'), ('riskAssessment','overallReason'),
+                     ('riskAssessment','directions','front'), ('riskAssessment','directions','front','reasons')]:
+            bad = json.loads(json.dumps(base))
+            parent = bad
+            for name in path[:-1]:
+                parent = parent[name]
+            del parent[path[-1]]
+            with self.subTest(missing=path), self.assertRaises(ValueError):
+                llm.validate_output(json.dumps(bad))
     def test_unconfigured_never_calls_provider(self):
         with patch.object(llm.urllib.request,'urlopen') as call:
             self.assertEqual(llm.analyze_scene(Path('unused'),{})['status'],'NOT_CONFIGURED');call.assert_not_called()

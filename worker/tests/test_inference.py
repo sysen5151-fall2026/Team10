@@ -3,6 +3,8 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 import cv2
 import numpy as np
 worker_path=Path(__file__).resolve().parents[1]/'server.py'
@@ -12,6 +14,19 @@ worker=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(worker)
 
 class InferenceTests(unittest.TestCase):
+    def test_attention_uses_frame_height_when_lane_geometry_is_insufficient(self):
+        box = SimpleNamespace(cls=[0], conf=[0.9], xyxy=[[40, 200, 120, 335]])
+        prediction = SimpleNamespace(boxes=[box], names={0: 'person'})
+        with tempfile.TemporaryDirectory() as tmp, patch.object(worker.MODEL, 'predict', return_value=[prediction]):
+            path = Path(tmp) / 'unmarked.png'
+            for height, expected in [(360, 'HIGH'), (720, 'LOW')]:
+                cv2.imwrite(str(path), np.zeros((height, 640, 3), dtype=np.uint8))
+                for analyze in (worker.analyze, worker.analyze_ms2):
+                    with self.subTest(height=height, pipeline=analyze.__name__):
+                        result = analyze(path)
+                        self.assertEqual(result['roadGeometry']['status'], 'INSUFFICIENT_EVIDENCE')
+                        self.assertEqual(result['visualAttentionRisk']['level'], expected)
+
     def test_actual_image_and_three_frame_video(self):
         with tempfile.TemporaryDirectory() as tmp:
             source=Path(tmp)/'road.jpg'

@@ -88,6 +88,17 @@ if(Files.isRegularFile(root().resolve("v1.0-mini/scene.json")))importMini();}
  private double round(double v){return Math.round(v*100.0)/100.0;}
  private record RadarStats(int count,double range,double speed){}
  private RadarStats radarStats(Path p)throws IOException{byte[] all=Files.readAllBytes(p);int data=new String(all,0,Math.min(all.length,2048),java.nio.charset.StandardCharsets.US_ASCII).indexOf("DATA binary");int start=data<0?0:new String(all,0,data+32,java.nio.charset.StandardCharsets.US_ASCII).indexOf("\n",data)+1;int size=49,count=Math.max(0,(all.length-start)/size);double range=0,speed=0;for(int i=0;i<count;i++){ByteBuffer b=ByteBuffer.wrap(all,start+i*size,size).order(ByteOrder.LITTLE_ENDIAN);double x=b.getFloat(0),y=b.getFloat(4);range+=Math.sqrt(x*x+y*y);speed+=Math.sqrt(Math.pow(b.getFloat(19),2)+Math.pow(b.getFloat(23),2));}return new RadarStats(count,count==0?0:range/count,count==0?0:speed/count);}
+ public synchronized String sceneForCaptureSource(String sourceId) {
+  String prefix = "nuScenes/v1.0-mini/";
+  if (!loaded || sourceId == null || !sourceId.startsWith(prefix)) return null;
+  String token = sourceId.substring(prefix.length());
+  JsonNode sample = tables.get("sample").get(token);
+  if (sample == null) {
+   JsonNode data = tables.get("sample_data").get(token);
+   if (data != null) sample = tables.get("sample").get(data.path("sample_token").asText());
+  }
+  return sample == null ? null : sample.path("scene_token").asText(null);
+ }
  public Path firstCamera(String sceneToken)throws IOException{String sample=get("scene",sceneToken).path("first_sample_token").asText();for(JsonNode cam:cameras.getOrDefault(sample,List.of())){JsonNode cal=get("calibrated_sensor",cam.path("calibrated_sensor_token").asText());if(get("sensor",cal.path("sensor_token").asText()).path("channel").asText().equals("CAM_FRONT"))return media(cam.path("token").asText());}throw new IllegalArgumentException("Scene is missing the front camera");}
  public ObjectNode summary(String sceneToken)throws IOException{JsonNode scene=get("scene",sceneToken);ObjectNode out=mapper.createObjectNode();out.put("mode","dataset-ground-truth");out.put("modelVersion","nuScenes-v1.0-mini-annotations");out.put("notice","Dataset label statistics, not model predictions");out.set("scene",scene);out.put("frameCount",frames(sceneToken).size());Map<String,Integer> counts=new TreeMap<>();for(JsonNode frame:frames(sceneToken))for(JsonNode ann:sample(frame.path("token").asText()).path("annotations"))counts.merge(ann.path("category").asText(),1,Integer::sum);out.set("annotationCounts",mapper.valueToTree(counts));out.put("countMeaning","Cumulative labels across frames, not unique object count");return out;}
 }

@@ -16,6 +16,7 @@ import java.time.Instant;
 public class ReviewController {
  private final ReviewCaseRepository reviews;private final NoticeRepository notices;private final AnalysisJobRepository jobs;private final OrganizationRepository organizations;private final VehicleRepository vehicles;
  private final MediaAssetRepository media;
+ private final NuScenesImportService dataset;
  private final BusinessAccess access;private final AssetAccessService assets;private final AuditService audit;
  public record Report(@NotNull UUID jobId,String feedbackType,@NotBlank @Size(max=2000) String reason){}
  public record Decision(@NotBlank String status,@NotBlank @Size(max=255) String resolution){}
@@ -26,7 +27,13 @@ public class ReviewController {
  public record ReviewerFlag(@NotNull UUID jobId,@NotBlank @Size(max=2000) String reason){}
  public record ReviewView(UUID id,UUID jobId,String sceneKey,String assetName,String organization,String reporter,String feedbackType,String reason,String status,String resolution,UUID reviewerId,String researchNote,String correctedSummary,String correctedRiskLevel,String correctedLabels,String correctedDirections,Instant createdAt){}
  public record NoticeView(UUID id,UUID reviewId,String organization,String content,String scope,String risk,String status,int revision,Integer approvedRevision,String approvalReason,Instant publishedAt){}
- private String sceneKey(MediaAsset a){if(a.getSceneToken()!=null&&!a.getSceneToken().isBlank())return a.getSceneToken();return a.getOriginalName().replaceFirst("-[0-9a-f]{8}-(CAM_[A-Z_]+|six-view)\\.[^.]+$","").replaceFirst("-(CAM_[A-Z_]+|six-view)\\.[^.]+$","");}
+ private String sceneKey(MediaAsset asset) {
+  String scene = asset.getSceneToken();
+  if (scene == null || scene.isBlank()) scene = dataset.sceneForCaptureSource(asset.getSourceId());
+  return scene == null ? "asset:" + asset.getId() : scene;
+ }
+ private record ReviewGroup(String organization, String sceneKey) {}
+ private ReviewGroup group(MediaAsset asset) { return new ReviewGroup(asset.getOrganization(), sceneKey(asset)); }
  private ReviewView view(ReviewCase r,AppUser viewer){boolean internal=viewer.getRole()!=UserRole.DRIVER;return new ReviewView(r.getId(),r.getJob().getId(),sceneKey(r.getJob().getAsset()),r.getJob().getAsset().getOriginalName(),r.getOrganization(),r.getReporter().getDisplayName(),r.getFeedbackType(),r.getReason(),r.getStatus(),internal?r.getResolution():null,internal?r.getReviewerId():null,internal?r.getResearchNote():null,internal?r.getCorrectedSummary():null,internal?r.getCorrectedRiskLevel():null,internal?r.getCorrectedLabels():null,internal?r.getCorrectedDirections():null,r.getCreatedAt());}
  private NoticeView view(Notice n){return new NoticeView(n.getId(),n.getReviewCase().getId(),n.getOrganization(),n.getContent(),n.getScope(),n.getRisk(),n.getStatus(),n.getRevision(),n.getApprovedRevision(),n.getApprovalReason(),n.getPublishedAt());}
  private boolean canRead(AppUser u,ReviewCase r){return Set.of(UserRole.ADMIN,UserRole.REVIEWER,UserRole.RESEARCHER).contains(u.getRole())||(u.getRole()==UserRole.DRIVER?r.getReporter().getId().equals(u.getId()):access.inOrganization(u,r.getOrganization()));}
@@ -37,7 +44,16 @@ public class ReviewController {
   return jobs.lockById(id).orElseThrow();
  }
  @GetMapping public List<ReviewView> list(){AppUser u=CurrentUser.require();return reviews.findAll().stream().filter(r->canRead(u,r)).sorted(Comparator.comparing(ReviewCase::getCreatedAt).reversed()).map(r->view(r,u)).toList();}
- @GetMapping("/candidates") public List<JobView> candidates(){AppUser u=access.role(UserRole.REVIEWER);Set<String> reviewed=reviews.findAll().stream().map(r->sceneKey(r.getJob().getAsset())).collect(java.util.stream.Collectors.toSet());Set<String> emitted=new HashSet<>();return jobs.findAll().stream().filter(j->assets.canReadJob(u,j)).filter(j->j.getAsset().getOrganization()!=null).filter(j->Set.of(JobStatus.COMPLETED,JobStatus.FAILED).contains(j.getStatus())).sorted(Comparator.comparing(AnalysisJob::getCreatedAt).reversed()).filter(j->!reviewed.contains(sceneKey(j.getAsset()))&&emitted.add(sceneKey(j.getAsset()))).map(j -> JobView.from(j, u)).toList();}
+ @GetMapping("/candidates") public List<JobView> candidates() {
+  AppUser user = access.role(UserRole.REVIEWER);
+  Set<ReviewGroup> seen = new HashSet<>();
+  for (var review : reviews.findAll()) seen.add(group(review.getJob().getAsset()));
+  return jobs.findAll().stream().filter(j -> assets.canReadJob(user, j))
+      .filter(j -> j.getAsset().getOrganization() != null)
+      .filter(j -> Set.of(JobStatus.COMPLETED, JobStatus.FAILED).contains(j.getStatus()))
+      .sorted(Comparator.comparing(AnalysisJob::getCreatedAt).reversed())
+      .filter(j -> seen.add(group(j.getAsset()))).map(j -> JobView.from(j, user)).toList();
+ }
  public record SupportView(UUID analysisId, UUID reviewId, JobStatus analysisStatus, String issue, String failure, String responsibleFunction) {}
  @GetMapping("/{id}/support")
  public SupportView support(@PathVariable UUID id) {
@@ -55,7 +71,29 @@ public class ReviewController {
  if(previous.isPresent())return view(previous.get(),u);
  ReviewCase c=new ReviewCase();c.setJob(job);c.setReporter(u);c.setOrganization(job.getAsset().getOrganization());c.setFeedbackType(type);c.setReason(r.reason());reviews.save(c);audit.record(u,c.getOrganization(),"ISSUE_REPORT",c.getId(),type+": "+r.reason());return view(c,u);}
  @PostMapping("/{id}/decision") @Transactional public ReviewView decision(@PathVariable UUID id,@Valid @RequestBody Decision d){AppUser u=access.role(UserRole.REVIEWER);ReviewCase r=reviews.findById(id).orElseThrow();access.organization(u,r.getOrganization());if(r.getStatus().equals("CLOSED"))throw new IllegalArgumentException("Issue is already closed");if(!Set.of("IN_REVIEW","CONFIRMED","DISMISSED","WAITING_FOR_INFO","INSUFFICIENT_EVIDENCE","CLOSED").contains(d.status()))throw new IllegalArgumentException("Invalid review status");if(d.status().equals("CLOSED")&&!Set.of("CONFIRMED","DISMISSED","INSUFFICIENT_EVIDENCE").contains(r.getStatus()))throw new IllegalArgumentException("Close only after a final review outcome");r.setStatus(d.status());r.setResolution(d.resolution());r.setReviewerId(u.getId());reviews.save(r);audit.record(u,r.getOrganization(),"REVIEW_DECISION",id,d.status()+": "+d.resolution());return view(r,u);}
- @PutMapping("/{id}/correction") @Transactional public ReviewView correction(@PathVariable UUID id,@Valid @RequestBody Correction c){AppUser u=access.role(UserRole.REVIEWER);ReviewCase r=reviews.findById(id).orElseThrow();access.organization(u,r.getOrganization());if(!Set.of("LOW","MEDIUM","HIGH","UNKNOWN").contains(c.riskLevel()))throw new IllegalArgumentException("Invalid corrected risk level");r.setCorrectedSummary(c.summary());r.setCorrectedRiskLevel(c.riskLevel());r.setCorrectedLabels(c.labels());r.setCorrectedDirections(c.directions());r.setReviewerId(u.getId());reviews.save(r);audit.record(u,r.getOrganization(),"REVIEW_CORRECTION",id,c.riskLevel()+": "+c.summary());return view(r,u);}
+ @GetMapping("/{id}/corrections") @Transactional(readOnly = true)
+ public List<ReviewCorrectionRevision> correctionHistory(@PathVariable UUID id) {
+  AppUser user = access.role(UserRole.REVIEWER, UserRole.RESEARCHER, UserRole.ENTERPRISE_ADMIN, UserRole.ADMIN);
+  ReviewCase review = reviews.findById(id).orElseThrow();
+  if (!canRead(user, review)) throw new AccessDeniedException("Review case is not visible");
+  return review.correctionHistory();
+ }
+ @PutMapping("/{id}/correction") @Transactional
+ public ReviewView correction(@PathVariable UUID id, @Valid @RequestBody Correction correction) {
+  AppUser user = access.role(UserRole.REVIEWER);
+  ReviewCase review = reviews.findById(id).orElseThrow();
+  access.organization(user, review.getOrganization());
+  if ("CLOSED".equals(review.getStatus())) throw new IllegalArgumentException("Issue is already closed");
+  if (!Set.of("LOW","MEDIUM","HIGH","UNKNOWN").contains(correction.riskLevel()))
+   throw new IllegalArgumentException("Invalid corrected risk level");
+  ReviewCorrectionRevision revision = new ReviewCorrectionRevision(user.getId(), Instant.now(), correction.summary(),
+      correction.riskLevel(), correction.labels(), correction.directions());
+  review.recordCorrection(revision);
+  reviews.save(review);
+  String detail = correction.riskLevel() + ": " + correction.summary();
+  audit.record(user, review.getOrganization(), "REVIEW_CORRECTION", id, detail.substring(0, Math.min(2000, detail.length())));
+  return view(review, user);
+ }
  @PostMapping("/{id}/research") @Transactional public ReviewView research(@PathVariable UUID id,@Valid @RequestBody Text note){AppUser u=access.role(UserRole.RESEARCHER);ReviewCase r=reviews.findById(id).orElseThrow();access.organization(u,r.getOrganization());r.setResearchNote(note.text());r.setResearcherId(u.getId());reviews.save(r);audit.record(u,r.getOrganization(),"RESEARCH_FEEDBACK",id,note.text());return view(r,u);}
  @PostMapping("/{id}/notices") @Transactional public NoticeView draft(@PathVariable UUID id,@Valid @RequestBody Draft d){AppUser u=access.role(UserRole.REVIEWER);ReviewCase r=reviews.findById(id).orElseThrow();access.organization(u,r.getOrganization());if(!r.getStatus().equals("CONFIRMED"))throw new IllegalArgumentException("Confirm the issue before drafting a notice");Notice n=new Notice();n.setReviewCase(r);n.setOrganization(r.getOrganization());n.setDraftedBy(u.getId());setDraft(n,d);notices.save(n);audit.record(u,n.getOrganization(),"NOTICE_DRAFT",n.getId(),d.scope()+"/"+d.risk());return view(n);}
  private void setDraft(Notice n,Draft d){if(!Set.of("VEHICLE","MODEL","ENTERPRISE").contains(d.scope())||!Set.of("LOW","HIGH").contains(d.risk()))throw new IllegalArgumentException("Invalid scope or risk level");n.setContent(d.content());n.setScope(d.scope());n.setRisk(d.risk());n.setStatus("DRAFT");n.setApprovedBy(null);n.setApprovedRevision(null);n.setApprovalReason(null);}

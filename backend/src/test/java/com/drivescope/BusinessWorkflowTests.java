@@ -16,6 +16,83 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest @AutoConfigureMockMvc
 class BusinessWorkflowTests {
  @Autowired MockMvc mvc;@Autowired ObjectMapper mapper;@Autowired UserRepository users;@Autowired MediaAssetRepository assets;@Autowired AnalysisJobRepository jobs;@Autowired VehicleRepository vehicles;
+ @Autowired ReviewCaseRepository reviews;
+
+ private MediaAsset reviewAsset(String name, String scene, String organization) {
+  MediaAsset asset = new MediaAsset();
+  asset.setOriginalName(name);
+  asset.setSceneToken(scene);
+  asset.setOrganization(organization);
+  asset.setContentType("image/png");
+  asset.setRelativePath("tests/" + asset.getId());
+  asset.setScope(AssetScope.USER_UPLOAD);
+  asset.setType(AssetType.IMAGE);
+  asset.setOwner(users.findByUsername("driver").orElseThrow());
+  return assets.save(asset);
+ }
+
+ private AnalysisJob finishedJob(MediaAsset asset) {
+  AnalysisJob job = new AnalysisJob();
+  job.setAsset(asset);
+  job.setRequestedBy(asset.getOwner());
+  job.setStatus(JobStatus.COMPLETED);
+  return jobs.save(job);
+ }
+
+ private JsonNode getJson(String path, String token, int expectedStatus) throws Exception {
+  var response = mvc.perform(get(path).header("Authorization", "Bearer " + token))
+      .andExpect(status().is(expectedStatus)).andReturn().getResponse();
+  return mapper.readTree(response.getContentAsByteArray());
+ }
+
+ @Test void reviewGroupsRespectAssetAndOrganizationIdentity() throws Exception {
+  String reviewer = login("reviewer");
+  String org = "Demo Automotive Group";
+  var first = finishedJob(reviewAsset("frame.png", null, org));
+  var second = finishedJob(reviewAsset("frame.png", null, org));
+  var sceneOne = finishedJob(reviewAsset("front.jpg", "scene-token", org));
+  var sceneTwo = finishedJob(reviewAsset("left.jpg", "scene-token", org));
+  var other = finishedJob(reviewAsset("front.jpg", "scene-token", "Other Organization"));
+  var candidates = getJson("/api/reviews/candidates", reviewer, 200).findValuesAsText("id");
+  assertTrue(candidates.containsAll(List.of(first.getId().toString(), second.getId().toString(), other.getId().toString())));
+  assertEquals(1, candidates.stream().filter(id -> id.equals(sceneOne.getId().toString()) || id.equals(sceneTwo.getId().toString())).count());
+  String review = post("/api/reviews/reviewer-flag", reviewer, Map.of("jobId", first.getId(), "reason", "Check frame"), 200).path("id").asText();
+  assertEquals(List.of(first.getId().toString()), getJson("/api/reviews/"+review+"/scene-jobs",reviewer,200).findValuesAsText("id"));
+  var remaining = getJson("/api/reviews/candidates", reviewer, 200).findValuesAsText("id");
+  assertTrue(remaining.contains(second.getId().toString()));
+  assertFalse(remaining.contains(first.getId().toString()));
+ }
+
+ @Test void retainsLegacyAndNewCorrectionsAndLocksClosedHistory() throws Exception {
+  String reviewer = login("reviewer"), driver = login("driver");
+  var job = finishedJob(reviewAsset("review-history.png", null, "Demo Automotive Group"));
+  String reviewId = post("/api/reviews", driver, Map.of("jobId", job.getId(), "reason", "Check evidence"), 200).path("id").asText();
+  var legacy = reviews.findById(UUID.fromString(reviewId)).orElseThrow();
+  legacy.setCorrectedSummary("Previous assessment");
+  legacy.setCorrectedLabels("Previous evidence");
+  legacy.setCorrectedDirections("Previous follow-up");
+  legacy.setCorrectedRiskLevel("LOW");
+  reviews.save(legacy);
+  String base = "/api/reviews/" + reviewId;
+  assertEquals("Previous evidence", getJson(base+"/corrections", reviewer, 200).at("/0/labels").asText());
+  getJson(base+"/corrections", driver, 403);
+  Map<String,String> body = Map.of("summary","Updated assessment","riskLevel","MEDIUM","labels","Updated evidence","directions","Updated follow-up");
+  var update = put(base+"/correction").header("Authorization","Bearer "+reviewer)
+      .contentType(MediaType.APPLICATION_JSON).content(mapper.writeValueAsBytes(body));
+  mvc.perform(update).andExpect(status().isOk());
+  var history = getJson(base+"/corrections", reviewer, 200);
+  assertEquals(2, history.size());
+  assertTrue(history.at("/0/recordedAt").isNull());
+  assertEquals("Previous follow-up", history.at("/0/directions").asText());
+  assertEquals("Updated follow-up", history.at("/1/directions").asText());
+  assertEquals("Updated evidence", history.at("/1/labels").asText());
+  assertEquals(users.findByUsername("reviewer").orElseThrow().getId().toString(), history.at("/1/reviewerId").asText());
+  assertNotNull(Instant.parse(history.at("/1/recordedAt").asText()));
+  post(base+"/decision", reviewer, Map.of("status","CONFIRMED","resolution","Evidence checked"), 200);
+  post(base+"/decision", reviewer, Map.of("status","CLOSED","resolution","Complete"), 200);
+  mvc.perform(update).andExpect(status().isBadRequest());
+  assertEquals(history, getJson(base+"/corrections", reviewer, 200));
+ }
  String login(String name)throws Exception{return mapper.readTree(mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/auth/login").contentType(MediaType.APPLICATION_JSON).content(mapper.writeValueAsString(Map.of("username",name,"password","12345")))).andExpect(status().isOk()).andReturn().getResponse().getContentAsString()).path("token").asText();}
  JsonNode post(String url,String token,Object body,int status)throws Exception{return mapper.readTree(mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post(url).header("Authorization","Bearer "+token).contentType(MediaType.APPLICATION_JSON).content(mapper.writeValueAsString(body))).andExpect(status().is(status)).andReturn().getResponse().getContentAsString());}
  @Test void vehicleBindingReviewApprovalAndTransfer()throws Exception {

@@ -2,7 +2,7 @@
 
 For the current verification of 3.1.2, 3.5.5 and 3.6.7, see the [Chapter 13 requirement matrix](ch13/consolidated_traceability.csv) and its [local execution record](../evidence/ch13/requirement-closure/verification.txt).
 
-This earlier crosswalk describes the November 2 export. Chapter 13 uses the later November 22 snapshot and records its limits in [the model reconciliation](ch13/divergence_records.md).
+This earlier crosswalk describes the November 2 export. The Chapter 13 [model reconciliation](ch13/divergence_records.md) identifies the subsequent snapshots and the requirements verified in each.
 
 Baseline: [Team 10 Innoslate project 814](https://cloud.innoslate.com/cornell/p/814/dashboard), native export `innoslate-project-814-2026-11-02.xml`, the Team 10 Business and Mission Analysis, and the diagram exports in this repository. This crosswalk distinguishes **implemented**, **partial**, and **not implemented** behavior; a UI label alone is not verification evidence.
 
@@ -42,12 +42,12 @@ The duplicate evidence/review PNG is retained because it came from the supplied 
 | Model element | Implemented interaction | UI / API | Primary code | Status |
 | --- | --- | --- | --- | --- |
 | A.0 DriveScope Live | authenticated orchestration, evidence, review and administration | `/app`, `/api/*` | `backend`, `frontend` | Implemented prototype |
-| A.1 / I1 Driver | vehicle selection, upload/realtime request, guidance, history, feedback, notices | `/app`, `/app/realtime`, `/app/analysis`, `/app/reviews` | `DriverDashboard.vue`, `Realtime.vue`, `AnalysisController`, `ReviewController` | Implemented |
+| A.1 / I1 Driver | vehicle selection, upload/realtime request, guidance, history, feedback, notices | `/app`, `/app/realtime`, `/app/analysis`, `/app/reviews` | `DriverDashboard.vue`, `RealtimeFast.vue`, `AnalysisController`, `ReviewController` | Implemented |
 | A.2 / I2 Enterprise | model/vehicle/VIN records, bindings, members, policies, approvals, audit | `/app/vehicles`, `/app/organization` | `Vehicles.vue`, `Organization.vue`, `VehicleController`, `OrganizationController` | Implemented prototype; trend analytics limited |
 | A.3 / I3 Researcher | select evidence, run comparable pipelines, inspect review feedback | `/app/research-lab` | `ResearchLab.vue`, `AnalysisController`, research review endpoint | Implemented comparison workflow; candidate deployment planned |
 | A.4 / I4 Reviewer | scene evidence, proactive flag, correction, decision, notice draft | `/app/review-workbench` | `ReviewWorkbench.vue`, `ReviewController` | Implemented |
 | A.5 / I5 Administrator | users, roles, global records, LLM configuration, system overview | `/admin/*` | admin views/controllers, `AuditService` | Implemented prototype |
-| A.6 / I6 Road Media Sources | validated image/video upload, browser camera/video sampling | `/api/assets/upload`, `/app/realtime` | `AssetController`, `AssetService`, `Realtime.vue` | Implemented |
+| A.6 / I6 Road Media Sources | validated image/video uploads and frame sampling from a local video selected in the browser | `/api/assets/upload`, `/app/realtime` | `AssetController`, `StorageService`, `RealtimeFast.vue` | Implemented for uploaded and selected files |
 | A.7 / I7 Approved Model Services | versioned YOLO result and optional configured VLM result/status | `/api/jobs`, `/api/llm/*`, worker `/infer` | `AnalysisService`, `worker/server.py`, `llm_adapter.py` | Implemented adapters; production approval governance planned |
 | A.8 / I8 Authorized Data Sources | optional local six-camera reference dataset browser/import | `/app/dataset`, `/api/datasets/*` | `DatasetController`, dataset services | Implemented for optional local mini dataset |
 
