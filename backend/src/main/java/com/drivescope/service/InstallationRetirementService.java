@@ -107,7 +107,7 @@ public class InstallationRetirementService implements CommandLineRunner {
                     users.flush();
                     if (users.countByEnabledTrue() != 0 || sessions.count() != 0)
                         throw new IllegalStateException("Credential reconciliation incomplete");
-                    plan.completedAt = Instant.now();
+                    plan.markCompleted();
                     retirements.save(plan);
                     audit.record(actor, null, "WORKER_ACCESS_REVOKE", plan.decisionId, "local worker service");
                     audit.record(actor, null, "RETIREMENT_COMPLETE", plan.decisionId, "custodian=" + plan.custodian);
@@ -116,11 +116,9 @@ public class InstallationRetirementService implements CommandLineRunner {
         }
         var transferred = snapshot.tasks().stream().filter(RetirementInventory.Task::needsTransfer).map(RetirementInventory.Task::id).toList();
         var closed = snapshot.tasks().stream().filter(task -> !task.needsTransfer()).map(RetirementInventory.Task::id).toList();
-        // Use the committed timestamps for both the initial receipt and any receipt rebuilt after restart.
-        var stored = retirements.findById(plan.id).orElseThrow();
-        var receipt = new Receipt("COMPLETE", stored.decisionId, stored.authorizedBy, stored.authorizedAt, stored.completedAt,
-            stored.reason, stored.custodian, json.readTree(stored.inventoryJson), stored.revokedAccounts, stored.revokedSessions,
-            "DriveScope worker (X-Worker-Token)", transferred, closed, json.readTree(stored.providerDecisionsJson),
+        var receipt = new Receipt("COMPLETE", plan.decisionId, plan.authorizedBy, plan.authorizedAt, plan.completedAt,
+            plan.reason, plan.custodian, json.readTree(plan.inventoryJson), plan.revokedAccounts, plan.revokedSessions,
+            "DriveScope worker (X-Worker-Token)", transferred, closed, json.readTree(plan.providerDecisionsJson),
             users.countByEnabledTrue(), sessions.count());
         Path target = gate.root().resolve("retirement-receipt.json");
         Path staged = Files.createTempFile(gate.root(), ".receipt-", ".tmp");
