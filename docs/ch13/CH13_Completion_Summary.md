@@ -1,6 +1,8 @@
 # Chapter 13 implementation and integration
 
-**Latest local interface verification.** Follow-up product 0c8d527c782d7e8af5be4eef1e56c2e415c967e8 has 60 PASS and 0 PARTIAL within the team-approved classroom workload scope interface confirmations and 19 verified prototype requirements out of 31. Previous full-stack evidence is pinned to f4d250e. See [the recheck, all 60 outcomes and outstanding criteria](CH13_Interface_Check_Results.md). The historical evidence below remains tied to its original revision.
+**Requirement verification at d5041df.** Table 2 now records 22 of 31 requirements verified at prototype scope. The three new results cover media admission, administrative audit and retirement of the local installation. Reproduction commands, 20 media decisions, 36 administrative outcomes, and packaged HTTP runs are in the [verification record](../../evidence/ch13/requirement-closure/verification.txt). The current requirements are in the [consolidated crosswalk](consolidated_traceability.csv).
+
+**Earlier interface verification.** Follow-up product 0c8d527c782d7e8af5be4eef1e56c2e415c967e8 has 60 PASS and 0 PARTIAL within the team-approved classroom workload scope interface confirmations and 19 verified prototype requirements out of 31. Previous full-stack evidence is pinned to f4d250e. See [the recheck, all 60 outcomes and outstanding criteria](CH13_Interface_Check_Results.md). The historical evidence below remains tied to its original revision.
 
 The later delivery at source 378abf1 includes a tested macOS arm64 CPython 3.9.6 lock, named classroom-use supplier decisions and a native-model readback. Local verification passed 35 Vue tests, five targeted Java storage tests, and 36 Python tests with five subtests from the lock. The defect register contains 21 entries, 20 closed. See evidence/ch13/final-report-audit/.
 

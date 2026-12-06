@@ -1,5 +1,9 @@
 # Chapter 13 model reconciliation, December 6
 
+## Local implementation follow-up at d5041df
+
+Native requirements 3.1.2 (#254317), 3.5.5 (#254318, D5) and 3.6.7 (#254376, D6/D9) now have local execution evidence for the media matrix, successful and denied administrative writes, and installation-wide retirement. The Word report and CSV incorporate these local results. The exported model below records the earlier online revision. [Current local evidence](../../evidence/ch13/requirement-closure/verification.txt)
+
 ## Final online readback, 2026-12-06 07:46:41 UTC
 
 D9: verified the final native export and new native PNG diagrams for INT13 (320368) and I² (309955). Online descriptions updated and read back: IF06, IF08, IF13, IF14, INT13, requirements 3.1.2 (254317), 3.3.2 (254326) and 3.6.5 (254338). The 15 conduits retained their component endpoints. Additional proposed requirement edges were not asserted as newly created. Earlier worksheet descriptions below are historical. See evidence/ch13/final-report-audit/native-model-readback.json.

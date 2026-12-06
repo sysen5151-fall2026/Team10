@@ -1,0 +1,422 @@
+{
+  "startedUTC": "2026-12-06T20:21:29.927493+00:00",
+  "http": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "actor": null,
+      "status": 200,
+      "requestId": "d7c33d93-99d3-4dc8-b527-daaa200a1ec6"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "actor": null,
+      "status": 200,
+      "requestId": "bbec2e8b-cad6-44d1-a734-e1f148b84353"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "actor": null,
+      "status": 200,
+      "requestId": "b44c21d2-a829-43c4-b7a2-0a05c437886b"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "actor": null,
+      "status": 200,
+      "requestId": "4dfc6a89-80bf-490b-bde5-5db1c42b1471"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "actor": null,
+      "status": 200,
+      "requestId": "ab30a76d-39c6-49be-a1c8-e5735a0ef602"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users",
+      "actor": "admin",
+      "status": 200,
+      "requestId": "3216b510-eb05-4fbb-9205-0b49413953ca"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "actor": null,
+      "status": 200,
+      "requestId": "9ece5b08-3ffa-4cc5-8bfb-3e00d594823f"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me",
+      "actor": "retirement-fixture",
+      "status": 200,
+      "requestId": "87fcfb08-282d-49fe-8665-3e7292fb8529"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/e60951ab-dc1c-4366-8f30-90afe581fc52/deactivate",
+      "actor": "admin",
+      "status": 200,
+      "requestId": "ae1ac7a7-dc3e-47ac-82b4-a5e9b2c57a81"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me",
+      "actor": "retirement-fixture",
+      "status": 403,
+      "requestId": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "actor": null,
+      "status": 401,
+      "requestId": "009a735b-ba8c-40c8-b592-937e8ec633b3"
+    },
+    {
+      "method": "PUT",
+      "path": "/organization/policy",
+      "actor": "reviewer",
+      "status": 403,
+      "requestId": "6e9e4e8e-ecb4-4a55-8d4b-e8b3b73ee846"
+    },
+    {
+      "method": "PUT",
+      "path": "/organization/policy",
+      "actor": "enterprise",
+      "status": 200,
+      "requestId": "ba1caa1f-d36d-494d-8ef3-5f0b6cc29489"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/audit",
+      "actor": "admin",
+      "status": 200,
+      "requestId": "44d62fa2-6a99-4768-bbc1-5464e980d823"
+    },
+    {
+      "method": "GET",
+      "path": "/vehicles",
+      "actor": "driver",
+      "status": 200,
+      "requestId": "e38bc0be-8968-42d3-a555-ce36572beb20"
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "actor": "driver",
+      "status": 400,
+      "requestId": "08d1ec07-cd93-45f5-af2c-46d51c840c7d"
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "actor": "driver",
+      "status": 200,
+      "requestId": "8632412a-9aea-4d88-8575-9742e365a2f7"
+    },
+    {
+      "method": "GET",
+      "path": "/assets",
+      "actor": "driver",
+      "status": 200,
+      "requestId": "f5059ea4-e997-4d90-9000-ceca44a9bc17"
+    },
+    {
+      "method": "POST",
+      "path": "/releases",
+      "actor": "researcher",
+      "status": 200,
+      "requestId": "88261406-c3be-4103-927a-46fa656bc60e"
+    },
+    {
+      "method": "POST",
+      "path": "/releases/4409c874-c47f-40b4-a56a-31a6f61a9275/evaluation",
+      "actor": "researcher",
+      "status": 200,
+      "requestId": "a319e24d-9750-4b0a-9dae-f8a91d2f7633"
+    },
+    {
+      "method": "POST",
+      "path": "/releases/4409c874-c47f-40b4-a56a-31a6f61a9275/approve",
+      "actor": "reviewer",
+      "status": 200,
+      "requestId": "f15a0a26-fd15-4d74-b507-2bdde9a81f02"
+    },
+    {
+      "method": "POST",
+      "path": "/releases/4409c874-c47f-40b4-a56a-31a6f61a9275/publish",
+      "actor": "admin",
+      "status": 200,
+      "requestId": "dde37b25-48b6-4da5-8163-d17be0caaadb"
+    },
+    {
+      "method": "POST",
+      "path": "/releases",
+      "actor": "researcher",
+      "status": 200,
+      "requestId": "0a69cd79-4ea3-4119-9cab-5032c5325112"
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "actor": "driver",
+      "status": 200,
+      "requestId": "1ce6cdbf-9a98-4638-b1a9-f80c8c66b9bb"
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/7cae92b7-6332-43a5-be85-160b9f15cf7b",
+      "actor": "reviewer",
+      "status": 200,
+      "requestId": "56753c77-ee15-4438-b3c3-e70aaf708227"
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/7cae92b7-6332-43a5-be85-160b9f15cf7b",
+      "actor": "reviewer",
+      "status": 200,
+      "requestId": "88eb41de-680f-47fc-b768-791da260ad4d"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/retirement/complete",
+      "actor": "reviewer",
+      "status": 403,
+      "requestId": "7c7bb221-8acd-4f57-93eb-acb415ca7a6c"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/retirement/complete",
+      "actor": "admin",
+      "status": 400,
+      "requestId": "58acd10e-d54e-4404-970b-e228d992fa58"
+    },
+    {
+      "method": "POST",
+      "path": "/assets/b76e9a6b-c1e1-4a3c-93aa-cd13d56f6ff3/disposition/ARCHIVE",
+      "actor": "admin",
+      "status": 200,
+      "requestId": "90578722-b72f-483b-a69f-d77f2b31e945"
+    },
+    {
+      "method": "POST",
+      "path": "/assets/b76e9a6b-c1e1-4a3c-93aa-cd13d56f6ff3/disposition/EXPORT",
+      "actor": "admin",
+      "status": 200,
+      "requestId": "637e946f-b62f-4627-82d3-3184ccc43358"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/retirement",
+      "actor": "admin",
+      "status": 200,
+      "requestId": "a4b4f568-27de-4409-bab3-fe741094a21c"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/retirement/complete",
+      "actor": "admin",
+      "status": 400,
+      "requestId": "f34c26d7-bc4e-4d96-bf49-4067b070d28f"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/retirement/complete",
+      "actor": "admin",
+      "status": 400,
+      "requestId": "35004b84-4a54-4e7b-bff5-a1b73b1dfb65"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/retirement/complete",
+      "actor": "admin",
+      "status": 200,
+      "requestId": "73cb9eb5-5eaf-40c1-8aa3-096fa80ae690"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me",
+      "actor": "admin",
+      "status": 410,
+      "requestId": null
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/7cae92b7-6332-43a5-be85-160b9f15cf7b",
+      "actor": "driver",
+      "status": 410,
+      "requestId": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "actor": null,
+      "status": 410,
+      "requestId": null
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me",
+      "actor": "admin",
+      "status": 410,
+      "requestId": null
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/7cae92b7-6332-43a5-be85-160b9f15cf7b",
+      "actor": "driver",
+      "status": 410,
+      "requestId": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "actor": null,
+      "status": 410,
+      "requestId": null
+    }
+  ],
+  "jarSha256": "b8665608f68c573d0609f11cd7cbce4a9c05a1cf3757c8d86fedb4fb05968a1d",
+  "workerSourceSha256": "61b3208d239cf6498ba61d803dd30c13fb05320175154ed6e70660a888cf42f9",
+  "policyAudit": [
+    {
+      "requestId": "6e9e4e8e-ecb4-4a55-8d4b-e8b3b73ee846",
+      "actorId": "4e5aadba-c427-4e99-8014-5a898e43a5fe",
+      "action": "policy",
+      "resourceId": "/api/organization/policy",
+      "createdAt": "2026-12-06T20:21:49.688842Z",
+      "outcome": "REJECTED"
+    },
+    {
+      "requestId": "ba1caa1f-d36d-494d-8ef3-5f0b6cc29489",
+      "actorId": "a91a4969-2904-48d2-be2c-8895b3cd8fe6",
+      "action": "POLICY_CHANGE",
+      "resourceId": "214a6b42-8cf0-49c7-9fc0-2dd195cb8566",
+      "createdAt": "2026-12-06T20:21:49.699301Z",
+      "outcome": "SUCCESS"
+    }
+  ],
+  "input": {
+    "assetId": "b76e9a6b-c1e1-4a3c-93aa-cd13d56f6ff3",
+    "sha256": "6acf2f543a884d1f9e73426a4a8569de9b4c34e98b90fdb9b6ddaea4091bc1ef",
+    "capturedAt": "2026-01-01T00:00:00Z",
+    "sourceId": "simulated:retirement-workflow",
+    "missingTimeCode": "MISSING_CAPTURE_TIME"
+  },
+  "operatingJob": {
+    "jobId": "7cae92b7-6332-43a5-be85-160b9f15cf7b",
+    "releaseId": "4409c874-c47f-40b4-a56a-31a6f61a9275",
+    "pipeline": "yolo-inference",
+    "modelVersion": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "exportSha256": "41c6c9f0db1529e4a3ed1bc64d97cc608cf303696c831cb165fae9fe19bb998d"
+  },
+  "receipt": {
+    "state": "COMPLETE",
+    "decisionId": "12644a5b-6335-4b27-8e38-d778c904b29a",
+    "authorizedBy": "3cbaf6a5-cb82-41cd-a149-370193ad5c8e",
+    "authorizedAt": "2026-12-06T20:21:51.071581Z",
+    "completedAt": "2026-12-06T20:21:51.105169Z",
+    "reason": "End of isolated pilot",
+    "custodian": "Classroom evidence custodian",
+    "inventory": {
+      "evidence": [
+        {
+          "id": "b76e9a6b-c1e1-4a3c-93aa-cd13d56f6ff3",
+          "name": "scenario.png",
+          "disposition": "ARCHIVED",
+          "reference": "uploads/8811bfff-1bd9-4a10-8763-ce12dc87525c/2026/12/b76e9a6b-c1e1-4a3c-93aa-cd13d56f6ff3/original.png",
+          "originalSha256": "6acf2f543a884d1f9e73426a4a8569de9b4c34e98b90fdb9b6ddaea4091bc1ef"
+        }
+      ],
+      "jobs": [
+        {
+          "id": "7cae92b7-6332-43a5-be85-160b9f15cf7b",
+          "assetId": "b76e9a6b-c1e1-4a3c-93aa-cd13d56f6ff3",
+          "status": "COMPLETED"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "release",
+          "id": "4409c874-c47f-40b4-a56a-31a6f61a9275",
+          "status": "PUBLISHED",
+          "needsTransfer": false
+        },
+        {
+          "kind": "release",
+          "id": "92eecc1e-6b19-4192-bdf2-c0c8ad20559b",
+          "status": "CANDIDATE",
+          "needsTransfer": true
+        }
+      ],
+      "accounts": [
+        "3cbaf6a5-cb82-41cd-a149-370193ad5c8e",
+        "8811bfff-1bd9-4a10-8763-ce12dc87525c",
+        "a91a4969-2904-48d2-be2c-8895b3cd8fe6",
+        "c37efd73-7684-4b54-ae89-e78a6f30b342",
+        "4e5aadba-c427-4e99-8014-5a898e43a5fe",
+        "e928ea94-c51a-46b2-a1dc-07eedb9e3177",
+        "79dae7b1-1930-400c-8bd9-86475401c4e4",
+        "ef81af47-b4c4-4770-aac7-55ef9ce16f5d",
+        "5597314f-bf82-4ef8-85d0-74ad6445ddf6",
+        "e5c61491-4fd3-4834-9b46-e34a2b2f2e42",
+        "05b9126b-c961-474c-834f-36c1f5d1b571",
+        "e60951ab-dc1c-4366-8f30-90afe581fc52"
+      ],
+      "sessions": 5,
+      "providerCredentials": [
+        "openai:environment"
+      ],
+      "blockers": []
+    },
+    "newlyDisabledAccounts": 11,
+    "revokedSessions": 5,
+    "revokedService": "DriveScope worker (X-Worker-Token)",
+    "transferredTaskIds": [
+      "92eecc1e-6b19-4192-bdf2-c0c8ad20559b"
+    ],
+    "closedTaskIds": [
+      "4409c874-c47f-40b4-a56a-31a6f61a9275"
+    ],
+    "providerDecisions": {
+      "openai:environment": {
+        "action": "TRANSFERRED",
+        "reference": "PILOT-51"
+      }
+    },
+    "remainingEnabledAccounts": 0,
+    "remainingSessions": 0
+  },
+  "immediateAccess": {
+    "oldAdminSession": 410,
+    "oldDriverSession": 410,
+    "newLogin": 410,
+    "oldWorkerKey": {
+      "/runtime/yolov8n": 403,
+      "/llm/status": 403,
+      "/llm/config": 403,
+      "/infer": 403
+    },
+    "persistedReceiptMatches": true
+  },
+  "accessAfterProcessRestarts": {
+    "oldAdminSession": 410,
+    "oldDriverSession": 410,
+    "newLogin": 410,
+    "oldWorkerKey": {
+      "/runtime/yolov8n": 403,
+      "/llm/status": 403,
+      "/llm/config": 403,
+      "/infer": 403
+    },
+    "persistedReceiptMatches": true
+  },
+  "status": "PASS",
+  "finishedUTC": "2026-12-06T20:22:05.560541+00:00"
+}

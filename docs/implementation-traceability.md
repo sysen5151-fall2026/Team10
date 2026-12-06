@@ -1,5 +1,7 @@
 # Innoslate-to-Implementation Traceability
 
+For the current verification of 3.1.2, 3.5.5 and 3.6.7, see the [Chapter 13 requirement matrix](ch13/consolidated_traceability.csv) and its [local execution record](../evidence/ch13/requirement-closure/verification.txt).
+
 This earlier crosswalk describes the November 2 export. Chapter 13 uses the later November 22 snapshot and records its limits in [the model reconciliation](ch13/divergence_records.md).
 
 Baseline: [Team 10 Innoslate project 814](https://cloud.innoslate.com/cornell/p/814/dashboard), native export `innoslate-project-814-2026-11-02.xml`, the Team 10 Business and Mission Analysis, and the diagram exports in this repository. This crosswalk distinguishes **implemented**, **partial**, and **not implemented** behavior; a UI label alone is not verification evidence.

@@ -1,0 +1,34 @@
+{
+  "requirement": "3.1.2",
+  "transport": "HTTP/1.1 multipart over loopback",
+  "codec": "H.264",
+  "frames": 2,
+  "width": 32,
+  "height": 32,
+  "jarSha256": "b8665608f68c573d0609f11cd7cbce4a9c05a1cf3757c8d86fedb4fb05968a1d",
+  "cases": [
+    {
+      "fileBytes": 524288000,
+      "transmittedFileBytes": 524288000,
+      "sha256": "c1df1cdcad0ddbdadf13dab7092d9d86568f305d28630d20e63a865cc18868a1",
+      "http": 200,
+      "state": "ACCEPTED",
+      "code": "VALID",
+      "assetDelta": 1,
+      "retainedBlobs": 1,
+      "elapsedSeconds": 10.384,
+      "storedSha256": "c1df1cdcad0ddbdadf13dab7092d9d86568f305d28630d20e63a865cc18868a1"
+    },
+    {
+      "fileBytes": 524288001,
+      "transmittedFileBytes": 524288001,
+      "sha256": "7e382cfc49878203c9327a6fdb5fac5999b37cdcbe9a4841d57cb4b3838e5da2",
+      "http": 413,
+      "state": "REJECTED",
+      "code": "SIZE_LIMIT",
+      "assetDelta": 0,
+      "retainedBlobs": 1,
+      "elapsedSeconds": 3.113
+    }
+  ]
+}

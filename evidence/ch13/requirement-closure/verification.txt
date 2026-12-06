@@ -1,0 +1,123 @@
+DriveScope Live / requirements 3.1.2, 3.5.5 and 3.6.7
+Tested source d5041df12a1b3de0ea8145fb7f19bade3aeee404
+
+Run from repository root using Java 17, Maven 3.9, FFmpeg tools on PATH and the project worker environment.
+worker/.venv/bin/python scripts/ch13/generate_worker_contract.py
+mvn -B -f backend/pom.xml "-Dtest=*Tests,RealWorkerContractIT" package
+(cd frontend && npm test && npm run build)
+worker/.venv/bin/python -m unittest discover -s worker/tests -v
+worker/.venv/bin/python -m unittest discover -s tests -p test_functional_requirements.py -v
+python3 scripts/ch13/verify_media_size_limits.py --json-out /tmp/upload-boundary.json
+worker/.venv/bin/python scripts/ch13/verify_retirement_workflow.py --out /tmp/retirement-http.json
+
+Backend Maven/Surefire output (test summaries and individual observations):
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.975 s -- in com.drivescope.BusinessWorkflowTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.394 s -- in com.drivescope.LlmAccessTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.drivescope.StartupReadinessTests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.861 s -- in com.drivescope.InterfaceConfirmationTests
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.556 s -- in com.drivescope.CaptureMetadataTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.914 s -- in com.drivescope.UserDeactivationTests
+3.5.5 request=be9844f7-9026-4862-a2e1-97b41ba967f7 actor=092c6926-c9f6-4329-b6b8-efb263b4d939 action=create resource=/api/admin/users time=2026-12-06T20:20:42.977057Z outcome=REJECTED
+3.5.5 request=b76e77a9-f8e7-4230-a890-5293dbe9c48f actor=5d332caa-40e9-45cb-b95a-a43821a841d7 action=USER_CREATE resource=cae53bd4-6608-42de-b239-fedbcf2eec7b time=2026-12-06T20:20:43.094899Z outcome=SUCCESS
+3.5.5 request=b74c564b-0a04-4c1d-b1fe-bb4a4fdc9c70 actor=092c6926-c9f6-4329-b6b8-efb263b4d939 action=member resource=/api/organization/members time=2026-12-06T20:20:43.220709Z outcome=REJECTED
+3.5.5 request=237ce86a-39f2-46e6-afba-e091f438a25a actor=cae53bd4-6608-42de-b239-fedbcf2eec7b action=MEMBER_CREATE resource=796d818e-b3ac-4ce1-a9d6-15551ab6d7ec time=2026-12-06T20:20:43.335876Z outcome=SUCCESS
+3.5.5 request=e67d27a8-e527-4b41-9fd8-ce9c27151f7c actor=4a7ab5ca-16c5-4aa8-ab90-b0a32cba4353 action=resetPassword resource=796d818e-b3ac-4ce1-a9d6-15551ab6d7ec time=2026-12-06T20:20:43.463694Z outcome=REJECTED
+3.5.5 request=2f81b1e1-a974-453e-8886-ff728f451f61 actor=cae53bd4-6608-42de-b239-fedbcf2eec7b action=MEMBER_PASSWORD_RESET resource=796d818e-b3ac-4ce1-a9d6-15551ab6d7ec time=2026-12-06T20:20:43.579706Z outcome=SUCCESS
+3.5.5 request=40d65cf8-cc75-4856-a426-3d4dcba9bf9e actor=796d818e-b3ac-4ce1-a9d6-15551ab6d7ec action=policy resource=/api/organization/policy time=2026-12-06T20:20:43.591055Z outcome=REJECTED
+3.5.5 request=7d6a298f-9b19-4056-b3a3-906e6ed292c8 actor=cae53bd4-6608-42de-b239-fedbcf2eec7b action=POLICY_CHANGE resource=c99905db-8cfb-4564-b2e6-db7eb74045e1 time=2026-12-06T20:20:43.595463Z outcome=SUCCESS
+3.5.5 request=e5a74587-d5ec-4a33-99de-4d59f097dda9 actor=796d818e-b3ac-4ce1-a9d6-15551ab6d7ec action=createModel resource=/api/vehicles/models time=2026-12-06T20:20:43.610515Z outcome=REJECTED
+3.5.5 request=798f4bf5-7454-4020-b1bd-25db482873c3 actor=cae53bd4-6608-42de-b239-fedbcf2eec7b action=VEHICLE_MODEL_CREATE resource=85d6632c-7b29-4de1-9ac3-644ad8a34e38 time=2026-12-06T20:20:43.616193Z outcome=SUCCESS
+3.5.5 request=9a293841-4c2a-43f2-a438-35f37b9c706e actor=4a7ab5ca-16c5-4aa8-ab90-b0a32cba4353 action=updateModel resource=85d6632c-7b29-4de1-9ac3-644ad8a34e38 time=2026-12-06T20:20:43.627707Z outcome=REJECTED
+3.5.5 request=664b9bc8-8685-4bfa-b0d5-45199e3078ab actor=cae53bd4-6608-42de-b239-fedbcf2eec7b action=VEHICLE_MODEL_UPDATE resource=85d6632c-7b29-4de1-9ac3-644ad8a34e38 time=2026-12-06T20:20:43.631568Z outcome=SUCCESS
+3.5.5 request=27bdd580-a397-4862-8332-d223f6eb65a6 actor=796d818e-b3ac-4ce1-a9d6-15551ab6d7ec action=register resource=/api/vehicles time=2026-12-06T20:20:43.640333Z outcome=REJECTED
+3.5.5 request=b4dde305-655d-4f42-bd82-f4e8fce42621 actor=cae53bd4-6608-42de-b239-fedbcf2eec7b action=VEHICLE_REGISTER resource=c37bb389-7b6f-4f92-b881-8ec99fa33def time=2026-12-06T20:20:43.755828Z outcome=SUCCESS
+3.5.5 request=549eeba7-ae3b-43a5-a3ce-5f5f3b8695bc actor=796d818e-b3ac-4ce1-a9d6-15551ab6d7ec action=bind resource=/api/vehicles/bind time=2026-12-06T20:20:43.764083Z outcome=REJECTED
+3.5.5 request=d0c3bfd8-20a3-4dea-abf0-8430c6a5fed3 actor=0eaf7fc3-0843-4d60-bac4-c4e9140eb3bc action=VEHICLE_BIND resource=c37bb389-7b6f-4f92-b881-8ec99fa33def time=2026-12-06T20:20:43.882502Z outcome=SUCCESS
+3.5.5 request=dcfb5c7c-7f56-4631-83db-517fa7197191 actor=796d818e-b3ac-4ce1-a9d6-15551ab6d7ec action=transfer resource=c37bb389-7b6f-4f92-b881-8ec99fa33def time=2026-12-06T20:20:43.888401Z outcome=REJECTED
+3.5.5 request=97d02aa0-b0de-4d0c-89fe-4bf191fdf8b8 actor=cae53bd4-6608-42de-b239-fedbcf2eec7b action=VEHICLE_TRANSFER resource=c37bb389-7b6f-4f92-b881-8ec99fa33def time=2026-12-06T20:20:44.005811Z outcome=SUCCESS
+3.5.5 request=d8e10237-99b8-4ea4-a6b6-b326009790f6 actor=796d818e-b3ac-4ce1-a9d6-15551ab6d7ec action=recordPermission resource=c8fb11e1-00c4-4136-887d-75448fe78303 time=2026-12-06T20:20:44.114939Z outcome=REJECTED
+3.5.5 request=7d222af8-86f5-43dd-8ddc-a335732e8c8a actor=5d332caa-40e9-45cb-b95a-a43821a841d7 action=RESEARCH_PERMISSION_CHANGE resource=c8fb11e1-00c4-4136-887d-75448fe78303 time=2026-12-06T20:20:44.121231Z outcome=SUCCESS
+3.5.5 request=2e597ad0-11e3-4e39-907c-a2701f3290b4 actor=0eaf7fc3-0843-4d60-bac4-c4e9140eb3bc action=nominate resource=/api/releases time=2026-12-06T20:20:44.613452Z outcome=REJECTED
+3.5.5 request=ff02b998-45d8-4966-9e9b-7ebeba99caf8 actor=2a086190-7976-4d0a-8904-28724eab21d4 action=RELEASE_NOMINATE resource=3e976463-e164-4222-b756-e4027cf8dc6d time=2026-12-06T20:20:44.617498Z outcome=SUCCESS
+3.5.5 request=0632d6bd-7f3b-4b7c-ae40-849c00f9fa99 actor=0eaf7fc3-0843-4d60-bac4-c4e9140eb3bc action=attach resource=3e976463-e164-4222-b756-e4027cf8dc6d time=2026-12-06T20:20:44.622382Z outcome=REJECTED
+3.5.5 request=aca57307-152f-4a17-b44d-9ba8a707b7d0 actor=2a086190-7976-4d0a-8904-28724eab21d4 action=RELEASE_EVALUATION resource=3e976463-e164-4222-b756-e4027cf8dc6d time=2026-12-06T20:20:44.624997Z outcome=SUCCESS
+3.5.5 request=7456bbc8-21b2-48b9-a9e8-152d73eb8aa7 actor=0eaf7fc3-0843-4d60-bac4-c4e9140eb3bc action=approve resource=3e976463-e164-4222-b756-e4027cf8dc6d time=2026-12-06T20:20:44.628489Z outcome=REJECTED
+3.5.5 request=adac660d-8d4e-4843-9fd0-55e8305da885 actor=092c6926-c9f6-4329-b6b8-efb263b4d939 action=RELEASE_APPROVE resource=3e976463-e164-4222-b756-e4027cf8dc6d time=2026-12-06T20:20:44.631142Z outcome=SUCCESS
+3.5.5 request=24194dfe-c3bd-4b6c-a741-38eba1113bf9 actor=2a086190-7976-4d0a-8904-28724eab21d4 action=publish resource=3e976463-e164-4222-b756-e4027cf8dc6d time=2026-12-06T20:20:44.633500Z outcome=REJECTED
+3.5.5 request=a3417419-07c9-4040-971d-a2bcb2c651d2 actor=5d332caa-40e9-45cb-b95a-a43821a841d7 action=RELEASE_PUBLISH resource=3e976463-e164-4222-b756-e4027cf8dc6d time=2026-12-06T20:20:44.634978Z outcome=SUCCESS
+3.5.5 request=31e0e893-2f18-4f1b-8b03-d9198f372ad2 actor=0eaf7fc3-0843-4d60-bac4-c4e9140eb3bc action=nominate resource=/api/releases time=2026-12-06T20:20:44.637499Z outcome=REJECTED
+3.5.5 request=3d75d6a9-a70b-4ef3-a3a4-3fb4784b0e83 actor=2a086190-7976-4d0a-8904-28724eab21d4 action=RELEASE_NOMINATE resource=f4b7064f-2577-44d1-9a3c-e5b0e6034f15 time=2026-12-06T20:20:44.639079Z outcome=SUCCESS
+3.5.5 request=516c689c-8698-41c9-b68b-b9eb83b20a62 actor=0eaf7fc3-0843-4d60-bac4-c4e9140eb3bc action=reject resource=f4b7064f-2577-44d1-9a3c-e5b0e6034f15 time=2026-12-06T20:20:44.641706Z outcome=REJECTED
+3.5.5 request=54f3baaf-644e-4236-b74e-138fe9f151e8 actor=092c6926-c9f6-4329-b6b8-efb263b4d939 action=RELEASE_REJECT resource=f4b7064f-2577-44d1-9a3c-e5b0e6034f15 time=2026-12-06T20:20:44.644321Z outcome=SUCCESS
+3.5.5 request=23ee1e3b-ebc8-41fe-abce-1950f7b56d92 actor=0eaf7fc3-0843-4d60-bac4-c4e9140eb3bc action=importMini resource=/api/admin/datasets/nuscenes/import-mini time=2026-12-06T20:20:44.889990Z outcome=REJECTED
+3.5.5 request=eb26693b-9a89-4dcf-8d21-c415ec5e98dc actor=5d332caa-40e9-45cb-b95a-a43821a841d7 action=DATASET_IMPORT resource=v1.0-mini time=2026-12-06T20:20:44.901256Z outcome=SUCCESS
+3.5.5 request=6f2c60f9-abab-4eb4-8589-a07509cbc5f1 actor=0eaf7fc3-0843-4d60-bac4-c4e9140eb3bc action=configure resource=/api/llm/config time=2026-12-06T20:20:44.911895Z outcome=REJECTED
+3.5.5 request=befdb940-84fc-4c10-b410-19110a3e26ac actor=5d332caa-40e9-45cb-b95a-a43821a841d7 action=LLM_CONFIGURATION resource=platform time=2026-12-06T20:20:44.915484Z outcome=SUCCESS
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.207 s -- in com.drivescope.AdministrativeAuditTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.746 s -- in com.drivescope.InstallationRetirementTests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.156 s -- in com.drivescope.StorageGuardrailTests
+INPUT_MATRIX case=01 JPEG bytes=643 expected=ACCEPTED/VALID actual=ACCEPTED/VALID http=200
+INPUT_MATRIX case=02 PNG bytes=69 expected=ACCEPTED/VALID actual=ACCEPTED/VALID http=200
+INPUT_MATRIX case=03 H.264 MP4 bytes=1592 expected=ACCEPTED/VALID actual=ACCEPTED/VALID http=200
+INPUT_MATRIX case=04 H.264 MOV bytes=1539 expected=ACCEPTED/VALID actual=ACCEPTED/VALID http=200
+INPUT_MATRIX case=05 WebP bytes=44 expected=ACCEPTED/VALID actual=ACCEPTED/VALID http=200
+INPUT_MATRIX case=06 MJPEG AVI bytes=6266 expected=ACCEPTED/VALID actual=ACCEPTED/VALID http=200
+INPUT_MATRIX case=07 exact 1920x1080 bytes=6121 expected=ACCEPTED/VALID actual=ACCEPTED/VALID http=200
+INPUT_MATRIX case=08 width above 1920 bytes=6125 expected=REJECTED/RESOLUTION_LIMIT actual=REJECTED/RESOLUTION_LIMIT http=400
+INPUT_MATRIX case=09 height above 1080 bytes=181 expected=REJECTED/RESOLUTION_LIMIT actual=REJECTED/RESOLUTION_LIMIT http=400
+INPUT_MATRIX case=10 missing capture time bytes=69 expected=REJECTED/MISSING_CAPTURE_TIME actual=REJECTED/MISSING_CAPTURE_TIME http=400
+INPUT_MATRIX case=11 missing source ID bytes=69 expected=REJECTED/MISSING_SOURCE_ID actual=REJECTED/MISSING_SOURCE_ID http=400
+INPUT_MATRIX case=12 malformed capture time bytes=69 expected=REJECTED/INVALID_CAPTURE_TIME actual=REJECTED/INVALID_CAPTURE_TIME http=400
+INPUT_MATRIX case=13 missing MIME bytes=643 expected=REJECTED/UNSUPPORTED_FORMAT actual=REJECTED/UNSUPPORTED_FORMAT http=400
+INPUT_MATRIX case=14 unsupported MIME bytes=643 expected=REJECTED/UNSUPPORTED_FORMAT actual=REJECTED/UNSUPPORTED_FORMAT http=400
+INPUT_MATRIX case=15 MIME and signature disagree bytes=643 expected=REJECTED/UNSUPPORTED_FORMAT actual=REJECTED/UNSUPPORTED_FORMAT http=400
+INPUT_MATRIX case=16 extension and MIME disagree bytes=69 expected=REJECTED/UNSUPPORTED_FORMAT actual=REJECTED/UNSUPPORTED_FORMAT http=400
+INPUT_MATRIX case=17 truncated PNG pixels bytes=45 expected=REJECTED/CORRUPT_MEDIA actual=REJECTED/CORRUPT_MEDIA http=400
+INPUT_MATRIX case=18 truncated H.264 MP4 bytes=796 expected=REJECTED/CORRUPT_MEDIA actual=REJECTED/CORRUPT_MEDIA http=400
+INPUT_MATRIX case=19 MPEG-4 Part 2 in MP4 bytes=937 expected=REJECTED/UNSUPPORTED_FORMAT actual=REJECTED/UNSUPPORTED_FORMAT http=400
+INPUT_MATRIX case=20 declared 500 MiB plus one bytes=524288001 expected=REJECTED/SIZE_LIMIT actual=REJECTED/SIZE_LIMIT http=400
+INPUT_DISPATCH path=/api/jobs sameLength=true expected=INPUT_CHANGED actual=INPUT_CHANGED jobsAdded=0
+INPUT_DISPATCH path=/api/experiments sameLength=true expected=INPUT_CHANGED actual=INPUT_CHANGED jobsAdded=0
+INPUT_DISPATCH path=/api/realtime/frame sameLength=true expected=INPUT_CHANGED actual=INPUT_CHANGED jobsAdded=0
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.497 s -- in com.drivescope.InputValidationMatrixTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.918 s -- in com.drivescope.AsyncUnavailablePersistenceTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.drivescope.service.WorkerResultContractTests
+[INFO] Tests run: 33, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in com.drivescope.service.RealWorkerContractIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.688 s -- in com.drivescope.DriveScopeApplicationTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.245 s -- in com.drivescope.AuthAndRoleTests
+[INFO] Tests run: 101, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Finished at: 2026-12-06T15:21:08-05:00
+
+Individual Java tests:
+PASS com.drivescope.UserDeactivationTests.administratorRevokesAllSessionsAndReconcilesRetiredUserEvidence
+PASS com.drivescope.UserDeactivationTests.selfDeactivationIsDeniedAndUnknownAccountReturnsNotFound
+
+Individual Java tests:
+PASS com.drivescope.InstallationRetirementTests.interruptedCredentialRevocationRecoversOnceAfterRestart
+PASS com.drivescope.InstallationRetirementTests.reconcilesEvidenceAndTasksRevokesEveryCredentialAndStaysClosedAfterRestart
+
+Frontend tests:
+ Test Files  3 passed (3)
+      Tests  41 passed (41)
+
+Frontend production build:
+✓ built in 2.22s
+
+Worker tests:
+test_validated_media_digest_is_checked_before_cache_reuse_and_after_inference (test_independent_guardrails.ProviderAndArtifactTests) ... 127.0.0.1 - - [06/Dec/2026 15:19:31] "POST /infer HTTP/1.1" 200 -
+test_backend_exclusive_lock_waits_for_worker_http_requests_to_drain (test_worker_retirement.WorkerRetirementTests) ... ok
+test_old_service_token_loses_every_protected_route_and_stays_revoked_after_restart (test_worker_retirement.WorkerRetirementTests) ... ok
+Ran 37 tests in 30.172s
+OK
+
+Additional functional regression:
+Ran 4 tests in 0.347s
+OK
+
+Worker result/OpenAPI contract:
+33 passed, 0 failed
+
+Packaged end-to-end HTTP evidence (same tested JAR, SHA-256 b8665608f68c573d0609f11cd7cbce4a9c05a1cf3757c8d86fedb4fb05968a1d)
+upload-boundary.json: 524288000 bytes = HTTP 200, identical stored digest; 524288001 bytes = HTTP 413, zero additional assets.
+retirement-http.json: 40 API responses; completed real YOLO job, archived original and verified export, then reconciled all local user sessions and worker access. Old backend credentials returned HTTP 410 and all four protected worker routes returned HTTP 403 after restart. External provider disposition used a simulated transfer reference.
