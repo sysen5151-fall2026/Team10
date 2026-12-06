@@ -19,6 +19,7 @@ public class GovernanceAuditConfig implements WebMvcConfigurer {
         registry.addInterceptor(new HandlerInterceptor() {
             @Override public void afterCompletion(HttpServletRequest request, HttpServletResponse response,
                                                   Object handler, Exception exception) {
+                // Every rejected state-changing API call by an authenticated user is audited (SRD-1.5.5).
                 if (response.getStatus()<400 || "GET".equals(request.getMethod()) || !(handler instanceof HandlerMethod method)) return;
                 var auth = SecurityContextHolder.getContext().getAuthentication();
                 if (auth==null || !(auth.getPrincipal() instanceof AppUser user)) return;
@@ -26,6 +27,6 @@ public class GovernanceAuditConfig implements WebMvcConfigurer {
                 Object resource = variables instanceof Map<?,?> map ? map.get("id") : null;
                 audit.rejected(user, method.getMethod().getName(), resource, response.getStatus());
             }
-        }).addPathPatterns("/api/reviews/**","/api/assets/*/disposition/**");
+        }).addPathPatterns("/api/**").excludePathPatterns("/api/auth/login");
     }
 }
