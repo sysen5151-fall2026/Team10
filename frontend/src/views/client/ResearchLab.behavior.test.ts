@@ -24,6 +24,23 @@ describe('ResearchLab behavioral guardrails', () => {
     expect(wrapper.text()).toContain('pipeline runs')
   })
 
+  it('excludes unverified model claims from the comparison table', async () => {
+    const result = { detectionCounts: {}, llm: {
+      verificationStatus: 'UNVERIFIED', status: 'COMPLETED',
+      rawAnswer: { summary: 'A red car is visible', riskAssessment: { overallLevel: 'HIGH' } },
+    } }
+    vi.mocked(analysisApi.create).mockResolvedValue({
+      id: 'blind-test', assetName: 'black.png', modelKey: 'yolo-llm', status: 'COMPLETED',
+      resultJson: JSON.stringify(result),
+    } as any)
+    const wrapper = mount(ResearchLab)
+    await vi.waitFor(() => expect(wrapper.find('select').element.value).toBe('asset-1'))
+    await wrapper.get('button.primary').trigger('click')
+    await vi.waitFor(() => expect(wrapper.get('tbody').text()).toContain('UNVERIFIED'))
+    expect(wrapper.get('tbody').text()).not.toMatch(/HIGH|red car/i)
+    expect(wrapper.find('.experiment-results > article > p').text()).toMatch(/excluded from comparison/)
+  })
+
   it('disables execution when no test data is selected', async () => {
     vi.mocked(assetApi.list).mockResolvedValue([])
     const wrapper = mount(ResearchLab)

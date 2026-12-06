@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import importlib.util
 import json
 import sys
@@ -179,6 +180,27 @@ class ProviderAndArtifactTests(unittest.TestCase):
             self.assertEqual(status, 422)
             self.assertIn("missing", payload["error"].lower())
 
+    def test_infer_request_fields_and_cache_pipeline_identity(self):
+        import cv2
+        with tempfile.TemporaryDirectory() as tmp:
+            image = Path(tmp) / "black.png"
+            cv2.imwrite(str(image), np.zeros((80, 100, 3), np.uint8))
+            body = {"path": str(image), "jobId": "same-job", "requestId": "trace"}
+            with patch.object(worker, "STORAGE", Path(tmp).resolve()):
+                for key, expected in [("yolov8n", "yolo-inference"), ("ms2-yolov8n", "ms2-parallel-yolo-inference")]:
+                    status, result = self.request_worker(dict(body, modelKey=key), worker.WORKER_TOKEN)
+                    self.assertEqual(status, 200)
+                    self.assertEqual(result["mode"], expected)
+                for invalid in [dict(body, modelKey="other"), dict(body, jobId=42),
+                                dict(body, requestId=None), dict(body, path=False), []]:
+                    status, _ = self.request_worker(invalid, worker.WORKER_TOKEN)
+                    self.assertEqual(status, 422)
+                for missing in ["path", "jobId", "requestId"]:
+                    invalid = dict(body)
+                    del invalid[missing]
+                    status, _ = self.request_worker(invalid, worker.WORKER_TOKEN)
+                    self.assertEqual(status, 422)
+
     def test_corrupt_video_is_rejected_before_inference(self):
         with tempfile.TemporaryDirectory() as tmp:
             corrupt = Path(tmp) / "corrupt.mp4"; corrupt.write_bytes(b"not a video")
@@ -216,9 +238,29 @@ class ProviderAndArtifactTests(unittest.TestCase):
                     llm.validate_output(value)
 
     def test_campaign_summary_is_internally_consistent(self):
-        summary_path = ROOT.parent / "artifacts" / "ms2_worker_campaign" / "summary.json"
-        with summary_path.open() as stream:
-            summary = json.load(stream)
+        import cv2
+        sys.path.insert(0, str(ROOT.parent))
+        from scripts.run_ms2_worker_campaign import run_campaign
+
+        media = ROOT.parent / "verification/dashboard-result.png"
+        image = cv2.imread(str(media))
+        expected_size = f"{image.shape[1]}x{image.shape[0]}"
+        expected_hash = hashlib.sha256(media.read_bytes()).hexdigest()
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "new-campaign"
+            run_campaign(media, out)
+            summary = json.loads((out / "summary.json").read_text())
+            with (out / "raw.csv").open() as stream:
+                rows = list(csv.DictReader(stream))
+            self.assertEqual(len(rows), 30)
+            for row in rows:
+                self.assertEqual(row["resolution"], expected_size)
+                self.assertEqual(row["input_sha256"], expected_hash)
+                self.assertEqual(row["frames"], "1")
+            invalid = Path(tmp) / "undecodable.jpg"
+            invalid.write_bytes(b"invalid")
+            with self.assertRaisesRegex(ValueError, "Cannot decode"):
+                run_campaign(invalid, Path(tmp) / "invalid-campaign")
         self.assertEqual(summary["runCount"], 30)
         self.assertEqual(summary["uniqueRunIds"], 30)
         self.assertEqual(summary["statusCounts"].get("VALID"), 30)

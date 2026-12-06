@@ -35,7 +35,7 @@ class AsyncUnavailablePersistenceTests {
         Path input = Files.createTempFile("drivescope-e2e", ".jpg");
         Path output = Files.createTempFile("drivescope-e2e", ".json");
         String response = """
-          {"schemaVersion":"drivescope-worker-result-v1","inputSha256":"sha-e2e","evidenceLink":{"inputReference":"e2e.jpg","modelVersion":"yolov8n-sha256:test"},"mode":"yolo-inference","modelVersion":"yolov8n-sha256:test","detections":[],
+          {"schemaVersion":"drivescope-worker-result-v1","inputSha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","evidenceLink":{"inputReference":"e2e.jpg","modelVersion":"yolov8n-sha256:test"},"notice":"Advisory only.","mode":"yolo-inference","modelVersion":"yolov8n-sha256:test","detections":[],
           "roadGeometry":{"status":"UNAVAILABLE","method":"clrnet-unavailable-classical-fallback-v1","reason":"CLRNet unavailable","warning":"fallback"},
           "tracking":{"status":"INSUFFICIENT_EVIDENCE","method":"same-class-centroid-association-v1","reason":"Need two observations"},
           "trajectoryPrediction":{"status":"INSUFFICIENT_EVIDENCE","method":"constant-image-velocity-v1","reason":"Need three observations"},
@@ -52,7 +52,7 @@ class AsyncUnavailablePersistenceTests {
             service.analyze(job);
             long deadline=System.currentTimeMillis()+7000; while(System.currentTimeMillis()<deadline && job.getStatus()!=JobStatus.COMPLETED) Thread.sleep(50);
             assertEquals(JobStatus.COMPLETED, job.getStatus(), job.getErrorMessage()); assertTrue(saved.stream().anyMatch(j -> j.getResultJson()!=null && j.getResultJson().contains("clrnet-unavailable-classical-fallback-v1")));
-            assertEquals("drivescope-worker-result-v1", job.getSchemaVersion()); assertEquals("sha-e2e", job.getInputSha256()); assertNotNull(job.getEvidenceLinkJson());
+            assertEquals("drivescope-worker-result-v1", job.getSchemaVersion()); assertEquals("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", job.getInputSha256()); assertNotNull(job.getEvidenceLinkJson());
         } finally { server.stop(0); Files.deleteIfExists(input); Files.deleteIfExists(output); }
     }
 }

@@ -3,6 +3,7 @@ package com.drivescope.controller;
 import com.drivescope.repository.MediaAssetRepository;
 import com.drivescope.security.CurrentUser;
 import com.drivescope.service.AssetAccessService;
+import com.drivescope.service.AnalysisService;
 import com.drivescope.service.StorageService;
 import com.drivescope.service.WorkerClient;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -28,10 +29,12 @@ public class RealtimeController {
         var asset = assets.findById(request.assetId()).orElseThrow();
         access.requireRead(CurrentUser.require(), asset);
         var input = storage.resolve(asset.getRelativePath());
-        return worker.request("/infer", Map.of(
+        JsonNode result = worker.request("/infer", Map.of(
                 "modelKey", "yolov8n",
                 "path", input.toString(),
                 "requestId", UUID.randomUUID().toString(),
                 "jobId", UUID.randomUUID().toString()));
+        AnalysisService.validateModelResult(result);
+        return result;
     }
 }

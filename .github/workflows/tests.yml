@@ -16,7 +16,13 @@ jobs:
       - run: pip install --no-cache-dir "setuptools<81"
       - run: pip install --no-cache-dir --no-build-isolation mmcv==1.7.2
       - run: pip install --no-cache-dir --no-build-isolation -r worker/requirements.txt pytest
-      - run: python scripts/run_ms2_worker_campaign.py
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - run: pip install jsonschema PyYAML
+      - run: python scripts/ch13/generate_worker_contract.py
+      - run: python scripts/ch13/check_openapi_contract.py
+      - run: mvn -f backend/pom.xml -Dtest=RealWorkerContractIT test
+      # The campaign regression creates its own clean output before reading it.
       - run: pytest -q tests/test_functional_requirements.py worker/tests
   backend:
     runs-on: ubuntu-latest

@@ -54,6 +54,23 @@ class LlmTests(unittest.TestCase):
         self.assertEqual(result['status'],'COMPLETED')
         self.assertEqual(captured['body']['format'],'json')
         self.assertEqual(captured['body']['options']['temperature'],0.0)
+    def test_schema_valid_false_claim_requires_independent_review(self):
+        llm.save_config({'provider':'ollama','model':'fixture','enabled':True})
+        image = Path(self.tmp.name) / 'black.png'
+        cv2.imwrite(str(image), np.zeros((64,64,3), np.uint8))
+        answer = {'summary':'A red car is visible.', 'observations':OBS, 'concerns':['Red car'],
+                  'limitations':['Single frame'], 'directions':DIR, 'cutInConcerns':['Insufficient evidence'],
+                  'riskAssessment':RISK}
+        raw = json.dumps(answer, indent=1)
+        envelope = json.dumps({'model':'fixture', 'message':{'content':raw}}).encode()
+        with patch.object(llm.urllib.request, 'urlopen', return_value=io.BytesIO(envelope)):
+            result = llm.analyze_scene(image, {'detectionCounts':{}})
+        self.assertEqual(result['status'], 'COMPLETED')
+        self.assertEqual(result.get('verificationStatus'), 'UNVERIFIED')
+        self.assertNotIn('answer', result)
+        self.assertEqual(result['rawResponse'], raw)
+        self.assertEqual(result['rawAnswer'], answer)
+
     def test_provider_success_and_safe_failure(self):
         llm.save_config({'provider':'ark','model':'test-vision','apiKey':'test-key-not-real','enabled':True})
         image=Path(self.tmp.name)/'image.jpg';cv2.imwrite(str(image),np.zeros((64,64,3),np.uint8))
@@ -61,7 +78,7 @@ class LlmTests(unittest.TestCase):
         body=json.dumps({'choices':[{'message':{'content':json.dumps(answer)}}]}).encode()
         with patch.object(llm.urllib.request,'urlopen',return_value=io.BytesIO(body)):
             result=llm.analyze_scene(image,{'detectionCounts':{}})
-            self.assertEqual(result['status'],'COMPLETED');self.assertEqual(result['answer'],answer)
+            self.assertEqual(result['status'],'COMPLETED');self.assertEqual(result['rawAnswer'],answer)
         with patch.object(llm.urllib.request,'urlopen',side_effect=urllib.error.HTTPError('https://test',401,'Unauthorized',{},None)):
             result=llm.analyze_scene(image,{})
             self.assertEqual(result['status'],'FAILED');self.assertNotIn('test-key-not-real',json.dumps(result))
@@ -76,7 +93,7 @@ class LlmTests(unittest.TestCase):
             return io.BytesIO(json.dumps(envelope).encode())
         with patch.object(llm.urllib.request,'urlopen',side_effect=respond):
             result=llm.analyze_scene(image,{'detectionCounts':{}})
-        self.assertEqual(result['status'],'COMPLETED');self.assertEqual(result['answer'],answer)
+        self.assertEqual(result['status'],'COMPLETED');self.assertEqual(result['rawAnswer'],answer)
         self.assertEqual(captured['url'],'https://api.openai.com/v1/responses')
         image_part=captured['body']['input'][0]['content'][2]
         self.assertEqual(image_part['type'],'input_image')

@@ -200,7 +200,7 @@ def trajectory_summary(tracks, sampled):
             if gap <= 0 or gap > 5: continue
             vx=(b['center'][0]-a['center'][0])/gap; vy=(b['center'][1]-a['center'][1])/gap
             predictions.append({'trackId':track_id,'label':track['label'],'basisObservations':len(points),'horizonFrames':min(30,max(5,gap*6)),'projectedCenter':[round(b['center'][0]+vx*min(30,max(5,gap*6)),1),round(b['center'][1]+vy*min(30,max(5,gap*6)),1)],'method':'constant-image-velocity-v1'})
-    return {'status':'AVAILABLE' if predictions else 'INSUFFICIENT_EVIDENCE','reason':('Representative sampling does not provide continuous motion evidence.' if sampled else 'At least three nearby same-object observations are required; projections are image-plane estimates, not physical trajectories.'),'predictions':predictions[:50]}
+    return {'status':'AVAILABLE' if predictions else 'INSUFFICIENT_EVIDENCE','method':'constant-image-velocity-v1','reason':('Representative sampling does not provide continuous motion evidence.' if sampled else 'At least three nearby same-object observations are required; projections are image-plane estimates, not physical trajectories.'),'predictions':predictions[:50]}
 
 def attention_risk(frame_detections, geometry, trajectories):
     if not frame_detections:
@@ -404,22 +404,29 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < length < 8192:
                 raise ValueError('Invalid request size')
             request = json.loads(self.rfile.read(length))
+            if not isinstance(request, dict) or not isinstance(request.get('path'), str) or not request['path']:
+                raise ValueError('Expected a nonempty media path')
             path = Path(request['path']).resolve()
             if not path.is_relative_to(STORAGE) or not path.is_file():
                 raise ValueError('Input path outside storage or file missing')
-            job_id = str(request.get('jobId', ''))
-            # Cache key includes immutable input identity, preventing accidental mismatched replay.
-            use_llm = request.get('modelKey') in OLLAMA_MODEL_BY_PIPELINE
-            key = (job_id, str(path), path.stat().st_mtime_ns, use_llm)
+            for field in ('jobId', 'requestId'):
+                if not isinstance(request.get(field), str) or not request[field]:
+                    raise ValueError(f'Expected a nonempty string for {field}')
+            job_id = request['jobId']
+            model_key = request.get('modelKey', 'yolov8n')
+            if not isinstance(model_key, str) or model_key not in {'yolov8n', 'ms2-yolov8n', 'clrnet-yolov8n', *OLLAMA_MODEL_BY_PIPELINE}:
+                raise ValueError('Unsupported worker modelKey')
+            use_llm = model_key in OLLAMA_MODEL_BY_PIPELINE
+            key = (job_id, str(path), path.stat().st_mtime_ns, model_key)
             result = CACHE.get(key)
             if result is None:
-                lane_model = 'clrnet' if request.get('modelKey') == 'clrnet-yolov8n' else 'classical'
-                result = analyze_ms2(path, lane_model) if request.get('modelKey') == 'ms2-yolov8n' else analyze(path, lane_model)
+                lane_model = 'clrnet' if model_key == 'clrnet-yolov8n' else 'classical'
+                result = analyze_ms2(path, lane_model) if model_key == 'ms2-yolov8n' else analyze(path, lane_model)
                 if use_llm:
                     # Local language generation must not hold the CV model lock.
                     LOCK.release()
                     try:
-                        result['llm'] = llm_adapter.analyze_scene(path, result, OLLAMA_MODEL_BY_PIPELINE.get(request.get('modelKey')))
+                        result['llm'] = llm_adapter.analyze_scene(path, result, OLLAMA_MODEL_BY_PIPELINE[model_key])
                     finally:
                         LOCK.acquire()
                     result['notice'] = 'Real YOLO detection + LLM scene interpretation for sampled frames. Use LLM status to judge endpoint success; this is not autonomous-driving control or deterministic risk prediction.'
@@ -437,5 +444,7 @@ class Handler(BaseHTTPRequestHandler):
             LOCK.release()
 
 if __name__ == '__main__':
-    print('YOLO worker ready on http://127.0.0.1:8090', flush=True)
-    ThreadingHTTPServer(('127.0.0.1', 8090), Handler).serve_forever()
+    port = int(os.environ.get('DRIVESCOPE_WORKER_PORT', '8090'))
+    with ThreadingHTTPServer(('127.0.0.1', port), Handler) as server:
+        print(f'YOLO worker ready on http://127.0.0.1:{port}', flush=True)
+        server.serve_forever()

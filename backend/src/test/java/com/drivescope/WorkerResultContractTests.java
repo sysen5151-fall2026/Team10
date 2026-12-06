@@ -12,7 +12,7 @@ class WorkerResultContractTests {
 
  private JsonNode valid() throws Exception {
   return mapper.readTree("""
-   {"schemaVersion":"drivescope-worker-result-v1","inputSha256":"test-input-sha256","evidenceLink":{"inputReference":"test.jpg","modelVersion":"yolov8n-sha256:test"},"mode":"yolo-inference","modelVersion":"yolov8n-sha256:test","detections":[],
+   {"schemaVersion":"drivescope-worker-result-v1","inputSha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","evidenceLink":{"inputReference":"test.jpg","modelVersion":"yolov8n-sha256:test"},"notice":"Advisory only.","mode":"yolo-inference","modelVersion":"yolov8n-sha256:test","detections":[],
     "roadGeometry":{"status":"UNAVAILABLE","method":"clrnet-unavailable-classical-fallback-v1","reason":"No lane evidence","warning":"fallback"},
     "tracking":{"status":"INSUFFICIENT_EVIDENCE","method":"same-class-centroid-association-v1","reason":"Need two observations"},
     "trajectoryPrediction":{"status":"INSUFFICIENT_EVIDENCE","method":"constant-image-velocity-v1","reason":"Need three observations"},

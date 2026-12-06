@@ -246,7 +246,7 @@ def analyze_scene(path, yolo, model_override=None):
             response_text = openai_output_text(envelope) if openai else envelope['choices'][0]['message']['content']
             usage = envelope.get('usage', {})
         answer = validate_output(response_text)
-        return {'status': 'COMPLETED', 'provider': c['provider'], 'model': envelope.get('model', selected_model), 'requestedModel': selected_model, 'sampledFrames': len(pictures), 'elapsedSeconds': round(time.monotonic() - started, 3), 'answer': answer, 'usage': usage}
+        return {'status': 'COMPLETED', 'provider': c['provider'], 'model': envelope.get('model', selected_model), 'requestedModel': selected_model, 'sampledFrames': len(pictures), 'elapsedSeconds': round(time.monotonic() - started, 3), 'verificationStatus': 'UNVERIFIED', 'rawAnswer': answer, 'rawResponse': response_text, 'usage': usage}
     except urllib.error.HTTPError as exc:
         # Never return provider response bodies, which may contain account identifiers.
         return {'status': 'FAILED', 'error': f'LLM endpoint returned HTTP {exc.code}. Check model permissions, quota, and credentials.'}

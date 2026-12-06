@@ -1,0 +1,147 @@
+package com.drivescope;
+
+import com.drivescope.domain.*;
+import com.drivescope.repository.*;
+import com.drivescope.service.StorageService;
+import com.drivescope.service.TemporaryAssetCleaner;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Instant;
+import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
+import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+class InterfaceConfirmationTests {
+    @Autowired MockMvc mvc;
+    @Autowired ObjectMapper mapper;
+    @Autowired UserRepository users;
+    @Autowired MediaAssetRepository assets;
+    @Autowired AnalysisJobRepository jobs;
+    @Autowired StorageService storage;
+    @Autowired TemporaryAssetCleaner cleaner;
+
+    private JsonNode perform(String label, MockHttpServletRequestBuilder request, int expected) throws Exception {
+        long start = System.nanoTime();
+        var response = mvc.perform(request).andReturn().getResponse();
+        byte[] bytes = response.getContentAsByteArray();
+        System.out.printf(Locale.ROOT, "IF_MEASURE %s expectedHttp=%d actualHttp=%d responseBytes=%d elapsedMs=%.3f%n",
+            label, expected, response.getStatus(), bytes.length, (System.nanoTime() - start) / 1e6);
+        assertEquals(expected, response.getStatus(), label);
+        return bytes.length == 0 ? null : mapper.readTree(bytes);
+    }
+
+    private String login(String user) throws Exception {
+        return "Bearer " + perform("login-" + user, post("/api/auth/login")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(mapper.writeValueAsBytes(Map.of("username", user, "password", "12345"))), 200).get("token").asText();
+    }
+
+    private MediaAsset storeTemporary(String owner) throws Exception {
+        // Exercise storage and retention rules on a byte payload. Image decoding is a separate worker test.
+        var input = new MockMultipartFile("file", "interface.png", "image/png", new byte[]{1, 2, 3, 4});
+        return storage.store(input, users.findByUsername(owner).orElseThrow(), AssetScope.TEMPORARY, null);
+    }
+
+    @Test
+    void expiredAssetBlocksReadsAndActiveJobDefersFileCleanup() throws Exception {
+        var asset = storeTemporary("researcher");
+        var token = login("researcher");
+        assertTrue(asset.getExpiresAt().isAfter(Instant.now()));
+        assertEquals(4, Files.size(storage.resolve(asset.getRelativePath())));
+        asset.setExpiresAt(Instant.now().minusSeconds(1));
+        assets.save(asset);
+        perform("IF12-expired-read", get("/api/assets/{id}/content", asset.getId()).header("Authorization", token), 403);
+        var job = new AnalysisJob();
+        job.setRequestedBy(users.findByUsername("researcher").orElseThrow());
+        job.setAsset(asset);
+        job.setStatus(JobStatus.PROCESSING);
+        jobs.save(job);
+        cleaner.clean();
+        var original = storage.resolve(asset.getRelativePath());
+        assertTrue(Files.exists(original), "cleanup must defer while processing");
+        job.setStatus(JobStatus.COMPLETED);
+        job.setResultJson("{}");
+        Path output = storage.outputPath(job.getId());
+        Files.writeString(output, "{}");
+        job.setOutputRelativePath("outputs/" + job.getId() + "/result.json");
+        jobs.save(job);
+        long start = System.nanoTime();
+        cleaner.clean();
+        assertFalse(Files.exists(original));
+        assertFalse(Files.exists(output));
+        var persisted = jobs.findById(job.getId()).orElseThrow();
+        assertNull(persisted.getResultJson());
+        assertNull(persisted.getOutputRelativePath());
+        System.out.printf(Locale.ROOT, "IF_MEASURE IF12-clean job=%s asset=%s originalBytes=4 outputBytes=2 elapsedMs=%.3f deferredWhileProcessing=true clearedAfterCompletion=true%n",
+            job.getId(), asset.getId(), (System.nanoTime() - start) / 1e6);
+    }
+
+    @Test
+    void registeredAssetRejectsUnknownResearchPipelineBeforeQueueing() throws Exception {
+        var token = login("researcher");
+        var asset = storeTemporary("researcher");
+        var list = perform("IF06-asset-list", get("/api/assets").header("Authorization", token), 200);
+        assertTrue(list.findValuesAsText("id").contains(asset.getId().toString()));
+        var before = jobs.count();
+        perform("IF14-unregistered-pipeline", post("/api/jobs").header("Authorization", token)
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(mapper.writeValueAsBytes(Map.of("assetId", asset.getId(), "modelKey", "unregistered-experiment"))), 400);
+        assertEquals(before, jobs.count());
+    }
+
+    @Test
+    void reviewerStoresInsufficientOutcomeAndSeparateUnknownCorrection() throws Exception {
+        var asset = storeTemporary("driver");
+        var job = new AnalysisJob();
+        job.setRequestedBy(users.findByUsername("driver").orElseThrow());
+        job.setAsset(asset);
+        job.setStatus(JobStatus.COMPLETED);
+        job.setResultJson("{\"original\":true}");
+        jobs.save(job);
+        // Fixture supplies the organization normally obtained through vehicle binding.
+        asset.setOrganization(users.findByUsername("reviewer").orElseThrow().getOrganization());
+        assets.save(asset);
+        String driver = login("driver"), reviewer = login("reviewer");
+        var created = perform("IF07-report", post("/api/reviews").header("Authorization", driver)
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(mapper.writeValueAsBytes(Map.of("jobId", job.getId(), "reason", "Fixture has no scene evidence"))), 200);
+        String reviewId = created.get("id").asText();
+        String url = "/api/reviews/" + reviewId;
+        var decision = perform("IF07-insufficient", post(url + "/decision").header("Authorization", reviewer)
+            .contentType(MediaType.APPLICATION_JSON)
+            .content("{\"status\":\"INSUFFICIENT_EVIDENCE\",\"resolution\":\"Fixture has no scene evidence\"}"), 200);
+        assertEquals("INSUFFICIENT_EVIDENCE", decision.get("status").asText());
+        assertEquals("Fixture has no scene evidence", decision.get("resolution").asText());
+        var correction = perform("IF05-unknown-correction", put(url + "/correction").header("Authorization", reviewer)
+            .contentType(MediaType.APPLICATION_JSON)
+            .content("{\"summary\":\"No assessment possible\",\"riskLevel\":\"UNKNOWN\"}"), 200);
+        assertEquals("UNKNOWN", correction.get("correctedRiskLevel").asText());
+        assertEquals("{\"original\":true}", jobs.findById(job.getId()).orElseThrow().getResultJson());
+        var cases = perform("IF05-reviewer-read", get("/api/reviews").header("Authorization", reviewer), 200);
+        assertTrue(cases.findValuesAsText("id").contains(reviewId));
+        String enterprise = login("enterprise");
+        var audit = perform("IF13-audit", get("/api/organization/audit").header("Authorization", enterprise), 200);
+        assertTrue(java.util.stream.StreamSupport.stream(audit.spliterator(), false).anyMatch(
+            event -> event.path("resourceId").asText().equals(reviewId)
+                && event.path("action").asText().equals("REVIEW_DECISION")
+                && !event.path("actorId").asText().isBlank() && Instant.parse(event.path("createdAt").asText()) != null));
+        perform("IF13-audit-driver", get("/api/organization/audit").header("Authorization", driver), 403);
+        System.out.printf("IF_MEASURE IF05/07/13 job=%s review=%s actorAssigned=%s originalRetained=true%n",
+            job.getId(), reviewId, correction.get("reviewerId"));
+    }
+}
