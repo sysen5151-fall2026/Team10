@@ -1,6 +1,6 @@
 # Chapter 13 implementation and integration
 
-**Latest local interface verification.** Follow-up product 0c8d527c782d7e8af5be4eef1e56c2e415c967e8 has 50 PASS and 10 PARTIAL interface confirmations and 19 verified prototype requirements out of 31. Previous full-stack evidence is pinned to f4d250e. See [the recheck, all 60 outcomes and outstanding criteria](CH13_Interface_Check_Results.md). The historical evidence below remains tied to its original revision.
+**Latest local interface verification.** Follow-up product 0c8d527c782d7e8af5be4eef1e56c2e415c967e8 has 60 PASS and 0 PARTIAL within the team-approved classroom workload scope interface confirmations and 19 verified prototype requirements out of 31. Previous full-stack evidence is pinned to f4d250e. See [the recheck, all 60 outcomes and outstanding criteria](CH13_Interface_Check_Results.md). The historical evidence below remains tied to its original revision.
 
 ## Earlier submission at d1da058
 
@@ -23,3 +23,7 @@ The project Share panel listed instructor account kc2346 as Collaborator alongsi
 The original public baseline is 0143042813483ed7f3c00f1e257f2e8b91df672d. The historical repair b55ab3f and protocol reference a2d7b64 were unavailable in the inspected repository history. The current gate and replay were implemented on the local submission branch. Existing user documents, screenshots and the CLRNet file-mode change remain outside the submission.
 
 The defect register contains 12 entries. Ten are closed on the recorded fixes and retests. DEF-04 and DEF-05 remain partial. Primary causes are code (6/12), interface specification (3/12), requirements (2/12) and integration procedure (1/12). DEF-12 retains the failed TypeScript build and passing retest.
+
+The current complete Chapter 13 report is Team10_Ch13_Integrated_Final.docx. The December 6 team decision and supporting evidence are in classroom_workload_acceptance.csv. Model-owner changes are itemized in innoslate_workload_sync.md.
+
+Decision record, 6 December 2026: the team replied “确认按此课堂工作量验收” to the single-operator workload proposal. Durations and sizes are observations unless a pre-existing contract specifies a bound. Chapter_13_Report_Replacement.docx is the earlier d1da058-era document.

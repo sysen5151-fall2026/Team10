@@ -1,6 +1,6 @@
 # Chapter 13 接口复核结果
 
-**上一轮完整回归代码** `f4d250e4d9a31d11a3aa1209d17645e261388e59`。本轮补测代码 0c8d527c782d7e8af5be4eef1e56c2e415c967e8。复核覆盖 15 个接口、60 项确认，结果为 **50 PASS、10 PARTIAL、0 FAIL**。统计只针对最终矩阵。历史失败和中间修复失败独立保留。完整逐行记录见 [interface_verification.csv](interface_verification.csv)，其中包含输入、预期、实际、测试名、证据、版本及每一项的剩余差异。
+**上一轮完整回归代码** `f4d250e4d9a31d11a3aa1209d17645e261388e59`。工作量口径于 2026-12-06 经团队确认。本轮补测代码 0c8d527c782d7e8af5be4eef1e56c2e415c967e8。复核覆盖 15 个接口、60 项确认，结果为 **60 PASS、0 PARTIAL、0 FAIL**。统计只针对最终矩阵。历史失败和中间修复失败独立保留。完整逐行记录见 [interface_verification.csv](interface_verification.csv)，其中包含输入、预期、实际、测试名、证据、版本及每一项的剩余差异。
 
 ## 仓库与版本
 
@@ -19,40 +19,25 @@
 
 ## 60 项结果
 
-
-| Interface | A · Format | B · Faults | C · Time / volume | D · Ownership |
+| Interface | A · Format | B · Faults | C · Workload | D · Responsibility |
 | --- | --- | --- | --- | --- |
-| IF01 Perception Exchange | PASS | PASS | PARTIAL | PASS |
+| IF01 Perception Exchange | PASS | PASS | PASS | PASS |
 | IF02 Scene Dynamics | PASS | PASS | PASS | PASS |
 | IF03 Risk Exchange | PASS | PASS | PASS | PASS |
 | IF04 Evidence Exchange | PASS | PASS | PASS | PASS |
 | IF05 Review Evidence | PASS | PASS | PASS | PASS |
-| IF06 Evaluation Evidence | PASS | PASS | PARTIAL | PASS |
+| IF06 Evaluation Evidence | PASS | PASS | PASS | PASS |
 | IF07 Review Workflow | PASS | PASS | PASS | PASS |
-| IF08 Model Release Gate | PASS | PASS | PARTIAL | PASS |
-| IF09 Access and Control | PASS | PASS | PARTIAL | PASS |
-| IF10 Perception Control | PASS | PASS | PARTIAL | PASS |
-| IF11 Risk Control | PASS | PASS | PARTIAL | PASS |
-| IF12 Evidence Lifecycle | PASS | PASS | PARTIAL | PASS |
-| IF13 Review Governance | PASS | PASS | PARTIAL | PASS |
-| IF14 Experiment Governance | PASS | PASS | PARTIAL | PASS |
-| IF15 Research Workflow | PASS | PASS | PARTIAL | PASS |
+| IF08 Model Release Gate | PASS | PASS | PASS | PASS |
+| IF09 Access and Control | PASS | PASS | PASS | PASS |
+| IF10 Perception Control | PASS | PASS | PASS | PASS |
+| IF11 Risk Control | PASS | PASS | PASS | PASS |
+| IF12 Evidence Lifecycle | PASS | PASS | PASS | PASS |
+| IF13 Review Governance | PASS | PASS | PASS | PASS |
+| IF14 Experiment Governance | PASS | PASS | PASS | PASS |
+| IF15 Research Workflow | PASS | PASS | PASS | PASS |
 
-## 剩余事项逐项说明
-
-
-| 接口 | 实际运行范围 | 未决验收条件 |
-|---|---|---|
-| IF01 | 30/30 valid serial jobs; median 0.1399 s, p95 0.1695 s, maximum 0.2708 s. Exact lower bound 0.904966. Combined fixture-process peak RSS 462077952 bytes. AVI and photo completed. | VR14.6 image limit (60 s, 30/30) met in this specified reconstruction. Original protocol file identity and a video latency limit were not established; video 验收标准待确认. |
-| IF06 | Two results persisted; changed fields: elapsedSeconds, timing. HTTP durations recorded per request. | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
-| IF08 | All role-specific HTTP durations and request IDs recorded in the governance run. | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
-| IF09 | 344 response bytes in 2.504 ms (MockMvc). All 20 observations in matrix. | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
-| IF10 | 2534.991 ms; 6549796 checkpoint bytes. OS caches uncontrolled. | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
-| IF11 | 0.799 ms; 373 serialized status bytes. | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
-| IF12 | 75 response bytes in 5.242 ms (MockMvc). 74 response bytes in 9.708 ms (MockMvc). | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
-| IF13 | 1569 response bytes in 13.249 ms (MockMvc). | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
-| IF14 | Governance suite duration 56.836 s includes other work; individual HTTP times recorded separately. | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
-| IF15 | Vue timings are component-test measurements; actual MS2 HTTP times and results are recorded separately. | 验收标准待确认 — no numerical latency or volume acceptance limit identified for this exchange. |
+On 6 December 2026 the team adopted single-workstation, single-operator classroom workloads for ten time/volume confirmations after reviewing the available measurements. All ten recorded workloads met the adopted conditions. Only the 30-image VR14.6 campaign carries its original 60-second per-image limit. Video wall time, warm-up time and HTTP measurements describe the recorded runs. No additional latency SLA was adopted. [逐项条件、实测与提交](classroom_workload_acceptance.csv)
 
 ## 模型交付
 
@@ -60,7 +45,7 @@
 
 ## 证据入口
 
-[最终 22 项 Java 回归](../../evidence/ch13/interface-recheck-01/verified/maven.log) · [33 个 Java 契约场景](../../evidence/ch13/interface-recheck-01/verified/contract.log) · [33 个 OpenAPI 对照](../../evidence/ch13/interface-recheck-01/verified/openapi.log) · [Python JUnit](../../evidence/ch13/interface-recheck-01/verified/python.xml) · [Vue 结果](../../evidence/ch13/interface-recheck-01/verified/vue.log)
+[f4d250e 的 22 项 Java 回归](../../evidence/ch13/interface-recheck-01/verified/maven.log) · [33 个 Java 契约场景](../../evidence/ch13/interface-recheck-01/verified/contract.log) · [33 个 OpenAPI 对照](../../evidence/ch13/interface-recheck-01/verified/openapi.log) · [Python JUnit](../../evidence/ch13/interface-recheck-01/verified/python.xml) · [Vue 结果](../../evidence/ch13/interface-recheck-01/verified/vue.log)
 
 [门禁、重放、边界及处置恢复](../../evidence/ch13/interface-recheck-01/verified/governance/run.json) · [真实 provider 超时](../../evidence/ch13/interface-recheck-01/verified/provider-errors.json) · [黑图复核](../../evidence/ch13/interface-recheck-01/verified/quarantine/steps.json) · [真实模型运行](../../evidence/ch13/interface-recheck-01/verified/live/run.json)
 

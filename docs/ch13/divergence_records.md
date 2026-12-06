@@ -66,3 +66,5 @@ The reverse allocation inventory covers tracked first-party production Java, fro
 ## Local follow-up 0c8d527
 
 Update IF02/VR14.8 with the three-observation gap regression, IF06/IF14 with the permission revision, IF08 with the evaluation and rejection routes, and IF13 with pre-controller denial records. F4 support returns the job status and issue on an authorized report. The local XML remains the December 6 export.
+
+The subsequent team workload decision changes the local interface register to 60 scoped passes. See [specific model entities and relationships](innoslate_workload_sync.md). The current native export predates this decision.
