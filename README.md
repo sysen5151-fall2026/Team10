@@ -1,12 +1,28 @@
 # DriveScope Live
 
-## Chapter 13 submission
-Use branch `ch13/integration-evidence` and fixed application commit `8b7e7461ded4207b75f60f5cf116ea12b222943f`. See [installation and demonstration](docs/ch13/clean_build_and_demo.md) and the [final Word report](docs/ch13/Team10_Ch13_Integrated_Final.docx). The commands and report distinguish this delivery from historical test revisions.
-
-
 SYSEN 5151 — Team 10: Yuting Zhang, Yaqi Hu, Yirui Chen, Yunzhu Qiu, and Hanjie Li.
 
 DriveScope Live is a runnable road-scene analysis and evidence-management prototype. It connects Driver media analysis, enterprise vehicle/model administration, independent review, researcher comparison, approved notices, and auditable platform administration. It is advisory software only: it does not control a vehicle or establish collision probability, liability, or insurance decisions.
+
+## Final report and demonstration
+
+Start in the root of this checkout. The [build and demonstration guide](DEMONSTRATION.md) runs the Driver–Reviewer workflow from this source tree. The report preserves the exact historical demonstration revision [505e00d](https://github.com/sysen5151-fall2026/Team10/commit/505e00d8c7266453e4ddd67925f5c4868b57641c). This delivery also includes the [workload rerun](docs/ch13/workload_rerun_results_2026-12-06.md) and the [MOP.1 timing evidence](verification/mop1/README.md).
+
+| Report evidence | Where to check it |
+| --- | --- |
+| SRD-1.5.1 session expiry and disabled accounts | [PR #13](https://github.com/sysen5151-fall2026/Team10/pull/13) |
+| SRD-1.5.5 administrative decisions | [AdministrativeAuditTests](backend/src/test/java/com/drivescope/AdministrativeAuditTests.java) |
+| SRD-1.6.7 session revocation | [UserLifecycleTests](backend/src/test/java/com/drivescope/UserLifecycleTests.java) |
+| SYS-FR-003 and SYS-FR-004 timing window | [Table 19 source files](verification/mop1/) and [checker](scripts/check_mop1.py) |
+
+To reproduce the simulation rows of Table 19 with Python 3.10 or newer, without starting the application, run the following commands.
+
+```sh
+python3 scripts/check_mop1.py
+python3 scripts/test_mop1.py
+```
+
+For a separate check against the original Innoslate files, extract the report's DriveScope_Simulation_Evidence.zip and pass its directory to `python3 scripts/test_mop1.py /path/to/exports`. The measured browser trials and the simulated trials have separate rows in Table 19.
 
 ## Requirements-model baseline
 
@@ -56,7 +72,7 @@ Browser → Spring Boot API → authenticated storage / H2
 
 ## Prerequisites and first-time setup
 
-Use the [Chapter 13 installation and demonstration guide](docs/ch13/clean_build_and_demo.md). It clones the course repository on `ch13/integration-evidence`, checks out `8b7e7461ded4207b75f60f5cf116ea12b222943f`, installs the macOS arm64 CPython 3.9.6 lock, builds the frontend and API, and starts the real YOLO/Gemma demonstration. Java 17, Maven 3.9, Node 24, npm 11, Ollama and Chrome are required for that demonstrated configuration. Optional CLRNet and nuScenes are not prerequisites for the primary demonstration.
+See [DEMONSTRATION.md](DEMONSTRATION.md) for the tested Apple Silicon setup, the pinned Python environment, the model service and the browser workflow. The earlier [Chapter 13 guide](docs/ch13/clean_build_and_demo.md) records the source used for that chapter only.
 
 ## Start, stop, and URLs
 
