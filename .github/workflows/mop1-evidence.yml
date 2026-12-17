@@ -14,3 +14,4 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/check_mop1.py
+      - run: python3 scripts/test_mop1.py
