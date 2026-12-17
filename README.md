@@ -1,5 +1,18 @@
 # DriveScope Live
 
+## Reproduce the final report
+
+Clone this course repository using the setup below. For the report demonstration, run the following from the repository root in a clean checkout. The pinned commit includes [PR #14](https://github.com/sysen5151-fall2026/Team10/pull/14) for SRD-1.5.5 and SRD-1.6.7. The integration branch continues to change.
+
+```sh
+git fetch origin ch13/integration-evidence
+git worktree add --detach ../Team10-report 505e00d8c7266453e4ddd67925f5c4868b57641c
+cd ../Team10-report
+git rev-parse HEAD
+```
+
+Follow Appendix F of the final report in that worktree. In the original checkout, run `python3 scripts/check_mop1.py` to reproduce [the MOP.1 timing comparison](verification/mop1/README.md) without downloading model weights.
+
 SYSEN 5151 — Team 10: Yuting Zhang, Yaqi Hu, Yirui Chen, Yunzhu Qiu, and Hanjie Li.
 
 DriveScope Live is a runnable road-scene analysis and evidence-management prototype. It connects Driver media analysis, enterprise vehicle/model administration, independent review, researcher comparison, approved notices, and auditable platform administration. It is advisory software only: it does not control a vehicle or establish collision probability, liability, or insurance decisions.
@@ -55,8 +68,8 @@ Browser → Spring Boot API → authenticated storage / H2
 Install Java 17, Maven, Node.js/npm, and Python 3.10+. Ollama is optional.
 
 ```bash
-git clone https://github.com/ZHANGYUTING02/5151DriveScope_Live.git
-cd 5151DriveScope_Live
+git clone https://github.com/sysen5151-fall2026/Team10.git
+cd Team10
 
 cd frontend
 npm ci
