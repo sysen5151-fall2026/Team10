@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Local YOLO worker. Only accepts paths under DriveScope storage; optional explicitly enabled vision LLM."""
 import hashlib
+import io
 import json
 import logging
 import os
@@ -61,31 +62,55 @@ ROAD_USERS = {'car', 'truck', 'bus', 'motorcycle', 'bicycle', 'person'}
 OLLAMA_MODEL_BY_PIPELINE = {'yolo-llm': 'gemma3:4b', 'yolo-llm-gemma3': 'gemma3:4b', 'yolo-llm-qwen25vl': 'qwen2.5vl:3b'}
 CLRNET_ONNX = Path(os.environ.get('DRIVESCOPE_CLRNET_ONNX', ROOT / 'worker/models/clrnet.onnx')).resolve()
 CLRNET_PTH = Path(os.environ.get('DRIVESCOPE_CLRNET_PTH', ROOT / 'worker/models/clrnet/culane_dla34.pth')).resolve()
-CLRNET_NET = None
-CLRNET_HEAD = None
-if CLRNET_ONNX.exists():
+CLRNET_SOURCE = ROOT / 'worker/third_party/CLRNet'
+CLRNET_CONFIG = CLRNET_SOURCE / 'configs/clrnet/clr_dla34_culane.py'
+
+
+def load_clrnet():
+    """Only expose an identity for a successfully loaded model, bound to its actual bytes."""
+    path = CLRNET_ONNX if CLRNET_ONNX.is_file() else CLRNET_PTH
+    if not path.is_file():
+        return None, None, None
     try:
-        CLRNET_NET = cv2.dnn.readNetFromONNX(str(CLRNET_ONNX))
-    except Exception as exc:
-        logging.warning('CLRNet model could not be loaded: %s', exc)
-elif CLRNET_PTH.exists():
-    try:
+        data = path.read_bytes()
+        identity = dict(checkpointSha256=hashlib.sha256(data).hexdigest(), opencv=cv2.__version__)
+        if path == CLRNET_ONNX:
+            net = cv2.dnn.readNetFromONNX(np.frombuffer(data, dtype=np.uint8))
+            if net.empty():
+                raise ValueError('Empty CLRNet ONNX network')
+            identity.update(adapter='clrnet-onnx-v1')
+            return net, None, identity
+
         import sys
         import torch
-        sys.path.insert(0, str(ROOT / 'worker/third_party/CLRNet'))
+        sys.path.insert(0, str(CLRNET_SOURCE))
         from clrnet.utils.config import Config
         from clrnet.models.registry import build_net
-        clr_cfg = Config.fromfile(str(ROOT / 'worker/third_party/CLRNet/configs/clrnet/clr_dla34_culane.py'))
+        clr_cfg = Config.fromfile(str(CLRNET_CONFIG))
         clr_cfg.backbone.pretrained = False
-        CLRNET_NET = torch.nn.DataParallel(build_net(clr_cfg), device_ids=[])
-        checkpoint = torch.load(str(CLRNET_PTH), map_location='cpu')
+        net = build_net(clr_cfg)
+        checkpoint = torch.load(io.BytesIO(data), map_location='cpu', weights_only=True)
         state = checkpoint.get('net', checkpoint)
-        CLRNET_NET.load_state_dict(state, strict=False)
-        CLRNET_NET.eval()
-        CLRNET_HEAD = clr_cfg
-        logging.info('CLRNet CPU model loaded from %s', CLRNET_PTH)
+        # The upstream DataParallel checkpoint omits these deterministic CPU buffers.
+        state = {k.removeprefix('module.'): v for k, v in state.items()}
+        missing, unexpected = net.load_state_dict(state, strict=False)
+        buffers = {'heads.sample_x_indexs', 'heads.prior_feat_ys', 'heads.prior_ys', 'heads.criterion.weight'}
+        if unexpected or set(missing) - buffers:
+            raise ValueError('Incompatible CLRNet DLA34 state dictionary')
+        source = hashlib.sha256()
+        for module in sorted((CLRNET_SOURCE / 'clrnet').rglob('*.py')):
+            source.update(module.relative_to(CLRNET_SOURCE).as_posix().encode() + b'\0')
+            source.update(hashlib.sha256(module.read_bytes()).digest())
+        identity.update(adapter='clrnet-pth-dla34-v1', torch=str(torch.__version__),
+                        configSha256=hashlib.sha256(CLRNET_CONFIG.read_bytes()).hexdigest(),
+                        sourceSha256=source.hexdigest())
+        return net.eval(), clr_cfg, identity
     except Exception as exc:
-        logging.warning('CLRNet PTH model could not be loaded: %s', exc)
+        logging.warning('CLRNet could not be loaded from %s: %s', path, exc)
+        return None, None, None
+
+
+CLRNET_NET, CLRNET_HEAD, CLRNET_RUNTIME = load_clrnet()
 
 def road_geometry(image):
     """Return a conservative classical lane/road corridor estimate, or insufficient evidence."""
@@ -133,7 +158,7 @@ def clrnet_geometry(image):
         fallback['warning'] = 'CLRNet weights are not installed; this is a classical lane-boundary fallback.'
         return fallback
     height, width = image.shape[:2]
-    if CLRNET_PTH.exists() and CLRNET_HEAD is not None:
+    if CLRNET_HEAD is not None:
         import torch
         # Match the checkpoint's validation pipeline: crop sky, resize BGR,
         # then scale to [0, 1]. get_lanes restores crop coordinates itself.
@@ -142,7 +167,7 @@ def clrnet_geometry(image):
         tensor = torch.from_numpy(resized.transpose(2, 0, 1)).unsqueeze(0)
         with torch.no_grad():
             raw = CLRNET_NET({'img': tensor})
-            lanes = CLRNET_NET.module.heads.get_lanes(raw)
+            lanes = CLRNET_NET.heads.get_lanes(raw)
         points = []
         for lane in (lanes[0] if lanes else []):
             lane_points = [[int(np.clip(float(x) * (width - 1), 0, width - 1)), int(np.clip(float(y) * (height - 1), 0, height - 1))] for x, y in lane.points]
@@ -400,6 +425,10 @@ def runtime_config(key):
             raise ValueError('Model digest unavailable')
         cfg.update(provider='ollama', model=model, digest=digest, temperature=0.0, numPredict=2200,
                    adapterCodeSha256=hashlib.sha256(Path(llm_adapter.__file__).read_bytes()).hexdigest())
+    elif key == 'clrnet-yolov8n':
+        if CLRNET_NET is None or CLRNET_RUNTIME is None:
+            raise ValueError('CLRNet unavailable. Install a compatible checkpoint and restart the worker.')
+        cfg['clrnet'] = CLRNET_RUNTIME.copy()
     elif key not in ('yolov8n', 'ms2-yolov8n'):
         raise ValueError('No reproducible configuration for this pipeline')
     return cfg

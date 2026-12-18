@@ -15,6 +15,16 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class GovernanceAuditConfig implements WebMvcConfigurer {
     private final AuditService audit;
+
+    private static String resourceId(HttpServletRequest request) {
+        var variables = request.getAttribute(HandlerMapping.URI_TEMPLATE_VARIABLES_ATTRIBUTE);
+        Object id = variables instanceof Map<?,?> map ? map.get("id") : null;
+        // Match SecurityConfig's path limit and keep query parameters out of audit events.
+        String target = id instanceof String value && !value.isBlank() && !"null".equalsIgnoreCase(value)
+                ? value : request.getRequestURI();
+        return target.substring(0, Math.min(target.length(), 250));
+    }
+
     @Override public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(new HandlerInterceptor() {
             @Override public void afterCompletion(HttpServletRequest request, HttpServletResponse response,
@@ -23,9 +33,7 @@ public class GovernanceAuditConfig implements WebMvcConfigurer {
                 if (response.getStatus()<400 || "GET".equals(request.getMethod()) || !(handler instanceof HandlerMethod method)) return;
                 var auth = SecurityContextHolder.getContext().getAuthentication();
                 if (auth==null || !(auth.getPrincipal() instanceof AppUser user)) return;
-                var variables = request.getAttribute(HandlerMapping.URI_TEMPLATE_VARIABLES_ATTRIBUTE);
-                Object resource = variables instanceof Map<?,?> map ? map.get("id") : null;
-                audit.rejected(user, method.getMethod().getName(), resource, response.getStatus());
+                audit.rejected(user, method.getMethod().getName(), resourceId(request), response.getStatus());
             }
         }).addPathPatterns("/api/**").excludePathPatterns("/api/auth/login");
     }

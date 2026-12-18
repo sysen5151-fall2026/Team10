@@ -20,8 +20,6 @@ import tempfile
 import time
 import urllib.request
 
-import websocket
-
 ROOT = Path(__file__).resolve().parents[2]
 LOOPBACK = "http://127.0.0.1"
 CLOCK = time.monotonic
@@ -50,8 +48,38 @@ def wait_for(operation, description, timeout=45):
     raise AssertionError(f"Timed out waiting for {description} ({last})")
 
 
+def wait_for_driver_job(browser, asset_name, existing_ids):
+    """Locate this upload once, then track its execution independently of result quality."""
+    def submitted():
+        error = browser.js("document.querySelector('main > p.error')?.innerText")
+        if error:
+            raise AssertionError(f"Analysis submission failed: {error}")
+        matches = [j["id"] for j in browser.api("jobs")
+                   if j["id"] not in existing_ids and j["assetName"] == asset_name]
+        if len(matches) > 1:
+            raise AssertionError(f"Multiple new jobs for {asset_name}")
+        return matches[0] if matches else None
+
+    job_id = wait_for(submitted, f"new job for {asset_name}", 30)
+
+    def completed():
+        job = browser.api("jobs/" + job_id)
+        if job.get("id") != job_id or job.get("assetName") != asset_name:
+            raise AssertionError(f"Unexpected job returned for {job_id} ({asset_name})")
+        status = job.get("status")
+        if status in ("QUEUED", "PROCESSING"):
+            return None
+        if status != "COMPLETED":
+            raise AssertionError(f"Job {job_id} ended with {status}: {job.get('errorMessage')}")
+        return job
+
+    return wait_for(completed, f"job {job_id} completion", 400)
+
+
 class Browser:
     def __init__(self, debug, site):
+        import websocket
+
         tabs = json.loads(wait_for(lambda: get(debug + "/json"), "Chrome debugger"))
         self.ws = websocket.create_connection(next(t for t in tabs if t["type"] == "page")["webSocketDebuggerUrl"],
                                               suppress_origin=True, timeout=20)
@@ -210,12 +238,10 @@ def main():
             root = browser.call("DOM.getDocument")["root"]["nodeId"]
             file_node = browser.call("DOM.querySelector", dict(nodeId=root, selector="input[type=file]"))["nodeId"]
             browser.call("DOM.setFileInputFiles", dict(nodeId=file_node, files=[str(media)]))
+            existing_ids = {job["id"] for job in browser.api("jobs")}
             browser.js("""const pipe=document.querySelectorAll('main form select')[1];pipe.value='yolo-llm';
                 pipe.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('main form button.primary').click()""")
-            browser.wait("!!document.querySelector('.job-grid article')", 30)
-            browser.wait("['COMPLETED','FAILED'].includes(document.querySelector('.job-grid article .pill')?.textContent)", 400)
-            job = browser.api("jobs")[0]
-            assert job["assetName"] == media.name and job["status"] == "COMPLETED", (job["status"],job["errorMessage"])
+            job = wait_for_driver_job(browser, media.name, existing_ids)
             record["jobId"], record["assetId"] = job["id"], job["assetId"]
             driver_result = json.loads(job["resultJson"])
             (output/"driver-result.json").write_text(json.dumps(driver_result, indent=2))
@@ -231,7 +257,7 @@ def main():
             asset = next(a for a in browser.api("assets") if a["id"] == job["assetId"])
             assert asset["vehicleId"] == vehicle["vehicleId"]
             passed("Bound upload, real inference and quarantined Driver result", dict(jobId=job["id"],status=job["status"],
-                   detectionCounts=driver_result["detectionCounts"],fileBytes=asset["sizeBytes"]))
+                   analysisOutcome=job["analysisOutcome"],detectionCounts=driver_result["detectionCounts"],fileBytes=asset["sizeBytes"]))
             browser.js("document.querySelector('[aria-label=\"Sign out\"]').click()")
             browser.wait("location.pathname==='/login'")
             browser.login("reviewer")

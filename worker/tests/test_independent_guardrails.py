@@ -109,7 +109,7 @@ class LaneGuardrailTests(unittest.TestCase):
             def forward(self):
                 return np.zeros((4, 2), dtype=np.float32)
         image = np.zeros((360, 640, 3), dtype=np.uint8)
-        with patch.object(worker, "CLRNET_NET", BadNet()), patch.object(worker, "CLRNET_PTH", Path("/does/not/exist")):
+        with patch.object(worker, "CLRNET_NET", BadNet()), patch.object(worker, "CLRNET_HEAD", None):
             with self.assertRaises(ValueError):
                 worker.clrnet_geometry(image)
 
@@ -120,21 +120,21 @@ class LaneGuardrailTests(unittest.TestCase):
             def forward(self):
                 return np.array([[[0.2, 0.2], [0.2, 0.4], [0.2, 0.6]], [[0.0, -1.0], [0.0, -1.0], [0.0, -1.0]]], dtype=np.float32)
         image = np.zeros((360, 640, 3), dtype=np.uint8)
-        with patch.object(worker, "CLRNET_NET", OneLaneNet()), patch.object(worker, "CLRNET_PTH", Path("/does/not/exist")):
+        with patch.object(worker, "CLRNET_NET", OneLaneNet()), patch.object(worker, "CLRNET_HEAD", None):
             result = worker.clrnet_geometry(image)
         self.assertEqual(result["status"], "INSUFFICIENT_EVIDENCE")
         self.assertEqual(result["method"], "clrnet-onnx-v1")
 
 
 class ProviderAndArtifactTests(unittest.TestCase):
-    def request_worker(self, body, token=None):
+    def request_worker(self, body, token=None, endpoint="/infer"):
         from http.server import ThreadingHTTPServer
         server = ThreadingHTTPServer(("127.0.0.1", 0), worker.Handler)
         thread = threading.Thread(target=server.handle_request)
         thread.start()
         request = urllib.request.Request(
-            f"http://127.0.0.1:{server.server_address[1]}/infer",
-            data=json.dumps(body).encode(),
+            f"http://127.0.0.1:{server.server_address[1]}{endpoint}",
+            data=json.dumps(body).encode() if body is not None else None,
             headers={"Content-Type": "application/json", **({"X-Worker-Token": token} if token else {})},
         )
         try:
@@ -145,6 +145,50 @@ class ProviderAndArtifactTests(unittest.TestCase):
         finally:
             thread.join(timeout=2)
             server.server_close()
+
+    def test_clrnet_missing_or_unloadable_weights_cannot_be_nominated(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.multiple(
+                worker, CLRNET_ONNX=Path(tmp)/"lanes.onnx", CLRNET_PTH=Path(tmp)/"missing.pth"):
+            self.assertEqual(worker.load_clrnet(), (None, None, None))
+            worker.CLRNET_ONNX.write_bytes(b"invalid network")
+            with self.assertLogs(level="WARNING"):
+                self.assertEqual(worker.load_clrnet(), (None, None, None))
+            with patch.multiple(worker, CLRNET_NET=None, CLRNET_HEAD=None, CLRNET_RUNTIME=None):
+                status, error = self.request_worker(None, worker.WORKER_TOKEN, "/runtime/clrnet-yolov8n")
+                self.assertEqual(status, 422)
+                self.assertIn("CLRNet unavailable", error["error"])
+                self.assertNotIn("clrnet", worker.runtime_config("yolov8n"))
+
+    def test_clrnet_release_matches_loaded_checkpoint_and_adapter_before_using_cache(self):
+        import cv2
+        with tempfile.TemporaryDirectory() as tmp, patch.multiple(
+                worker, STORAGE=Path(tmp).resolve(), CLRNET_ONNX=Path(tmp)/"lanes.onnx"):
+            worker.CLRNET_ONNX.write_bytes(b"first checkpoint")
+            with patch.object(cv2.dnn, "readNetFromONNX") as loader:
+                loader.return_value.empty.return_value = False
+                loader.return_value.forward.return_value = np.zeros((2, 3, 2), dtype=np.float32)
+                net, head, identity = worker.load_clrnet()
+                self.assertEqual(loader.call_args.args[0].tobytes(), b"first checkpoint")
+            # A replacement on disk must never relabel the network already resident in memory.
+            worker.CLRNET_ONNX.write_bytes(b"replacement")
+            with patch.multiple(worker, CLRNET_NET=net, CLRNET_HEAD=head, CLRNET_RUNTIME=identity):
+                status, release = self.request_worker(None, worker.WORKER_TOKEN, "/runtime/clrnet-yolov8n")
+                self.assertEqual(status, 200)
+                self.assertEqual(release["detector"], worker.VERSION)
+                self.assertEqual(release["clrnet"]["adapter"], "clrnet-onnx-v1")
+                self.assertEqual(release["clrnet"]["checkpointSha256"], hashlib.sha256(b"first checkpoint").hexdigest())
+                image = Path(tmp)/"frame.png"
+                cv2.imwrite(str(image), np.zeros((80, 100, 3), np.uint8))
+                body = dict(path=str(image), jobId="clrnet", requestId="trace", modelKey="clrnet-yolov8n",
+                            expectedModelVersion=worker.VERSION, releaseConfiguration=release)
+                status, result = self.request_worker(body, worker.WORKER_TOKEN)
+                self.assertEqual(status, 200)
+                self.assertEqual(result["roadGeometry"]["method"], release["clrnet"]["adapter"])
+                for field in ("checkpointSha256", "adapter"):
+                    with patch.dict(identity, {field: "changed"}):
+                        status, error = self.request_worker(body, worker.WORKER_TOKEN)
+                        self.assertEqual(status, 422)
+                        self.assertIn("differs from published", error["error"])
 
     def test_worker_rejects_missing_and_wrong_tokens(self):
         body = {"path": str(ROOT / "models" / "missing.jpg")}

@@ -104,7 +104,7 @@ These credentials are local demonstrations only and must not be used for deploym
 - Images and videos execute real YOLOv8n inference; results are not fixed mock detections.
 - Long uploaded videos are uniformly sampled across the complete recording (up to 180 representative frames) and report `processedFrames`, `totalFrames`, `samplingMode`, coverage, latency, and cumulative sampled-frame counts.
 - Realtime Analysis continuously plays a local video and sends the latest sampled frame to the synchronous `/api/realtime/frame` endpoint. YOLO boxes and confidence labels are overlaid on the playing video. Actual update frequency depends on CPU load and the configured sampling interval; this is not guaranteed native-video-frame-rate inference.
-- `Sampled Lane Frames` retains selected timestamped images for background CLRNet lane detection and local vision-LLM interpretation. Each card shows separate processing states, predicted lane lines when available, and an English summary with expandable structured analysis. Model failures and insufficient lane evidence are shown explicitly.
+- `Sampled Lane Frames` shows separate CLRNet and local LLM statuses for each timestamp. Unavailable lane inference leaves the published LLM pipeline usable. Driver views keep unverified language-model content in the review queue.
 - CLRNet uses the official CULane DLA34 checkpoint with CPU adaptations. Its preprocessing crops the upper image using the checkpoint configuration, resizes the remaining BGR image, and scales pixels to `[0, 1]`. Classical OpenCV lane estimates are labeled separately from CLRNet predictions.
 - Vision-LLM interpretation is optional. Local Ollama can use `gemma3:4b`; cloud providers require their own API credentials. A ChatGPT subscription is not an API credential.
 - LLM output is evidence-grounded guidance with explicit uncertainty. A single frame cannot establish intent, speed, future cut-in, or calibrated safety probability.
@@ -113,7 +113,32 @@ Configure LLM access as `admin` at <http://127.0.0.1:5173/admin/llm>. Secrets ar
 
 ### CLRNet and local LLM setup
 
-CLRNet source and its license are included under `worker/third_party/CLRNet`. Download the official CULane DLA34 checkpoint using the links in [the upstream README](worker/third_party/CLRNet/README.md), and place it at `worker/models/clrnet/culane_dla34.pth`. This large weight file is not included in Git. Restart the worker after installing it.
+The optional CLRNet adapter uses the source under `worker/third_party/CLRNet`. The checkpoint stays outside Git. To reproduce the CULane DLA34 setup, start with the environment in [DEMONSTRATION.md](DEMONSTRATION.md), then install the additional runtime dependencies. The following commands download the [official release](https://github.com/Turoad/CLRNet/releases/tag/models) to a temporary directory and verify its extracted weights before installation.
+
+```bash
+(
+  set -e
+  PY="$PWD/worker/.venv/bin/python"
+  "$PY" -m pip install 'setuptools<81' wheel
+  "$PY" -m pip install --no-build-isolation mmcv==1.7.2 addict==2.4.0 yapf==0.43.0
+  STAGE="$(mktemp -d)"
+  curl -fL https://github.com/Turoad/CLRNet/releases/download/models/culane_dla34.pth.zip -o "$STAGE/weights.zip"
+  unzip -p "$STAGE/weights.zip" culane_dla34.pth > "$STAGE/culane_dla34.pth"
+  (cd "$STAGE" && echo '3750c1b1a93a4c77c1e159c0f76d60a1b17c7960f1a60f8dd6b4c8ea11917c7c  culane_dla34.pth' | shasum -a 256 -c -)
+  mkdir -p worker/models/clrnet
+  cp -i "$STAGE/culane_dla34.pth" worker/models/clrnet/
+)
+```
+
+Restart the worker after installing weights. An ONNX model at `worker/models/clrnet.onnx` or `DRIVESCOPE_CLRNET_ONNX` takes precedence. The worker records the active checkpoint SHA-256 and adapter version at load time. A missing or incompatible model blocks CLRNet nomination. Changing the worker code or loaded model requires a new matching release.
+
+After building the backend JAR, run the optional three-frame test against a temporary database. It checks nomination, approval, publication and inference with the installed checkpoint. The synthetic clip tests the integration and may contain insufficient lane evidence.
+
+```bash
+worker/.venv/bin/python scripts/ch13/clip_probe.py --source . --out "$(mktemp -d)" --pipeline clrnet-yolov8n
+```
+
+In the running application, the Researcher nominates each pipeline with the YOLO version from the worker's `/health` response. A Reviewer approves it and an Admin publishes it. Use `yolov8n` for the live overlay, `clrnet-yolov8n` for learned lane detection and `yolo-llm` for independent interpretation.
 
 For local image interpretation, install Ollama and download a vision model:
 
@@ -127,7 +152,7 @@ In the admin LLM settings, select Ollama, set `gemma3:4b`, and enable it. During
 
 1. Show this README and the repository, then log in as `driver` and select a bound demonstration vehicle.
 2. Open Realtime Analysis, choose a local road video, and start analysis. Show the playing video with YOLO vehicle boxes and confidence scores.
-3. Scroll to Sampled Lane Frames. Show timestamps, CLRNet lane predictions and status, and the completed local LLM English summary.
+3. Scroll to Sampled Lane Frames. Show timestamps, available lane predictions and the separate local LLM review status.
 4. Open Simulated Scenes to inspect synchronized six-camera nuScenes imagery when the optional local dataset and prepared artifacts are installed. Prepared artifacts are generated locally and are not included in Git.
 5. Briefly show researcher comparison and the feedback/review workflow. Identify working features and remaining limits, including CPU latency and uncertain lane or language-model predictions.
 

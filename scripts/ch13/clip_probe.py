@@ -1,7 +1,7 @@
 """IF01 clip probe: a Driver submits one short three-frame clip through the normal API.
 
 Starts the real worker and a packaged backend on a private H2 database, publishes the
-ms2-yolov8n release through the normal Researcher/Reviewer/Admin decisions, then the
+selected release through the normal Researcher/Reviewer/Admin decisions, then the
 Driver uploads a three-frame AVI and requests analysis. Records frames, bytes and wall time.
 Build the backend JAR first (mvn -f backend/pom.xml -DskipTests package).
 """
@@ -24,6 +24,7 @@ import requests
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--source', required=True, type=Path)
 parser.add_argument('--out', required=True, type=Path)
+parser.add_argument('--pipeline', choices=['ms2-yolov8n', 'clrnet-yolov8n'], default='ms2-yolov8n')
 args = parser.parse_args()
 root, out = args.source.resolve(), args.out.resolve()
 sys.path.insert(0, str(root / 'scripts/ch13'))
@@ -31,7 +32,7 @@ from test_false_answer_workflow import now, port, ready, save, stop
 
 out.mkdir(parents=True, exist_ok=True)
 jar = root / 'backend/target/drivescope-backend-0.1.0.jar'
-state = {'test': 'IF01-driver-three-frame-clip', 'startedUTC': now(), 'requests': []}
+state = {'test': 'IF01-driver-three-frame-clip', 'pipeline': args.pipeline, 'startedUTC': now(), 'requests': []}
 try:
     with ExitStack() as stack:
         tmp = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix='if01-clip-'))).resolve()
@@ -41,6 +42,10 @@ try:
                    DRIVESCOPE_WORKER_PORT=str(worker_port), DRIVESCOPE_WORKER_URL=worker_url, SERVER_PORT=str(api_port),
                    SPRING_SECURITY_USER_PASSWORD=secrets.token_urlsafe(32),
                    SPRING_DATASOURCE_URL='jdbc:h2:file:' + str(tmp / 'db') + ';DB_CLOSE_ON_EXIT=FALSE')
+        # The worker starts in backend/, so resolve any caller-relative overrides here.
+        for key in ('DRIVESCOPE_CLRNET_PTH', 'DRIVESCOPE_CLRNET_ONNX'):
+            if env.get(key):
+                env[key] = str(Path(env[key]).resolve())
 
         def launch(cmd, name, url):
             stream = stack.enter_context((out / name).open('w'))
@@ -69,7 +74,16 @@ try:
         # Publish the release the Driver will use, through the normal decisions.
         weights = root / 'worker/models/yolov8n.pt'
         version = 'yolov8n-sha256:' + hashlib.sha256(weights.read_bytes()).hexdigest()
-        release = call('POST', '/releases', 'researcher', json={'pipeline': 'ms2-yolov8n', 'modelVersion': version})
+        release = call('POST', '/releases', 'researcher', json={'pipeline': args.pipeline, 'modelVersion': version})
+        if args.pipeline == 'clrnet-yolov8n':
+            lane = json.loads(release['configuration'])['clrnet']
+            if lane['adapter'] == 'clrnet-pth-dla34-v1':
+                checkpoint = Path(env.get('DRIVESCOPE_CLRNET_PTH', root / 'worker/models/clrnet/culane_dla34.pth'))
+            else:
+                assert lane['adapter'] == 'clrnet-onnx-v1'
+                checkpoint = Path(env.get('DRIVESCOPE_CLRNET_ONNX', root / 'worker/models/clrnet.onnx'))
+            assert lane['checkpointSha256'] == hashlib.sha256(checkpoint.read_bytes()).hexdigest()
+            state['clrnet'] = lane
         evidence = root / 'evidence/ch13/interface-recheck-01/verified/contract.log'
         call('POST', '/releases/' + release['id'] + '/evaluation', 'researcher',
              json=dict(evidencePath=str(evidence.relative_to(root)), sha256=hashlib.sha256(evidence.read_bytes()).hexdigest(),
@@ -92,7 +106,7 @@ try:
         started = time.monotonic()
         asset = call('POST', '/assets/upload', 'driver', params={'vehicleId': vehicle['id']},
                      files={'file': (clip.name, clip_bytes, 'video/x-msvideo')})
-        job = call('POST', '/jobs', 'driver', json={'assetId': asset['id'], 'modelKey': 'ms2-yolov8n'})
+        job = call('POST', '/jobs', 'driver', json={'assetId': asset['id'], 'modelKey': args.pipeline})
         deadline = time.monotonic() + 180
         while job['status'] not in ('COMPLETED', 'FAILED') and time.monotonic() < deadline:
             time.sleep(0.3)
@@ -113,6 +127,10 @@ try:
                      submitToCompleteSeconds=round(wall, 3))
         assert job['status'] == 'COMPLETED', job.get('errorMessage')
         assert result.get('processedFrames') == 3 and result.get('totalFrames') == 3, result
+        if args.pipeline == 'clrnet-yolov8n':
+            assert result['roadGeometry']['method'] == state['clrnet']['adapter']
+            assert result['roadGeometry']['status'] in ('AVAILABLE', 'INSUFFICIENT_EVIDENCE')
+            state['laneStatus'] = result['roadGeometry']['status']
         assert stored is not None, 'submitted clip bytes not retained in storage'
         state['result'] = 'PASS'
 except Exception as error:

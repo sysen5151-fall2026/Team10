@@ -57,15 +57,18 @@ class AdministrativeAuditTests {
     }
     private void complete(AuditEvent e, String outcome) {
         assertNotNull(e.getActorName()); assertNotNull(e.getAction()); assertNotNull(e.getResourceId());
+        assertFalse(e.getResourceId().isBlank());
+        assertNotEquals("null", e.getResourceId());
         assertNotNull(e.getCreatedAt()); assertEquals(outcome, e.getOutcome());
     }
     private void success(String action, String resourceId) {
         complete(find(action, e -> action.equals(e.getAction()) && resourceId.equals(e.getResourceId())), "SUCCESS");
     }
-    private void rejected(String actor, String method, String path, String resourceId) {
-        complete(find(actor + " " + method, e -> actor.equals(e.getActorName()) && "REJECTED".equals(e.getOutcome())
-                && ((method.equals(e.getAction()) && (resourceId == null || resourceId.equals(e.getResourceId())))
-                    || path.equals(e.getResourceId()))), "REJECTED");
+    private void rejected(String actor, String method, String expectedResourceId) {
+        AuditEvent event = find(actor + " " + method, e -> actor.equals(e.getActorName())
+                && "REJECTED".equals(e.getOutcome()) && method.equals(e.getAction()));
+        complete(event, "REJECTED");
+        assertEquals(expectedResourceId, event.getResourceId());
     }
 
     @Test void tenAdministrativeChangesAreAuditedWithExplicitOutcomes() throws Exception {
@@ -86,7 +89,7 @@ class AdministrativeAuditTests {
         call(post("/api/admin/users/" + createdId + "/disable"), admin, Map.of("reason", "Audit test " + tag), 200);
 
         // Five denied changes
-        call(post("/api/admin/users"), driver, Map.of("username", "audit-x-" + tag, "password", "12345678",
+        call(post("/api/admin/users?source=audit-test"), driver, Map.of("username", "audit-x-" + tag, "password", "12345678",
                 "displayName", "X", "role", "DRIVER"), 403);
         call(post("/api/organization/members"), driver, Map.of("username", "audit-y-" + tag, "password", "12345678",
                 "displayName", "Y", "role", "REVIEWER"), 403);
@@ -101,11 +104,11 @@ class AdministrativeAuditTests {
         success("VEHICLE_MODEL_CREATE", modelId);
         success("USER_DISABLE", createdId);
         String d = driverUser.getUsername(), r = reviewerUser.getUsername();
-        rejected(d, "create", "/api/admin/users", null);
-        rejected(d, "member", "/api/organization/members", null);
-        rejected(r, "resetPassword", "/api/organization/members/" + memberId + "/password", memberId);
-        rejected(r, "createModel", "/api/vehicles/models", null);
-        rejected(d, "disable", "/api/admin/users/" + memberId + "/disable", memberId);
+        rejected(d, "create", "/api/admin/users");
+        rejected(d, "member", "/api/organization/members");
+        rejected(r, "resetPassword", memberId);
+        rejected(r, "createModel", "/api/vehicles/models");
+        rejected(d, "disable", memberId);
         assertTrue(users.findById(UUID.fromString(memberId)).orElseThrow().isEnabled(), "denied disable must not change the account");
     }
 }
