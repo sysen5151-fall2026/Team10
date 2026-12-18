@@ -1,0 +1,179 @@
+{
+  "test": "CH13-LIVE-01",
+  "startedUtc": "2026-12-06T04:59:23.088050+00:00",
+  "steps": [
+    {
+      "name": "Driver sign-in and vehicle selection",
+      "utc": "2026-12-06T04:59:41.318383+00:00",
+      "elapsedSinceStartSeconds": 18.159,
+      "result": "PASS",
+      "actual": {
+        "vehicleId": "e869ce41-187b-4725-a828-54811316eff4",
+        "text": "DS-A1001 \u00b7 Model 3"
+      }
+    },
+    {
+      "name": "Bound upload, real inference and quarantined Driver result",
+      "utc": "2026-12-06T05:00:21.853266+00:00",
+      "elapsedSinceStartSeconds": 58.694,
+      "result": "PASS",
+      "actual": {
+        "jobId": "d1a6edd2-82bf-4978-bd17-e966d5cd981e",
+        "status": "COMPLETED",
+        "detectionCounts": {
+          "bus": 1,
+          "person": 4,
+          "stop sign": 1
+        },
+        "fileBytes": 137419
+      }
+    },
+    {
+      "name": "Reviewer reads retained local provider response",
+      "utc": "2026-12-06T05:00:23.891778+00:00",
+      "elapsedSinceStartSeconds": 60.733,
+      "result": "PASS",
+      "actual": {
+        "reviewId": "ebcccb95-b656-47c4-aaa5-25a13051d733",
+        "model": "gemma3:4b",
+        "llmSeconds": 38.411,
+        "yoloSeconds": 0.144
+      }
+    },
+    {
+      "name": "Independent correction via Reviewer form",
+      "utc": "2026-12-06T05:00:24.227213+00:00",
+      "elapsedSinceStartSeconds": 61.068,
+      "result": "PASS",
+      "actual": "A blue and white bus and pedestrians are visible. A single photograph cannot establish their motion."
+    },
+    {
+      "name": "Fresh Java process reads identical original and saved correction",
+      "utc": "2026-12-06T05:00:39.038272+00:00",
+      "elapsedSinceStartSeconds": 75.879,
+      "result": "PASS",
+      "actual": {
+        "jobId": "d1a6edd2-82bf-4978-bd17-e966d5cd981e",
+        "reviewId": "ebcccb95-b656-47c4-aaa5-25a13051d733"
+      }
+    }
+  ],
+  "processes": [
+    {
+      "name": "worker",
+      "command": [
+        "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv/bin/python",
+        "/private/tmp/ch13-validation-b9todszw/src/worker/server.py"
+      ],
+      "cwd": "/private/tmp/ch13-validation-b9todszw/src",
+      "pid": 38416,
+      "utc": "2026-12-06T04:59:23.751933+00:00"
+    },
+    {
+      "name": "backend",
+      "command": [
+        "java",
+        "-jar",
+        "/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-live-gcznsznl/drivescope-backend.jar",
+        "--server.port=18481",
+        "--drivescope.worker-url=http://127.0.0.1:18482",
+        "--spring.datasource.url=jdbc:h2:file:/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-live-gcznsznl/db;DB_CLOSE_ON_EXIT=FALSE"
+      ],
+      "cwd": "/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-live-gcznsznl",
+      "pid": 38443,
+      "utc": "2026-12-06T04:59:27.127689+00:00"
+    },
+    {
+      "name": "vite",
+      "command": [
+        "/private/tmp/ch13-validation-b9todszw/src/frontend/node_modules/.bin/vite",
+        "--host",
+        "127.0.0.1",
+        "--strictPort",
+        "--port",
+        "18483"
+      ],
+      "cwd": "/private/tmp/ch13-validation-b9todszw/src/frontend",
+      "pid": 38565,
+      "utc": "2026-12-06T04:59:36.612403+00:00"
+    },
+    {
+      "name": "chrome",
+      "command": [
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "--headless=new",
+        "--disable-background-networking",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--no-proxy-server",
+        "--user-data-dir=/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-live-gcznsznl/chrome",
+        "--window-size=1400,1100",
+        "--remote-debugging-port=18484",
+        "about:blank"
+      ],
+      "cwd": "/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-live-gcznsznl",
+      "pid": 38567,
+      "utc": "2026-12-06T04:59:37.148066+00:00"
+    },
+    {
+      "name": "backend-restart",
+      "command": [
+        "java",
+        "-jar",
+        "/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-live-gcznsznl/drivescope-backend.jar",
+        "--server.port=18481",
+        "--drivescope.worker-url=http://127.0.0.1:18482",
+        "--spring.datasource.url=jdbc:h2:file:/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-live-gcznsznl/db;DB_CLOSE_ON_EXIT=FALSE"
+      ],
+      "cwd": "/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-live-gcznsznl",
+      "pid": 39255,
+      "utc": "2026-12-06T05:00:25.065286+00:00"
+    }
+  ],
+  "commit": "faa1993806aead151c332f225b3b328baf2aabfa",
+  "trackedSourceDelta": "",
+  "input": {
+    "name": "bus.jpg",
+    "sha256": "c02019c4979c191eb739ddd944445ef408dad5679acab6fd520ef9d434bfbc63",
+    "bytes": 137419,
+    "width": 810,
+    "height": 1080,
+    "stillFrames": 1
+  },
+  "gemma": {
+    "name": "gemma3:4b",
+    "model": "gemma3:4b",
+    "modified_at": "2026-11-02T15:05:17.587161915-05:00",
+    "size": 3350272403,
+    "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+    "details": {
+      "parent_model": "dhiltgen/gemma3:4b-it-q4_K_M-llamacpp",
+      "format": "gguf",
+      "family": "gemma3",
+      "families": [
+        "gemma3",
+        "clip"
+      ],
+      "parameter_size": "3.9B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 131072,
+      "embedding_length": 2560,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "completion",
+      "vision"
+    ]
+  },
+  "ollama": {
+    "version": "0.40.16"
+  },
+  "yoloSha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "jarSha256": "a4eb2c3e46ebb1ae71fed677be91ced6e47f28f44ac3098d5cbc68fac4a626c2",
+  "jobId": "d1a6edd2-82bf-4978-bd17-e966d5cd981e",
+  "assetId": "505386ce-d689-46b2-9d83-f0ab47c9dfaf",
+  "reviewId": "ebcccb95-b656-47c4-aaa5-25a13051d733",
+  "result": "PASS",
+  "endedUtc": "2026-12-06T05:00:39.698732+00:00",
+  "seconds": 76.54
+}

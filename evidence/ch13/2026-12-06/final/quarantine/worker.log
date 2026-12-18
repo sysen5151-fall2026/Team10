@@ -1,0 +1,6 @@
+/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-clean-python-m4hlo4lx/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+127.0.0.1 - - [06/Dec/2026 00:51:34] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 00:51:42] "GET /runtime/yolo-llm HTTP/1.1" 200 -
+2026-12-06 00:51:42,534 request_id=d8a947e2-43cb-4119-8bc7-7341eab87dc7 job_id=380cdded-3119-4d18-9596-367dd7a34b04 frames=1 elapsed=0.09
+127.0.0.1 - - [06/Dec/2026 00:51:42] "POST /infer HTTP/1.1" 200 -

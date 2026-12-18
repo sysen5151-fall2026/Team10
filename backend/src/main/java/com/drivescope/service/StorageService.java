@@ -18,7 +18,7 @@ public class StorageService {
     private static final Set<String> ALLOWED = Set.of("image/jpeg","image/png","image/webp","video/mp4","video/quicktime","video/x-msvideo");
     private final StorageProperties properties; private final MediaAssetRepository assets; private final com.drivescope.repository.OrganizationRepository organizations;
     public MediaAsset store(MultipartFile file, AppUser owner, AssetScope scope, Vehicle vehicle) throws IOException {
-        if (file.isEmpty() || !ALLOWED.contains(file.getContentType())) throw new IllegalArgumentException("Only JPG/PNG/WebP/MP4/MOV/AVI files are supported");
+        if (file.isEmpty() || file.getContentType() == null || !ALLOWED.contains(file.getContentType())) throw new IllegalArgumentException("Only JPG/PNG/WebP/MP4/MOV/AVI files are supported");
         if (file.getSize() > properties.maxUploadBytes()) throw new IllegalArgumentException("Media file exceeds the configured upload limit");
         UUID id = UUID.randomUUID(); String extension = StringUtils.getFilenameExtension(file.getOriginalFilename());
         String section = scope == AssetScope.TEMPORARY ? "temporary" : "uploads";

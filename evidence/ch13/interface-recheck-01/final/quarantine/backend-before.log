@@ -1,0 +1,68 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T01:25:38.721-05:00  INFO 93938 --- [           main] com.drivescope.DriveScopeApplication     : Starting DriveScopeApplication v0.1.0 using Java 17.0.12 with PID 93938 (/private/tmp/team10-interface-check-01/backend/target/drivescope-backend-0.1.0.jar started by zzz in /private/tmp/team10-interface-check-01/backend)
+2026-12-06T01:25:38.725-05:00  INFO 93938 --- [           main] com.drivescope.DriveScopeApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-12-06T01:25:39.628-05:00  INFO 93938 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-06T01:25:39.719-05:00  INFO 93938 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 84 ms. Found 12 JPA repository interfaces.
+2026-12-06T01:25:40.548-05:00  INFO 93938 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 49816 (http)
+2026-12-06T01:25:40.573-05:00  INFO 93938 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-06T01:25:40.573-05:00  INFO 93938 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-06T01:25:40.627-05:00  INFO 93938 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-06T01:25:40.628-05:00  INFO 93938 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1861 ms
+2026-12-06T01:25:40.688-05:00  INFO 93938 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-06T01:25:40.923-05:00  INFO 93938 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:file:/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-semantic-cdye431a/db user=SA
+2026-12-06T01:25:40.927-05:00  INFO 93938 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-06T01:25:40.941-05:00  INFO 93938 --- [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:file:/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-semantic-cdye431a/db'
+2026-12-06T01:25:41.477-05:00  INFO 93938 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-06T01:25:42.646-05:00  INFO 93938 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-06T01:25:42.996-05:00  INFO 93938 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-06T01:25:43.729-05:00  INFO 93938 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-06T01:25:44.197-05:00  INFO 93938 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 49816 (http) with context path '/'
+2026-12-06T01:25:44.213-05:00  INFO 93938 --- [           main] com.drivescope.DriveScopeApplication     : Started DriveScopeApplication in 5.967 seconds (process running for 6.32)
+2026-12-06T01:25:44.331-05:00  INFO 93938 --- [.1-49816-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-06T01:25:44.332-05:00  INFO 93938 --- [.1-49816-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-06T01:25:44.333-05:00  INFO 93938 --- [.1-49816-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-06T01:25:44.399-05:00  INFO 93938 --- [.1-49816-exec-1] c.drivescope.security.RequestLogFilter   : request_id=60783f34-2d36-4f24-9ad9-c5dae8e22646 method=GET path=/api/health status=503 duration_ms=43
+2026-12-06T01:25:44.608-05:00  INFO 93938 --- [.1-49816-exec-2] c.drivescope.security.RequestLogFilter   : request_id=35d4d033-1edc-4376-9c88-843efd00250c method=GET path=/api/health status=503 duration_ms=0
+2026-12-06T01:25:44.818-05:00  INFO 93938 --- [.1-49816-exec-3] c.drivescope.security.RequestLogFilter   : request_id=2a0855a7-f50b-4a34-a52d-5daf028c034e method=GET path=/api/health status=503 duration_ms=0
+2026-12-06T01:25:45.026-05:00  INFO 93938 --- [.1-49816-exec-4] c.drivescope.security.RequestLogFilter   : request_id=eff36ee5-7105-4033-bed9-75ea7202eb68 method=GET path=/api/health status=503 duration_ms=0
+2026-12-06T01:25:45.234-05:00  INFO 93938 --- [.1-49816-exec-5] c.drivescope.security.RequestLogFilter   : request_id=c98d1686-6cf8-4ab6-b921-181f22d46f9d method=GET path=/api/health status=503 duration_ms=0
+2026-12-06T01:25:45.441-05:00  INFO 93938 --- [.1-49816-exec-6] c.drivescope.security.RequestLogFilter   : request_id=15274538-b6eb-493b-ae86-0366cb04dacb method=GET path=/api/health status=503 duration_ms=0
+2026-12-06T01:25:45.645-05:00  INFO 93938 --- [.1-49816-exec-7] c.drivescope.security.RequestLogFilter   : request_id=b6278fe3-198d-47e0-b25f-e883f2c28378 method=GET path=/api/health status=503 duration_ms=0
+2026-12-06T01:25:45.853-05:00  INFO 93938 --- [.1-49816-exec-8] c.drivescope.security.RequestLogFilter   : request_id=ea871808-e2de-4714-a8d1-af4f5d965f23 method=GET path=/api/health status=200 duration_ms=1
+2026-12-06T01:25:46.047-05:00  INFO 93938 --- [1-49816-exec-10] c.drivescope.security.RequestLogFilter   : request_id=a0f0ea58-e3a9-4eaa-9bb3-7f4b3989d502 method=POST path=/api/auth/login status=200 duration_ms=190
+2026-12-06T01:25:46.170-05:00  INFO 93938 --- [.1-49816-exec-2] c.drivescope.security.RequestLogFilter   : request_id=8102a6a6-2660-4392-abb3-04220a26f93e method=POST path=/api/auth/login status=200 duration_ms=120
+2026-12-06T01:25:46.292-05:00  INFO 93938 --- [.1-49816-exec-4] c.drivescope.security.RequestLogFilter   : request_id=0e0cf48d-bdf3-42ef-b1dc-7652da1aadf3 method=POST path=/api/auth/login status=200 duration_ms=118
+2026-12-06T01:25:46.419-05:00  INFO 93938 --- [.1-49816-exec-6] c.drivescope.security.RequestLogFilter   : request_id=982dfb70-d96f-49c0-8692-75a4557abaff method=POST path=/api/auth/login status=200 duration_ms=117
+2026-12-06T01:25:46.566-05:00  INFO 93938 --- [.1-49816-exec-7] c.drivescope.security.RequestLogFilter   : request_id=d9406050-a701-4ac2-9635-fff797fb9ac1 method=POST path=/api/releases status=200 duration_ms=140
+2026-12-06T01:25:46.685-05:00  INFO 93938 --- [.1-49816-exec-8] c.drivescope.security.RequestLogFilter   : request_id=48a9ee03-905f-41b9-a00b-bdedc5706d02 method=POST path=/api/auth/login status=200 duration_ms=116
+2026-12-06T01:25:46.697-05:00  INFO 93938 --- [.1-49816-exec-9] c.drivescope.security.RequestLogFilter   : request_id=1d453f78-a1d4-4315-a5c5-33be0e5b0920 method=POST path=/api/releases/bbffa213-b5d2-4764-a2aa-d43fe7c2eed1/approve status=200 duration_ms=8
+2026-12-06T01:25:46.815-05:00  INFO 93938 --- [1-49816-exec-10] c.drivescope.security.RequestLogFilter   : request_id=64a39f76-e476-4dd7-9533-101f5090d75e method=POST path=/api/auth/login status=200 duration_ms=116
+2026-12-06T01:25:46.825-05:00  INFO 93938 --- [.1-49816-exec-1] c.drivescope.security.RequestLogFilter   : request_id=65db76fc-c640-4e27-828e-0d7217a1391a method=POST path=/api/releases/bbffa213-b5d2-4764-a2aa-d43fe7c2eed1/publish status=200 duration_ms=4
+2026-12-06T01:25:46.840-05:00  INFO 93938 --- [.1-49816-exec-2] c.drivescope.security.RequestLogFilter   : request_id=1eee3b71-a2e2-473d-9204-0deb53eeea8b method=GET path=/api/vehicles status=200 duration_ms=10
+2026-12-06T01:25:46.871-05:00  INFO 93938 --- [.1-49816-exec-4] c.drivescope.security.RequestLogFilter   : request_id=e862c626-bc1a-436d-87cf-f8bce6365f23 method=POST path=/api/assets/upload status=200 duration_ms=25
+2026-12-06T01:25:46.902-05:00  INFO 93938 --- [.1-49816-exec-6] c.drivescope.security.RequestLogFilter   : request_id=dd8ae401-20bd-4ba7-8328-363e3524e782 method=POST path=/api/jobs status=200 duration_ms=25
+2026-12-06T01:25:46.994-05:00  INFO 93938 --- [    inference-1] com.drivescope.service.AnalysisService   : request_id=dd8ae401-20bd-4ba7-8328-363e3524e782 job_id=78712cd2-57da-4bdb-942d-6e6a6105cb91 status=COMPLETED model_version=yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36 attempts=1
+2026-12-06T01:25:47.219-05:00  INFO 93938 --- [.1-49816-exec-8] c.drivescope.security.RequestLogFilter   : request_id=24b993dd-1fc3-434d-98bf-d6274f56095c method=GET path=/api/jobs/78712cd2-57da-4bdb-942d-6e6a6105cb91 status=200 duration_ms=3
+2026-12-06T01:25:47.227-05:00  INFO 93938 --- [1-49816-exec-10] c.drivescope.security.RequestLogFilter   : request_id=2a0fea2c-d105-4c25-a855-184032c8b901 method=GET path=/api/jobs/78712cd2-57da-4bdb-942d-6e6a6105cb91 status=200 duration_ms=2
+2026-12-06T01:25:47.237-05:00  INFO 93938 --- [.1-49816-exec-2] c.drivescope.security.RequestLogFilter   : request_id=68a0031c-5f8e-4fd9-866a-1e27a796fa76 method=GET path=/api/reviews status=200 duration_ms=4
+2026-12-06T01:25:47.244-05:00  INFO 93938 --- [.1-49816-exec-4] c.drivescope.security.RequestLogFilter   : request_id=68067dc2-7242-4445-a95a-24cff59bea52 method=GET path=/api/jobs/78712cd2-57da-4bdb-942d-6e6a6105cb91 status=200 duration_ms=2
+2026-12-06T01:25:47.250-05:00  INFO 93938 --- [.1-49816-exec-6] c.drivescope.security.RequestLogFilter   : request_id=7252a0ae-9895-4e23-8317-73e9a1609d7e method=GET path=/api/files/jobs/78712cd2-57da-4bdb-942d-6e6a6105cb91 status=200 duration_ms=2
+2026-12-06T01:25:47.260-05:00  INFO 93938 --- [.1-49816-exec-8] c.drivescope.security.RequestLogFilter   : request_id=f2d2c465-71a2-457c-bb33-bba6f377f369 method=GET path=/api/reviews/7f99d6eb-b4e6-40c4-96da-105efeb0c41f/scene-jobs status=200 duration_ms=5
+2026-12-06T01:25:47.267-05:00  INFO 93938 --- [1-49816-exec-10] c.drivescope.security.RequestLogFilter   : request_id=c47adf58-ddca-4aa3-a05b-b795afde75df method=GET path=/api/jobs/78712cd2-57da-4bdb-942d-6e6a6105cb91 status=200 duration_ms=1
+2026-12-06T01:25:47.274-05:00  INFO 93938 --- [.1-49816-exec-2] c.drivescope.security.RequestLogFilter   : request_id=5c5cc9d7-bb47-45e9-b1f9-850345e6fa12 method=GET path=/api/files/jobs/78712cd2-57da-4bdb-942d-6e6a6105cb91 status=200 duration_ms=2
+2026-12-06T01:25:47.282-05:00  INFO 93938 --- [.1-49816-exec-4] c.drivescope.security.RequestLogFilter   : request_id=23cc304d-3790-4a7d-9ea8-f7f7cc75872e method=GET path=/api/reviews/7f99d6eb-b4e6-40c4-96da-105efeb0c41f/scene-jobs status=200 duration_ms=3
+2026-12-06T01:25:47.297-05:00  INFO 93938 --- [.1-49816-exec-6] c.drivescope.security.RequestLogFilter   : request_id=99545bfc-e696-43ac-a3cb-bf6b9fadd8cf method=PUT path=/api/reviews/7f99d6eb-b4e6-40c4-96da-105efeb0c41f/correction status=403 duration_ms=10
+2026-12-06T01:25:47.305-05:00  INFO 93938 --- [.1-49816-exec-8] c.drivescope.security.RequestLogFilter   : request_id=34226048-aa31-4af5-bf81-f03da388678f method=GET path=/api/reviews status=200 duration_ms=3
+2026-12-06T01:25:47.317-05:00  INFO 93938 --- [1-49816-exec-10] c.drivescope.security.RequestLogFilter   : request_id=b49e652b-73bf-4ba4-8182-c99e46c7685b method=PUT path=/api/reviews/7f99d6eb-b4e6-40c4-96da-105efeb0c41f/correction status=200 duration_ms=6
+2026-12-06T01:25:47.325-05:00  INFO 93938 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-06T01:25:47.326-05:00  INFO 93938 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-06T01:25:47.392-05:00  INFO 93938 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

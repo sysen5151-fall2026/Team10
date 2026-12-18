@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "drivescope-worker-result-v1",
+  "inputSha256": "c02019c4979c191eb739ddd944445ef408dad5679acab6fd520ef9d434bfbc63",
+  "detections": [
+    {
+      "label": "bus",
+      "confidence": 0.8734,
+      "bbox": [
+        22.87,
+        231.28,
+        805.0,
+        756.84
+      ],
+      "frame": 0,
+      "trackId": 1
+    },
+    {
+      "label": "person",
+      "confidence": 0.8657,
+      "bbox": [
+        48.55,
+        398.55,
+        245.35,
+        902.7
+      ],
+      "frame": 0,
+      "trackId": 2
+    },
+    {
+      "label": "person",
+      "confidence": 0.8528,
+      "bbox": [
+        669.47,
+        392.19,
+        809.72,
+        877.04
+      ],
+      "frame": 0,
+      "trackId": 3
+    },
+    {
+      "label": "person",
+      "confidence": 0.8252,
+      "bbox": [
+        221.52,
+        405.8,
+        344.97,
+        857.54
+      ],
+      "frame": 0,
+      "trackId": 4
+    },
+    {
+      "label": "person",
+      "confidence": 0.2611,
+      "bbox": [
+        0.0,
+        550.53,
+        63.01,
+        873.44
+      ],
+      "frame": 0,
+      "trackId": 5
+    },
+    {
+      "label": "stop sign",
+      "confidence": 0.2551,
+      "bbox": [
+        0.06,
+        254.46,
+        32.56,
+        324.87
+      ],
+      "frame": 0,
+      "trackId": 6
+    }
+  ],
+  "frameSummaries": [
+    {
+      "frame": 0,
+      "detections": 6,
+      "labels": {
+        "bus": 1,
+        "person": 4,
+        "stop sign": 1
+      },
+      "averageConfidence": 0.6555,
+      "roadGeometryStatus": "INSUFFICIENT_EVIDENCE"
+    }
+  ],
+  "detectionCounts": {
+    "bus": 1,
+    "person": 4,
+    "stop sign": 1
+  },
+  "detectedVehicles": [
+    {
+      "type": "bus",
+      "count": 1
+    }
+  ],
+  "warnings": [
+    {
+      "level": "MEDIUM",
+      "code": "LANE_AREA_UNAVAILABLE",
+      "message": "Lane-line evidence is insufficient to estimate a reliable lane corridor."
+    },
+    {
+      "level": "HIGH",
+      "code": "VULNERABLE_ROAD_USER",
+      "message": "A pedestrian, cyclist, or motorcycle is visible. Confirm distance and direction before changing lanes."
+    }
+  ],
+  "processedFrames": 1,
+  "totalFrames": 1,
+  "samplingMode": "all-frames",
+  "samplingCoverage": "complete",
+  "roadGeometry": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "method": "classical-lane-boundary-estimate-v1",
+    "reason": "Detected line geometry did not form a plausible forward road corridor.",
+    "laneSegmentsDetected": 213
+  },
+  "tracking": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "method": "same-class-centroid-association-v1",
+    "reason": "Tracks require at least two nearby observations of the same class.",
+    "tracks": []
+  },
+  "trajectoryPrediction": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "method": "constant-image-velocity-v1",
+    "reason": "At least three nearby same-object observations are required; projections are image-plane estimates, not physical trajectories.",
+    "predictions": []
+  },
+  "visualAttentionRisk": {
+    "status": "AVAILABLE",
+    "level": "HIGH",
+    "reason": "A vulnerable road user occupies the lower image region.",
+    "method": "visual-attention-rules-v1",
+    "limitations": "This is not a collision probability, control decision, or validated safety score."
+  },
+  "evidenceLink": {
+    "inputReference": "/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-live-gcznsznl/storage/temporary/9374b835-b5d4-400b-bd8f-b668cbab00cb/2026/12/505386ce-d689-46b2-9d83-f0ab47c9dfaf/original.jpg",
+    "modelVersion": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "methods": {
+      "roadGeometry": "classical-lane-boundary-estimate-v1",
+      "tracking": "same-class-centroid-association-v1",
+      "trajectory": "constant-image-velocity-v1"
+    }
+  },
+  "elapsedSeconds": 0.144,
+  "frameLatencyP95Seconds": 0.14,
+  "detectionDetailsTruncated": false,
+  "notice": "Real YOLO detection + LLM scene interpretation for sampled frames. Use LLM status to judge endpoint success; this is not autonomous-driving control or deterministic risk prediction.",
+  "llm": {
+    "status": "COMPLETED",
+    "sampledFrames": 1,
+    "elapsedSeconds": 38.411,
+    "verificationStatus": "UNVERIFIED",
+    "usage": {
+      "prompt_tokens": 514,
+      "completion_tokens": 448
+    }
+  }
+}

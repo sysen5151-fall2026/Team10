@@ -1,12 +1,30 @@
 name: tests
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
   worker-functional:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
+      - run: python scripts/ch13/test_live_demo.py
       # Use CPU-only PyTorch on the hosted runner; the default PyPI wheel
       # pulls several GB of CUDA libraries and exhausts the runner disk.
       - run: pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.8.0 torchvision==0.23.0
@@ -16,7 +34,13 @@ jobs:
       - run: pip install --no-cache-dir "setuptools<81"
       - run: pip install --no-cache-dir --no-build-isolation mmcv==1.7.2
       - run: pip install --no-cache-dir --no-build-isolation -r worker/requirements.txt pytest
-      - run: python scripts/run_ms2_worker_campaign.py
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - run: pip install jsonschema PyYAML
+      - run: python scripts/ch13/generate_worker_contract.py
+      - run: python scripts/ch13/check_openapi_contract.py
+      - run: mvn -f backend/pom.xml -Dtest=RealWorkerContractIT test
+      # The campaign regression creates its own clean output before reading it.
       - run: pytest -q tests/test_functional_requirements.py worker/tests
   backend:
     runs-on: ubuntu-latest

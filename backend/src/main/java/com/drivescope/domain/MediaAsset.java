@@ -20,8 +20,14 @@ public class MediaAsset {
     private long sizeBytes;
     @Enumerated(EnumType.STRING) private AssetType type;
     @Enumerated(EnumType.STRING) private AssetScope scope;
+    @Lob private String researchPermission;
+    private long permissionRevision;
     private String datasetVersion;
     private String sceneToken;
     private Instant createdAt = Instant.now();
     private Instant expiresAt;
+    // Existing rows predate disposition tracking.
+    private String disposition;
+    public String getDisposition() { return disposition == null ? "RETAINED" : disposition; }
+    public boolean isWithdrawn() { return getDisposition().startsWith("DELET"); }
 }

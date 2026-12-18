@@ -1,0 +1,11 @@
+Session folder is named for its December 5 start. Runs continued on December 6 in America/New_York.
+The evidence_manifest.json at the Chapter 13 evidence root indexes the final evidence. Exact version-specific basis follows.
+
+interfaces/probes-initial.log: development validation from a copied backend source tree at public baseline plus then-uncommitted test/product edits. Isolated H2/MockMvc; 3 tests passed. Use the final regression/surefire report and regression/backend.log for submitted timing and assertions.
+interfaces/functional-initial.log: initial local command failed before collection because pytest was unavailable in this virtualenv. functional-initial-retry.log: development unittest run with all four replacement checks; use final regression/junit-python.xml for submission.
+interfaces/worker-probes-initial.*: development working-copy observation; use worker-probes.json for submission.
+interfaces/faa1993-worker-probes* and interfaces/3299306-worker-probes*: runs against the exported source identified by each prefix, retained separately.
+interfaces/worker-probes.json: four measurements on a fresh export of worker/ and scripts/ch13/ at the commit, timestamps, command and test tool hash in worker-probes-run.json. Configuration save is local and disabled. No remote model API was called by this probe.
+Model input: docs/innoslate-exports/innoslate-project-814-2026-11-22.xml. Local source ~/Downloads/tset2 (15).xml. Both SHA-256 0d3dd6a0709df652e1b9979e598ea2db5cdbe5ce7e4abf59576b163e620bc29b. Generate model-audit.json with python3 scripts/ch13/audit_model.py after the CSVs are installed.
+retained-first-parent-history.txt: git log --format='%h %aI %s' --first-parent 0143042. Documents the inspected course baseline history; no reviewer or original prompt inferred from commit metadata.
+module-allocation.csv: inventory based on git ls-tree -r --name-only of the final product revision, with engineering assignments (see docs/ch13/divergence_records.md). The snapshot inventory and dossier updates are not proof that the online Innoslate model has changed.

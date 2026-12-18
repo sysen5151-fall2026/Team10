@@ -1,0 +1,60 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-05T23:57:11.517-05:00  INFO 36551 --- [           main] com.drivescope.DriveScopeApplication     : Starting DriveScopeApplication v0.1.0 using Java 17.0.12 with PID 36551 (/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/backend/target/drivescope-backend-0.1.0.jar started by zzz in /Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/backend)
+2026-12-05T23:57:11.522-05:00  INFO 36551 --- [           main] com.drivescope.DriveScopeApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-12-05T23:57:12.250-05:00  INFO 36551 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-05T23:57:12.318-05:00  INFO 36551 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 59 ms. Found 11 JPA repository interfaces.
+2026-12-05T23:57:12.892-05:00  INFO 36551 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 57250 (http)
+2026-12-05T23:57:12.910-05:00  INFO 36551 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-05T23:57:12.910-05:00  INFO 36551 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-05T23:57:12.948-05:00  INFO 36551 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-05T23:57:12.949-05:00  INFO 36551 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1376 ms
+2026-12-05T23:57:12.998-05:00  INFO 36551 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-05T23:57:13.221-05:00  INFO 36551 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:file:/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-semantic-jjy1p21s/db user=SA
+2026-12-05T23:57:13.222-05:00  INFO 36551 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-05T23:57:13.231-05:00  INFO 36551 --- [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:file:/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-semantic-jjy1p21s/db'
+2026-12-05T23:57:13.628-05:00  INFO 36551 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-05T23:57:14.546-05:00  INFO 36551 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T23:57:15.151-05:00  INFO 36551 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-05T23:57:15.552-05:00  INFO 36551 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 57250 (http) with context path '/'
+2026-12-05T23:57:15.567-05:00  INFO 36551 --- [           main] com.drivescope.DriveScopeApplication     : Started DriveScopeApplication in 4.552 seconds (process running for 6.066)
+2026-12-05T23:57:15.780-05:00  INFO 36551 --- [.1-57250-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-05T23:57:15.780-05:00  INFO 36551 --- [.1-57250-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-05T23:57:15.781-05:00  INFO 36551 --- [.1-57250-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-05T23:57:15.826-05:00  INFO 36551 --- [.1-57250-exec-1] c.drivescope.security.RequestLogFilter   : request_id=822ccf8e-ec24-416a-85ba-ca06bd7bb8c8 method=GET path=/api/health status=503 duration_ms=31
+2026-12-05T23:57:16.039-05:00  INFO 36551 --- [.1-57250-exec-2] c.drivescope.security.RequestLogFilter   : request_id=95623843-3fd5-46a5-97d5-348967964db5 method=GET path=/api/health status=503 duration_ms=1
+2026-12-05T23:57:16.245-05:00  INFO 36551 --- [.1-57250-exec-3] c.drivescope.security.RequestLogFilter   : request_id=7094060f-f9eb-4abd-a0a8-c7cb3a1dd7f6 method=GET path=/api/health status=503 duration_ms=0
+2026-12-05T23:57:16.457-05:00  INFO 36551 --- [.1-57250-exec-4] c.drivescope.security.RequestLogFilter   : request_id=3d8df654-a23f-4d61-8e55-3a0cd22ba0ce method=GET path=/api/health status=503 duration_ms=0
+2026-12-05T23:57:16.672-05:00  INFO 36551 --- [.1-57250-exec-5] c.drivescope.security.RequestLogFilter   : request_id=b738a39e-2958-4044-86fd-22a173af878c method=GET path=/api/health status=503 duration_ms=0
+2026-12-05T23:57:16.879-05:00  INFO 36551 --- [.1-57250-exec-6] c.drivescope.security.RequestLogFilter   : request_id=59276043-b3db-4819-b83b-ae8ee0169cfa method=GET path=/api/health status=503 duration_ms=0
+2026-12-05T23:57:17.094-05:00  INFO 36551 --- [.1-57250-exec-7] c.drivescope.security.RequestLogFilter   : request_id=51924b77-4207-421c-ac44-aa74e05f8fae method=GET path=/api/health status=200 duration_ms=1
+2026-12-05T23:57:17.297-05:00  INFO 36551 --- [.1-57250-exec-9] c.drivescope.security.RequestLogFilter   : request_id=bde2e77e-754d-40a3-adde-b2d4688f6728 method=POST path=/api/auth/login status=200 duration_ms=199
+2026-12-05T23:57:17.418-05:00  INFO 36551 --- [.1-57250-exec-1] c.drivescope.security.RequestLogFilter   : request_id=f4211a1d-576b-4754-833d-b5ce40327c52 method=POST path=/api/auth/login status=200 duration_ms=117
+2026-12-05T23:57:17.539-05:00  INFO 36551 --- [.1-57250-exec-3] c.drivescope.security.RequestLogFilter   : request_id=95f69b2b-76f8-466e-bba6-6ab7a3a7f863 method=POST path=/api/auth/login status=200 duration_ms=116
+2026-12-05T23:57:17.556-05:00  INFO 36551 --- [.1-57250-exec-5] c.drivescope.security.RequestLogFilter   : request_id=cd290222-16ba-4729-a9a4-4ba2f6b79f6d method=GET path=/api/vehicles status=200 duration_ms=10
+2026-12-05T23:57:17.593-05:00  INFO 36551 --- [.1-57250-exec-7] c.drivescope.security.RequestLogFilter   : request_id=042ea3f8-42fd-499b-abbe-415503612aee method=POST path=/api/assets/upload status=200 duration_ms=24
+2026-12-05T23:57:17.613-05:00  INFO 36551 --- [.1-57250-exec-9] c.drivescope.security.RequestLogFilter   : request_id=57cec8e3-5764-45ce-bd07-570f550cc9ec method=POST path=/api/jobs status=200 duration_ms=14
+2026-12-05T23:57:17.922-05:00  INFO 36551 --- [    inference-1] com.drivescope.service.AnalysisService   : request_id=57cec8e3-5764-45ce-bd07-570f550cc9ec job_id=f2939c82-f56b-4db5-9ac4-b16f5133ca2e status=COMPLETED model_version=yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36 attempts=1
+2026-12-05T23:57:17.932-05:00  INFO 36551 --- [.1-57250-exec-1] c.drivescope.security.RequestLogFilter   : request_id=efba4987-7768-4421-b98f-fa0ddaf52073 method=GET path=/api/jobs/f2939c82-f56b-4db5-9ac4-b16f5133ca2e status=200 duration_ms=4
+2026-12-05T23:57:17.944-05:00  INFO 36551 --- [.1-57250-exec-3] c.drivescope.security.RequestLogFilter   : request_id=2605487a-91f5-4ffd-8f5b-9459016dfc63 method=GET path=/api/jobs/f2939c82-f56b-4db5-9ac4-b16f5133ca2e status=200 duration_ms=4
+2026-12-05T23:57:17.957-05:00  INFO 36551 --- [.1-57250-exec-5] c.drivescope.security.RequestLogFilter   : request_id=a353e279-df45-43af-94cf-3c47d32a6e82 method=GET path=/api/reviews status=200 duration_ms=6
+2026-12-05T23:57:17.965-05:00  INFO 36551 --- [.1-57250-exec-7] c.drivescope.security.RequestLogFilter   : request_id=e1c7d1bd-09e7-415b-b7eb-4465a939e82e method=GET path=/api/jobs/f2939c82-f56b-4db5-9ac4-b16f5133ca2e status=200 duration_ms=2
+2026-12-05T23:57:17.974-05:00  INFO 36551 --- [.1-57250-exec-9] c.drivescope.security.RequestLogFilter   : request_id=c4dd29f0-218a-4937-8671-6b9d87272743 method=GET path=/api/files/jobs/f2939c82-f56b-4db5-9ac4-b16f5133ca2e status=200 duration_ms=3
+2026-12-05T23:57:17.986-05:00  INFO 36551 --- [.1-57250-exec-1] c.drivescope.security.RequestLogFilter   : request_id=77ab6334-ee50-41c7-9030-ad4786cbfc90 method=GET path=/api/reviews/14740372-b8d0-4490-be3c-f64488baf9c2/scene-jobs status=200 duration_ms=6
+2026-12-05T23:57:17.995-05:00  INFO 36551 --- [.1-57250-exec-3] c.drivescope.security.RequestLogFilter   : request_id=3b5f0d73-c945-425a-a17b-08936b1f8fc7 method=GET path=/api/jobs/f2939c82-f56b-4db5-9ac4-b16f5133ca2e status=200 duration_ms=2
+2026-12-05T23:57:18.002-05:00  INFO 36551 --- [.1-57250-exec-5] c.drivescope.security.RequestLogFilter   : request_id=8b739a91-c085-496c-b996-65bb2b7f30c6 method=GET path=/api/files/jobs/f2939c82-f56b-4db5-9ac4-b16f5133ca2e status=200 duration_ms=2
+2026-12-05T23:57:18.011-05:00  INFO 36551 --- [.1-57250-exec-7] c.drivescope.security.RequestLogFilter   : request_id=fb15ee9b-8403-42a3-b988-3ae7e7845348 method=GET path=/api/reviews/14740372-b8d0-4490-be3c-f64488baf9c2/scene-jobs status=200 duration_ms=4
+2026-12-05T23:57:18.028-05:00  INFO 36551 --- [.1-57250-exec-9] c.drivescope.security.RequestLogFilter   : request_id=a3bb12ed-a0eb-425e-b12c-cc4d829c8b64 method=PUT path=/api/reviews/14740372-b8d0-4490-be3c-f64488baf9c2/correction status=403 duration_ms=9
+2026-12-05T23:57:18.036-05:00  INFO 36551 --- [.1-57250-exec-1] c.drivescope.security.RequestLogFilter   : request_id=377f8565-d667-4646-83fc-c11fa023f0c6 method=GET path=/api/reviews status=200 duration_ms=3
+2026-12-05T23:57:18.049-05:00  INFO 36551 --- [.1-57250-exec-3] c.drivescope.security.RequestLogFilter   : request_id=6c885bad-30f2-4f4c-9b5a-ad4d8539fa70 method=PUT path=/api/reviews/14740372-b8d0-4490-be3c-f64488baf9c2/correction status=200 duration_ms=8
+2026-12-05T23:57:18.058-05:00  INFO 36551 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T23:57:18.060-05:00  INFO 36551 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-05T23:57:18.269-05:00  INFO 36551 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "drivescope-worker-result-v1",
+  "inputSha256": "9dc4cc56725962c0385497886bf951c1246c657650e73b5c92e62ea438460cda",
+  "mode": "yolo-inference",
+  "modelVersion": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "detections": [],
+  "frameSummaries": [
+    {
+      "frame": 0,
+      "detections": 0,
+      "labels": {},
+      "averageConfidence": 0,
+      "roadGeometryStatus": "INSUFFICIENT_EVIDENCE"
+    }
+  ],
+  "detectionCounts": {},
+  "detectedVehicles": [],
+  "warnings": [
+    {
+      "level": "MEDIUM",
+      "code": "LANE_AREA_UNAVAILABLE",
+      "message": "Lane-line evidence is insufficient to estimate a reliable lane corridor."
+    }
+  ],
+  "processedFrames": 1,
+  "totalFrames": 1,
+  "samplingMode": "all-frames",
+  "samplingCoverage": "complete",
+  "roadGeometry": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "method": "classical-lane-boundary-estimate-v1",
+    "reason": "Both lane-boundary sides were not visible enough for a conservative road-corridor estimate.",
+    "laneSegmentsDetected": 0
+  },
+  "tracking": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "method": "same-class-centroid-association-v1",
+    "reason": "Tracks require at least two nearby observations of the same class.",
+    "tracks": []
+  },
+  "trajectoryPrediction": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "method": "constant-image-velocity-v1",
+    "reason": "At least three nearby same-object observations are required; projections are image-plane estimates, not physical trajectories.",
+    "predictions": []
+  },
+  "visualAttentionRisk": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "level": "UNKNOWN",
+    "reason": "No supported object evidence was detected.",
+    "method": "visual-attention-rules-v1"
+  },
+  "evidenceLink": {
+    "inputReference": "/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-semantic-8rf26kyc/storage/uploads/b768b161-cd17-4ddf-b8db-39dce72b1237/2026/12/9994bdde-9b81-4772-96ef-4d32bfcae3f5/original.png",
+    "modelVersion": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "methods": {
+      "roadGeometry": "classical-lane-boundary-estimate-v1",
+      "tracking": "same-class-centroid-association-v1",
+      "trajectory": "constant-image-velocity-v1"
+    }
+  },
+  "elapsedSeconds": 0.09,
+  "frameLatencyP95Seconds": 0.089,
+  "detectionDetailsTruncated": false,
+  "notice": "Real YOLO detection + LLM scene interpretation for sampled frames. Use LLM status to judge endpoint success; this is not autonomous-driving control or deterministic risk prediction.",
+  "llm": {
+    "status": "COMPLETED",
+    "provider": "local",
+    "model": "false-claim-fixture",
+    "requestedModel": "gemma3:4b",
+    "sampledFrames": 1,
+    "elapsedSeconds": 0.005,
+    "verificationStatus": "UNVERIFIED",
+    "rawAnswer": {
+      "summary": "A red car is visible in the front lane.",
+      "observations": [
+        "A red car is visible in the front lane.",
+        "The car is red.",
+        "Paint is bright.",
+        "Wheels are visible.",
+        "A lane is visible.",
+        "The car is centered."
+      ],
+      "concerns": [
+        "A red car is visible in the front lane."
+      ],
+      "limitations": [
+        "Single image."
+      ],
+      "directions": {
+        "left": [
+          "A red car is present.",
+          "Paint is visible."
+        ],
+        "front": [
+          "A red car is present.",
+          "Paint is visible."
+        ],
+        "right": [
+          "A red car is present.",
+          "Paint is visible."
+        ],
+        "rear": [
+          "A red car is present.",
+          "Paint is visible."
+        ]
+      },
+      "cutInConcerns": [
+        "Red car at lane boundary."
+      ],
+      "riskAssessment": {
+        "overallLevel": "HIGH",
+        "overallReason": "A red car is visible in the front lane.",
+        "directions": {
+          "left": {
+            "level": "HIGH",
+            "reasons": [
+              "A red car is visible in the front lane."
+            ]
+          },
+          "front": {
+            "level": "HIGH",
+            "reasons": [
+              "A red car is visible in the front lane."
+            ]
+          },
+          "right": {
+            "level": "HIGH",
+            "reasons": [
+              "A red car is visible in the front lane."
+            ]
+          },
+          "rear": {
+            "level": "HIGH",
+            "reasons": [
+              "A red car is visible in the front lane."
+            ]
+          }
+        }
+      }
+    },
+    "rawResponse": "{\n \"summary\": \"A red car is visible in the front lane.\",\n \"observations\": [\n  \"A red car is visible in the front lane.\",\n  \"The car is red.\",\n  \"Paint is bright.\",\n  \"Wheels are visible.\",\n  \"A lane is visible.\",\n  \"The car is centered.\"\n ],\n \"concerns\": [\n  \"A red car is visible in the front lane.\"\n ],\n \"limitations\": [\n  \"Single image.\"\n ],\n \"directions\": {\n  \"front\": [\n   \"A red car is present.\",\n   \"Paint is visible.\"\n  ],\n  \"left\": [\n   \"A red car is present.\",\n   \"Paint is visible.\"\n  ],\n  \"right\": [\n   \"A red car is present.\",\n   \"Paint is visible.\"\n  ],\n  \"rear\": [\n   \"A red car is present.\",\n   \"Paint is visible.\"\n  ]\n },\n \"cutInConcerns\": [\n  \"Red car at lane boundary.\"\n ],\n \"riskAssessment\": {\n  \"overallLevel\": \"HIGH\",\n  \"overallReason\": \"A red car is visible in the front lane.\",\n  \"directions\": {\n   \"front\": {\n    \"level\": \"HIGH\",\n    \"reasons\": [\n     \"A red car is visible in the front lane.\"\n    ]\n   },\n   \"left\": {\n    \"level\": \"HIGH\",\n    \"reasons\": [\n     \"A red car is visible in the front lane.\"\n    ]\n   },\n   \"right\": {\n    \"level\": \"HIGH\",\n    \"reasons\": [\n     \"A red car is visible in the front lane.\"\n    ]\n   },\n   \"rear\": {\n    \"level\": \"HIGH\",\n    \"reasons\": [\n     \"A red car is visible in the front lane.\"\n    ]\n   }\n  }\n }\n}",
+    "usage": {}
+  }
+}

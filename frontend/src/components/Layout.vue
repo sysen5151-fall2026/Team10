@@ -54,7 +54,7 @@ async function leave(): Promise<void> { try { await logout() } finally { await r
     </aside>
     <div class="layout-body">
       <header class="app-header">
-        <div class="header-title"><strong>{{ visibleMenuItems.find(item => item.path === route.path)?.label || 'DriveScope Workspace' }}</strong><small>Road vision perception and assistive analysis platform</small></div>
+        <div class="header-title"><strong>{{ visibleMenuItems.find(item => item.path === route.path)?.label || 'DriveScope Workspace' }}</strong><small>Advisory road-scene analysis only. DriveScope does not control the vehicle.</small></div>
         <div class="header-actions"><span class="workspace-indicator"><i></i> Workspace</span><RouterLink to="/app/reviews" class="notification-button" aria-label="Feedback and Notices"><AppIcon name="bell" /></RouterLink><div class="account"><div class="avatar">{{ authStore.user?.displayName?.slice(0, 1) }}</div><span>{{ authStore.user?.displayName }}<small>{{ authStore.user?.role === 'DRIVER' ? 'Driver' : authStore.user?.organization || authStore.user?.role }}</small></span><button type="button" title="Sign out" aria-label="Sign out" @click="leave"><AppIcon name="logout" :size="17" /></button></div></div>
       </header>
       <section class="content-shell"><RouterView /></section>

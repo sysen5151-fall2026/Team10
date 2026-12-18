@@ -1,0 +1,115 @@
+{
+  "ultralytics": {
+    "version": "8.4.155",
+    "distributionLicenseMetadata": "AGPL-3.0",
+    "licenseFiles": {
+      "ultralytics-8.4.155.dist-info/licenses/LICENSE": {
+        "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+        "opening": "GNU AFFERO GENERAL PUBLIC LICENSE"
+      }
+    }
+  },
+  "torch": {
+    "version": "2.8.0",
+    "distributionLicenseMetadata": "BSD-3-Clause",
+    "licenseFiles": {
+      "torch-2.8.0.dist-info/licenses/LICENSE": {
+        "sha256": "c0ae8cfa6af6fa041232ce34e3b7f7bf79dae23ab611189f857e015568452263",
+        "opening": "From PyTorch:"
+      }
+    }
+  },
+  "torchvision": {
+    "version": "0.23.0",
+    "distributionLicenseMetadata": "BSD",
+    "licenseFiles": {
+      "torchvision-0.23.0.dist-info/LICENSE": {
+        "sha256": "6502f676851cfe25f8af75531dfb32375b7325b73c37e7b43741fa422893e71d",
+        "opening": "BSD 3-Clause License"
+      }
+    }
+  },
+  "opencv-python": {
+    "version": "4.11.0.86",
+    "distributionLicenseMetadata": "Apache 2.0",
+    "licenseFiles": {
+      "opencv_python-4.11.0.86.dist-info/LICENSE-3RD-PARTY.txt": {
+        "sha256": "4fc3c113d53e95da0f3c433655a67067b7310e53af31eb6d280e94cc6927a363",
+        "opening": "OpenCV library is redistributed within opencv-python package."
+      },
+      "opencv_python-4.11.0.86.dist-info/LICENSE.txt": {
+        "sha256": "09d719058e782ac7bc71ba21c944e1136cde2bb957c0e888121f0218d6b5f02c",
+        "opening": "MIT License"
+      }
+    },
+    "installedSharedLibrary": {
+      "importedVersion": "4.10.0",
+      "sha256": "ce40c4e9b4a48b18bf9a8f58311f98d07dbb01e1e692fcd4851d366b28dac619",
+      "matchesWheelRecord": false
+    }
+  },
+  "opencv-python-headless": {
+    "version": "4.10.0.84",
+    "distributionLicenseMetadata": "Apache 2.0",
+    "licenseFiles": {
+      "opencv_python_headless-4.10.0.84.dist-info/LICENSE-3RD-PARTY.txt": {
+        "sha256": "4fc3c113d53e95da0f3c433655a67067b7310e53af31eb6d280e94cc6927a363",
+        "opening": "OpenCV library is redistributed within opencv-python package."
+      },
+      "opencv_python_headless-4.10.0.84.dist-info/LICENSE.txt": {
+        "sha256": "09d719058e782ac7bc71ba21c944e1136cde2bb957c0e888121f0218d6b5f02c",
+        "opening": "MIT License"
+      }
+    },
+    "installedSharedLibrary": {
+      "importedVersion": "4.10.0",
+      "sha256": "ce40c4e9b4a48b18bf9a8f58311f98d07dbb01e1e692fcd4851d366b28dac619",
+      "matchesWheelRecord": true
+    }
+  },
+  "vue": {
+    "version": "3.5.13",
+    "resolved": "https://registry.npmjs.org/vue/-/vue-3.5.13.tgz",
+    "integrity": "sha512-wmeiSMxkZCSc+PM2w2VRsOYAZC8GdipNFRTsLSfodVqI9mbejKeXEGr8SckuLnrQPGe3oJN5c3K0vpoU9q/wCQ==",
+    "license": "MIT",
+    "lockSha256": "2bba6e3f68640b0724231286f1ebd9ee10ffe2784a9b925cd99890c40e1e8f4b"
+  },
+  "h2": {
+    "coordinate": "com.h2database:h2:2.2.224",
+    "jarSha256": "b9d8f19358ada82a4f6eb5b174c6cfe320a375b5a9cb5a4fe456d623e6e55497",
+    "packagedJarSha256": "b9d8f19358ada82a4f6eb5b174c6cfe320a375b5a9cb5a4fe456d623e6e55497",
+    "pomSha256": "0d4503a01a4c7a62f91ae1a6271339cf806f2a462defe0beff5effd5a611e398",
+    "licenses": [
+      "MPL 2.0",
+      "EPL 1.0"
+    ]
+  },
+  "spring-boot": {
+    "coordinate": "org.springframework.boot:spring-boot:3.3.5",
+    "jarSha256": "6a4a5c8a5b58c209705881e487b49445679ab69c858623fef700f634e24eb9c2",
+    "packagedJarSha256": "6a4a5c8a5b58c209705881e487b49445679ab69c858623fef700f634e24eb9c2",
+    "pomSha256": "c17389d0a8578ab6186866940f11fa2952de292fd0609f58b7a4791058eb51db",
+    "licenses": [
+      "Apache License, Version 2.0"
+    ]
+  },
+  "CLRNet": {
+    "vendoredCodeTree": "b39bc376e8501cbedfca40c7c0606535a0e88cfb",
+    "checkpointBytes": 63743106,
+    "checkpointSha256": "3750c1b1a93a4c77c1e159c0f76d60a1b17c7960f1a60f8dd6b4c8ea11917c7c",
+    "vendoredLicenseSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "gemmaTerms": {
+    "localBlob": "dd084c7d92a3c1c14cc09ae77153b903fd2024b64a100a0cc8ec9316063d2dbc",
+    "dateInInstalledLicense": "2024-02-21"
+  },
+  "qwenTerms": {
+    "localBlob": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+    "installedBlobSays": "Apache License Version 2.0",
+    "upstream3BInstructLicense": "Qwen Research License Agreement"
+  },
+  "ollamaRuntime": {
+    "binarySha256": "5c3cf935be8d896433a5caefefc8857bc2bb9e32c77c35e7c3d38b7c5919822f",
+    "apiVersion": "0.40.16"
+  }
+}

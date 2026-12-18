@@ -29,6 +29,8 @@ class BusinessWorkflowTests {
   MediaAsset a=new MediaAsset();a.setOriginalName("workflow.png");a.setContentType("image/png");a.setRelativePath("tests/"+UUID.randomUUID());a.setOrganization("Demo Automotive Group");a.setOwner(users.findByUsername("driver").orElseThrow());a.setVehicle(vehicles.findById(UUID.fromString(vehicleId)).orElseThrow());a.setScope(AssetScope.USER_UPLOAD);a.setType(AssetType.IMAGE);assets.save(a);
   AnalysisJob j=new AnalysisJob();j.setAsset(a);j.setRequestedBy(a.getOwner());j.setStatus(JobStatus.COMPLETED);j.setResultJson("{}");jobs.save(j);
   String id=post("/api/reviews",driver,Map.of("jobId",j.getId(),"reason","Missed vehicle"),200).path("id").asText();
+  String repeated=post("/api/reviews",driver,Map.of("jobId",j.getId(),"reason","Missed vehicle"),200).path("id").asText();
+  assertEquals(id,repeated,"Repeated feedback must reference the same review");
   post("/api/reviews/"+id+"/decision",driver,Map.of("status","CONFIRMED","resolution","Unauthorized"),403);
   post("/api/reviews/"+id+"/decision",reviewer,Map.of("status","CONFIRMED","resolution","Checked input and labels"),200);
   mvc.perform(put("/api/reviews/"+id+"/correction").header("Authorization","Bearer "+driver).contentType(MediaType.APPLICATION_JSON).content(mapper.writeValueAsString(Map.of("summary","Unauthorized edit","riskLevel","HIGH","labels","","directions","")))).andExpect(status().isForbidden());

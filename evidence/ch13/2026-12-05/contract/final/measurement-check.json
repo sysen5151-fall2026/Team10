@@ -1,0 +1,31 @@
+{
+  "commit": "49fe2cb77758616c9cf798c552558d4715f1e843",
+  "verifiedUtc": "2026-12-06T05:02:43.018034+00:00",
+  "rawCampaignRows": 30,
+  "uniqueRuns": 30,
+  "input": "verification/dashboard-result.png",
+  "inputBytes": 621191,
+  "computedSha256": "12c5241bd41dddb9bbec7f22ff9ae33fb66418b2f10e7e65781c05fd38ab2828",
+  "pngHeaderWidth": 1440,
+  "pngHeaderHeight": 1013,
+  "all30DecodedMeasuresAndHashesMatch": true,
+  "campaignWallSeconds": {
+    "min": 0.196182,
+    "median": 0.284548,
+    "max": 0.419769
+  },
+  "workerValidCases": [
+    "black-yolo",
+    "black-ms2",
+    "clip-yolo",
+    "clip-ms2"
+  ],
+  "mutatedCases": 26,
+  "javaJUnit": {
+    "tests": "30",
+    "errors": "0",
+    "skipped": "0",
+    "failures": "0"
+  },
+  "openapiSummary": "30 passed, 0 failed"
+}

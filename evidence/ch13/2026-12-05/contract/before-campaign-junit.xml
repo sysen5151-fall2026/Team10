@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="2.732" timestamp="2026-12-05T23:51:00.447556-05:00" hostname="zzz-2.local"><testcase classname="worker.tests.test_independent_guardrails.ProviderAndArtifactTests" name="test_campaign_summary_is_internally_consistent" time="0.001"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/drivescope-contract-baseline-3kfrck42/artifacts/ms2_worker_campaign/summary.json'">self = &lt;test_independent_guardrails.ProviderAndArtifactTests testMethod=test_campaign_summary_is_internally_consistent&gt;
+
+    def test_campaign_summary_is_internally_consistent(self):
+        summary_path = ROOT.parent / "artifacts" / "ms2_worker_campaign" / "summary.json"
+&gt;       with summary_path.open() as stream:
+
+worker/tests/test_independent_guardrails.py:220: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1242: in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/drivescope-contract-baseline-3kfrck42/artifacts/ms2_worker_campaign/summary.json')
+name = '/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/drivescope-contract-baseline-3kfrck42/artifacts/ms2_worker_campaign/summary.json'
+flags = 16777216, mode = 438
+
+    def _opener(self, name, flags, mode=0o666):
+        # A stub for the opener argument to built-in open()
+&gt;       return self._accessor.open(self, flags, mode)
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/drivescope-contract-baseline-3kfrck42/artifacts/ms2_worker_campaign/summary.json'
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1110: FileNotFoundError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,10 @@
+/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv/lib/python3.9/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+YOLO worker ready on http://127.0.0.1:61004
+127.0.0.1 - - [06/Dec/2026 00:35:28] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 00:35:35] "GET /runtime/ms2-yolov8n HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 00:35:35] "GET /runtime/ms2-yolov8n HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 00:35:35] "POST /infer HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 00:35:41] "GET /runtime/ms2-yolov8n HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 00:35:41] "POST /infer HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 00:35:41] "GET /runtime/ms2-yolov8n HTTP/1.1" 200 -

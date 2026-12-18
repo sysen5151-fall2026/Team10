@@ -1,0 +1,16 @@
+{
+  "applicationCommit": "faa1993806aead151c332f225b3b328baf2aabfa",
+  "checkoutKind": "fresh git archive, no local CLRNet, nuScenes, cached campaign or prior compiled classes",
+  "archivePath": "/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/drivescope-contract-final-tdg5tatn",
+  "startedUtc": "2026-12-06T04:58:49.938881+00:00",
+  "pythonPackages": "existing worker virtualenv; separate Anaconda jsonschema validator; cached Maven repository",
+  "campaignInput": "verification/dashboard-result.png",
+  "checkoutHadCampaignSummary": false,
+  "commands": [
+    "worker_python scripts/ch13/generate_worker_contract.py --output EVIDENCE/fixtures",
+    "schema_python scripts/ch13/check_openapi_contract.py --input EVIDENCE/fixtures",
+    "mvn -o -f backend/pom.xml -Dtest=RealWorkerContractIT -DworkerContractDir=EVIDENCE/fixtures test",
+    "worker_python -m pytest -q worker/tests/test_independent_guardrails.py -k \"cache_pipeline_identity or campaign_summary\" --junitxml=EVIDENCE/worker-regressions.xml",
+    "worker_python scripts/run_ms2_worker_campaign.py --input verification/dashboard-result.png --output EVIDENCE/campaign"
+  ]
+}

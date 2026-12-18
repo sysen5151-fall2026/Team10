@@ -1,0 +1,46 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T01:34:58.318-05:00  INFO 1758 --- [           main] com.drivescope.DriveScopeApplication     : Starting DriveScopeApplication v0.1.0 using Java 17.0.12 with PID 1758 (/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-live-z__91jlj/drivescope-backend.jar started by zzz in /private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-live-z__91jlj)
+2026-12-06T01:34:58.322-05:00  INFO 1758 --- [           main] com.drivescope.DriveScopeApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-12-06T01:34:58.983-05:00  INFO 1758 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-06T01:34:59.034-05:00  INFO 1758 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 45 ms. Found 12 JPA repository interfaces.
+2026-12-06T01:34:59.556-05:00  INFO 1758 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18981 (http)
+2026-12-06T01:34:59.568-05:00  INFO 1758 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-06T01:34:59.568-05:00  INFO 1758 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-06T01:34:59.600-05:00  INFO 1758 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-06T01:34:59.600-05:00  INFO 1758 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1239 ms
+2026-12-06T01:34:59.635-05:00  INFO 1758 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-06T01:34:59.860-05:00  INFO 1758 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:file:/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-live-z__91jlj/db user=SA
+2026-12-06T01:34:59.861-05:00  INFO 1758 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-06T01:34:59.869-05:00  INFO 1758 --- [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:file:/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-live-z__91jlj/db'
+2026-12-06T01:35:00.301-05:00  INFO 1758 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-06T01:35:01.341-05:00  INFO 1758 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-06T01:35:01.630-05:00  INFO 1758 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-06T01:35:02.265-05:00  INFO 1758 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-06T01:35:02.676-05:00  INFO 1758 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18981 (http) with context path '/'
+2026-12-06T01:35:02.692-05:00  INFO 1758 --- [           main] com.drivescope.DriveScopeApplication     : Started DriveScopeApplication in 4.657 seconds (process running for 4.983)
+2026-12-06T01:35:02.836-05:00  INFO 1758 --- [.1-18981-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-06T01:35:02.836-05:00  INFO 1758 --- [.1-18981-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-06T01:35:02.837-05:00  INFO 1758 --- [.1-18981-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-06T01:35:02.910-05:00  INFO 1758 --- [.1-18981-exec-1] c.drivescope.security.RequestLogFilter   : request_id=a84c715c-6e53-4c7f-9aa2-b9f9fb8973b7 method=GET path=/api/health status=503 duration_ms=50
+2026-12-06T01:35:03.175-05:00  INFO 1758 --- [.1-18981-exec-2] c.drivescope.security.RequestLogFilter   : request_id=126b41c7-8d4d-4d81-b997-44d26d448a03 method=GET path=/api/health status=200 duration_ms=2
+2026-12-06T01:35:03.250-05:00  INFO 1758 --- [.1-18981-exec-3] c.drivescope.security.RequestLogFilter   : request_id=8d3c2545-84e1-41d9-bcf4-ad9619cac4bd method=GET path=/api/auth/me status=200 duration_ms=18
+2026-12-06T01:35:03.274-05:00  INFO 1758 --- [.1-18981-exec-4] c.drivescope.security.RequestLogFilter   : request_id=78c60d55-2048-4d3e-9d9f-5a90ae19cbbf method=GET path=/api/reviews status=200 duration_ms=12
+2026-12-06T01:35:03.274-05:00  INFO 1758 --- [.1-18981-exec-5] c.drivescope.security.RequestLogFilter   : request_id=b506b892-9ae9-48e1-91d1-810a5b6eb40c method=GET path=/api/reviews/candidates status=200 duration_ms=12
+2026-12-06T01:35:03.298-05:00  INFO 1758 --- [.1-18981-exec-6] c.drivescope.security.RequestLogFilter   : request_id=9d95f8b9-3cbc-4771-a64b-e896be9b09af method=GET path=/api/jobs/7ecdd42c-62c8-4c91-be34-065116cc974a status=200 duration_ms=16
+2026-12-06T01:35:03.311-05:00  INFO 1758 --- [.1-18981-exec-7] c.drivescope.security.RequestLogFilter   : request_id=a3e130ac-3e4a-491c-9e54-75d7a2913957 method=GET path=/api/assets/a1f18e89-2fba-4b4b-8d0e-00a1a517a479/content status=200 duration_ms=7
+2026-12-06T01:35:03.325-05:00  INFO 1758 --- [.1-18981-exec-8] c.drivescope.security.RequestLogFilter   : request_id=e846f9c4-4f2b-4743-851c-49aee56ee746 method=GET path=/api/reviews/16a324e2-ca1a-42cd-ac55-69c34f8b402f/scene-jobs status=200 duration_ms=8
+2026-12-06T01:35:03.333-05:00  INFO 1758 --- [.1-18981-exec-9] c.drivescope.security.RequestLogFilter   : request_id=fd765cbf-71f2-4ed0-8ddc-7436c740d72c method=GET path=/api/assets/a1f18e89-2fba-4b4b-8d0e-00a1a517a479/content status=200 duration_ms=2
+2026-12-06T01:35:03.533-05:00  INFO 1758 --- [1-18981-exec-10] c.drivescope.security.RequestLogFilter   : request_id=b2d20ac7-b94e-4fec-9bfd-166721a0e41d method=GET path=/api/jobs/7ecdd42c-62c8-4c91-be34-065116cc974a status=200 duration_ms=3
+2026-12-06T01:35:03.546-05:00  INFO 1758 --- [.1-18981-exec-1] c.drivescope.security.RequestLogFilter   : request_id=c1c78da0-54fe-4958-94bf-d4a4a88a0910 method=GET path=/api/reviews status=200 duration_ms=3
+2026-12-06T01:35:03.733-05:00  INFO 1758 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-06T01:35:03.734-05:00  INFO 1758 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-06T01:35:03.956-05:00  INFO 1758 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

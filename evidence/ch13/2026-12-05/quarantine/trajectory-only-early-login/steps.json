@@ -1,0 +1,43 @@
+{
+  "test": "test_schema_valid_false_answer_provider_to_restart",
+  "startedUTC": "2026-12-06T04:59:09.777429+00:00",
+  "gitHead": "0143042813483ed7f3c00f1e257f2e8b91df672d",
+  "jarSha256": "f3f168ae14345696d2835fd0b049c29a78c69bda05df184236d93156b9e78395",
+  "trackedChanges": [
+    "worker/server.py"
+  ],
+  "workerSourceSha256": {
+    "server.py": "d90c8c4795b4494678dca2c1d7ebaad11cca9f5baa15f9768c89557f78f4a4ab",
+    "llm_adapter.py": "4da27917cddf305309e2b7fc0f8306a9e678cf47ad7c7043203de3f6e96a294a"
+  },
+  "jobId": null,
+  "reviewId": null,
+  "provider": "loopback simulated provider response",
+  "steps": [],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": "anonymous",
+      "status": 200,
+      "id": "7567f3ba-98ab-41fe-862f-4c60ddb76c65",
+      "elapsedSeconds": 0.1917
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": "anonymous",
+      "status": 401,
+      "id": "2eb6db3d-38dc-4192-8795-71a2c3ad2196",
+      "elapsedSeconds": 0.0102
+    }
+  ],
+  "result": "FAIL",
+  "failure": "POST /auth/login returned 401, expected 200",
+  "endedUTC": "2026-12-06T04:59:24.781711+00:00",
+  "elapsedSeconds": 15.004,
+  "logs": [
+    "worker.log",
+    "backend-before.log"
+  ]
+}

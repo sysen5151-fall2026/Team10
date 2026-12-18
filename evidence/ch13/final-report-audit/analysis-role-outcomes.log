@@ -1,0 +1,48 @@
+
+> drivescope-vue@0.2.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v3.2.4 /Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/frontend
+
+ ✓ src/views/client/Analysis.outcomes.test.ts > DRIVER reads PENDING on the Analysis page 62ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > DRIVER reads VALID on the Analysis page 5ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > DRIVER reads LOW_CONFIDENCE on the Analysis page 4ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > DRIVER reads INCOMPLETE on the Analysis page 4ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > DRIVER reads UNSUPPORTED on the Analysis page 4ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > DRIVER reads FAILED on the Analysis page 3ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > ENTERPRISE_ADMIN reads PENDING on the Analysis page 3ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > ENTERPRISE_ADMIN reads VALID on the Analysis page 3ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > ENTERPRISE_ADMIN reads LOW_CONFIDENCE on the Analysis page 3ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > ENTERPRISE_ADMIN reads INCOMPLETE on the Analysis page 3ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > ENTERPRISE_ADMIN reads UNSUPPORTED on the Analysis page 3ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > ENTERPRISE_ADMIN reads FAILED on the Analysis page 2ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > RESEARCHER reads PENDING on the Analysis page 5ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > RESEARCHER reads VALID on the Analysis page 2ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > RESEARCHER reads LOW_CONFIDENCE on the Analysis page 2ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > RESEARCHER reads INCOMPLETE on the Analysis page 2ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > RESEARCHER reads UNSUPPORTED on the Analysis page 2ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > RESEARCHER reads FAILED on the Analysis page 2ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > REVIEWER reads PENDING on the Analysis page 1ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > REVIEWER reads VALID on the Analysis page 2ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > REVIEWER reads LOW_CONFIDENCE on the Analysis page 2ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > REVIEWER reads INCOMPLETE on the Analysis page 2ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > REVIEWER reads UNSUPPORTED on the Analysis page 2ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > REVIEWER reads FAILED on the Analysis page 2ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > ADMIN reads PENDING on the Analysis page 2ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > ADMIN reads VALID on the Analysis page 2ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > ADMIN reads LOW_CONFIDENCE on the Analysis page 2ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > ADMIN reads INCOMPLETE on the Analysis page 2ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > ADMIN reads UNSUPPORTED on the Analysis page 2ms
+ ✓ src/views/client/Analysis.outcomes.test.ts > ADMIN reads FAILED on the Analysis page 1ms
+ ✓ src/views/client/ResearchLab.behavior.test.ts > ResearchLab behavioral guardrails > loads existing media and starts only an enabled registered pipeline 93ms
+ ✓ src/views/client/ResearchLab.behavior.test.ts > ResearchLab behavioral guardrails > excludes unverified model claims from the comparison table 60ms
+ ✓ src/views/client/ResearchLab.behavior.test.ts > ResearchLab behavioral guardrails > keeps the submitted experiment ID when refresh times out 883ms
+ ✓ src/views/client/ResearchLab.behavior.test.ts > ResearchLab behavioral guardrails > shows the backend failure reason for a failed job 57ms
+ ✓ src/views/client/ResearchLab.behavior.test.ts > ResearchLab behavioral guardrails > disables execution when no test data is selected 3ms
+
+ Test Files  2 passed (2)
+      Tests  35 passed (35)
+   Start at  02:34:13
+   Duration  1.87s (transform 246ms, setup 0ms, collect 376ms, tests 1.23s, environment 709ms, prepare 146ms)
+

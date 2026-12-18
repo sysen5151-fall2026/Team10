@@ -1,0 +1,19 @@
+{
+  "id": "7aaa4bb9-373f-4a9c-b584-c6fee333b5cd",
+  "jobId": "255007a3-0d77-4b33-9da5-aed983043d68",
+  "sceneKey": "bus.jpg",
+  "assetName": "bus.jpg",
+  "organization": "Demo Automotive Group",
+  "reporter": "Driver",
+  "feedbackType": "LLM_REVIEW_REQUIRED",
+  "reason": "Automatically queued for independent review of unverified model output.",
+  "status": "OPEN",
+  "resolution": null,
+  "reviewerId": "894eeba4-1e01-40dc-80e8-80d4dd004ad4",
+  "researchNote": null,
+  "correctedSummary": "A bus and pedestrians are visible. A single frame cannot establish motion.",
+  "correctedRiskLevel": "UNKNOWN",
+  "correctedLabels": "",
+  "correctedDirections": "",
+  "createdAt": "2026-12-06T06:23:09.825199Z"
+}

@@ -1,0 +1,16 @@
+{
+  "commit": "49fe2cb77758616c9cf798c552558d4715f1e843",
+  "exported_paths": [
+    "worker",
+    "scripts/ch13"
+  ],
+  "tool": "scripts/ch13/measure_worker_interfaces.py",
+  "tool_sha256": "93fef151287ebb0196c1be38e802fa85d9268809fb352d83886fced06d64f1f2",
+  "startUTC": "2026-12-06T05:03:03.471112+00:00",
+  "endUTC": "2026-12-06T05:03:07.316715+00:00",
+  "command": [
+    "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv/bin/python",
+    "scripts/ch13/measure_worker_interfaces.py"
+  ],
+  "exit": 0
+}

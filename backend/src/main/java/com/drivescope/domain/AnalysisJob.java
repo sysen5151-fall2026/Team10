@@ -10,11 +10,18 @@ import java.util.UUID;
 
 @Entity @Getter @Setter @NoArgsConstructor
 public class AnalysisJob {
+    @Lob private String experimentPermission;
     @Id private UUID id = UUID.randomUUID();
     @ManyToOne(optional = false) private AppUser requestedBy;
     @ManyToOne(optional = false) private MediaAsset asset;
     @Enumerated(EnumType.STRING) private JobStatus status = JobStatus.QUEUED;
     private String modelKey;
+    private UUID releaseId;
+    @Column(length=4000) private String releaseConfiguration;
+    private UUID replayOf;
+    @Column(length=4000) private String experimentConfig;
+    private String experimentInput;
+    private String approvedModelVersion;
     @Column(length = 1000000) private String resultJson;
     private String outputRelativePath;
     private String errorMessage;

@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Local YOLO worker. Only accepts paths under DriveScope storage; optional explicitly enabled vision LLM."""
 import hashlib
+import io
 import json
 import logging
 import os
 import secrets
 import threading
+import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
 from collections import Counter, OrderedDict
@@ -23,16 +25,31 @@ try:
 except ImportError:
     import llm_adapter
 
+def read_or_create_worker_token(path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.exists():
+        # Publish a complete, owner-only token even if another worker starts concurrently.
+        with tempfile.NamedTemporaryFile(mode='w', dir=path.parent, prefix='.worker-token-', delete=False) as tmp:
+            tmp.write(secrets.token_urlsafe(32))
+        try:
+            os.link(tmp.name, path)
+        except FileExistsError:
+            pass
+        finally:
+            Path(tmp.name).unlink()
+    token = path.read_text().strip()
+    if not token:
+        raise ValueError('The configured worker token file is empty')
+    return token
+
+
 TOKEN_FILE = ROOT / '.local/worker.token'
-TOKEN_FILE.parent.mkdir(parents=True, exist_ok=True)
-if not TOKEN_FILE.exists():
-    fd = os.open(TOKEN_FILE, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    with os.fdopen(fd, 'w') as token_file:
-        token_file.write(secrets.token_urlsafe(32))
-WORKER_TOKEN = os.environ.get('DRIVESCOPE_WORKER_TOKEN') or TOKEN_FILE.read_text().strip()
+WORKER_TOKEN = os.environ.get('DRIVESCOPE_WORKER_TOKEN') or read_or_create_worker_token(TOKEN_FILE)
 
 STORAGE = Path(os.environ.get('DRIVESCOPE_STORAGE_ROOT', ROOT / 'backend/data/storage')).resolve()
 WEIGHTS = Path(os.environ.get('DRIVESCOPE_YOLO_WEIGHTS', ROOT / 'worker/models/yolov8n.pt')).resolve()
+if not WEIGHTS.is_file():
+    raise FileNotFoundError(f"Configured YOLO checkpoint is missing: {WEIGHTS}")
 MODEL = YOLO(str(WEIGHTS))
 VERSION = 'yolov8n-sha256:' + hashlib.sha256(WEIGHTS.read_bytes()).hexdigest()
 SCHEMA_VERSION = 'drivescope-worker-result-v1'
@@ -45,31 +62,55 @@ ROAD_USERS = {'car', 'truck', 'bus', 'motorcycle', 'bicycle', 'person'}
 OLLAMA_MODEL_BY_PIPELINE = {'yolo-llm': 'gemma3:4b', 'yolo-llm-gemma3': 'gemma3:4b', 'yolo-llm-qwen25vl': 'qwen2.5vl:3b'}
 CLRNET_ONNX = Path(os.environ.get('DRIVESCOPE_CLRNET_ONNX', ROOT / 'worker/models/clrnet.onnx')).resolve()
 CLRNET_PTH = Path(os.environ.get('DRIVESCOPE_CLRNET_PTH', ROOT / 'worker/models/clrnet/culane_dla34.pth')).resolve()
-CLRNET_NET = None
-CLRNET_HEAD = None
-if CLRNET_ONNX.exists():
+CLRNET_SOURCE = ROOT / 'worker/third_party/CLRNet'
+CLRNET_CONFIG = CLRNET_SOURCE / 'configs/clrnet/clr_dla34_culane.py'
+
+
+def load_clrnet():
+    """Only expose an identity for a successfully loaded model, bound to its actual bytes."""
+    path = CLRNET_ONNX if CLRNET_ONNX.is_file() else CLRNET_PTH
+    if not path.is_file():
+        return None, None, None
     try:
-        CLRNET_NET = cv2.dnn.readNetFromONNX(str(CLRNET_ONNX))
-    except Exception as exc:
-        logging.warning('CLRNet model could not be loaded: %s', exc)
-elif CLRNET_PTH.exists():
-    try:
+        data = path.read_bytes()
+        identity = dict(checkpointSha256=hashlib.sha256(data).hexdigest(), opencv=cv2.__version__)
+        if path == CLRNET_ONNX:
+            net = cv2.dnn.readNetFromONNX(np.frombuffer(data, dtype=np.uint8))
+            if net.empty():
+                raise ValueError('Empty CLRNet ONNX network')
+            identity.update(adapter='clrnet-onnx-v1')
+            return net, None, identity
+
         import sys
         import torch
-        sys.path.insert(0, str(ROOT / 'worker/third_party/CLRNet'))
+        sys.path.insert(0, str(CLRNET_SOURCE))
         from clrnet.utils.config import Config
         from clrnet.models.registry import build_net
-        clr_cfg = Config.fromfile(str(ROOT / 'worker/third_party/CLRNet/configs/clrnet/clr_dla34_culane.py'))
+        clr_cfg = Config.fromfile(str(CLRNET_CONFIG))
         clr_cfg.backbone.pretrained = False
-        CLRNET_NET = torch.nn.DataParallel(build_net(clr_cfg), device_ids=[])
-        checkpoint = torch.load(str(CLRNET_PTH), map_location='cpu')
+        net = build_net(clr_cfg)
+        checkpoint = torch.load(io.BytesIO(data), map_location='cpu', weights_only=True)
         state = checkpoint.get('net', checkpoint)
-        CLRNET_NET.load_state_dict(state, strict=False)
-        CLRNET_NET.eval()
-        CLRNET_HEAD = clr_cfg
-        logging.info('CLRNet CPU model loaded from %s', CLRNET_PTH)
+        # The upstream DataParallel checkpoint omits these deterministic CPU buffers.
+        state = {k.removeprefix('module.'): v for k, v in state.items()}
+        missing, unexpected = net.load_state_dict(state, strict=False)
+        buffers = {'heads.sample_x_indexs', 'heads.prior_feat_ys', 'heads.prior_ys', 'heads.criterion.weight'}
+        if unexpected or set(missing) - buffers:
+            raise ValueError('Incompatible CLRNet DLA34 state dictionary')
+        source = hashlib.sha256()
+        for module in sorted((CLRNET_SOURCE / 'clrnet').rglob('*.py')):
+            source.update(module.relative_to(CLRNET_SOURCE).as_posix().encode() + b'\0')
+            source.update(hashlib.sha256(module.read_bytes()).digest())
+        identity.update(adapter='clrnet-pth-dla34-v1', torch=str(torch.__version__),
+                        configSha256=hashlib.sha256(CLRNET_CONFIG.read_bytes()).hexdigest(),
+                        sourceSha256=source.hexdigest())
+        return net.eval(), clr_cfg, identity
     except Exception as exc:
-        logging.warning('CLRNet PTH model could not be loaded: %s', exc)
+        logging.warning('CLRNet could not be loaded from %s: %s', path, exc)
+        return None, None, None
+
+
+CLRNET_NET, CLRNET_HEAD, CLRNET_RUNTIME = load_clrnet()
 
 def road_geometry(image):
     """Return a conservative classical lane/road corridor estimate, or insufficient evidence."""
@@ -117,7 +158,7 @@ def clrnet_geometry(image):
         fallback['warning'] = 'CLRNet weights are not installed; this is a classical lane-boundary fallback.'
         return fallback
     height, width = image.shape[:2]
-    if CLRNET_PTH.exists() and CLRNET_HEAD is not None:
+    if CLRNET_HEAD is not None:
         import torch
         # Match the checkpoint's validation pipeline: crop sky, resize BGR,
         # then scale to [0, 1]. get_lanes restores crop coordinates itself.
@@ -126,7 +167,7 @@ def clrnet_geometry(image):
         tensor = torch.from_numpy(resized.transpose(2, 0, 1)).unsqueeze(0)
         with torch.no_grad():
             raw = CLRNET_NET({'img': tensor})
-            lanes = CLRNET_NET.module.heads.get_lanes(raw)
+            lanes = CLRNET_NET.heads.get_lanes(raw)
         points = []
         for lane in (lanes[0] if lanes else []):
             lane_points = [[int(np.clip(float(x) * (width - 1), 0, width - 1)), int(np.clip(float(y) * (height - 1), 0, height - 1))] for x, y in lane.points]
@@ -197,10 +238,10 @@ def trajectory_summary(tracks, sampled):
             points=track['points']
             if len(points)<3 or track['label'] not in ROAD_USERS: continue
             a,b=points[-2],points[-1]; gap=b['frame']-a['frame']
-            if gap <= 0 or gap > 5: continue
+            if not (0 < gap <= 5 and 0 < a['frame'] - points[-3]['frame'] <= 5): continue
             vx=(b['center'][0]-a['center'][0])/gap; vy=(b['center'][1]-a['center'][1])/gap
             predictions.append({'trackId':track_id,'label':track['label'],'basisObservations':len(points),'horizonFrames':min(30,max(5,gap*6)),'projectedCenter':[round(b['center'][0]+vx*min(30,max(5,gap*6)),1),round(b['center'][1]+vy*min(30,max(5,gap*6)),1)],'method':'constant-image-velocity-v1'})
-    return {'status':'AVAILABLE' if predictions else 'INSUFFICIENT_EVIDENCE','reason':('Representative sampling does not provide continuous motion evidence.' if sampled else 'At least three nearby same-object observations are required; projections are image-plane estimates, not physical trajectories.'),'predictions':predictions[:50]}
+    return {'status':'AVAILABLE' if predictions else 'INSUFFICIENT_EVIDENCE','method':'constant-image-velocity-v1','reason':('Representative sampling does not provide continuous motion evidence.' if sampled else 'At least three nearby same-object observations are required; projections are image-plane estimates, not physical trajectories.'),'predictions':predictions[:50]}
 
 def attention_risk(frame_detections, geometry, trajectories):
     if not frame_detections:
@@ -368,6 +409,31 @@ def analyze_ms2(path, lane_model='classical'):
         'end_to_end_worker':round(time.monotonic()-overall,6)}}
     return result
 
+def runtime_config(key):
+    cfg = dict(pipeline=key, detector=VERSION, device='cpu', confidence=0.25, imageSize=640,
+               workerCodeSha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+    if key in OLLAMA_MODEL_BY_PIPELINE:
+        settings = llm_adapter.config()
+        if not settings.get('enabled') or settings['provider'] != 'ollama':
+            raise ValueError('A versioned local Ollama model is required for experiment replay')
+        import urllib.request
+        with urllib.request.urlopen('http://127.0.0.1:11434/api/tags', timeout=3) as response:
+            entries = json.load(response)['models']
+        model = OLLAMA_MODEL_BY_PIPELINE[key]
+        digest = next((m['digest'] for m in entries if m['name'] == model), None)
+        if not digest:
+            raise ValueError('Model digest unavailable')
+        cfg.update(provider='ollama', model=model, digest=digest, temperature=0.0, numPredict=2200,
+                   adapterCodeSha256=hashlib.sha256(Path(llm_adapter.__file__).read_bytes()).hexdigest())
+    elif key == 'clrnet-yolov8n':
+        if CLRNET_NET is None or CLRNET_RUNTIME is None:
+            raise ValueError('CLRNet unavailable. Install a compatible checkpoint and restart the worker.')
+        cfg['clrnet'] = CLRNET_RUNTIME.copy()
+    elif key not in ('yolov8n', 'ms2-yolov8n'):
+        raise ValueError('No reproducible configuration for this pipeline')
+    return cfg
+
+
 class Handler(BaseHTTPRequestHandler):
     def respond(self, status, payload):
         data = json.dumps(payload, ensure_ascii=False).encode()
@@ -379,6 +445,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path != '/health' and not secrets.compare_digest(self.headers.get('X-Worker-Token', ''), WORKER_TOKEN):
             return self.respond(403, {'error': 'Worker authentication required'})
+        if self.path.startswith('/runtime/'):
+            try:
+                return self.respond(200, runtime_config(self.path.split('/')[-1]))
+            except (OSError, ValueError, KeyError) as exc:
+                return self.respond(422, {'error': str(exc)})
         if self.path == '/llm/status':
             return self.respond(200, llm_adapter.status())
         if self.path != '/health':
@@ -404,22 +475,41 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < length < 8192:
                 raise ValueError('Invalid request size')
             request = json.loads(self.rfile.read(length))
+            if not isinstance(request, dict) or not isinstance(request.get('path'), str) or not request['path']:
+                raise ValueError('Expected a nonempty media path')
             path = Path(request['path']).resolve()
             if not path.is_relative_to(STORAGE) or not path.is_file():
                 raise ValueError('Input path outside storage or file missing')
-            job_id = str(request.get('jobId', ''))
-            # Cache key includes immutable input identity, preventing accidental mismatched replay.
-            use_llm = request.get('modelKey') in OLLAMA_MODEL_BY_PIPELINE
-            key = (job_id, str(path), path.stat().st_mtime_ns, use_llm)
+            for field in ('jobId', 'requestId'):
+                if not isinstance(request.get(field), str) or not request[field]:
+                    raise ValueError(f'Expected a nonempty string for {field}')
+            job_id = request['jobId']
+            model_key = request.get('modelKey', 'yolov8n')
+            if not isinstance(model_key, str) or model_key not in {'yolov8n', 'ms2-yolov8n', 'clrnet-yolov8n', *OLLAMA_MODEL_BY_PIPELINE}:
+                raise ValueError('Unsupported worker modelKey')
+            if 'expectedModelVersion' in request and request['expectedModelVersion'] != VERSION:
+                raise ValueError('Active detector differs from approved release')
+            use_llm = model_key in OLLAMA_MODEL_BY_PIPELINE
+            key = (job_id, str(path), path.stat().st_mtime_ns, model_key)
+            release = request.get('releaseConfiguration')
+            if release is not None:
+                if runtime_config(model_key) != release:
+                    raise ValueError('Installed pipeline differs from published configuration')
+                key += (json.dumps(release, sort_keys=True),)
+            snapshot = None
+            if request.get('experimentConfig'):
+                snapshot = runtime_config(model_key)
+                if snapshot != request['experimentConfig'] or hashlib.sha256(path.read_bytes()).hexdigest() != request.get('experimentInput'):
+                    raise ValueError('Experiment model/configuration or input hash changed')
             result = CACHE.get(key)
             if result is None:
-                lane_model = 'clrnet' if request.get('modelKey') == 'clrnet-yolov8n' else 'classical'
-                result = analyze_ms2(path, lane_model) if request.get('modelKey') == 'ms2-yolov8n' else analyze(path, lane_model)
+                lane_model = 'clrnet' if model_key == 'clrnet-yolov8n' else 'classical'
+                result = analyze_ms2(path, lane_model) if model_key == 'ms2-yolov8n' else analyze(path, lane_model)
                 if use_llm:
                     # Local language generation must not hold the CV model lock.
                     LOCK.release()
                     try:
-                        result['llm'] = llm_adapter.analyze_scene(path, result, OLLAMA_MODEL_BY_PIPELINE.get(request.get('modelKey')))
+                        result['llm'] = llm_adapter.analyze_scene(path, result, OLLAMA_MODEL_BY_PIPELINE[model_key])
                     finally:
                         LOCK.acquire()
                     result['notice'] = 'Real YOLO detection + LLM scene interpretation for sampled frames. Use LLM status to judge endpoint success; this is not autonomous-driving control or deterministic risk prediction.'
@@ -427,6 +517,10 @@ class Handler(BaseHTTPRequestHandler):
                 while len(CACHE) > 32:
                     CACHE.popitem(last=False)
             logging.info('request_id=%s job_id=%s frames=%s elapsed=%s', request.get('requestId'), job_id, result['processedFrames'], result['elapsedSeconds'])
+            if release is not None and runtime_config(model_key) != release:
+                raise ValueError("Published configuration changed during inference")
+            if snapshot is not None and (runtime_config(model_key) != snapshot or result["inputSha256"] != request["experimentInput"]):
+                raise ValueError("Experiment configuration or input changed during inference")
             self.respond(200, result)
         except (ValueError, KeyError, OSError) as exc:
             self.respond(422, {'error': str(exc)})
@@ -437,5 +531,7 @@ class Handler(BaseHTTPRequestHandler):
             LOCK.release()
 
 if __name__ == '__main__':
-    print('YOLO worker ready on http://127.0.0.1:8090', flush=True)
-    ThreadingHTTPServer(('127.0.0.1', 8090), Handler).serve_forever()
+    port = int(os.environ.get('DRIVESCOPE_WORKER_PORT', '8090'))
+    with ThreadingHTTPServer(('127.0.0.1', port), Handler) as server:
+        print(f'YOLO worker ready on http://127.0.0.1:{port}', flush=True)
+        server.serve_forever()

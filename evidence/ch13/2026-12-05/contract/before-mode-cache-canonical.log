@@ -1,0 +1,28 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ ProviderAndArtifactTests.test_infer_request_fields_and_cache_pipeline_identity _
+
+self = <test_independent_guardrails.ProviderAndArtifactTests testMethod=test_infer_request_fields_and_cache_pipeline_identity>
+
+    def test_infer_request_fields_and_cache_pipeline_identity(self):
+        import cv2
+        with tempfile.TemporaryDirectory() as tmp:
+            image = Path(tmp) / "black.png"
+            cv2.imwrite(str(image), np.zeros((80, 100, 3), np.uint8))
+            body = {"path": str(image), "jobId": "same-job", "requestId": "trace"}
+            with patch.object(worker, "STORAGE", Path(tmp).resolve()):
+                for key, expected in [("yolov8n", "yolo-inference"), ("ms2-yolov8n", "ms2-parallel-yolo-inference")]:
+                    status, result = self.request_worker(dict(body, modelKey=key), worker.WORKER_TOKEN)
+                    self.assertEqual(status, 200)
+>                   self.assertEqual(result["mode"], expected)
+E                   AssertionError: 'yolo-inference' != 'ms2-parallel-yolo-inference'
+E                   - yolo-inference
+E                   + ms2-parallel-yolo-inference
+
+worker/tests/test_independent_guardrails.py:193: AssertionError
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [05/Dec/2026 23:55:00] "POST /infer HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 23:55:00] "POST /infer HTTP/1.1" 200 -
+=========================== short test summary info ============================
+FAILED worker/tests/test_independent_guardrails.py::ProviderAndArtifactTests::test_infer_request_fields_and_cache_pipeline_identity
+1 failed, 17 deselected in 3.41s

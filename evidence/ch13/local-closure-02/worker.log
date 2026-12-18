@@ -1,0 +1,91 @@
+/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv/lib/python3.9/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+......[mov,mp4,m4a,3gp,3g2,mj2 @ 0x322497880] moov atom not found
+OpenCV: Couldn't read video stream from file "/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/tmpk4tah_dw/corrupt.mp4"
+.E..EEEE..................
+======================================================================
+ERROR: test_infer_request_fields_and_cache_pipeline_identity (test_independent_guardrails.ProviderAndArtifactTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/tests/test_independent_guardrails.py", line 207, in test_infer_request_fields_and_cache_pipeline_identity
+    status, result = self.request_worker(dict(body, modelKey=key), worker.WORKER_TOKEN)
+  File "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/tests/test_independent_guardrails.py", line 132, in request_worker
+    server = ThreadingHTTPServer(("127.0.0.1", 0), worker.Handler)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 452, in __init__
+    self.server_bind()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 138, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 466, in server_bind
+    self.socket.bind(self.server_address)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_worker_rejects_missing_and_wrong_tokens (test_independent_guardrails.ProviderAndArtifactTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/tests/test_independent_guardrails.py", line 151, in test_worker_rejects_missing_and_wrong_tokens
+    status, payload = self.request_worker(body)
+  File "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/tests/test_independent_guardrails.py", line 132, in request_worker
+    server = ThreadingHTTPServer(("127.0.0.1", 0), worker.Handler)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 452, in __init__
+    self.server_bind()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 138, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 466, in server_bind
+    self.socket.bind(self.server_address)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_worker_rejects_paths_outside_storage_before_processing (test_independent_guardrails.ProviderAndArtifactTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/tests/test_independent_guardrails.py", line 161, in test_worker_rejects_paths_outside_storage_before_processing
+    status, payload = self.request_worker(body, worker.WORKER_TOKEN)
+  File "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/tests/test_independent_guardrails.py", line 132, in request_worker
+    server = ThreadingHTTPServer(("127.0.0.1", 0), worker.Handler)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 452, in __init__
+    self.server_bind()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 138, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 466, in server_bind
+    self.socket.bind(self.server_address)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_worker_rejects_symlink_escape (test_independent_guardrails.ProviderAndArtifactTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/tests/test_independent_guardrails.py", line 171, in test_worker_rejects_symlink_escape
+    status, payload = self.request_worker({"path": str(root / "linked" / "scene.jpg")}, worker.WORKER_TOKEN)
+  File "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/tests/test_independent_guardrails.py", line 132, in request_worker
+    server = ThreadingHTTPServer(("127.0.0.1", 0), worker.Handler)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 452, in __init__
+    self.server_bind()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 138, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 466, in server_bind
+    self.socket.bind(self.server_address)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_worker_rejects_url_encoded_traversal_path (test_independent_guardrails.ProviderAndArtifactTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/tests/test_independent_guardrails.py", line 179, in test_worker_rejects_url_encoded_traversal_path
+    status, payload = self.request_worker({"path": str(root / "%2e%2e" / "outside.jpg")}, worker.WORKER_TOKEN)
+  File "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/tests/test_independent_guardrails.py", line 132, in request_worker
+    server = ThreadingHTTPServer(("127.0.0.1", 0), worker.Handler)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 452, in __init__
+    self.server_bind()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 138, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 466, in server_bind
+    self.socket.bind(self.server_address)
+PermissionError: [Errno 1] Operation not permitted
+
+----------------------------------------------------------------------
+Ran 32 tests in 6.478s
+
+FAILED (errors=5)
+VR14.3/5 adapter cases=200 escapes=0 oneSided95Upper= 0.014867039231272083 seconds= 0.11632729100000105
+VR14.8 positive=100 negative=100 maxAxisErrorPixels= 0.049767689037039986 seconds= 0.0011154999999991588

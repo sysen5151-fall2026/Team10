@@ -1,0 +1,12 @@
+YOLO worker ready on http://127.0.0.1:53447
+127.0.0.1 - - [06/Dec/2026 01:37:26] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:37:34] "GET /runtime/yolov8n HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:37:34] "POST /llm/config HTTP/1.1" 200 -
+2026-12-06 01:37:34,569 request_id=b3e4da95-e8c9-46b7-b765-385a793185eb job_id=8c3cedc6-806d-4156-ad7f-be1de1303666 frames=1 elapsed=0.118
+127.0.0.1 - - [06/Dec/2026 01:37:34] "POST /infer HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:37:34] "GET /runtime/yolov8n HTTP/1.1" 200 -
+2026-12-06 01:37:34,982 request_id=b75abd0a-7545-4bbe-a2e9-9ed1c383c1d5 job_id=b947c73a-b0ea-4262-a697-fbb145dca021 frames=1 elapsed=0.081
+127.0.0.1 - - [06/Dec/2026 01:37:34] "POST /infer HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:37:35] "GET /runtime/yolov8n HTTP/1.1" 200 -
+2026-12-06 01:37:35,382 request_id=c7150e58-5239-4d5d-9f2d-1ebefde838ea job_id=c6e5c43a-2e07-4f7a-86bc-c85a8cd7b07e frames=1 elapsed=0.084
+127.0.0.1 - - [06/Dec/2026 01:37:35] "POST /infer HTTP/1.1" 200 -

@@ -1,0 +1,13 @@
+d532c3d9f3548637884828f536c90a7becdcf3b3	refs/heads/copilot/fix-worker-functional-job
+7ea47cf0b93da7318c5dc3a6e9b49067c5efc539	refs/heads/dependabot/maven/backend/org.springframework.boot-spring-boot-starter-parent-4.2.0
+f5cb3e32214dd04e9b5b5141c6ebb053d1f240cd	refs/heads/dependabot/npm_and_yarn/frontend/jsdom-31.0.1
+1040b7a51dc115beedee86391be975237963b6b1	refs/heads/dependabot/npm_and_yarn/frontend/typescript-7.0.2
+3ca09fe6dcd13bfbd3343b58a9e8cea4c82559c5	refs/heads/dependabot/npm_and_yarn/frontend/vitejs/plugin-vue-6.0.11
+fc5ae4275d7892f57f00fd76d670911f017d31c7	refs/heads/dependabot/npm_and_yarn/frontend/vue-router-5.5.1
+8b9a8178c59c1d8bf327937331d17659263eda61	refs/heads/dependabot/npm_and_yarn/frontend/vue-tsc-3.3.14
+915b781bfecb0a06ed0a04e27834a0c17bedfa7e	refs/heads/dependabot/pip/worker/numpy-2.5.5
+71ecd9df3a527132753bc1c3d4c81c6fd2f56f55	refs/heads/dependabot/pip/worker/opencv-python-headless-5.0.0.93
+0a95307774ab4a52abbc1160d72c6dc5ae05200b	refs/heads/dependabot/pip/worker/scikit-image-0.26.0
+e54f43fb9e81fddb1c52dc857ae082760c7fadfb	refs/heads/dependabot/pip/worker/shapely-2.2.0
+45a2e67abacaea942c9b0b6b562c02d5e851ba57	refs/heads/dependabot/pip/worker/ujson-6.1.0
+0143042813483ed7f3c00f1e257f2e8b91df672d	refs/heads/main

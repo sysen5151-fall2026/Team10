@@ -18,8 +18,18 @@ import java.util.List;
 public class SecurityConfig {
     private final TokenAuthenticationFilter tokenFilter;
     @Bean PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }
+    private final com.drivescope.service.AuditService audit;
+    private void denied(jakarta.servlet.http.HttpServletRequest request, jakarta.servlet.http.HttpServletResponse response) {
+        var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+        var actor = auth != null && auth.getPrincipal() instanceof com.drivescope.domain.AppUser u ? u : null;
+        // Only record bounded request paths. Query strings and credentials are never audit fields.
+        String path = request.getRequestURI();
+        audit.rejected(actor, request.getMethod(), path.substring(0, Math.min(path.length(), 250)), 403);
+        response.setStatus(403);
+    }
     @Bean SecurityFilterChain security(HttpSecurity http) throws Exception {
         return http.csrf(c -> c.disable()).cors(c -> {}).sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .exceptionHandling(e -> e.authenticationEntryPoint((req,res,ex) -> denied(req,res)).accessDeniedHandler((req,res,ex) -> denied(req,res)))
             .authorizeHttpRequests(a -> a.requestMatchers("/api/auth/login", "/api/health").permitAll().requestMatchers("/h2-console/**").hasRole("ADMIN").anyRequest().authenticated())
             .headers(h -> h.frameOptions(f -> f.sameOrigin())).addFilterBefore(tokenFilter, UsernamePasswordAuthenticationFilter.class).build();
     }

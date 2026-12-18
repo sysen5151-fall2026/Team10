@@ -1,0 +1,50 @@
+[
+  {
+    "role": "YOLO checkpoint",
+    "path": "worker/models/yolov8n.pt",
+    "bytes": 6549796,
+    "sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"
+  },
+  {
+    "role": "local Ollama storage manifest",
+    "path": ".local/ollama-models/manifests/registry.ollama.ai/library/gemma3/4b",
+    "bytes": 1446,
+    "sha256": "01e634c54b8d2dbc02b3804fa6165aa4952e19a4b9558fd51a2a496e51a252c1"
+  },
+  {
+    "role": "application/vnd.ollama.image.model",
+    "path": ".local/ollama-models/blobs/sha256-f06e91e18fc74295d0c781bf91622508c75655e2c18ed869d52447ffe1e667e1",
+    "bytes": 2499012288,
+    "sha256": "f06e91e18fc74295d0c781bf91622508c75655e2c18ed869d52447ffe1e667e1"
+  },
+  {
+    "role": "application/vnd.ollama.image.projector",
+    "path": ".local/ollama-models/blobs/sha256-7a50f9607a47389c028f2598c1f2d3e23b61913b4ce3c4a9eaaca62de1b9e098",
+    "bytes": 851251104,
+    "sha256": "7a50f9607a47389c028f2598c1f2d3e23b61913b4ce3c4a9eaaca62de1b9e098"
+  },
+  {
+    "role": "application/vnd.ollama.image.template",
+    "path": ".local/ollama-models/blobs/sha256-e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348",
+    "bytes": 358,
+    "sha256": "e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348"
+  },
+  {
+    "role": "application/vnd.ollama.image.license",
+    "path": ".local/ollama-models/blobs/sha256-dd084c7d92a3c1c14cc09ae77153b903fd2024b64a100a0cc8ec9316063d2dbc",
+    "bytes": 8432,
+    "sha256": "dd084c7d92a3c1c14cc09ae77153b903fd2024b64a100a0cc8ec9316063d2dbc"
+  },
+  {
+    "role": "application/vnd.ollama.image.params",
+    "path": ".local/ollama-models/blobs/sha256-3116c52250752e00dd06b16382e952bd33c34fd79fc4fe3a5d2c77cf7de1b14b",
+    "bytes": 77,
+    "sha256": "3116c52250752e00dd06b16382e952bd33c34fd79fc4fe3a5d2c77cf7de1b14b"
+  },
+  {
+    "role": "application/vnd.docker.distribution.manifest.v2+json",
+    "path": ".local/ollama-models/blobs/sha256-68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+    "bytes": 1282,
+    "sha256": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7"
+  }
+]

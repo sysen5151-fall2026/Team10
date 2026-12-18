@@ -1,0 +1,20 @@
+YOLO worker ready on http://127.0.0.1:53650
+127.0.0.1 - - [06/Dec/2026 01:37:55] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:38:02] "GET /runtime/yolov8n HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:38:03] "POST /llm/config HTTP/1.1" 200 -
+2026-12-06 01:38:03,215 request_id=dc0f0bef-d1f0-4800-ac5f-f41af7cdc170 job_id=6b8b4dc2-01cd-4a6c-bb23-eec3810de008 frames=1 elapsed=0.101
+127.0.0.1 - - [06/Dec/2026 01:38:03] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:38:03,535 request_id=3a410406-3844-4d09-9b14-c052905453c5 job_id=62476a32-afd2-4ef4-98b8-06268d158a0d frames=1 elapsed=0.081
+127.0.0.1 - - [06/Dec/2026 01:38:03] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:38:03,870 request_id=8770855b-5988-448c-bdfc-4ee4339cf1ba job_id=23911b97-4b16-41e0-b00c-cd817228e368 frames=1 elapsed=0.084
+127.0.0.1 - - [06/Dec/2026 01:38:03] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:38:04,221 request_id=a382e5f3-3652-462c-9f05-597f8352f851 job_id=f3f034b9-9641-413d-b004-344d5b30961d frames=1 elapsed=0.089
+127.0.0.1 - - [06/Dec/2026 01:38:04] "POST /infer HTTP/1.1" 200 -
+2026-12-06 01:38:04,557 request_id=f3a77dc6-2b32-4d6d-96eb-65329c199b4c job_id=95a95f8c-35a0-4e70-b641-bdcfbc91c0e6 frames=1 elapsed=0.083
+127.0.0.1 - - [06/Dec/2026 01:38:04] "POST /infer HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:38:04] "GET /runtime/yolov8n HTTP/1.1" 200 -
+2026-12-06 01:38:04,990 request_id=bc6a7d77-efe8-4031-a635-142f40a84f56 job_id=1a0d1af9-9073-4273-8850-db859568b411 frames=1 elapsed=0.083
+127.0.0.1 - - [06/Dec/2026 01:38:04] "POST /infer HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:38:05] "GET /runtime/yolov8n HTTP/1.1" 200 -
+2026-12-06 01:38:05,383 request_id=db565f95-d785-4a28-acd7-6d15a834192e job_id=e95f3e9f-df84-4b62-81ff-ceff8d5ea918 frames=1 elapsed=0.083
+127.0.0.1 - - [06/Dec/2026 01:38:05] "POST /infer HTTP/1.1" 200 -

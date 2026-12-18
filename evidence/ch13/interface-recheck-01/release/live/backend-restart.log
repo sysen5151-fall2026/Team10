@@ -1,0 +1,46 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T01:29:42.069-05:00  INFO 96920 --- [           main] com.drivescope.DriveScopeApplication     : Starting DriveScopeApplication v0.1.0 using Java 17.0.12 with PID 96920 (/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-live-ykvgip38/drivescope-backend.jar started by zzz in /private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-live-ykvgip38)
+2026-12-06T01:29:42.075-05:00  INFO 96920 --- [           main] com.drivescope.DriveScopeApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-12-06T01:29:43.171-05:00  INFO 96920 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-06T01:29:43.292-05:00  INFO 96920 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 111 ms. Found 12 JPA repository interfaces.
+2026-12-06T01:29:44.380-05:00  INFO 96920 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18781 (http)
+2026-12-06T01:29:44.405-05:00  INFO 96920 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-06T01:29:44.406-05:00  INFO 96920 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-06T01:29:44.465-05:00  INFO 96920 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-06T01:29:44.466-05:00  INFO 96920 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2320 ms
+2026-12-06T01:29:44.525-05:00  INFO 96920 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-06T01:29:44.919-05:00  INFO 96920 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:file:/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-live-ykvgip38/db user=SA
+2026-12-06T01:29:44.922-05:00  INFO 96920 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-06T01:29:44.936-05:00  INFO 96920 --- [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:file:/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ch13-live-ykvgip38/db'
+2026-12-06T01:29:46.292-05:00  INFO 96920 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-06T01:29:48.399-05:00  INFO 96920 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-06T01:29:48.943-05:00  INFO 96920 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-06T01:29:49.918-05:00  INFO 96920 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-06T01:29:50.739-05:00  INFO 96920 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18781 (http) with context path '/'
+2026-12-06T01:29:50.763-05:00  INFO 96920 --- [           main] com.drivescope.DriveScopeApplication     : Started DriveScopeApplication in 9.314 seconds (process running for 10.06)
+2026-12-06T01:29:50.971-05:00  INFO 96920 --- [.1-18781-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-06T01:29:50.972-05:00  INFO 96920 --- [.1-18781-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-06T01:29:50.973-05:00  INFO 96920 --- [.1-18781-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-06T01:29:51.136-05:00  INFO 96920 --- [.1-18781-exec-1] c.drivescope.security.RequestLogFilter   : request_id=9667c512-99d7-47c4-9abc-e11800bfdaa8 method=GET path=/api/health status=503 duration_ms=123
+2026-12-06T01:29:51.397-05:00  INFO 96920 --- [.1-18781-exec-2] c.drivescope.security.RequestLogFilter   : request_id=27044fee-6a9d-454d-8191-8376b614ee5e method=GET path=/api/health status=200 duration_ms=2
+2026-12-06T01:29:51.649-05:00  INFO 96920 --- [.1-18781-exec-3] c.drivescope.security.RequestLogFilter   : request_id=a5eb6695-3000-40c3-8fa4-df088092254b method=GET path=/api/auth/me status=200 duration_ms=38
+2026-12-06T01:29:51.700-05:00  INFO 96920 --- [.1-18781-exec-4] c.drivescope.security.RequestLogFilter   : request_id=5e9e907b-aaff-4785-b5b8-36c5fd913ad6 method=GET path=/api/reviews status=200 duration_ms=28
+2026-12-06T01:29:51.701-05:00  INFO 96920 --- [.1-18781-exec-5] c.drivescope.security.RequestLogFilter   : request_id=7606898f-1c61-4725-8873-090860b8ee66 method=GET path=/api/reviews/candidates status=200 duration_ms=29
+2026-12-06T01:29:51.750-05:00  INFO 96920 --- [.1-18781-exec-6] c.drivescope.security.RequestLogFilter   : request_id=a54b7366-8fd3-48de-a725-eb0f1dafc19c method=GET path=/api/jobs/94bd7946-a99c-4410-be0a-0d7c5c57f242 status=200 duration_ms=38
+2026-12-06T01:29:51.789-05:00  INFO 96920 --- [.1-18781-exec-7] c.drivescope.security.RequestLogFilter   : request_id=1f1473c1-1700-4067-8c6a-b7943991deac method=GET path=/api/assets/5aa228c3-7ccb-4a32-8cd8-c30f55455a93/content status=200 duration_ms=19
+2026-12-06T01:29:51.853-05:00  INFO 96920 --- [.1-18781-exec-8] c.drivescope.security.RequestLogFilter   : request_id=5f5fb8dc-edc3-416c-89ce-65c712324e94 method=GET path=/api/reviews/113bd7d1-3037-4bcc-bd79-c666177d2050/scene-jobs status=200 duration_ms=29
+2026-12-06T01:29:51.870-05:00  INFO 96920 --- [.1-18781-exec-9] c.drivescope.security.RequestLogFilter   : request_id=92667cd7-94ba-40a1-b24b-5145f3cee6ba method=GET path=/api/assets/5aa228c3-7ccb-4a32-8cd8-c30f55455a93/content status=200 duration_ms=5
+2026-12-06T01:29:51.926-05:00  INFO 96920 --- [1-18781-exec-10] c.drivescope.security.RequestLogFilter   : request_id=a7c8cf69-7f97-4181-9ba3-d9aca88e2759 method=GET path=/api/jobs/94bd7946-a99c-4410-be0a-0d7c5c57f242 status=200 duration_ms=7
+2026-12-06T01:29:51.948-05:00  INFO 96920 --- [.1-18781-exec-1] c.drivescope.security.RequestLogFilter   : request_id=9aeed53a-c300-4a25-ad9d-d5dbc1b5cc4b method=GET path=/api/reviews status=200 duration_ms=6
+2026-12-06T01:29:52.220-05:00  INFO 96920 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-06T01:29:52.223-05:00  INFO 96920 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-06T01:29:52.436-05:00  INFO 96920 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

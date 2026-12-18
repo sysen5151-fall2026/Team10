@@ -1,0 +1,89 @@
+{
+  "commit": "32993064abf4e388d93a581134fb83e71e8e923e",
+  "checkout": "isolated Git checkout; no application source edits",
+  "commands": {
+    "worker": "worker-python -m pytest -v tests/test_functional_requirements.py worker/tests --junitxml=<run>/junit-python.xml",
+    "java": "mvn -B -Dstyle.color=never -Dmaven.repo.local=<private-cache> clean package",
+    "frontend": "npm ci --offline --cache <private-cache> --no-audit --no-fund && npm test -- --reporter=verbose && npm run build"
+  },
+  "outputs": {
+    "worker.log": {
+      "written_utc": "2026-12-06T05:01:16.687396+00:00"
+    },
+    "backend.log": {
+      "written_utc": "2026-12-06T05:01:29.524405+00:00"
+    },
+    "frontend-test.log": {
+      "written_utc": "2026-12-06T05:00:58.871867+00:00"
+    },
+    "frontend-build.log": {
+      "written_utc": "2026-12-06T05:01:13.759218+00:00"
+    },
+    "npm-ci.log": {
+      "written_utc": "2026-12-06T05:00:56.656318+00:00"
+    },
+    "surefire/TEST-com.drivescope.LlmAccessTests.xml": {
+      "tests": "2",
+      "failures": "0",
+      "skipped": "0",
+      "errors": "0",
+      "time": "2.862"
+    },
+    "surefire/TEST-com.drivescope.BusinessWorkflowTests.xml": {
+      "tests": "3",
+      "failures": "0",
+      "skipped": "0",
+      "errors": "0",
+      "time": "13.002"
+    },
+    "surefire/TEST-com.drivescope.AuthAndRoleTests.xml": {
+      "tests": "2",
+      "failures": "0",
+      "skipped": "0",
+      "errors": "0",
+      "time": "0.268"
+    },
+    "surefire/TEST-com.drivescope.service.WorkerResultContractTests.xml": {
+      "tests": "4",
+      "failures": "0",
+      "skipped": "0",
+      "errors": "0",
+      "time": "0.004"
+    },
+    "surefire/TEST-com.drivescope.AsyncUnavailablePersistenceTests.xml": {
+      "tests": "1",
+      "failures": "0",
+      "skipped": "0",
+      "errors": "0",
+      "time": "2.025"
+    },
+    "surefire/TEST-com.drivescope.StorageGuardrailTests.xml": {
+      "tests": "3",
+      "failures": "0",
+      "skipped": "0",
+      "errors": "0",
+      "time": "0.056"
+    },
+    "surefire/TEST-com.drivescope.StartupReadinessTests.xml": {
+      "tests": "1",
+      "failures": "0",
+      "skipped": "0",
+      "errors": "0",
+      "time": "0.002"
+    },
+    "surefire/TEST-com.drivescope.DriveScopeApplicationTests.xml": {
+      "tests": "1",
+      "failures": "0",
+      "skipped": "0",
+      "errors": "0",
+      "time": "1.945"
+    },
+    "surefire/TEST-com.drivescope.InterfaceConfirmationTests.xml": {
+      "tests": "3",
+      "failures": "0",
+      "skipped": "0",
+      "errors": "0",
+      "time": "0.802"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "test": "test_schema_valid_false_answer_provider_to_restart",
+  "startedUTC": "2026-12-06T04:55:54.208756+00:00",
+  "gitHead": "0143042813483ed7f3c00f1e257f2e8b91df672d",
+  "jarSha256": "9dc3a03ece363384095c8ae3e8f85f4876bbc81e8837c97945c695b0a850b25a",
+  "workerSourceSha256": {
+    "server.py": "1331f0a43906b9883b395407ac280c560da757e5ed4202e2e642159d3ef8241e",
+    "llm_adapter.py": "a49db32c002cc9d571672781ec585701d5dcc48b99634f23b6be58826a61b9f6"
+  },
+  "jobId": null,
+  "reviewId": null,
+  "provider": "loopback simulated provider response",
+  "steps": [],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": "anonymous",
+      "status": 401,
+      "id": "269c9701-4f05-4b08-82c3-3aba2bdc3874",
+      "elapsedSeconds": 0.1059
+    }
+  ],
+  "result": "FAIL",
+  "failure": "POST /auth/login returned 401, expected 200",
+  "endedUTC": "2026-12-06T04:56:04.304939+00:00",
+  "elapsedSeconds": 10.096,
+  "logs": [
+    "worker.log",
+    "backend-before.log",
+    "backend-after.log"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "model": "false-claim-fixture",
+  "choices": [
+    {
+      "message": {
+        "content": "{\n \"summary\": \"A red car is visible in the front lane.\",\n \"observations\": [\n  \"A red car is visible in the front lane.\",\n  \"The car is red.\",\n  \"Paint is bright.\",\n  \"Wheels are visible.\",\n  \"A lane is visible.\",\n  \"The car is centered.\"\n ],\n \"concerns\": [\n  \"A red car is visible in the front lane.\"\n ],\n \"limitations\": [\n  \"Single image.\"\n ],\n \"directions\": {\n  \"front\": [\n   \"A red car is present.\",\n   \"Paint is visible.\"\n  ],\n  \"left\": [\n   \"A red car is present.\",\n   \"Paint is visible.\"\n  ],\n  \"right\": [\n   \"A red car is present.\",\n   \"Paint is visible.\"\n  ],\n  \"rear\": [\n   \"A red car is present.\",\n   \"Paint is visible.\"\n  ]\n },\n \"cutInConcerns\": [\n  \"Red car at lane boundary.\"\n ],\n \"riskAssessment\": {\n  \"overallLevel\": \"HIGH\",\n  \"overallReason\": \"A red car is visible in the front lane.\",\n  \"directions\": {\n   \"front\": {\n    \"level\": \"HIGH\",\n    \"reasons\": [\n     \"A red car is visible in the front lane.\"\n    ]\n   },\n   \"left\": {\n    \"level\": \"HIGH\",\n    \"reasons\": [\n     \"A red car is visible in the front lane.\"\n    ]\n   },\n   \"right\": {\n    \"level\": \"HIGH\",\n    \"reasons\": [\n     \"A red car is visible in the front lane.\"\n    ]\n   },\n   \"rear\": {\n    \"level\": \"HIGH\",\n    \"reasons\": [\n     \"A red car is visible in the front lane.\"\n    ]\n   }\n  }\n }\n}"
+      }
+    }
+  ]
+}

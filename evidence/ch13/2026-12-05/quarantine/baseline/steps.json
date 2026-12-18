@@ -1,0 +1,113 @@
+{
+  "test": "test_schema_valid_false_answer_provider_to_restart",
+  "startedUTC": "2026-12-06T05:00:09.012387+00:00",
+  "gitHead": "0143042813483ed7f3c00f1e257f2e8b91df672d",
+  "jarSha256": "f3f168ae14345696d2835fd0b049c29a78c69bda05df184236d93156b9e78395",
+  "trackedChanges": [],
+  "workerSourceSha256": {
+    "server.py": "24eeeeb26556faeb8bd3ac61d64fa5a78bf5dfb1f74d421bfb2e03f567381317",
+    "llm_adapter.py": "4da27917cddf305309e2b7fc0f8306a9e678cf47ad7c7043203de3f6e96a294a"
+  },
+  "jobId": "02b565bd-6f6b-41de-a51c-1977c48cf7cb",
+  "reviewId": null,
+  "provider": "loopback simulated provider response",
+  "steps": [
+    {
+      "name": "authenticated_upload",
+      "input": "driver, bound vehicle, all-zero 320x240 RGB PNG",
+      "expected": "asset linked to selected vehicle",
+      "actual": {
+        "assetId": "f8aa448b-1127-4f55-b1e9-e7934298cf87",
+        "vehicleId": "edbd2581-36d8-496d-b2d1-68aab30adb1e",
+        "sha256": "9dc4cc56725962c0385497886bf951c1246c657650e73b5c92e62ea438460cda"
+      },
+      "result": "PASS",
+      "elapsedSinceStartSeconds": 31.771
+    },
+    {
+      "name": "worker_to_backend",
+      "input": "02b565bd-6f6b-41de-a51c-1977c48cf7cb",
+      "expected": "COMPLETED",
+      "actual": {
+        "status": "FAILED",
+        "error": "Invalid model contract field: trajectoryPrediction"
+      },
+      "result": "FAIL",
+      "elapsedSinceStartSeconds": 32.464
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": "anonymous",
+      "status": 200,
+      "id": "6d443056-86c8-4474-b227-44994184f39b",
+      "elapsedSeconds": 0.1629
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": "anonymous",
+      "status": 200,
+      "id": "96488f9f-f4be-4595-94fe-5f7caa9fe332",
+      "elapsedSeconds": 0.1674
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": "anonymous",
+      "status": 200,
+      "id": "40f99a90-c4bf-445a-8385-69eeb158015f",
+      "elapsedSeconds": 0.1516
+    },
+    {
+      "method": "GET",
+      "path": "/vehicles",
+      "role": "driver",
+      "status": 200,
+      "id": "c587b788-2f05-4b11-a194-c991fb400cc7",
+      "elapsedSeconds": 0.0627
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "id": "0eae34c5-c581-4917-b99d-b9a78dfee26a",
+      "elapsedSeconds": 0.0659
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "id": "a89f1d83-a8c2-4c77-a340-9d4a69cb0584",
+      "elapsedSeconds": 0.0359
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/02b565bd-6f6b-41de-a51c-1977c48cf7cb",
+      "role": "driver",
+      "status": 200,
+      "id": "3b20c793-bae5-4c55-8823-392383eae4d4",
+      "elapsedSeconds": 0.0306
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/02b565bd-6f6b-41de-a51c-1977c48cf7cb",
+      "role": "driver",
+      "status": 200,
+      "id": "c2fd2eee-cdbf-44a5-9c19-492b24f04e22",
+      "elapsedSeconds": 0.0147
+    }
+  ],
+  "result": "FAIL",
+  "failure": "worker_to_backend: {'status': 'FAILED', 'error': 'Invalid model contract field: trajectoryPrediction'}",
+  "endedUTC": "2026-12-06T05:00:42.412549+00:00",
+  "elapsedSeconds": 33.401,
+  "logs": [
+    "worker.log",
+    "backend-before.log"
+  ]
+}

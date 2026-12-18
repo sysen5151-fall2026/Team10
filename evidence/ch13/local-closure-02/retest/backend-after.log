@@ -1,0 +1,64 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T01:47:21.227-05:00  INFO 9913 --- [           main] com.drivescope.DriveScopeApplication     : Starting DriveScopeApplication v0.1.0 using Java 17.0.12 with PID 9913 (/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/backend/target/drivescope-backend-0.1.0.jar started by zzz in /Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/backend)
+2026-12-06T01:47:21.230-05:00  INFO 9913 --- [           main] com.drivescope.DriveScopeApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-12-06T01:47:21.744-05:00  INFO 9913 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-06T01:47:21.799-05:00  INFO 9913 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 49 ms. Found 12 JPA repository interfaces.
+2026-12-06T01:47:22.248-05:00  INFO 9913 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 54159 (http)
+2026-12-06T01:47:22.260-05:00  INFO 9913 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-06T01:47:22.260-05:00  INFO 9913 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-06T01:47:22.286-05:00  INFO 9913 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-06T01:47:22.287-05:00  INFO 9913 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1027 ms
+2026-12-06T01:47:22.319-05:00  INFO 9913 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-06T01:47:22.519-05:00  INFO 9913 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:file:/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ms2-http-rw50p1ur/db user=SA
+2026-12-06T01:47:22.520-05:00  INFO 9913 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-06T01:47:22.528-05:00  INFO 9913 --- [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:file:/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/ms2-http-rw50p1ur/db'
+2026-12-06T01:47:22.981-05:00  INFO 9913 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-06T01:47:24.046-05:00  INFO 9913 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-06T01:47:24.384-05:00  INFO 9913 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-06T01:47:25.069-05:00  INFO 9913 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-06T01:47:25.574-05:00  INFO 9913 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 54159 (http) with context path '/'
+2026-12-06T01:47:25.594-05:00  INFO 9913 --- [           main] com.drivescope.DriveScopeApplication     : Started DriveScopeApplication in 4.654 seconds (process running for 4.982)
+2026-12-06T01:47:25.782-05:00  INFO 9913 --- [.1-54159-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-06T01:47:25.782-05:00  INFO 9913 --- [.1-54159-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-06T01:47:25.783-05:00  INFO 9913 --- [.1-54159-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-06T01:47:25.844-05:00  INFO 9913 --- [.1-54159-exec-1] c.drivescope.security.RequestLogFilter   : request_id=f6da67d5-4d83-4072-954e-8c71c99c949f method=GET path=/api/health status=503 duration_ms=38
+2026-12-06T01:47:26.057-05:00  INFO 9913 --- [.1-54159-exec-2] c.drivescope.security.RequestLogFilter   : request_id=b8d6c484-ecce-49f1-8300-f36224b2abd9 method=GET path=/api/health status=200 duration_ms=2
+2026-12-06T01:47:26.099-05:00  INFO 9913 --- [.1-54159-exec-4] c.drivescope.security.RequestLogFilter   : request_id=63d8528f-fb56-4d01-a17d-40e9b711a6fb method=GET path=/api/releases status=200 duration_ms=24
+2026-12-06T01:47:26.130-05:00  INFO 9913 --- [.1-54159-exec-6] c.drivescope.security.RequestLogFilter   : request_id=d8dfca43-ce59-448b-9e8b-85d037c028d3 method=GET path=/api/experiments/a2cf5c6a-303a-44e8-9130-46817a4674ab status=200 duration_ms=24
+2026-12-06T01:47:26.309-05:00  INFO 9913 --- [.1-54159-exec-8] c.drivescope.security.RequestLogFilter   : request_id=3b249b23-080e-4f71-a326-e36f39e7b23d method=POST path=/api/experiments/a2cf5c6a-303a-44e8-9130-46817a4674ab/replay status=200 duration_ms=173
+2026-12-06T01:47:26.417-05:00  INFO 9913 --- [    inference-1] com.drivescope.service.AnalysisService   : request_id=3b249b23-080e-4f71-a326-e36f39e7b23d job_id=200d2422-395c-4643-aefe-bff03891eae7 status=COMPLETED model_version=yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36 attempts=1
+2026-12-06T01:47:26.732-05:00  INFO 9913 --- [1-54159-exec-10] c.drivescope.security.RequestLogFilter   : request_id=edc8d0b9-0e6e-436c-8c5c-f92689e1793c method=GET path=/api/jobs/200d2422-395c-4643-aefe-bff03891eae7 status=200 duration_ms=6
+2026-12-06T01:47:26.751-05:00  INFO 9913 --- [.1-54159-exec-2] c.drivescope.security.RequestLogFilter   : request_id=17465557-4018-47d3-abc7-3aba0024675a method=GET path=/api/experiments/200d2422-395c-4643-aefe-bff03891eae7 status=200 duration_ms=8
+2026-12-06T01:47:26.782-05:00  INFO 9913 --- [.1-54159-exec-4] c.drivescope.security.RequestLogFilter   : request_id=0f37194d-ed71-41aa-af94-65813df73d32 method=POST path=/api/experiments/permissions/8e0e6d7d-33fa-4ece-b06d-599326d2490a status=200 duration_ms=24
+2026-12-06T01:47:26.807-05:00  INFO 9913 --- [.1-54159-exec-6] c.drivescope.security.RequestLogFilter   : request_id=cc65078b-4202-4460-a034-d46c334530a7 method=POST path=/api/experiments/a2cf5c6a-303a-44e8-9130-46817a4674ab/replay status=400 duration_ms=20
+2026-12-06T01:47:26.816-05:00  INFO 9913 --- [.1-54159-exec-7] c.drivescope.security.RequestLogFilter   : request_id=644b6ff1-75d7-4df2-8f06-5017110bb783 method=GET path=/api/experiments/a2cf5c6a-303a-44e8-9130-46817a4674ab status=200 duration_ms=3
+2026-12-06T01:47:26.838-05:00  INFO 9913 --- [.1-54159-exec-9] c.drivescope.security.RequestLogFilter   : request_id=f17c18f3-f193-4144-b8f9-6550320f9c67 method=POST path=/api/experiments/a2cf5c6a-303a-44e8-9130-46817a4674ab/replay status=400 duration_ms=11
+2026-12-06T01:47:26.850-05:00  INFO 9913 --- [1-54159-exec-10] c.drivescope.security.RequestLogFilter   : request_id=d623ac3f-a2fc-48c0-a196-2c7711632081 method=POST path=/api/experiments/a2cf5c6a-303a-44e8-9130-46817a4674ab/replay status=400 duration_ms=6
+2026-12-06T01:47:30.460-05:00  INFO 9913 --- [.1-54159-exec-1] c.drivescope.security.RequestLogFilter   : request_id=e63210a3-8bec-4bb4-9ff6-849b9ce8ed05 method=POST path=/api/experiments/a2cf5c6a-303a-44e8-9130-46817a4674ab/replay status=400 duration_ms=7
+2026-12-06T01:47:30.468-05:00  INFO 9913 --- [.1-54159-exec-2] c.drivescope.security.RequestLogFilter   : request_id=67d17952-f036-4b82-a4e2-a30ba7c5c2fb method=GET path=/api/experiments/00000000-0000-0000-0000-000000000000 status=400 duration_ms=2
+2026-12-06T01:47:30.490-05:00  INFO 9913 --- [.1-54159-exec-3] c.drivescope.security.RequestLogFilter   : request_id=391bcc0f-0e9e-407c-b12e-a73685eb7da1 method=POST path=/api/experiments/a2cf5c6a-303a-44e8-9130-46817a4674ab/replay status=400 duration_ms=15
+2026-12-06T01:47:30.511-05:00  INFO 9913 --- [.1-54159-exec-4] c.drivescope.security.RequestLogFilter   : request_id=658c8d06-dd23-4e00-aa8c-7ba5f8e76fdc method=POST path=/api/releases status=200 duration_ms=9
+2026-12-06T01:47:30.519-05:00  INFO 9913 --- [.1-54159-exec-5] c.drivescope.security.RequestLogFilter   : request_id=d426c2aa-e5c2-4d6c-b04d-a3e58e7ebf8c method=POST path=/api/releases/c003945d-729a-4479-9a5a-8ab58fff9000/reject status=403 duration_ms=2
+2026-12-06T01:47:30.531-05:00  INFO 9913 --- [.1-54159-exec-7] c.drivescope.security.RequestLogFilter   : request_id=3f35f220-9589-4f41-9262-c6372a7d1045 method=POST path=/api/releases/c003945d-729a-4479-9a5a-8ab58fff9000/reject status=200 duration_ms=5
+2026-12-06T01:47:30.541-05:00  INFO 9913 --- [.1-54159-exec-9] c.drivescope.security.RequestLogFilter   : request_id=8c156b66-bea9-47fc-aba7-a8af7921e611 method=POST path=/api/releases/c003945d-729a-4479-9a5a-8ab58fff9000/publish status=400 duration_ms=3
+2026-12-06T01:47:38.581-05:00  INFO 9913 --- [1-54159-exec-10] c.drivescope.security.RequestLogFilter   : request_id=e0eabc7f-914d-4259-8f27-09cf777ab96a method=POST path=/api/experiments/a2cf5c6a-303a-44e8-9130-46817a4674ab/replay status=400 duration_ms=8012
+2026-12-06T01:47:46.601-05:00  INFO 9913 --- [.1-54159-exec-1] c.drivescope.security.RequestLogFilter   : request_id=9fe2f9a8-8c8c-4910-a49b-52ee5e496087 method=GET path=/api/llm/status status=503 duration_ms=8007
+2026-12-06T01:47:46.641-05:00  INFO 9913 --- [.1-54159-exec-2] c.drivescope.security.RequestLogFilter   : request_id=af445d2a-7b11-455d-8849-1bdfd55a46d8 method=POST path=/api/jobs status=200 duration_ms=21
+2026-12-06T01:47:46.684-05:00  INFO 9913 --- [    inference-1] com.drivescope.service.AnalysisService   : request_id=af445d2a-7b11-455d-8849-1bdfd55a46d8 job_id=f6e5f8f6-ef0b-4684-91d7-8dd60623f27e status=COMPLETED model_version=yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36 attempts=1
+2026-12-06T01:47:46.824-05:00  INFO 9913 --- [.1-54159-exec-4] c.drivescope.security.RequestLogFilter   : request_id=ec250c2d-e895-4d36-8b10-5350f1fd00f0 method=GET path=/api/jobs/f6e5f8f6-ef0b-4684-91d7-8dd60623f27e status=200 duration_ms=21
+2026-12-06T01:47:46.840-05:00  INFO 9913 --- [.1-54159-exec-6] c.drivescope.security.RequestLogFilter   : request_id=b84aa8ea-5e42-48a9-996f-418b531840ba method=POST path=/api/jobs status=200 duration_ms=7
+2026-12-06T01:47:46.857-05:00  INFO 9913 --- [    inference-1] com.drivescope.service.AnalysisService   : request_id=b84aa8ea-5e42-48a9-996f-418b531840ba job_id=c4433dc8-9118-46a8-9faa-ba570a0f9cc0 status=FAILED model_version=null attempts=1
+2026-12-06T01:47:47.004-05:00  INFO 9913 --- [.1-54159-exec-8] c.drivescope.security.RequestLogFilter   : request_id=9a8d2fe7-cf0b-483c-afd9-e7e9b8fa3739 method=GET path=/api/jobs/c4433dc8-9118-46a8-9faa-ba570a0f9cc0 status=200 duration_ms=2
+2026-12-06T01:47:47.020-05:00  INFO 9913 --- [1-54159-exec-10] c.drivescope.security.RequestLogFilter   : request_id=05fb5bd8-0a1e-42e3-b159-ce830ef24362 method=POST path=/api/jobs status=200 duration_ms=8
+2026-12-06T01:47:47.041-05:00  INFO 9913 --- [    inference-1] com.drivescope.service.AnalysisService   : request_id=05fb5bd8-0a1e-42e3-b159-ce830ef24362 job_id=18aeb2dd-ded2-4b59-923a-953e36dc00ea status=FAILED model_version=null attempts=1
+2026-12-06T01:47:47.194-05:00  INFO 9913 --- [.1-54159-exec-2] c.drivescope.security.RequestLogFilter   : request_id=cf4b0180-8e1d-4225-b539-075aebb1356b method=GET path=/api/jobs/18aeb2dd-ded2-4b59-923a-953e36dc00ea status=200 duration_ms=4
+2026-12-06T01:47:47.215-05:00  INFO 9913 --- [.1-54159-exec-4] c.drivescope.security.RequestLogFilter   : request_id=fc615369-68de-4888-9f4d-ace2c673dce3 method=POST path=/api/jobs status=200 duration_ms=10

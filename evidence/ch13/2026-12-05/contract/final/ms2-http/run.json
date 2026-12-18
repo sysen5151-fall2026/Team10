@@ -1,0 +1,127 @@
+{
+  "test": "ms2_http_persisted_job_after_restart",
+  "startedUTC": "2026-12-06T05:03:42.406497+00:00",
+  "jarSha256": "605b720a3a90b281669761041fa9000e358cebd282ba28e27199766cdb09191e",
+  "input": "verification/dashboard-result.png",
+  "inputSha256": "12c5241bd41dddb9bbec7f22ff9ae33fb66418b2f10e7e65781c05fd38ab2828",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": null,
+      "status": 200,
+      "requestId": "284856fb-52b1-4f41-98f6-e017de36e619",
+      "seconds": 0.2099
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": null,
+      "status": 200,
+      "requestId": "08059c96-9612-4332-8fd3-d5307bb0db5e",
+      "seconds": 0.12102
+    },
+    {
+      "method": "GET",
+      "path": "/vehicles",
+      "role": "driver",
+      "status": 200,
+      "requestId": "12028c74-62a4-4f46-a2df-5f81f1338585",
+      "seconds": 0.01922
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "requestId": "b9bd0c23-1d3d-41df-8fc8-e08b884d7af7",
+      "seconds": 0.0385
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "requestId": "70d5b54f-b979-4ddf-99aa-b2b2fa322772",
+      "seconds": 0.02038
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/5ad56afc-431c-4612-95e3-f8b8a1a953f1",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "3aa68278-9057-4a74-8717-8c44aebbf689",
+      "seconds": 0.01045
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/5ad56afc-431c-4612-95e3-f8b8a1a953f1",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "65ebf6d7-963f-4167-9433-bdb07779b9a8",
+      "seconds": 0.01112
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/5ad56afc-431c-4612-95e3-f8b8a1a953f1",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "ee88f034-4dc9-4f53-8306-a4c37c54f07d",
+      "seconds": 0.00861
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/5ad56afc-431c-4612-95e3-f8b8a1a953f1",
+      "role": "reviewer",
+      "status": 200,
+      "requestId": "af7bb888-d010-4734-8dbf-31580717d563",
+      "seconds": 0.04925
+    }
+  ],
+  "processes": [
+    {
+      "log": "worker.log",
+      "pid": 42078,
+      "command": [
+        "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv/bin/python",
+        "/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/drivescope-contract-release-8yb4u1cf/worker/server.py"
+      ],
+      "healthUrl": "http://127.0.0.1:59972/health"
+    },
+    {
+      "log": "backend.log",
+      "pid": 42138,
+      "command": [
+        "java",
+        "-jar",
+        "/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/drivescope-contract-release-8yb4u1cf/backend/target/drivescope-backend-0.1.0.jar"
+      ],
+      "healthUrl": "http://127.0.0.1:59973/api/health"
+    },
+    {
+      "log": "backend-after.log",
+      "pid": 42243,
+      "command": [
+        "java",
+        "-jar",
+        "/private/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/drivescope-contract-release-8yb4u1cf/backend/target/drivescope-backend-0.1.0.jar"
+      ],
+      "healthUrl": "http://127.0.0.1:59973/api/health"
+    }
+  ],
+  "vehicleId": "7b6d3e44-5465-42bf-93c7-600df3310622",
+  "assetId": "168ed968-13a5-4a0e-98fe-b0356df602db",
+  "jobId": "5ad56afc-431c-4612-95e3-f8b8a1a953f1",
+  "submitRequestId": "70d5b54f-b979-4ddf-99aa-b2b2fa322772",
+  "result": "PASS",
+  "status": "COMPLETED",
+  "modelKey": "ms2-yolov8n",
+  "mode": "ms2-parallel-yolo-inference",
+  "processedFrames": 1,
+  "trajectory": "INSUFFICIENT_EVIDENCE",
+  "trajectoryMethod": "constant-image-velocity-v1",
+  "afterRestartSameResult": true,
+  "storedFileMatchesApi": true,
+  "endedUTC": "2026-12-06T05:04:00.308795+00:00",
+  "elapsedSeconds": 17.7361
+}

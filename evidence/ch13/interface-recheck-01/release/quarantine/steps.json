@@ -1,0 +1,395 @@
+{
+  "test": "test_schema_valid_false_answer_provider_to_restart",
+  "startedUTC": "2026-12-06T06:28:07.783391+00:00",
+  "gitHead": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+  "jarSha256": "001f87092883baa628884ea18a51adcc56e72e11e84e5f0da7cd2fb47be420b0",
+  "trackedChanges": [],
+  "workerSourceSha256": {
+    "server.py": "a1855da5e21bcc4ec4fd885182e635f34f2ae9d2ac299c457f9eacfe341fb9e1",
+    "llm_adapter.py": "a49db32c002cc9d571672781ec585701d5dcc48b99634f23b6be58826a61b9f6"
+  },
+  "jobId": "e40b4678-1027-4dbd-9fd0-bdc1cb0437a7",
+  "reviewId": "24936264-ffa6-42bc-a088-0021437cd18a",
+  "provider": "loopback simulated provider response",
+  "steps": [
+    {
+      "name": "authenticated_upload",
+      "input": "driver, bound vehicle, all-zero 320x240 RGB PNG",
+      "expected": "asset linked to selected vehicle",
+      "actual": {
+        "assetId": "a51bd297-cd48-4af7-be07-f24e2712a31e",
+        "vehicleId": "59f29358-b307-460c-bd85-1a2bc72e5cc9",
+        "sha256": "9dc4cc56725962c0385497886bf951c1246c657650e73b5c92e62ea438460cda"
+      },
+      "result": "PASS",
+      "elapsedSinceStartSeconds": 16.668
+    },
+    {
+      "name": "worker_to_backend",
+      "input": "e40b4678-1027-4dbd-9fd0-bdc1cb0437a7",
+      "expected": "COMPLETED",
+      "actual": {
+        "status": "COMPLETED",
+        "error": null
+      },
+      "result": "PASS",
+      "elapsedSinceStartSeconds": 17.03
+    },
+    {
+      "name": "actual_provider_input",
+      "input": "image in real adapter HTTP request",
+      "expected": "one black 240x320 input to fixture",
+      "actual": [
+        {
+          "endpoint": "/v1/chat/completions",
+          "model": "false-claim-fixture",
+          "shape": [
+            240,
+            320,
+            3
+          ],
+          "pixelMax": 0,
+          "jpegSha256": "347969577fa8a9638f1e91fcf59e48b7b19020c99533a4fbe7d4017e01b71f71"
+        }
+      ],
+      "result": "PASS",
+      "elapsedSinceStartSeconds": 17.031
+    },
+    {
+      "name": "retained_original",
+      "input": "reviewer GET job",
+      "expected": "unverified exact raw response, matching input and no accepted answer",
+      "actual": {
+        "verificationStatus": "UNVERIFIED",
+        "sameRaw": true,
+        "rawSummary": "A red car is visible in the front lane.",
+        "inputSha256": "9dc4cc56725962c0385497886bf951c1246c657650e73b5c92e62ea438460cda",
+        "detectionCounts": {}
+      },
+      "result": "PASS",
+      "elapsedSinceStartSeconds": 17.042
+    },
+    {
+      "name": "automatic_review",
+      "input": "e40b4678-1027-4dbd-9fd0-bdc1cb0437a7",
+      "expected": "one OPEN LLM_REVIEW_REQUIRED case without a report submission",
+      "actual": [
+        {
+          "id": "24936264-ffa6-42bc-a088-0021437cd18a",
+          "type": "LLM_REVIEW_REQUIRED",
+          "status": "OPEN"
+        }
+      ],
+      "result": "PASS",
+      "elapsedSinceStartSeconds": 17.056
+    },
+    {
+      "name": "driver_withheld",
+      "input": "e40b4678-1027-4dbd-9fd0-bdc1cb0437a7",
+      "expected": "unverified status and no raw claim in job, file or related scene",
+      "actual": [
+        {
+          "verificationStatus": "UNVERIFIED",
+          "llmKeys": [
+            "elapsedSeconds",
+            "sampledFrames",
+            "status",
+            "usage",
+            "verificationStatus"
+          ]
+        },
+        {
+          "verificationStatus": "UNVERIFIED",
+          "llmKeys": [
+            "elapsedSeconds",
+            "sampledFrames",
+            "status",
+            "usage",
+            "verificationStatus"
+          ]
+        },
+        {
+          "verificationStatus": "UNVERIFIED",
+          "llmKeys": [
+            "elapsedSeconds",
+            "sampledFrames",
+            "status",
+            "usage",
+            "verificationStatus"
+          ]
+        }
+      ],
+      "result": "PASS",
+      "elapsedSinceStartSeconds": 17.094
+    },
+    {
+      "name": "researcher_withheld",
+      "input": "e40b4678-1027-4dbd-9fd0-bdc1cb0437a7",
+      "expected": "unverified status and no raw claim in job, file or related scene",
+      "actual": [
+        {
+          "verificationStatus": "UNVERIFIED",
+          "llmKeys": [
+            "elapsedSeconds",
+            "model",
+            "provider",
+            "requestedModel",
+            "sampledFrames",
+            "status",
+            "usage",
+            "verificationStatus"
+          ]
+        },
+        {
+          "verificationStatus": "UNVERIFIED",
+          "llmKeys": [
+            "elapsedSeconds",
+            "model",
+            "provider",
+            "requestedModel",
+            "sampledFrames",
+            "status",
+            "usage",
+            "verificationStatus"
+          ]
+        },
+        {
+          "verificationStatus": "UNVERIFIED",
+          "llmKeys": [
+            "elapsedSeconds",
+            "model",
+            "provider",
+            "requestedModel",
+            "sampledFrames",
+            "status",
+            "usage",
+            "verificationStatus"
+          ]
+        }
+      ],
+      "result": "PASS",
+      "elapsedSinceStartSeconds": 17.127
+    },
+    {
+      "name": "driver_correction_denied",
+      "input": "24936264-ffa6-42bc-a088-0021437cd18a",
+      "expected": "403 and correction remains empty",
+      "actual": null,
+      "result": "PASS",
+      "elapsedSinceStartSeconds": 17.167
+    },
+    {
+      "name": "independent_correction",
+      "input": "24936264-ffa6-42bc-a088-0021437cd18a",
+      "expected": "reviewer ID and independently stored UNKNOWN correction",
+      "actual": {
+        "summary": "The input is entirely black. No car is visible.",
+        "risk": "UNKNOWN",
+        "reviewerId": "be137768-5c57-4fdc-ac5e-0b73f24de7e7"
+      },
+      "result": "PASS",
+      "elapsedSinceStartSeconds": 17.188
+    },
+    {
+      "name": "persistent_restart",
+      "input": {
+        "job": "e40b4678-1027-4dbd-9fd0-bdc1cb0437a7",
+        "review": "24936264-ffa6-42bc-a088-0021437cd18a",
+        "priorPid": 95847
+      },
+      "expected": "new JVM, same original and single identical saved review",
+      "actual": {
+        "newPid": 96068,
+        "sameOriginal": true,
+        "sameCorrection": true
+      },
+      "result": "PASS",
+      "elapsedSinceStartSeconds": 24.913
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": "anonymous",
+      "status": 200,
+      "id": "f39513b6-6bd7-4a67-b85f-7d9ad817571d",
+      "elapsedSeconds": 0.2914
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": "anonymous",
+      "status": 200,
+      "id": "de9a40f9-2d64-421a-be84-722232923f12",
+      "elapsedSeconds": 0.1503
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": "anonymous",
+      "status": 200,
+      "id": "fc2ef964-3248-4f46-8b15-fd6436c269ec",
+      "elapsedSeconds": 0.1474
+    },
+    {
+      "method": "GET",
+      "path": "/vehicles",
+      "role": "driver",
+      "status": 200,
+      "id": "ecaea498-3205-418e-ac2d-07c9265f868c",
+      "elapsedSeconds": 0.0193
+    },
+    {
+      "method": "POST",
+      "path": "/assets/upload",
+      "role": "driver",
+      "status": 200,
+      "id": "e6b444d3-bcf3-49ad-a2a8-81afe11442cf",
+      "elapsedSeconds": 0.0413
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "role": "driver",
+      "status": 200,
+      "id": "6baf802a-fb8b-4e95-a0e5-33bf2141cbb6",
+      "elapsedSeconds": 0.0474
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/e40b4678-1027-4dbd-9fd0-bdc1cb0437a7",
+      "role": "driver",
+      "status": 200,
+      "id": "adde4abc-71bc-428d-b2d3-83a728ef8911",
+      "elapsedSeconds": 0.0119
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/e40b4678-1027-4dbd-9fd0-bdc1cb0437a7",
+      "role": "reviewer",
+      "status": 200,
+      "id": "32fdbe33-0e35-42d6-bc24-fe128396f29f",
+      "elapsedSeconds": 0.0105
+    },
+    {
+      "method": "GET",
+      "path": "/reviews",
+      "role": "reviewer",
+      "status": 200,
+      "id": "2d9cb83e-c709-4eb9-9970-bd5e9a9b70e8",
+      "elapsedSeconds": 0.0133
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/e40b4678-1027-4dbd-9fd0-bdc1cb0437a7",
+      "role": "driver",
+      "status": 200,
+      "id": "f08e7371-5999-475e-a893-6b119c833b86",
+      "elapsedSeconds": 0.0102
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/e40b4678-1027-4dbd-9fd0-bdc1cb0437a7",
+      "role": "driver",
+      "status": 200,
+      "id": "e2987161-5eeb-4fdb-9c3e-4723d7c1543c",
+      "elapsedSeconds": 0.0116
+    },
+    {
+      "method": "GET",
+      "path": "/reviews/24936264-ffa6-42bc-a088-0021437cd18a/scene-jobs",
+      "role": "driver",
+      "status": 200,
+      "id": "53b14b81-d51b-4e84-af99-71a85938dd41",
+      "elapsedSeconds": 0.0148
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/e40b4678-1027-4dbd-9fd0-bdc1cb0437a7",
+      "role": "researcher",
+      "status": 200,
+      "id": "964ff307-df3d-4dec-b830-4e019a8bea33",
+      "elapsedSeconds": 0.0124
+    },
+    {
+      "method": "GET",
+      "path": "/files/jobs/e40b4678-1027-4dbd-9fd0-bdc1cb0437a7",
+      "role": "researcher",
+      "status": 200,
+      "id": "70623619-84c0-4546-8aba-c55aba14d8ee",
+      "elapsedSeconds": 0.0087
+    },
+    {
+      "method": "GET",
+      "path": "/reviews/24936264-ffa6-42bc-a088-0021437cd18a/scene-jobs",
+      "role": "researcher",
+      "status": 200,
+      "id": "51c07671-5ccb-436c-b489-141e185638b8",
+      "elapsedSeconds": 0.0109
+    },
+    {
+      "method": "PUT",
+      "path": "/reviews/24936264-ffa6-42bc-a088-0021437cd18a/correction",
+      "role": "driver",
+      "status": 403,
+      "id": "38fdb549-83e3-4f7c-8277-18f7069dd761",
+      "elapsedSeconds": 0.0247
+    },
+    {
+      "method": "GET",
+      "path": "/reviews",
+      "role": "reviewer",
+      "status": 200,
+      "id": "ddc983ff-8e70-4f1b-aad7-9625d3ba800d",
+      "elapsedSeconds": 0.0139
+    },
+    {
+      "method": "PUT",
+      "path": "/reviews/24936264-ffa6-42bc-a088-0021437cd18a/correction",
+      "role": "reviewer",
+      "status": 200,
+      "id": "7c9add8f-b9cc-4854-86bf-bb9bdc867cd2",
+      "elapsedSeconds": 0.0196
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/e40b4678-1027-4dbd-9fd0-bdc1cb0437a7",
+      "role": "reviewer",
+      "status": 200,
+      "id": "5987eba6-f82c-4b67-b086-451315dd0e9a",
+      "elapsedSeconds": 0.0384
+    },
+    {
+      "method": "GET",
+      "path": "/reviews",
+      "role": "reviewer",
+      "status": 200,
+      "id": "66ce1b15-8c60-4de4-9611-af44017aaa0c",
+      "elapsedSeconds": 0.0154
+    }
+  ],
+  "release": {
+    "id": "942e47c2-3a21-4d3b-811f-6aff8b1d17a2",
+    "revision": 2,
+    "pipeline": "yolo-llm",
+    "modelVersion": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "configuration": "{\"pipeline\":\"yolo-llm\",\"detector\":\"yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36\",\"device\":\"cpu\",\"confidence\":0.25,\"imageSize\":640,\"workerCodeSha256\":\"a1855da5e21bcc4ec4fd885182e635f34f2ae9d2ac299c457f9eacfe341fb9e1\",\"provider\":\"loopback-test-fixture\",\"model\":\"false-claim-fixture\"}",
+    "configurationHash": "b818ca3a024de1297440084fb50d417f7c969a1853a2014536b6c71b74fa168b",
+    "status": "PUBLISHED",
+    "nominatedBy": "3c8a5a90-d59b-475b-afd7-987445d52438",
+    "approvedBy": "be137768-5c57-4fdc-ac5e-0b73f24de7e7",
+    "publishedBy": "1267c8c8-69a1-4487-a132-5600c73c3587",
+    "nominatedAt": "2026-12-06T06:28:23.861994Z",
+    "approvedAt": "2026-12-06T06:28:24.222597Z",
+    "publishedAt": "2026-12-06T06:28:24.386105Z"
+  },
+  "result": "PASS",
+  "endedUTC": "2026-12-06T06:28:33.147988+00:00",
+  "elapsedSeconds": 25.364,
+  "logs": [
+    "worker.log",
+    "backend-before.log",
+    "backend-after.log"
+  ]
+}

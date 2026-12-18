@@ -1,0 +1,72 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< com.drivescope:drivescope-backend >------------------
+[INFO] Building DriveScope Backend 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ drivescope-backend ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ drivescope-backend ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ drivescope-backend ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ drivescope-backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 10 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] /private/tmp/team10-governance-clean/backend/src/test/java/com/drivescope/WorkerResultContractTests.java: /private/tmp/team10-governance-clean/backend/src/test/java/com/drivescope/WorkerResultContractTests.java使用或覆盖了已过时的 API。
+[INFO] /private/tmp/team10-governance-clean/backend/src/test/java/com/drivescope/WorkerResultContractTests.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ drivescope-backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.drivescope.service.RealWorkerContractIT
+CONTRACT PASS black-yolo
+CONTRACT PASS black-ms2
+CONTRACT PASS clip-yolo
+CONTRACT PASS clip-ms2
+CONTRACT PASS missing-schemaVersion
+CONTRACT PASS missing-inputSha256
+CONTRACT PASS missing-evidenceLink
+CONTRACT PASS missing-mode
+CONTRACT PASS missing-modelVersion
+CONTRACT PASS missing-detections
+CONTRACT PASS missing-roadGeometry
+CONTRACT PASS missing-tracking
+CONTRACT PASS missing-trajectoryPrediction
+CONTRACT PASS missing-visualAttentionRisk
+CONTRACT PASS missing-notice
+CONTRACT PASS invalid-schemaVersion-15
+CONTRACT PASS invalid-inputSha256-16
+CONTRACT PASS invalid-evidenceLink-17
+CONTRACT PASS invalid-evidenceLink-inputReference-18
+CONTRACT PASS invalid-evidenceLink-modelVersion-19
+CONTRACT PASS invalid-mode-20
+CONTRACT PASS invalid-modelVersion-21
+CONTRACT PASS invalid-detections-22
+CONTRACT PASS invalid-detections-23
+CONTRACT PASS invalid-roadGeometry-status-24
+CONTRACT PASS invalid-tracking-method-25
+CONTRACT PASS invalid-trajectoryPrediction-method-26
+CONTRACT PASS invalid-trajectoryPrediction-method-27
+CONTRACT PASS invalid-visualAttentionRisk-level-28
+CONTRACT PASS invalid-notice-29
+[INFO] Tests run: 30, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.201 s -- in com.drivescope.service.RealWorkerContractIT
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 30, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.869 s
+[INFO] Finished at: 2026-12-06T00:38:22-05:00
+[INFO] ------------------------------------------------------------------------

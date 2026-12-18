@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "drivescope-worker-result-v1",
+  "inputSha256": "852f4f362a1b735499670b9cf01728f7af7e84d21855549e0f937c116063ba7e",
+  "mode": "ms2-parallel-yolo-inference",
+  "modelVersion": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "detections": [],
+  "detectedVehicles": [],
+  "warnings": [
+    {
+      "level": "MEDIUM",
+      "code": "LANE_AREA_UNAVAILABLE",
+      "message": "Lane-line evidence is insufficient to estimate a reliable lane corridor."
+    }
+  ],
+  "detectionCounts": {},
+  "processedFrames": 1,
+  "totalFrames": 1,
+  "samplingMode": "all-frames",
+  "samplingCoverage": "complete",
+  "roadGeometry": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "method": "classical-lane-boundary-estimate-v1",
+    "reason": "Both lane-boundary sides were not visible enough for a conservative road-corridor estimate.",
+    "laneSegmentsDetected": 0
+  },
+  "tracking": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "method": "same-class-centroid-association-v1",
+    "reason": "Tracks require at least two nearby observations of the same class.",
+    "tracks": []
+  },
+  "trajectoryPrediction": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "method": "constant-image-velocity-v1",
+    "reason": "At least three nearby same-object observations are required; projections are image-plane estimates, not physical trajectories.",
+    "predictions": []
+  },
+  "visualAttentionRisk": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "level": "UNKNOWN",
+    "reason": "No supported object evidence was detected.",
+    "method": "visual-attention-rules-v1"
+  },
+  "evidenceLink": {
+    "inputReference": "/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/tmppyxp5x58/black.png",
+    "modelVersion": "yolov8n-sha256:f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"
+  },
+  "elapsedSeconds": 0.05,
+  "notice": "MS2 parallel branches: road-user detection/tracking branch and drivable-area estimation branch overlap. Advisory only.",
+  "timing": {
+    "clock": "process-local time.monotonic seconds",
+    "input_validation": 0.000267,
+    "road_user_detection_tracking_branch": 0.049615,
+    "drivable_area_estimation_branch": 0.000165,
+    "parallel_branch_wall_time": 0.049812,
+    "sync_wait_join": 2e-06,
+    "trajectory_risk": 1.9e-05,
+    "result_integration": 0.000126,
+    "end_to_end_worker": 0.050296
+  }
+}

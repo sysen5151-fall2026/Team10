@@ -1,5 +1,7 @@
 # Innoslate-to-Implementation Traceability
 
+This earlier crosswalk describes the November 2 export. Chapter 13 uses the later November 22 snapshot and records its limits in [the model reconciliation](ch13/divergence_records.md).
+
 Baseline: [Team 10 Innoslate project 814](https://cloud.innoslate.com/cornell/p/814/dashboard), native export `innoslate-project-814-2026-11-02.xml`, the Team 10 Business and Mission Analysis, and the diagram exports in this repository. This crosswalk distinguishes **implemented**, **partial**, and **not implemented** behavior; a UI label alone is not verification evidence.
 
 ## Native XML baseline
@@ -31,7 +33,7 @@ The XML contains some legacy/duplicate presentation entities and unnumbered plac
 | `security__privacy__and_access-control_requirements_requirement_diagram.png` | role/organization/ownership control and protected evidence | Spring Security, access services, authenticated media endpoints |
 | `operations__reliability__and_lifecycle_requirements_requirement_diagram.png` | status, retry, retention, audit and life-cycle concerns | job state machine, cleanup, migration backup, audit events |
 
-The duplicate evidence/review PNG is retained because it came from the supplied export set. Native XML should be added alongside these exports when obtained from Innoslate.
+The duplicate evidence/review PNG is retained because it came from the supplied export set. Both dated native XML snapshots are retained alongside the diagram exports.
 
 ## A.0–A.8 and I1–I8 implementation mapping
 

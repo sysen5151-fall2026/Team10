@@ -1,0 +1,14 @@
+
+> drivescope-vue@0.2.0 test
+> vitest run
+
+
+ RUN  v3.2.4 /private/tmp/team10-governance-clean/frontend
+
+ ✓ src/views/client/ResearchLab.behavior.test.ts (3 tests) 147ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  01:15:33
+   Duration  888ms (transform 106ms, setup 0ms, collect 151ms, tests 147ms, environment 306ms, prepare 73ms)
+

@@ -1,0 +1,5 @@
+YOLO worker ready on http://127.0.0.1:18982
+127.0.0.1 - - [06/Dec/2026 01:34:13] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:34:22] "GET /runtime/yolo-llm HTTP/1.1" 200 -
+2026-12-06 01:34:54,789 request_id=71a5e891-a7a7-4a06-bfbd-82f3a42574da job_id=7ecdd42c-62c8-4c91-be34-065116cc974a frames=1 elapsed=0.132
+127.0.0.1 - - [06/Dec/2026 01:34:54] "POST /infer HTTP/1.1" 200 -

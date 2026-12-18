@@ -1,0 +1,63 @@
+npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+added 178 packages, and audited 179 packages in 1s
+
+38 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+> drivescope-vue@0.2.0 build
+> vue-tsc -b && vite build
+
+vite v6.4.3 building for production...
+transforming...
+✓ 73 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                       0.48 kB │ gzip:  0.34 kB
+dist/assets/Analysis-DLilIhps.css                                     0.23 kB │ gzip:  0.19 kB
+dist/assets/LlmSettings-D-lmJjT7.css                                  0.24 kB │ gzip:  0.15 kB
+dist/assets/RealtimeFast-Bigk5N7b.css                                 1.27 kB │ gzip:  0.50 kB
+dist/assets/Login-BCpxfjxI.css                                        9.13 kB │ gzip:  2.33 kB
+dist/assets/index-BuQ1rDCg.css                                       34.46 kB │ gzip:  8.12 kB
+dist/assets/_plugin-vue_export-helper-DlAUqK2U.js                     0.09 kB │ gzip:  0.10 kB
+dist/assets/Dashboard-BWwUJMPM.js                                     0.83 kB │ gzip:  0.53 kB
+dist/assets/AppIcon.vue_vue_type_script_setup_true_lang-z1_JTmiB.js   1.30 kB │ gzip:  0.79 kB
+dist/assets/RoleWorkspace-CcgSpOmq.js                                 1.95 kB │ gzip:  0.97 kB
+dist/assets/Users-DtDusrr2.js                                         2.84 kB │ gzip:  1.23 kB
+dist/assets/Assets-sLuOJi8H.js                                        3.56 kB │ gzip:  1.74 kB
+dist/assets/LlmSettings-Bv6KGr4q.js                                   3.79 kB │ gzip:  1.84 kB
+dist/assets/Organization-BdbCRdTt.js                                  4.41 kB │ gzip:  1.74 kB
+dist/assets/Layout-D_ckSLcQ.js                                        5.46 kB │ gzip:  2.21 kB
+dist/assets/Dataset-Cq06Mw0W.js                                       5.84 kB │ gzip:  2.42 kB
+dist/assets/Reviews-CahMIPp0.js                                       5.99 kB │ gzip:  2.30 kB
+dist/assets/Analysis-CvDtNNZa.js                                      7.17 kB │ gzip:  3.06 kB
+dist/assets/ResearchLab-BmAJcPm7.js                                   7.25 kB │ gzip:  3.06 kB
+dist/assets/Login-CMxmiPj-.js                                         9.11 kB │ gzip:  3.70 kB
+dist/assets/RealtimeFast-DIdVeoSY.js                                  9.70 kB │ gzip:  4.09 kB
+dist/assets/Vehicles-DLUNWULs.js                                     13.51 kB │ gzip:  3.78 kB
+dist/assets/ReviewWorkbench-CAL5FmSi.js                              13.74 kB │ gzip:  4.80 kB
+dist/assets/Workspace-DKHs-lm1.js                                    23.96 kB │ gzip:  8.85 kB
+dist/assets/index-DfcmnC7D.js                                        94.46 kB │ gzip: 37.09 kB
+✓ built in 914ms
+npm notice
+npm notice New major version of npm available! 11.12.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> drivescope-vue@0.2.0 test
+> vitest run --run
+
+
+ RUN  v3.2.4 /private/tmp/team10-governance-clean/frontend
+
+ ✓ src/views/client/ResearchLab.behavior.test.ts (3 tests) 147ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  00:36:11
+   Duration  878ms (transform 101ms, setup 0ms, collect 143ms, tests 147ms, environment 227ms, prepare 79ms)
+

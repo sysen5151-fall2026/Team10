@@ -1,0 +1,23 @@
+diff --git a/backend/src/test/java/com/drivescope/BusinessWorkflowTests.java b/backend/src/test/java/com/drivescope/BusinessWorkflowTests.java
+index 9d5bfab..1631048 100644
+--- a/backend/src/test/java/com/drivescope/BusinessWorkflowTests.java
++++ b/backend/src/test/java/com/drivescope/BusinessWorkflowTests.java
+@@ -42,6 +42,18 @@ class BusinessWorkflowTests {
+   post(base+"/publish",enterprise,Map.of(),400);
+   post(base+"/submit",reviewer,Map.of(),200);
+   post(base+"/approve",reviewer,Map.of("approve",true,"reason","Self approval"),403);
++  var author=users.findByUsername("reviewer").orElseThrow();
++  var originalRole=author.getRole();
++  var originalOrg=author.getOrganization();
++  author.setRole(UserRole.ENTERPRISE_ADMIN);
++  author.setOrganization(users.findByUsername("enterprise").orElseThrow().getOrganization());
++  users.save(author);
++  try {
++   String changedRole=login("reviewer");
++   post(base+"/approve",changedRole,Map.of("approve",true,"reason","Attempt to approve own revision after role change"),403);
++  } finally {
++   author.setRole(originalRole);author.setOrganization(originalOrg);users.save(author);
++  }
+   post(base+"/approve",enterprise,Map.of("approve",true,"reason","Sufficient evidence"),200);
+   mvc.perform(put(base).header("Authorization","Bearer "+reviewer).contentType(MediaType.APPLICATION_JSON).content("{\"content\":\"Updated version\",\"scope\":\"MODEL\",\"risk\":\"HIGH\"}")).andExpect(status().isOk());
+   post(base+"/publish",enterprise,Map.of(),400);

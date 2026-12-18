@@ -1,0 +1,3208 @@
+{
+  "tested_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+  "notes": "Workflow timing is from sibling run records when available. File mtime is not execution duration. Null source revisions identify intermediate artifacts without independently established attribution. Before/repair logs may use test overlays or uncommitted repairs. Document entries reference the tested product.",
+  "files": [
+    {
+      "path": "docs/ch13/CH13_Completion_Summary.md",
+      "sha256": "439c32c6a31f58c27430ec95047e596be52980df927559dc237fdc1a8f0f5b1e",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:38:23.185057+00:00"
+    },
+    {
+      "path": "docs/ch13/CH13_Interface_Check_Results.md",
+      "sha256": "d2e73b79325c6e54f9b2d315b9f164aaf6d75db5f4ded49e1becd8ed4a6f1899",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:38:50.727060+00:00"
+    },
+    {
+      "path": "docs/ch13/Report_13_6_Table4_13_11.docx",
+      "sha256": "06c835264460d70d00fd428763937fe20f890197ed133d0dc015ee0a350afc83",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:38:24.209157+00:00"
+    },
+    {
+      "path": "docs/ch13/Report_13_6_Table4_13_11.md",
+      "sha256": "afaf5da3373b5189e24a7293cbb517b61eda9ddb1768e18ae2febdf01aa5c4e1",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:38:22.920539+00:00"
+    },
+    {
+      "path": "docs/ch13/clean_build_and_demo.md",
+      "sha256": "f36c385476ff432a3164a080ffc2964aebea74e2d040d7043b382a6d0e5d1000",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:35:03.549298+00:00"
+    },
+    {
+      "path": "docs/ch13/consolidated_traceability.csv",
+      "sha256": "7c57cf16b81805199c47bce81f7263a1d7e283c3f37a4b299a313054c6704cf1",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:38:22.906502+00:00"
+    },
+    {
+      "path": "docs/ch13/defect_register.csv",
+      "sha256": "9af939ef25be40fed2726acd9c6fbb9ebbbc67ebad6084edef8e1eb84f65c3cf",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:38:22.919935+00:00"
+    },
+    {
+      "path": "docs/ch13/divergence_records.md",
+      "sha256": "a651c98fdb657dbd1ffaae47020a0a6a0bcb511a7bb929030c0a62a456e792cf",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:38:50.727430+00:00"
+    },
+    {
+      "path": "docs/ch13/interface_verification.csv",
+      "sha256": "ce3725212ee30ce068e5b09ae2f8580aba3116b87b0947c79c4a8d598161d334",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:38:22.879405+00:00"
+    },
+    {
+      "path": "docs/ch13/role_resource_matrix.csv",
+      "sha256": "de60a763440880ad24534d4e86a147dcfcf223ec8033a7a37ede5cb411e5309f",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:38:22.891659+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/TEST-com.drivescope.service.RealWorkerContractIT.xml",
+      "sha256": "77b6e837a416bdeac9a4a43d4e5d6ba4121e20f4091b6f377da054d8c0a68b33",
+      "source_commit": null,
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:23:30.524186+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/baseline-java.log",
+      "sha256": "c29e854f0135c0c63786eb08f2a64ad2004dca1abdbefe24f6ea2b2f31d06e8f",
+      "source_commit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:38:50.775435+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/baseline-vue.log",
+      "sha256": "818d57fa67c95fb85ea54cc712b6f9aab1130b6ed9a3876d633a910eb543ef6c",
+      "source_commit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:15:34.644107+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/baseline.txt",
+      "sha256": "871618692f1e0e83e0e21a6f9f9c862158fec626b34697ccaa2679a561eac580",
+      "source_commit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:15:15.353717+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/bbox-before.log",
+      "sha256": "aecafc20664abd6fe682f8cb154234b4160c803fad30774b5d235cd4520a74a6",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:31:28.912537+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/bbox-fixtures/black-ms2.json",
+      "sha256": "46eb947f47d9587e07f94d9c1b8a1bb1b24fb3a7d713ab4a9a3de5486997c146",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:31:25.352144+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/bbox-fixtures/black-yolo.json",
+      "sha256": "6847aff10c7f62e72813ec9268ec98e92f03e11950b21165ced1edace27971de",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:31:25.058861+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/bbox-fixtures/cases.json",
+      "sha256": "c2f8068006769ca0a7730b22c3df29384e852343e2e77f8a8c87e89dd3714d5c",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:31:27.403725+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/bbox-fixtures/clip-ms2.json",
+      "sha256": "a1ca7f64745cf2a2de10e70b48b3fe87fc5f122e21a5f3548b442db6d655e892",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:31:27.402413+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/bbox-fixtures/clip-yolo.json",
+      "sha256": "eb980ad17ff246bc4843c38684436793cf28ec069cf8d10c47c7885a99d6c27c",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:31:26.344534+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/bbox-generator.log",
+      "sha256": "1d489e12a25e1e8c110c36a7137e028f61ab470b8ca72bc42d11f39e54edab36",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:31:27.402574+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/bbox-java-before.log",
+      "sha256": "846aba4a60d3db5739f96cad00ffb2519fc1e457d5b8b9d9654d0f03776f96d0",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:31:39.849869+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/build.log",
+      "sha256": "32973f890d4d440840b8d81807fc1f288e5fd9f33f5cff7c5f0f4232b72fe007",
+      "source_commit": null,
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:20:09.768717+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/config-probe/backend.log",
+      "sha256": "95fb2d316f86c5fdc893d6faeefde3fbb78cda493705e964d686526c670c21c1",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:38:50.842948+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/config-probe/chrome.log",
+      "sha256": "ec6ad5bc08779652ab4678f177d1012f348615c402d33b1e23b7c9f2531d2f33",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:25:23.502096+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/config-probe/result.json",
+      "sha256": "971032652f4ef533951130f28072c86e68d8f1bae444b1575b91d98c18e067a5",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:25:24.858584+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/config-probe/settings.png",
+      "sha256": "9b670376d14f8c86984db1eaf7ebb53f733f0c4aa0b79685c3d7c3648a162a67",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:25:24.267639+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/config-probe/vite.log",
+      "sha256": "c24a3863ee647543aa94ad09ef53e61760706e61e4b9e391965673ac745d94ae",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:25:21.274191+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/config-probe/worker.log",
+      "sha256": "bdfabc6e58a99ff7ba53ed165ebba7b1e7012b63d61a253eb8164984c1b59034",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:25:23.910589+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/config-probe.py",
+      "sha256": "d1608383a84fae9179ed4900b69727875ba973ecac2609f8300a1c03f8517a6f",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:25:11.903006+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/contract-java.log",
+      "sha256": "10d21922feaeb6f10e760ffb47927d7cc11bdc737d33b6e2f2ad76de42656959",
+      "source_commit": null,
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:23:30.484377+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/TEST-com.drivescope.service.RealWorkerContractIT.xml",
+      "sha256": "15d6fa5d48292eee4a9232f70bf6beb2e1785ee300aed840d349711b70381cff",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:29:53.342605+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/build.log",
+      "sha256": "73317c29618946b4b9a6483a618c583282019e85beb2895fb769540cc59b7ace",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:26.365200+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/config-probe/backend.log",
+      "sha256": "0518aa881f30b9ddc6b3bfdf9bb43094e13f2583bb45b5616564ee89416f0793",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:30:53.322241+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/config-probe/chrome.log",
+      "sha256": "788b773863389045a487ae5f1a4ac05ef6474a337975f792ee46e55b28743a4e",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:30:52.501481+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/config-probe/result.json",
+      "sha256": "03a3528a263d2d315d0dfdee8eedcd655fd11f22fd08eb7b6addaaf01a49bce4",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:30:53.881038+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/config-probe/settings.png",
+      "sha256": "9b670376d14f8c86984db1eaf7ebb53f733f0c4aa0b79685c3d7c3648a162a67",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:30:53.147542+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/config-probe/vite.log",
+      "sha256": "891002f8ccb5fdbaf14c5058a06cb7781cb12f1ff38fcc0fb13ac950806731e3",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:30:48.859682+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/config-probe/worker.log",
+      "sha256": "f29c7dba9950b65e0888bb9e4ca33acf369f0cd7fa95d7984281ecfeb70e887b",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:30:52.831815+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/contract.log",
+      "sha256": "3616386a8f81b123edfd9561f52f0c42a5de31a21fc60772b00e57ba8f9f7188",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:29:53.314116+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/governance/backend-after.log",
+      "sha256": "173598a1376f73b5cf1ab03bfcdcbebbaab7a5b905f2b1985c9dc35ac10095fd",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:28:45.462950+00:00",
+        "endedUTC": "2026-12-06T06:30:25.304703+00:00",
+        "elapsedSeconds": 99.7938
+      },
+      "file_mtime_utc": "2026-12-06T06:30:09.759522+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/governance/backend-delete-recovery.log",
+      "sha256": "b4e2a9113b274d45bde6013cd4d32fd8f97a9d99094b715f2220c7fa7a00461f",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:28:45.462950+00:00",
+        "endedUTC": "2026-12-06T06:30:25.304703+00:00",
+        "elapsedSeconds": 99.7938
+      },
+      "file_mtime_utc": "2026-12-06T06:30:25.136523+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/governance/backend-recovery.log",
+      "sha256": "f4f00f58519fcae14dbe618b0f9c863725f2ea3d8ef99d0e3e4d21a129195c71",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:28:45.462950+00:00",
+        "endedUTC": "2026-12-06T06:30:25.304703+00:00",
+        "elapsedSeconds": 99.7938
+      },
+      "file_mtime_utc": "2026-12-06T06:30:18.293379+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/governance/backend.log",
+      "sha256": "3a69b38d95a62e0ee38402933097a3a79156f279f377098d09269f605faec1c2",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:28:45.462950+00:00",
+        "endedUTC": "2026-12-06T06:30:25.304703+00:00",
+        "elapsedSeconds": 99.7938
+      },
+      "file_mtime_utc": "2026-12-06T06:29:36.472606+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/governance/image-episodes.json",
+      "sha256": "fabe449aa9f35a2b23aef42c9791d87defcd34ff630840e488a91ea20b56c5a5",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:28:45.462950+00:00",
+        "endedUTC": "2026-12-06T06:30:25.304703+00:00",
+        "elapsedSeconds": 99.7938
+      },
+      "file_mtime_utc": "2026-12-06T06:29:35.215968+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/governance/original.json",
+      "sha256": "9054d65b22f673d58dc32ac0fc0a34504f29b85ad71edbcfdf82eb3a84f1c65f",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:28:45.462950+00:00",
+        "endedUTC": "2026-12-06T06:30:25.304703+00:00",
+        "elapsedSeconds": 99.7938
+      },
+      "file_mtime_utc": "2026-12-06T06:29:47.891598+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/governance/replay.json",
+      "sha256": "3014e4d8c407414095ba6f466f3c6d65f38c1b22abec38cc4a1d7c865eb80e53",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:28:45.462950+00:00",
+        "endedUTC": "2026-12-06T06:30:25.304703+00:00",
+        "elapsedSeconds": 99.7938
+      },
+      "file_mtime_utc": "2026-12-06T06:29:47.892041+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/governance/run.json",
+      "sha256": "64850e3f42cf4e9f9d2d51124d985306d821ea802e18bb17f9b7fa92ed683b41",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:28:45.462950+00:00",
+        "endedUTC": "2026-12-06T06:30:25.304703+00:00",
+        "elapsedSeconds": 99.7938
+      },
+      "file_mtime_utc": "2026-12-06T06:30:25.308198+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/governance/worker-different-version.log",
+      "sha256": "4eb21937e5a4d8d6ce66da21c1495f48a6a1a311d902563fbe7224ea80e5318d",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:28:45.462950+00:00",
+        "endedUTC": "2026-12-06T06:30:25.304703+00:00",
+        "elapsedSeconds": 99.7938
+      },
+      "file_mtime_utc": "2026-12-06T06:29:53.063844+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/governance/worker.log",
+      "sha256": "3ada02d1ac0de467d832f3d70025afe1f35df3811dc6ee0550bc4505d44e03d1",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:28:45.462950+00:00",
+        "endedUTC": "2026-12-06T06:30:25.304703+00:00",
+        "elapsedSeconds": 99.7938
+      },
+      "file_mtime_utc": "2026-12-06T06:29:47.975341+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/junit/TEST-com.drivescope.AsyncUnavailablePersistenceTests.xml",
+      "sha256": "65c70303dc0ed73c3f96ef66641e9a919ff33b1a794cb6a56c52cd7a8382d4eb",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:45.130871+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/junit/TEST-com.drivescope.AuthAndRoleTests.xml",
+      "sha256": "69e17b038487f03b7e430d9c5ef5d051a9bec78bda0ca14ac43d7b17bfc0f327",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:45.130467+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/junit/TEST-com.drivescope.BusinessWorkflowTests.xml",
+      "sha256": "1a6736222edd57ba33e223b6705b72f37cc1747d78c3c3e3e5fd43a44c6b115a",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:45.129731+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/junit/TEST-com.drivescope.DriveScopeApplicationTests.xml",
+      "sha256": "95d6e6a226716813b0012ce3a8170a1b4fe3a0980f4a41510ab71aad8f60e712",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:45.132502+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/junit/TEST-com.drivescope.InterfaceConfirmationTests.xml",
+      "sha256": "af6cef99cba6e28845d209183c8cda86beb5eb8a01858e12f0cc67e62a146cd7",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:45.132858+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/junit/TEST-com.drivescope.LlmAccessTests.xml",
+      "sha256": "a93a7a98476df2ceadbed2dd05ba2df516f4600aee553a4b58279fcfd8e11e06",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:45.128294+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/junit/TEST-com.drivescope.StartupReadinessTests.xml",
+      "sha256": "1b22af2a0ee5aa782488ff8d7083cf68ce129bbe0e03f1110f22fc73603241cb",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:45.132251+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/junit/TEST-com.drivescope.StorageGuardrailTests.xml",
+      "sha256": "5b8b875f2ee10e5d0b2b3d7ec6dd2f2f644e5f9384a801484d657171aab4be10",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:45.131595+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/junit/TEST-com.drivescope.service.WorkerResultContractTests.xml",
+      "sha256": "fc36b24c64ecceb04a2e47472379f4658c9cb9b69802cfac80129ce002d1a386",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:45.130665+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/junit/com.drivescope.AsyncUnavailablePersistenceTests.txt",
+      "sha256": "0ee965b6c40619861f55cae3b0756c51bff4d71696733412751b90734cf74fd5",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:45.128892+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/junit/com.drivescope.AuthAndRoleTests.txt",
+      "sha256": "7dbe86eb5cef92d79fc2f1b8bd7446f4f8ea2c4878fbd8a97ca42f4a1c3f94d8",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:45.130235+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/junit/com.drivescope.BusinessWorkflowTests.txt",
+      "sha256": "456fcea2762c7c587566fe224b985a577a31dcbed6a1bda68253cd5cbf672d79",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:45.128697+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/junit/com.drivescope.DriveScopeApplicationTests.txt",
+      "sha256": "316a6711b6bcfd995dfdc1c46d7e072ecac21ba6a21bbe665a0e8f75dd6b0d0d",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:45.127728+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/junit/com.drivescope.InterfaceConfirmationTests.txt",
+      "sha256": "b35c0d256f5022adf7d7e90ec78da1ab139a9387213761d32cbc6efcbb2adf53",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:45.129174+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/junit/com.drivescope.LlmAccessTests.txt",
+      "sha256": "6adb0b56a8fa7594573bb974e5809df9c05bb444b074479696e19c5ee105b800",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:45.133182+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/junit/com.drivescope.StartupReadinessTests.txt",
+      "sha256": "fb7afa866d56c961fbd96ad19531fea0543ad4c24d39c77d95d4c5bdc4f8eb18",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:45.131135+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/junit/com.drivescope.StorageGuardrailTests.txt",
+      "sha256": "4501ab6d840649e8900c078aef3460e88dd10014289a9852f98df58ca509e576",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:45.131860+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/junit/com.drivescope.service.WorkerResultContractTests.txt",
+      "sha256": "d878d7b25bfe770d75ffe8919cdcfb7d09ce659251fe52336f84ff5143dd0de4",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:45.129960+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/live/backend-restart.log",
+      "sha256": "321f5fc0f22eda970c9ed5e35f1f15673f09ac851609f8cf7fb30b2b438c8dbf",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:30:52.541325+00:00",
+        "endedUtc": "2026-12-06T06:31:47.669655+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:31:47.450875+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/live/backend.log",
+      "sha256": "05cad2e0beec67478816c66e3d923e69c44e7174a62b4fbd092fd523c49c3a98",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:30:52.541325+00:00",
+        "endedUtc": "2026-12-06T06:31:47.669655+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:31:39.738346+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/live/browser-requests.json",
+      "sha256": "46944712da9a4520eb3b54a19bb88d4619d725a2d697f768e8899ebbcd400bd9",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:30:52.541325+00:00",
+        "endedUtc": "2026-12-06T06:31:47.669655+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:31:47.669608+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/live/chrome.log",
+      "sha256": "abe54173bf5e3f5ed736bca6e821509ae92c3548fea5648ab97e7d740a2f1be8",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:30:52.541325+00:00",
+        "endedUtc": "2026-12-06T06:31:47.669655+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:31:49.169637+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/live/driver-result.json",
+      "sha256": "10823183db4c31a1fa50069228204f0265071bcd7a8ddaf3a968ea779b6b3a6b",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:30:52.541325+00:00",
+        "endedUtc": "2026-12-06T06:31:47.669655+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:31:37.969448+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/live/driver-visible.txt",
+      "sha256": "4b0e6a6442a54490ca9ba63aa2ebc6ee1a50baf6be83e48d5a41cbe813e4fe2d",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:30:52.541325+00:00",
+        "endedUtc": "2026-12-06T06:31:47.669655+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:31:37.971665+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/live/driver.png",
+      "sha256": "3da239a9c7eb7300fe66c5a57287815780055b1d0171d1d679e98bd681424439",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:30:52.541325+00:00",
+        "endedUtc": "2026-12-06T06:31:47.669655+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:31:38.160767+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/live/review-after-restart.json",
+      "sha256": "5a7f7cbd13790fee8f0f4760d32975850055aeb5b5ed2891fec831e44e955546",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:30:52.541325+00:00",
+        "endedUtc": "2026-12-06T06:31:47.669655+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:31:47.044845+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/live/review-after-restart.png",
+      "sha256": "cf733a0b0e2fa53b153b353f260f2d4799b74fdde22647002407170cfafa88d5",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:30:52.541325+00:00",
+        "endedUtc": "2026-12-06T06:31:47.669655+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:31:47.224761+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/live/reviewer-original.json",
+      "sha256": "455794c882a2747966ae40cfe9d65b3f0204c9b0f50845de808fc59300289301",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:30:52.541325+00:00",
+        "endedUtc": "2026-12-06T06:31:47.669655+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:31:39.389987+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/live/run.json",
+      "sha256": "fbf7244412023364a54d5e3715db25f5629ffbb78058236a93c83e20e2056859",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:30:52.541325+00:00",
+        "endedUtc": "2026-12-06T06:31:47.669655+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:31:47.669936+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/live/vite.log",
+      "sha256": "226910aacdd895bcae7d3a42570e9b7097226678cf2587426d8950f4795ada7c",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:30:52.541325+00:00",
+        "endedUtc": "2026-12-06T06:31:47.669655+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:31:02.764705+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/live/worker.log",
+      "sha256": "092e60728bf3be15d8e5509a7b0eade55fbc6c052225586118ac9ecc0fa1703b",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:30:52.541325+00:00",
+        "endedUtc": "2026-12-06T06:31:47.669655+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:31:37.094343+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/maven.log",
+      "sha256": "a6efbd213c305b7c76ded47b59132e97c76ee3ed89360287ed20688ce76a7929",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:45.085895+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/media.log",
+      "sha256": "6b457e0cc521dc6582aa481d54b253f38a4702861722f9284e68c846cc8efe40",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:29:44.632538+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/missing-checkpoint.log",
+      "sha256": "5c215f64a68f9530ba714ab5e620126a63d251f5e0f619a867cb0e35d21ab66b",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:30:33.253628+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/npm.log",
+      "sha256": "6c1f2ba61732d40ef11f4fd635dece71f573ae553d430197fab2abe1cd07da29",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:13.716149+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/openapi.log",
+      "sha256": "4bd3ff41ff5f9b3d321de50b4676ab873641ed43c6b2360c693b7b39280aca51",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:29:46.420229+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/provider-errors.json",
+      "sha256": "a7cba11fabb2f447e0d9fefe17bc0a36a81eccc6f2c40fed5ae8676b0e566439",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:29:00.350302+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/provider-errors.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:12.458449+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/python.log",
+      "sha256": "d510106061cce683536b5835cd15608653974ced58d26ff16ae41b5111eaab2e",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:29:37.762727+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/python.xml",
+      "sha256": "3dd83302fc2909021a793f761571f67c503c971c52575a04e553b4651b417d60",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:29:37.371970+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/quarantine/backend-after.log",
+      "sha256": "2c9e24c8ed3bd544d3c5e061501d321ca520747da9a8ab0f3ee0881802f81ff1",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:30:25.682894+00:00",
+        "endedUTC": "2026-12-06T06:30:52.278776+00:00",
+        "elapsedSeconds": 26.596
+      },
+      "file_mtime_utc": "2026-12-06T06:30:52.099533+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/quarantine/backend-before.log",
+      "sha256": "7de67824c017b733b8481b54b21454f5739cecd0a7f3dcb7b1865a8290be8695",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:30:25.682894+00:00",
+        "endedUTC": "2026-12-06T06:30:52.278776+00:00",
+        "elapsedSeconds": 26.596
+      },
+      "file_mtime_utc": "2026-12-06T06:30:41.696507+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/quarantine/black.png",
+      "sha256": "9dc4cc56725962c0385497886bf951c1246c657650e73b5c92e62ea438460cda",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:30:25.682894+00:00",
+        "endedUTC": "2026-12-06T06:30:52.278776+00:00",
+        "elapsedSeconds": 26.596
+      },
+      "file_mtime_utc": "2026-12-06T06:30:40.900615+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/quarantine/provider-response.json",
+      "sha256": "c5835a0e4bdb5555ef78a98164824b78d31105210ba4c24a808d65ee504440f8",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:30:25.682894+00:00",
+        "endedUTC": "2026-12-06T06:30:52.278776+00:00",
+        "elapsedSeconds": 26.596
+      },
+      "file_mtime_utc": "2026-12-06T06:30:41.348408+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/quarantine/review-after-restart.json",
+      "sha256": "3dac28a3b26309424cda6aadd1e1c8f1b74c37155e62f060c5a990496a0db362",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:30:25.682894+00:00",
+        "endedUTC": "2026-12-06T06:30:52.278776+00:00",
+        "elapsedSeconds": 26.596
+      },
+      "file_mtime_utc": "2026-12-06T06:30:51.830312+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/quarantine/reviewer-original.json",
+      "sha256": "1e2d7cbb23838d8d44e927cc687669e6352a1673ee2335912ee2f78021e045c7",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:30:25.682894+00:00",
+        "endedUTC": "2026-12-06T06:30:52.278776+00:00",
+        "elapsedSeconds": 26.596
+      },
+      "file_mtime_utc": "2026-12-06T06:30:41.366460+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/quarantine/steps.json",
+      "sha256": "2ffeb67ebc605f749ec1f29e2a3bb78843799657f7ba9f9f7f5d4853c995687c",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:30:25.682894+00:00",
+        "endedUTC": "2026-12-06T06:30:52.278776+00:00",
+        "elapsedSeconds": 26.596
+      },
+      "file_mtime_utc": "2026-12-06T06:30:52.279763+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/quarantine/worker.log",
+      "sha256": "90cd064662d6a3a66b5119995f3158b8634f1ce4056b75bc22d812e0ac0dcb7e",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:30:25.682894+00:00",
+        "endedUTC": "2026-12-06T06:30:52.278776+00:00",
+        "elapsedSeconds": 26.596
+      },
+      "file_mtime_utc": "2026-12-06T06:30:41.251619+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/resources.log",
+      "sha256": "cd437b578fc1696c58f5b8399ce95f79be99514e68b7a5bbb772d9da217842ba",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:29:45.915719+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/vue.log",
+      "sha256": "65873d50082e267a7e8ecb698c41f2f8ce647a9a128561fa5bb105207c8a7d57",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:16.986075+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/worker.json",
+      "sha256": "9e56b3b91e5b94b73a8aaca5ab5ffe7dc56d3a4fde41467e8804444e8fa1a99e",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:30:30.321971+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/delivery/worker.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_commit": "4953783bcf1cbf74c17ebd1a38a47fafe83ea658",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:30:27.776559+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/duplicate-before.log",
+      "sha256": "8a67ca15679a0949dd66eb5c7a8beb72b4722c222104311214afc640cf12baa0",
+      "source_commit": "d1da058a1fc7975c0520fa0377eb3beeafc5eb2f",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:38:50.776112+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/expired-review-before.log",
+      "sha256": "02404e3386e77fefedc810d3b87618fd178b4d490d38e307938a9316cddf480e",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:38:50.776864+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/governance/backend-after.log",
+      "sha256": "c946c27926e273398f712dec322eed6abe8c3c36ff30c8d009bb0668dad614e2",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:24:40.236434+00:00",
+        "endedUTC": "2026-12-06T06:25:34.758470+00:00",
+        "elapsedSeconds": 54.4724
+      },
+      "file_mtime_utc": "2026-12-06T06:25:22.218688+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/governance/backend-delete-recovery.log",
+      "sha256": "380db9f93ad4638caae3fe85e8b184abd17e5077ac62e87ee619db7a4203b137",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:24:40.236434+00:00",
+        "endedUTC": "2026-12-06T06:25:34.758470+00:00",
+        "elapsedSeconds": 54.4724
+      },
+      "file_mtime_utc": "2026-12-06T06:25:34.638234+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/governance/backend-recovery.log",
+      "sha256": "b7322837eea2a258ffe4b1dd0a8c0d58ae3f66a0173ce3c9d8d3027d1b50745f",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:24:40.236434+00:00",
+        "endedUTC": "2026-12-06T06:25:34.758470+00:00",
+        "elapsedSeconds": 54.4724
+      },
+      "file_mtime_utc": "2026-12-06T06:25:28.809710+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/governance/backend.log",
+      "sha256": "785cdcc810a31f55b190d3da4a9f15299fc9bfeafdd9d4da589344b63007d05d",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:24:40.236434+00:00",
+        "endedUTC": "2026-12-06T06:25:34.758470+00:00",
+        "elapsedSeconds": 54.4724
+      },
+      "file_mtime_utc": "2026-12-06T06:24:55.623859+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/governance/image-episodes.json",
+      "sha256": "1a2fdbf36f598f959742aa8e182aef74addcd1db9c5c7e6d22d5c7d612764db9",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:24:40.236434+00:00",
+        "endedUTC": "2026-12-06T06:25:34.758470+00:00",
+        "elapsedSeconds": 54.4724
+      },
+      "file_mtime_utc": "2026-12-06T06:24:55.091793+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/governance/original.json",
+      "sha256": "1defd5c7b67c41f6efb5fe06eb694235a717dc54602b213d485a564c88ef7551",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:24:40.236434+00:00",
+        "endedUTC": "2026-12-06T06:25:34.758470+00:00",
+        "elapsedSeconds": 54.4724
+      },
+      "file_mtime_utc": "2026-12-06T06:25:02.716302+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/governance/replay.json",
+      "sha256": "4fed3d68145b3ccf873b9fa08959f0b1f165aa093f990ba0001aee0c964fbd3c",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:24:40.236434+00:00",
+        "endedUTC": "2026-12-06T06:25:34.758470+00:00",
+        "elapsedSeconds": 54.4724
+      },
+      "file_mtime_utc": "2026-12-06T06:25:02.716574+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/governance/run.json",
+      "sha256": "e527b4d1808798c0d9b140c4abed2161ac3de6f4f520ccfc1548d0dfb959fa25",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:24:40.236434+00:00",
+        "endedUTC": "2026-12-06T06:25:34.758470+00:00",
+        "elapsedSeconds": 54.4724
+      },
+      "file_mtime_utc": "2026-12-06T06:25:34.760067+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/governance/worker-different-version.log",
+      "sha256": "b47b1ecedad923eaf75577a97162f77d0e99803387300861a006cee3b3be43d1",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:24:40.236434+00:00",
+        "endedUTC": "2026-12-06T06:25:34.758470+00:00",
+        "elapsedSeconds": 54.4724
+      },
+      "file_mtime_utc": "2026-12-06T06:25:05.524781+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/governance/worker.log",
+      "sha256": "2b5ac1f0c33a8ca6f9d3537eea2074d70dd04276d7f4aababc0f164f3ca4c82d",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:24:40.236434+00:00",
+        "endedUTC": "2026-12-06T06:25:34.758470+00:00",
+        "elapsedSeconds": 54.4724
+      },
+      "file_mtime_utc": "2026-12-06T06:25:02.754736+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/junit/TEST-com.drivescope.AsyncUnavailablePersistenceTests.xml",
+      "sha256": "01696a4ebd86711c54d5a9c94aaabec203447e5b2a49a5d618435badf26d2d55",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:24:39.839266+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/junit/TEST-com.drivescope.AuthAndRoleTests.xml",
+      "sha256": "463b5f946e07ed7a7639699df9cc5ddf1b23fb94704e160ce20d1f9ca31bc777",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:24:39.838847+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/junit/TEST-com.drivescope.BusinessWorkflowTests.xml",
+      "sha256": "7ef42d07c37ca8e8407da573faf3e61a451ed0e98235d49323d777cf9539e275",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:24:39.837864+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/junit/TEST-com.drivescope.DriveScopeApplicationTests.xml",
+      "sha256": "dbebc06811949177fd915de2fab078c59e8e0dc4308671c3e47b537d030d96af",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:24:39.840968+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/junit/TEST-com.drivescope.InterfaceConfirmationTests.xml",
+      "sha256": "a51e54e5cf39885d40e8ddb42b6312555e5bcb1ccbe9aca6f0f858675de74ae3",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:24:39.841625+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/junit/TEST-com.drivescope.LlmAccessTests.xml",
+      "sha256": "a67206d27bf5bbf13ef8ba1b2455f4f822c7aa9422ea6924898ce50b8d0e57b8",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:24:39.836541+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/junit/TEST-com.drivescope.StartupReadinessTests.xml",
+      "sha256": "79a1ada2080661726c2ba7267ceda7bf51acc4aa8e5a5535fe6a6b88c3999b50",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:24:39.840781+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/junit/TEST-com.drivescope.StorageGuardrailTests.xml",
+      "sha256": "038b64ff079ab9257294fd9b2bd21d6782fe5513f28730a0b54fa15626223910",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:24:39.840183+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/junit/TEST-com.drivescope.service.RealWorkerContractIT.xml",
+      "sha256": "77b6e837a416bdeac9a4a43d4e5d6ba4121e20f4091b6f377da054d8c0a68b33",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:24:39.838438+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/junit/TEST-com.drivescope.service.WorkerResultContractTests.xml",
+      "sha256": "6e24d0e587b707ef59426b872f0a0b0d8a9864cbf68b77a4a3429b30920e3e1a",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:24:39.839064+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/junit/com.drivescope.AsyncUnavailablePersistenceTests.txt",
+      "sha256": "c24d093ebc595da985adbf35b761d33d7bcc43177ed1f7804ac2d59492daf6ba",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:24:39.837110+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/junit/com.drivescope.AuthAndRoleTests.txt",
+      "sha256": "41ff6d66c5437d39eac092d2cc9bbad502176e51f58f8bce2580d96875e814ab",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:24:39.838629+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/junit/com.drivescope.BusinessWorkflowTests.txt",
+      "sha256": "090474a82a69688f660925f4f2a38129183c0296f11ec2ce95d818d2d26e2c1b",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:24:39.836830+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/junit/com.drivescope.DriveScopeApplicationTests.txt",
+      "sha256": "6a34ed82c17f54beb5955243d9aa149fd7c2aad3ff081c73377e64d214016197",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:24:39.836143+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/junit/com.drivescope.InterfaceConfirmationTests.txt",
+      "sha256": "a52303ec468706ae288852932a8af622a394ece0d6fa2c45a50538650204d2a0",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:24:39.837465+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/junit/com.drivescope.LlmAccessTests.txt",
+      "sha256": "2eedb35cea16096b49e0186bda231566d332f3e6f039784ca4bae93f67df4580",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:24:39.841898+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/junit/com.drivescope.StartupReadinessTests.txt",
+      "sha256": "c27176567250efbd51de007166ca27613e4502e18b043d4633c1a447fcd958fa",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:24:39.839523+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/junit/com.drivescope.StorageGuardrailTests.txt",
+      "sha256": "03285e11a45f3b187dd5bcbeef187702a8a169a43fe1b83e44e3a2da61576dd5",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:24:39.840391+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/junit/com.drivescope.service.RealWorkerContractIT.txt",
+      "sha256": "40212e6afb902504b48814899653537a9b6cf51045f8c74b47ebe6ffd7dda451",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:24:39.841240+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/junit/com.drivescope.service.WorkerResultContractTests.txt",
+      "sha256": "a2647a5399c23187af77d668391d49c587b873e265ef50678df033b74f64a448",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:24:39.838068+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/maven.log",
+      "sha256": "b116f651010113690fda4be7f7a92c52e9d6c6f8d066efcc1a4828a0c88ba46e",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:24:39.766520+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/quarantine/backend-after.log",
+      "sha256": "8b3a4eb6a44d80b441d5026073eecdb74933ef2e144dc05fa8f798b3f6f5a5ed",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:25:35.116701+00:00",
+        "endedUTC": "2026-12-06T06:25:53.489333+00:00",
+        "elapsedSeconds": 18.373
+      },
+      "file_mtime_utc": "2026-12-06T06:25:53.381135+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/quarantine/backend-before.log",
+      "sha256": "af329ebbfd1528eddc3e090d6d6e0adbdc35c6b3562b3b8543d7909cc1a3eda4",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:25:35.116701+00:00",
+        "endedUTC": "2026-12-06T06:25:53.489333+00:00",
+        "elapsedSeconds": 18.373
+      },
+      "file_mtime_utc": "2026-12-06T06:25:47.392934+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/quarantine/black.png",
+      "sha256": "9dc4cc56725962c0385497886bf951c1246c657650e73b5c92e62ea438460cda",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:25:35.116701+00:00",
+        "endedUTC": "2026-12-06T06:25:53.489333+00:00",
+        "elapsedSeconds": 18.373
+      },
+      "file_mtime_utc": "2026-12-06T06:25:46.841967+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/quarantine/provider-response.json",
+      "sha256": "c5835a0e4bdb5555ef78a98164824b78d31105210ba4c24a808d65ee504440f8",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:25:35.116701+00:00",
+        "endedUTC": "2026-12-06T06:25:53.489333+00:00",
+        "elapsedSeconds": 18.373
+      },
+      "file_mtime_utc": "2026-12-06T06:25:47.220769+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/quarantine/review-after-restart.json",
+      "sha256": "27948ee66c3537ac4f2a544e31c78dafe2b78885070b651c816aa1f36f0183ab",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:25:35.116701+00:00",
+        "endedUTC": "2026-12-06T06:25:53.489333+00:00",
+        "elapsedSeconds": 18.373
+      },
+      "file_mtime_utc": "2026-12-06T06:25:53.153212+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/quarantine/reviewer-original.json",
+      "sha256": "78e4376d7c095a14f0ad8f503de3b97e1defca217a7d29dd8a1e378b8d1fa7e7",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:25:35.116701+00:00",
+        "endedUTC": "2026-12-06T06:25:53.489333+00:00",
+        "elapsedSeconds": 18.373
+      },
+      "file_mtime_utc": "2026-12-06T06:25:47.228533+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/quarantine/steps.json",
+      "sha256": "7cdc4ae521eeba7b1deef7940b85c8fb4c20c790c2217d4274d1ad7e2fac5a6a",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:25:35.116701+00:00",
+        "endedUTC": "2026-12-06T06:25:53.489333+00:00",
+        "elapsedSeconds": 18.373
+      },
+      "file_mtime_utc": "2026-12-06T06:25:53.489946+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/final/quarantine/worker.log",
+      "sha256": "4a2389c03520e7d454db66a4aa73d2b7b1127015f56edb73222473c64b236145",
+      "source_commit": "d30e510eaa5ec0f4260d8cfe1f78f924c5e97848",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:25:35.116701+00:00",
+        "endedUTC": "2026-12-06T06:25:53.489333+00:00",
+        "elapsedSeconds": 18.373
+      },
+      "file_mtime_utc": "2026-12-06T06:25:46.978511+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/governance/backend-after.log",
+      "sha256": "09e192da473566fa375deaa6a33f042922a59927c6b0af02616ee3d2bbe84736",
+      "source_commit": "70a63f7e77db9bc1bfc890c7bfd61c6c8d5791d5",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:20:29.827454+00:00",
+        "endedUTC": "2026-12-06T06:21:04.368594+00:00",
+        "elapsedSeconds": 34.4964
+      },
+      "file_mtime_utc": "2026-12-06T06:20:58.347468+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/governance/backend-recovery.log",
+      "sha256": "08b8ba3862a2bd796e1aa8a6a80b98c1be990d750b684ae07fc55ed1c7edd9df",
+      "source_commit": "70a63f7e77db9bc1bfc890c7bfd61c6c8d5791d5",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:20:29.827454+00:00",
+        "endedUTC": "2026-12-06T06:21:04.368594+00:00",
+        "elapsedSeconds": 34.4964
+      },
+      "file_mtime_utc": "2026-12-06T06:21:04.130648+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/governance/backend.log",
+      "sha256": "7f7bba6d68caa6a94ee11589b73bb5140800e3e81a47876e8167db1de37fb18c",
+      "source_commit": "70a63f7e77db9bc1bfc890c7bfd61c6c8d5791d5",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:20:29.827454+00:00",
+        "endedUTC": "2026-12-06T06:21:04.368594+00:00",
+        "elapsedSeconds": 34.4964
+      },
+      "file_mtime_utc": "2026-12-06T06:20:40.834927+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/governance/original.json",
+      "sha256": "8a65596a8cc1c0931f17ca8e45da7c97d8a24081bf28e3d8973e8b2aacd4064d",
+      "source_commit": "70a63f7e77db9bc1bfc890c7bfd61c6c8d5791d5",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:20:29.827454+00:00",
+        "endedUTC": "2026-12-06T06:21:04.368594+00:00",
+        "elapsedSeconds": 34.4964
+      },
+      "file_mtime_utc": "2026-12-06T06:20:47.894432+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/governance/replay.json",
+      "sha256": "0f1d30504052a1f0dc5bc36021550da28f410329982e83e8dca71770786e6092",
+      "source_commit": "70a63f7e77db9bc1bfc890c7bfd61c6c8d5791d5",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:20:29.827454+00:00",
+        "endedUTC": "2026-12-06T06:21:04.368594+00:00",
+        "elapsedSeconds": 34.4964
+      },
+      "file_mtime_utc": "2026-12-06T06:20:47.894725+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/governance/run.json",
+      "sha256": "9de11bde11dd4e51170ee1c7c0f751862f79686b7237ed2977412d9674a119cf",
+      "source_commit": "70a63f7e77db9bc1bfc890c7bfd61c6c8d5791d5",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:20:29.827454+00:00",
+        "endedUTC": "2026-12-06T06:21:04.368594+00:00",
+        "elapsedSeconds": 34.4964
+      },
+      "file_mtime_utc": "2026-12-06T06:21:04.369987+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/governance/worker-different-version.log",
+      "sha256": "0ed3b5ca3b3e6b1765964c8cd65e4c8bb30e0f2404f75a49eb05e1fdb74b359e",
+      "source_commit": "70a63f7e77db9bc1bfc890c7bfd61c6c8d5791d5",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:20:29.827454+00:00",
+        "endedUTC": "2026-12-06T06:21:04.368594+00:00",
+        "elapsedSeconds": 34.4964
+      },
+      "file_mtime_utc": "2026-12-06T06:20:50.258688+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/governance/worker.log",
+      "sha256": "45aa68e9be70d8dfd075e1dbedf45ab88421858948281ac603ac52d83af9e033",
+      "source_commit": "70a63f7e77db9bc1bfc890c7bfd61c6c8d5791d5",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:20:29.827454+00:00",
+        "endedUTC": "2026-12-06T06:21:04.368594+00:00",
+        "elapsedSeconds": 34.4964
+      },
+      "file_mtime_utc": "2026-12-06T06:20:47.927708+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/governance-final/backend-after.log",
+      "sha256": "8b6e8446e34d90620c67a4bf425d0dad894d8e8a2af59e4b8132e5436436f7a6",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:22:03.719352+00:00",
+        "endedUTC": "2026-12-06T06:23:30.131866+00:00",
+        "elapsedSeconds": 86.3592
+      },
+      "file_mtime_utc": "2026-12-06T06:23:20.081524+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/governance-final/backend-recovery.log",
+      "sha256": "1d1e821ac327fa29e769b2255696e6b4c8e5a989d097f5a5aa2e820319020f88",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:22:03.719352+00:00",
+        "endedUTC": "2026-12-06T06:23:30.131866+00:00",
+        "elapsedSeconds": 86.3592
+      },
+      "file_mtime_utc": "2026-12-06T06:23:29.569423+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/governance-final/backend.log",
+      "sha256": "4160794059ea16da62ac5c6ee2e6d70696671c0e38f75e72de248afa57d10817",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:22:03.719352+00:00",
+        "endedUTC": "2026-12-06T06:23:30.131866+00:00",
+        "elapsedSeconds": 86.3592
+      },
+      "file_mtime_utc": "2026-12-06T06:22:22.669898+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/governance-final/image-episodes.json",
+      "sha256": "e8ab4083630be54b5b4d73bd61fc59f585434b6a8a5655a4ace62288039d2b87",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:22:03.719352+00:00",
+        "endedUTC": "2026-12-06T06:23:30.131866+00:00",
+        "elapsedSeconds": 86.3592
+      },
+      "file_mtime_utc": "2026-12-06T06:22:21.915022+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/governance-final/original.json",
+      "sha256": "51e0502c6068f7daa7bac5dc6dfac6c38f0d9ce1dace863da1d0639bd838ef8d",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:22:03.719352+00:00",
+        "endedUTC": "2026-12-06T06:23:30.131866+00:00",
+        "elapsedSeconds": 86.3592
+      },
+      "file_mtime_utc": "2026-12-06T06:22:44.090506+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/governance-final/replay.json",
+      "sha256": "c532e07563bd7f50ed8e25fafd86ad00a908fdf09d6b1844177e9a7bd6c2b181",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:22:03.719352+00:00",
+        "endedUTC": "2026-12-06T06:23:30.131866+00:00",
+        "elapsedSeconds": 86.3592
+      },
+      "file_mtime_utc": "2026-12-06T06:22:44.091509+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/governance-final/run.json",
+      "sha256": "5f0885af8da2860f1568be83eb958b11f3becfa3acccdf54f659163f0236f9e5",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:22:03.719352+00:00",
+        "endedUTC": "2026-12-06T06:23:30.131866+00:00",
+        "elapsedSeconds": 86.3592
+      },
+      "file_mtime_utc": "2026-12-06T06:23:30.133363+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/governance-final/worker-different-version.log",
+      "sha256": "311182026950648432f11a10726ab24bd22e477caecb4be1db0ad98d7baf1d2f",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:22:03.719352+00:00",
+        "endedUTC": "2026-12-06T06:23:30.131866+00:00",
+        "elapsedSeconds": 86.3592
+      },
+      "file_mtime_utc": "2026-12-06T06:23:03.031149+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/governance-final/worker.log",
+      "sha256": "9c99633d531a72907bec5f7d02f7bd25c8b594cc011756c4d33272db50c145cc",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:22:03.719352+00:00",
+        "endedUTC": "2026-12-06T06:23:30.131866+00:00",
+        "elapsedSeconds": 86.3592
+      },
+      "file_mtime_utc": "2026-12-06T06:22:44.326512+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/hold-and-roles.log",
+      "sha256": "e344cbfbbd31e0abc0d65b80b986ed14464822a586da396374d4ab57758e33fd",
+      "source_commit": "aa098bd8db62fe7930045ed038f2b5639d167087",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:23:52.516282+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/hold-and-roles.xml",
+      "sha256": "eac48727b2d9e65b0b3d5e6f1655c9ecbc7b4de071148b210b7e4f367a602f44",
+      "source_commit": "aa098bd8db62fe7930045ed038f2b5639d167087",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:23:52.553627+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/java-2.log",
+      "sha256": "8df438d4dd1255ac81be511488095f0b86fcb32f39a4aecf7a774d11fb91cc31",
+      "source_commit": "70a63f7e77db9bc1bfc890c7bfd61c6c8d5791d5",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:20:29.527082+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/java-final.log",
+      "sha256": "68471cea554c3583ec1bc9a984855924c054dfeafc84ffb4c21dd210fec021eb",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:22:03.392135+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/java-junit/TEST-com.drivescope.AsyncUnavailablePersistenceTests.xml",
+      "sha256": "5bb7718c650f0f508478641425a35a8d9e6a46d6a5d067418a73078eb81379c4",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:22:03.431667+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/java-junit/TEST-com.drivescope.AuthAndRoleTests.xml",
+      "sha256": "c8e7d0c911a4247617223a16633c99c3b6b802c82a3c4f12d98dcd3b33c4130d",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:22:03.431250+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/java-junit/TEST-com.drivescope.BusinessWorkflowTests.xml",
+      "sha256": "794e759cb1adb00abf3951d9aace6ae15ca5dfb925dfff9bdc50988435e3299f",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:22:03.430684+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/java-junit/TEST-com.drivescope.DriveScopeApplicationTests.xml",
+      "sha256": "8a36aae26c02182d2346d6514ff4f33790615b8f954c94a2caae429f01e034c5",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:22:03.433135+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/java-junit/TEST-com.drivescope.InterfaceConfirmationTests.xml",
+      "sha256": "673f06c1133bddaf253ac209eb08e838bdbfd4233ffed52c32b9bd5049f84a66",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:22:03.433470+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/java-junit/TEST-com.drivescope.LlmAccessTests.xml",
+      "sha256": "5fab8cd6b938675e3f09b2f0d9a84729705c756ee5e9305f3819fd646816548c",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:22:03.429488+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/java-junit/TEST-com.drivescope.StartupReadinessTests.xml",
+      "sha256": "9f840fc011a1a0193cdeb470fee8471a46a68beb8ecc940e255cbee0896c0130",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:22:03.432901+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/java-junit/TEST-com.drivescope.StorageGuardrailTests.xml",
+      "sha256": "5e84018e6403b3134646cc8385ff819d1ff0d90dc4ffc516c68d9aee8ccfa266",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:22:03.432297+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/java-junit/TEST-com.drivescope.service.WorkerResultContractTests.xml",
+      "sha256": "8f484354ade556916a43294f1041183e1dc866a4b0c548999b59284760fedf93",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:22:03.431487+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/java-junit/com.drivescope.AsyncUnavailablePersistenceTests.txt",
+      "sha256": "fcd4c41596b3f5f64ce290c15da569d4e1b9199db67b8179e7d932c8d9786a68",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:22:03.430064+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/java-junit/com.drivescope.AuthAndRoleTests.txt",
+      "sha256": "cc6b55b811ffa3d3d7a824b62fdb91b42577f7dd9f9f136b3b0c62050b6914e7",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:22:03.431050+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/java-junit/com.drivescope.BusinessWorkflowTests.txt",
+      "sha256": "96dcba87392b41a089c0bfb8ab1b24c489d33a35aba90459227695bfecf84cea",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:22:03.429844+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/java-junit/com.drivescope.DriveScopeApplicationTests.txt",
+      "sha256": "093d1c33e84fbe1f2c2cdf6600844b594c48c5586fd3c53f78c87e6aa2378a4b",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:22:03.429084+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/java-junit/com.drivescope.InterfaceConfirmationTests.txt",
+      "sha256": "addb1da6ddf7dee350f111925ffbdab8d05755b42e7b10c0d7c8b4cea3698cf3",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:22:03.430369+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/java-junit/com.drivescope.LlmAccessTests.txt",
+      "sha256": "30e483178cf2fa94821adec5b100aa582f116ce78563aba8e8bd967d748b068c",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:22:03.433750+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/java-junit/com.drivescope.StartupReadinessTests.txt",
+      "sha256": "c27176567250efbd51de007166ca27613e4502e18b043d4633c1a447fcd958fa",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:22:03.431943+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/java-junit/com.drivescope.StorageGuardrailTests.txt",
+      "sha256": "c4a780fce98e9a0faa58a5eb10037a5217c7c703e9ec0f468c361ba97e3436d9",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:22:03.432533+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/java-junit/com.drivescope.service.WorkerResultContractTests.txt",
+      "sha256": "c917cb81b65bb1438691ede259e16b8108df203e6dc6748ec0d39f60c1536af7",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:22:03.430875+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/live/backend-restart.log",
+      "sha256": "489602e30e09868fe17f82035d816b4dc0aa887a996391649a0f8b10656c8571",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:22:03.743845+00:00",
+        "endedUtc": "2026-12-06T06:23:22.637447+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:23:22.332159+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/live/backend.log",
+      "sha256": "aea976f8277a3fcd11fa08c99c14f54309039f40f5ac2117a82e89f15639848a",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:22:03.743845+00:00",
+        "endedUtc": "2026-12-06T06:23:22.637447+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:23:13.016936+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/live/browser-requests.json",
+      "sha256": "01341cd05315e7dec4fcc5a146f66e6901c79f05db1a0892bfc929b472df3221",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:22:03.743845+00:00",
+        "endedUtc": "2026-12-06T06:23:22.637447+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:23:22.637343+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/live/chrome.log",
+      "sha256": "a4f42e04c7db3b6528458d607597a575d554b9cc46cd851118d15659e96267de",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:22:03.743845+00:00",
+        "endedUtc": "2026-12-06T06:23:22.637447+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:23:11.974548+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/live/driver-result.json",
+      "sha256": "084644fdc7c8347f41c7f59619c0acb936b83f28f223bed8ba5155fbfddd6494",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:22:03.743845+00:00",
+        "endedUtc": "2026-12-06T06:23:22.637447+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:23:10.853157+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/live/driver-visible.txt",
+      "sha256": "81902bf6d7d939da7aea51979cf4a3c4d15cb1757549424c7414fa71d4cade91",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:22:03.743845+00:00",
+        "endedUtc": "2026-12-06T06:23:22.637447+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:23:10.856227+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/live/driver.png",
+      "sha256": "3da239a9c7eb7300fe66c5a57287815780055b1d0171d1d679e98bd681424439",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:22:03.743845+00:00",
+        "endedUtc": "2026-12-06T06:23:22.637447+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:23:11.039642+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/live/review-after-restart.json",
+      "sha256": "5476eaf0d5b125d4b5ac98bf93518845af580be65f1293ff441a2534a5e357d5",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:22:03.743845+00:00",
+        "endedUtc": "2026-12-06T06:23:22.637447+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:23:21.778762+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/live/review-after-restart.png",
+      "sha256": "8a85dcec0ae774fcf631417df88c69d7ddc3e3d25e722761af02a2a8dab565f3",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:22:03.743845+00:00",
+        "endedUtc": "2026-12-06T06:23:22.637447+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:23:22.068615+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/live/reviewer-original.json",
+      "sha256": "127469b68499fa3c861c416601e3759affb665e6cdaca878e373d9630d1e08cb",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:22:03.743845+00:00",
+        "endedUtc": "2026-12-06T06:23:22.637447+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:23:12.503298+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/live/run.json",
+      "sha256": "9adca4b7886d6997427c790b674a56b36601faa994899f25c8260e061160373d",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:22:03.743845+00:00",
+        "endedUtc": "2026-12-06T06:23:22.637447+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:23:22.637973+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/live/vite.log",
+      "sha256": "002071ca60e4856be9626c93ac9548ab70d5ae8ed3df14064f73e66e430e36ad",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:22:03.743845+00:00",
+        "endedUtc": "2026-12-06T06:23:22.637447+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:22:16.109285+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/live/worker.log",
+      "sha256": "4c4af9c28e22af9f06501481b594c1d0b55c7825570791fed76fd0c2faf08055",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:22:03.743845+00:00",
+        "endedUtc": "2026-12-06T06:23:22.637447+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:23:09.787018+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/media.log",
+      "sha256": "45c90230121dcbe99a2353734473880f69bb352f6667811027b72124a85ace13",
+      "source_commit": null,
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:20:05.365465+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/missing-checkpoint.log",
+      "sha256": "5593f3eb91212e2ff7a2ee389154380dce0fb4afbc8dc733c08dcba732108522",
+      "source_commit": null,
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:20:15.918254+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/npm-ci.log",
+      "sha256": "7e17f3728ea2227bcf9a01a935463c2e6cdc09b90bee87ac3e488af8c986ea55",
+      "source_commit": null,
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:19:57.193434+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/openapi.log",
+      "sha256": "4bd3ff41ff5f9b3d321de50b4676ab873641ed43c6b2360c693b7b39280aca51",
+      "source_commit": null,
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:21:57.503135+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/provider-before-repeat.json",
+      "sha256": "f63b3849afd83832c390fdc0043ca21f6b123ae3105d40ec91015328997516d7",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:42.052180+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/provider-errors.json",
+      "sha256": "4eb29a491b4f2a657b6a28b7de603a1fcca6557adbef8b42cacf382bd5296e5f",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:25:41.649621+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/provider-errors.py",
+      "sha256": "2103b125868c47b6cdba45d3cf4becf82d6cfce0230bd665f391ead8add429dc",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:25:39.261077+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/provider-timeout-before.log",
+      "sha256": "f2b32b4a7473b43c65477d1b9e8d30cbd45a57ea134bbad1974f6e0f44ec3096",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:28:27.062850+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/python.log",
+      "sha256": "da92f5133617be281b778ded4ae8549523abe9737287e088aae93ed3cd988495",
+      "source_commit": null,
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:20:14.124625+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/python.xml",
+      "sha256": "7e3134adaf22640c072816ced02fcd87e1b9bed7a15fe6398502a383c0e19414",
+      "source_commit": null,
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:20:13.805851+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/quarantine/backend-before.log",
+      "sha256": "2fb414ba087d90da6a125def5fdabd36cb6817c0e1966a6043f9cc2783b44497",
+      "source_commit": null,
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:21:57.966967+00:00",
+        "endedUTC": "2026-12-06T06:22:03.575031+00:00",
+        "elapsedSeconds": 5.608
+      },
+      "file_mtime_utc": "2026-12-06T06:22:03.090924+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/quarantine/steps.json",
+      "sha256": "bbf1beea4fe7ef2353897a8e7b55b83f2273080f4a472728da6ca6bbe6b82df5",
+      "source_commit": null,
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:21:57.966967+00:00",
+        "endedUTC": "2026-12-06T06:22:03.575031+00:00",
+        "elapsedSeconds": 5.608
+      },
+      "file_mtime_utc": "2026-12-06T06:22:03.575699+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/quarantine/worker.log",
+      "sha256": "67d2a9a60b3858c202be1eb094b004eeac4d6fd8f0afea05c4668f13407382a3",
+      "source_commit": null,
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:21:57.966967+00:00",
+        "endedUTC": "2026-12-06T06:22:03.575031+00:00",
+        "elapsedSeconds": 5.608
+      },
+      "file_mtime_utc": "2026-12-06T06:22:00.959105+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/quarantine-retest/backend-after.log",
+      "sha256": "df83b3214deba4757871cb44052876ba3ea00689cdec3a95161146304b7bf794",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:22:32.115830+00:00",
+        "endedUTC": "2026-12-06T06:23:25.112747+00:00",
+        "elapsedSeconds": 52.997
+      },
+      "file_mtime_utc": "2026-12-06T06:23:24.672549+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/quarantine-retest/backend-before.log",
+      "sha256": "e7250416480cf67c5c08fc0bf729aed466e2080ac23db020d943ce3d6dfd6a16",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:22:32.115830+00:00",
+        "endedUTC": "2026-12-06T06:23:25.112747+00:00",
+        "elapsedSeconds": 52.997
+      },
+      "file_mtime_utc": "2026-12-06T06:23:14.912575+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/quarantine-retest/black.png",
+      "sha256": "9dc4cc56725962c0385497886bf951c1246c657650e73b5c92e62ea438460cda",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:22:32.115830+00:00",
+        "endedUTC": "2026-12-06T06:23:25.112747+00:00",
+        "elapsedSeconds": 52.997
+      },
+      "file_mtime_utc": "2026-12-06T06:23:14.210335+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/quarantine-retest/provider-response.json",
+      "sha256": "c5835a0e4bdb5555ef78a98164824b78d31105210ba4c24a808d65ee504440f8",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:22:32.115830+00:00",
+        "endedUTC": "2026-12-06T06:23:25.112747+00:00",
+        "elapsedSeconds": 52.997
+      },
+      "file_mtime_utc": "2026-12-06T06:23:14.634781+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/quarantine-retest/review-after-restart.json",
+      "sha256": "7856372e57fcbb84c9ac1b0e94ca1df111fb63011b4ebbe3fca017384aeb92d0",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:22:32.115830+00:00",
+        "endedUTC": "2026-12-06T06:23:25.112747+00:00",
+        "elapsedSeconds": 52.997
+      },
+      "file_mtime_utc": "2026-12-06T06:23:24.434909+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/quarantine-retest/reviewer-original.json",
+      "sha256": "1cb5c5d121c48a94c258491d3f16f1d217854999f51ae5e34aa36eea16b59b96",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:22:32.115830+00:00",
+        "endedUTC": "2026-12-06T06:23:25.112747+00:00",
+        "elapsedSeconds": 52.997
+      },
+      "file_mtime_utc": "2026-12-06T06:23:14.649462+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/quarantine-retest/steps.json",
+      "sha256": "35edfa4a59f11cea1702aeb2500a3c22831c3879518657bddca85c3c1ba04838",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:22:32.115830+00:00",
+        "endedUTC": "2026-12-06T06:23:25.112747+00:00",
+        "elapsedSeconds": 52.997
+      },
+      "file_mtime_utc": "2026-12-06T06:23:25.113673+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/quarantine-retest/worker.log",
+      "sha256": "8a96e57462b2d50e33baa9e2935f00208c18ff0a494b8a62f6cfb95cdfc609eb",
+      "source_commit": "53dde12bfdb5777100fa098f96d9558ec681c91e",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:22:32.115830+00:00",
+        "endedUTC": "2026-12-06T06:23:25.112747+00:00",
+        "elapsedSeconds": 52.997
+      },
+      "file_mtime_utc": "2026-12-06T06:23:14.571884+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/redactions.json",
+      "sha256": "a4d503b64e9764b8f8f41fa54d21695d1a6ec669242215241b9a34455ee584d8",
+      "source_commit": null,
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:38:50.850595+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/commit.txt",
+      "sha256": "5ca8a12b66b822490f8f7ae8aa968fbdbc5b82a187ab279cd3a72eb5402a93db",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:26:47.431798+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/governance/backend-after.log",
+      "sha256": "7647670008320575c0ab448a0cf3c4ebae3606a2f86008c30acdd58ba74cd96e",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:27:16.969996+00:00",
+        "endedUTC": "2026-12-06T06:28:07.445613+00:00",
+        "elapsedSeconds": 50.4168
+      },
+      "file_mtime_utc": "2026-12-06T06:27:56.399003+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/governance/backend-delete-recovery.log",
+      "sha256": "c55099171ee7792bedab8024162a4a9a1c59513562e83a95b293b7f421b3043b",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:27:16.969996+00:00",
+        "endedUTC": "2026-12-06T06:28:07.445613+00:00",
+        "elapsedSeconds": 50.4168
+      },
+      "file_mtime_utc": "2026-12-06T06:28:07.084977+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/governance/backend-recovery.log",
+      "sha256": "b55b42a7748045f236a24648e09d02736c65b1146c0aed0fc198aa547b13b19f",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:27:16.969996+00:00",
+        "endedUTC": "2026-12-06T06:28:07.445613+00:00",
+        "elapsedSeconds": 50.4168
+      },
+      "file_mtime_utc": "2026-12-06T06:28:01.858138+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/governance/backend.log",
+      "sha256": "7986d9c316245354e46215e8422a5ca292b9eecd110fa88bac922e1ff7f916de",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:27:16.969996+00:00",
+        "endedUTC": "2026-12-06T06:28:07.445613+00:00",
+        "elapsedSeconds": 50.4168
+      },
+      "file_mtime_utc": "2026-12-06T06:27:30.948368+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/governance/image-episodes.json",
+      "sha256": "9dae87f58b29705810c8de831b7117df67277dab87d9f4f861e0e61aaeb08836",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:27:16.969996+00:00",
+        "endedUTC": "2026-12-06T06:28:07.445613+00:00",
+        "elapsedSeconds": 50.4168
+      },
+      "file_mtime_utc": "2026-12-06T06:27:30.416233+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/governance/original.json",
+      "sha256": "6bcdb42c7e970081bf3b656e612ae2264c660b278be35ca6a5f08d5cbc5c42ba",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:27:16.969996+00:00",
+        "endedUTC": "2026-12-06T06:28:07.445613+00:00",
+        "elapsedSeconds": 50.4168
+      },
+      "file_mtime_utc": "2026-12-06T06:27:36.953485+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/governance/replay.json",
+      "sha256": "46edbb505b318e2ec47a7c0c9bcd87f5fc6f9a361d245beb1f278e7436844ef3",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:27:16.969996+00:00",
+        "endedUTC": "2026-12-06T06:28:07.445613+00:00",
+        "elapsedSeconds": 50.4168
+      },
+      "file_mtime_utc": "2026-12-06T06:27:36.953769+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/governance/run.json",
+      "sha256": "f47d60bfa9e6ffd4a02f5ae7a97ca17da58f31a0d859eac5caf42fa83849359b",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:27:16.969996+00:00",
+        "endedUTC": "2026-12-06T06:28:07.445613+00:00",
+        "elapsedSeconds": 50.4168
+      },
+      "file_mtime_utc": "2026-12-06T06:28:07.448265+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/governance/worker-different-version.log",
+      "sha256": "4998bb16a21332d7efbda7c031ee3c46b7927b111da4a0c3637a96839acc4dcc",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:27:16.969996+00:00",
+        "endedUTC": "2026-12-06T06:28:07.445613+00:00",
+        "elapsedSeconds": 50.4168
+      },
+      "file_mtime_utc": "2026-12-06T06:27:39.736379+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/governance/worker.log",
+      "sha256": "6ec63ba69328d032847b84a1ce5ab4d1693e59c5af81e2f263c322ae03c53e02",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:27:16.969996+00:00",
+        "endedUTC": "2026-12-06T06:28:07.445613+00:00",
+        "elapsedSeconds": 50.4168
+      },
+      "file_mtime_utc": "2026-12-06T06:27:36.990413+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/junit/TEST-com.drivescope.AsyncUnavailablePersistenceTests.xml",
+      "sha256": "cd763461e76aba4b663247404fc6dd8bf5d85e2795ddd5cebf0da486e1a2b5e6",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:16.669840+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/junit/TEST-com.drivescope.AuthAndRoleTests.xml",
+      "sha256": "3a224f043af0904b75b1df869237d421afd694ac6ca72b8a73fc68675f3a4ddf",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:16.669181+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/junit/TEST-com.drivescope.BusinessWorkflowTests.xml",
+      "sha256": "360dc11b7a2d83b6011fb6fcb39c3540636f80ba7805f08e3f6167412915324c",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:16.668078+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/junit/TEST-com.drivescope.DriveScopeApplicationTests.xml",
+      "sha256": "2126d61cc5a4c478abedf4c7d523d68fa027ae5974b2f03aaeb23dbcedb7e339",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:16.671405+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/junit/TEST-com.drivescope.InterfaceConfirmationTests.xml",
+      "sha256": "93411362f8d0324100ab4b1e850cd110c8eab37bb59ace2bb64546b371d313ad",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:16.672069+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/junit/TEST-com.drivescope.LlmAccessTests.xml",
+      "sha256": "c478c000d375395bd73d48e412b8825394aa99caa377d646047b85f794c1cadf",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:16.666969+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/junit/TEST-com.drivescope.StartupReadinessTests.xml",
+      "sha256": "00434ff4536401a385e7ecb5c113eac4b9a3a81bf4d6561f93eebf28334b6ddf",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:16.671181+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/junit/TEST-com.drivescope.StorageGuardrailTests.xml",
+      "sha256": "623eab278ef5f1d20fff0db7a2ee012267c4aa86865b23947d9a90ad51fc49f7",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:16.670602+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/junit/TEST-com.drivescope.service.RealWorkerContractIT.xml",
+      "sha256": "77b6e837a416bdeac9a4a43d4e5d6ba4121e20f4091b6f377da054d8c0a68b33",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:16.668674+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/junit/TEST-com.drivescope.service.WorkerResultContractTests.xml",
+      "sha256": "fd6bf1e4d04e2c3250be1267e2f78f7eab6a00592a7b7ecc4fa77a08c81886de",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:16.669398+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/junit/com.drivescope.AsyncUnavailablePersistenceTests.txt",
+      "sha256": "37dcf1b866feed12750efba1eedb73c70e20090fafef2fa8550047b7bebcb098",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:16.667444+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/junit/com.drivescope.AuthAndRoleTests.txt",
+      "sha256": "88528efc42312058edae802468b5e8a942dcf2323eb6c9ad17e1c5e8484365d6",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:16.668951+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/junit/com.drivescope.BusinessWorkflowTests.txt",
+      "sha256": "0acbc0c0676bb0c627214eac08fe325bb4927b16be3dfa4eafa48dc60a9df51b",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:16.667249+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/junit/com.drivescope.DriveScopeApplicationTests.txt",
+      "sha256": "d486276af65671e02bca0b8a7e82fcd4e6a94fc3e6b9d71bcb7ce1d40037250a",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:16.666556+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/junit/com.drivescope.InterfaceConfirmationTests.txt",
+      "sha256": "b3859e68defd6580d99dc1cbff8d35722635bda75583c81a57ba2a35ec637d7f",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:16.667734+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/junit/com.drivescope.LlmAccessTests.txt",
+      "sha256": "0372f06a10d6a277e2a53cd6b63e7de4bbc3967e0ed218327cf9d2cf19f8a363",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:16.672399+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/junit/com.drivescope.StartupReadinessTests.txt",
+      "sha256": "fb7afa866d56c961fbd96ad19531fea0543ad4c24d39c77d95d4c5bdc4f8eb18",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:16.670120+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/junit/com.drivescope.StorageGuardrailTests.txt",
+      "sha256": "44ae256350bda0db583d86b9dca84793c5714287372aea14c5a3fca01878a17a",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:16.670836+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/junit/com.drivescope.service.RealWorkerContractIT.txt",
+      "sha256": "40212e6afb902504b48814899653537a9b6cf51045f8c74b47ebe6ffd7dda451",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:16.671689+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/junit/com.drivescope.service.WorkerResultContractTests.txt",
+      "sha256": "c917cb81b65bb1438691ede259e16b8108df203e6dc6748ec0d39f60c1536af7",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:16.668257+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/live/backend-restart.log",
+      "sha256": "86d8f60646b3f6772161b79b1d0ad3066619ca3719b0fbd6b18dfdd2a93a521c",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:28:33.267841+00:00",
+        "endedUtc": "2026-12-06T06:29:52.730381+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:29:52.437039+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/live/backend.log",
+      "sha256": "3dd036d38eff81f127514018f2669bd9a55edfa0d1bbe24f0d8b2f5b8cda3e81",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:28:33.267841+00:00",
+        "endedUtc": "2026-12-06T06:29:52.730381+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:29:40.239116+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/live/browser-requests.json",
+      "sha256": "004f09947dfbf7605980d543f13f1c264952d19da77b38ebd17cdf9674020cc7",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:28:33.267841+00:00",
+        "endedUtc": "2026-12-06T06:29:52.730381+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:29:52.730321+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/live/chrome.log",
+      "sha256": "db768561de9a3f36af1fc4b9989a2ffb2a13832eba7d006587debf34e8d9b0aa",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:28:33.267841+00:00",
+        "endedUtc": "2026-12-06T06:29:52.730381+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:29:39.255215+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/live/driver-result.json",
+      "sha256": "4c93c7f2de257f3c014f1a3522cfd207df4006eab145ead52124c26e3318b1e8",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:28:33.267841+00:00",
+        "endedUtc": "2026-12-06T06:29:52.730381+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:29:38.047884+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/live/driver-visible.txt",
+      "sha256": "fdc4bd24de9aec9d5ce0e4ec2e0497519863d46234da5131fa90bfed27a153ce",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:28:33.267841+00:00",
+        "endedUtc": "2026-12-06T06:29:52.730381+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:29:38.050554+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/live/driver.png",
+      "sha256": "3da239a9c7eb7300fe66c5a57287815780055b1d0171d1d679e98bd681424439",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:28:33.267841+00:00",
+        "endedUtc": "2026-12-06T06:29:52.730381+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:29:38.315439+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/live/review-after-restart.json",
+      "sha256": "80da5009f1e5ef59205c33b5b6fb905f802a1118703434f8c15e3e2f38cf8d6c",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:28:33.267841+00:00",
+        "endedUtc": "2026-12-06T06:29:52.730381+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:29:51.953707+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/live/review-after-restart.png",
+      "sha256": "acad6c53fe3d6ec6a287e0b66ead63e407e7e7d9ee85fdacb5f8f38e9faaaf24",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:28:33.267841+00:00",
+        "endedUtc": "2026-12-06T06:29:52.730381+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:29:52.196187+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/live/reviewer-original.json",
+      "sha256": "2b0279934996887177345fbad397873e4160246bf83be50bc44054a30aa5323c",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:28:33.267841+00:00",
+        "endedUtc": "2026-12-06T06:29:52.730381+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:29:39.727111+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/live/run.json",
+      "sha256": "88f47c0976ece5e8fc18e3090eb2f9c0ed63c8bfed4d144293b3d62c575b8ab9",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:28:33.267841+00:00",
+        "endedUtc": "2026-12-06T06:29:52.730381+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:29:52.730875+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/live/vite.log",
+      "sha256": "26a1b2c3b31acdd885e1ee39759ff075100b04dad85eb765a0c379c7da815a04",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:28:33.267841+00:00",
+        "endedUtc": "2026-12-06T06:29:52.730381+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:28:43.733294+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/live/worker.log",
+      "sha256": "473c9b2b754e47fd23af83d2e6ceefefdc90e2fa071eea718072fe23687390b0",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:28:33.267841+00:00",
+        "endedUtc": "2026-12-06T06:29:52.730381+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:29:37.232215+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/maven.log",
+      "sha256": "5850c3c9816c9742cb524bb69bb634f951ca2ddfb7f53b0e45c694d7634bd5b6",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:16.624724+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/media.log",
+      "sha256": "d247c2c9fcf0df9d4aa551aadb60313add666018f8c1cdd1854629430db0fd10",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:12.645705+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/openapi.log",
+      "sha256": "4bd3ff41ff5f9b3d321de50b4676ab873641ed43c6b2360c693b7b39280aca51",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:15.954353+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/python.log",
+      "sha256": "ba4fc1dcccc15ab6d27922a945034b113d28d4caf3cbe89f84e8d7772ce462bc",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:09.152968+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/python.xml",
+      "sha256": "d1f95cff41c0c59b77520fadba77b897d50ebb92d1e491e1466c52cebd0d048e",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:08.845056+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/quarantine/backend-after.log",
+      "sha256": "b37d42021edb390d405625a8b51a494df7149f76188029175ff4a32e6ee296ae",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:28:07.783391+00:00",
+        "endedUTC": "2026-12-06T06:28:33.147988+00:00",
+        "elapsedSeconds": 25.364
+      },
+      "file_mtime_utc": "2026-12-06T06:28:32.924910+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/quarantine/backend-before.log",
+      "sha256": "8bd1e2e319e8377e204337624f807cf71c1245a3b58020040ebb94709ddae085",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:28:07.783391+00:00",
+        "endedUTC": "2026-12-06T06:28:33.147988+00:00",
+        "elapsedSeconds": 25.364
+      },
+      "file_mtime_utc": "2026-12-06T06:28:25.047342+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/quarantine/black.png",
+      "sha256": "9dc4cc56725962c0385497886bf951c1246c657650e73b5c92e62ea438460cda",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:28:07.783391+00:00",
+        "endedUTC": "2026-12-06T06:28:33.147988+00:00",
+        "elapsedSeconds": 25.364
+      },
+      "file_mtime_utc": "2026-12-06T06:28:24.409898+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/quarantine/provider-response.json",
+      "sha256": "c5835a0e4bdb5555ef78a98164824b78d31105210ba4c24a808d65ee504440f8",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:28:07.783391+00:00",
+        "endedUTC": "2026-12-06T06:28:33.147988+00:00",
+        "elapsedSeconds": 25.364
+      },
+      "file_mtime_utc": "2026-12-06T06:28:24.814572+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/quarantine/review-after-restart.json",
+      "sha256": "f83a771a9ee7f2628133f33ee8567b1cecd8a910a2da747f3633f8ad3647aaa1",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:28:07.783391+00:00",
+        "endedUTC": "2026-12-06T06:28:33.147988+00:00",
+        "elapsedSeconds": 25.364
+      },
+      "file_mtime_utc": "2026-12-06T06:28:32.696943+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/quarantine/reviewer-original.json",
+      "sha256": "bc57cf76fbe0167d26a0843b166aacfc426eff5b5b103fef54b2a60de1b473a9",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:28:07.783391+00:00",
+        "endedUTC": "2026-12-06T06:28:33.147988+00:00",
+        "elapsedSeconds": 25.364
+      },
+      "file_mtime_utc": "2026-12-06T06:28:24.825772+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/quarantine/steps.json",
+      "sha256": "32615386b1bd4fcd2a1a58665a902435a8093abdaee367680323e2fa6cba463d",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:28:07.783391+00:00",
+        "endedUTC": "2026-12-06T06:28:33.147988+00:00",
+        "elapsedSeconds": 25.364
+      },
+      "file_mtime_utc": "2026-12-06T06:28:33.148603+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/quarantine/worker.log",
+      "sha256": "8050c34d801af62bcc40533adfe989723e3bfff1a91f42a2f3a1680168f13baf",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:28:07.783391+00:00",
+        "endedUTC": "2026-12-06T06:28:33.147988+00:00",
+        "elapsedSeconds": 25.364
+      },
+      "file_mtime_utc": "2026-12-06T06:28:24.627074+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/resources.log",
+      "sha256": "950fcc823eee68bf6665c69ce7e9f8b5d1c863ed682a5f4d72026397f55c6662",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:13.000087+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/vue-build.log",
+      "sha256": "560cebe5e59b02c8aefe8e08ff789e06f11eb2e856b40d7fac1001f901fe84e3",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:08.349838+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/vue.log",
+      "sha256": "09c4d99cd34d33a7c9ad96c42911babb0a9ee6d8e0224936a8c64b12a7506904",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:00.616179+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/worker.json",
+      "sha256": "7d412a35b8bc7fd190b8593b61a6f610c7dfb63b0c36e213fa55d8882c37f4e0",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:15.328854+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/worker.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:27:13.001522+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/release/worktree.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_commit": "de6e1c26a2c94ce5ec7ecc28e5dba21437919fb9",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:26:47.393945+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/repair-java-1.log",
+      "sha256": "9007c4ad987fc1e5e4e93c73a43ef87a27e804a8573d4c2f0e4bc71df63921e0",
+      "source_commit": "457cc893eee5484153f82ff8150d6e0e68ff77d8",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:38:50.777708+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/research-probe.py",
+      "sha256": "82ea79f76810e40062a27fb4fa3fb3d5b87ca6f57602c24d056ad1eb9e4c3076",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:36:13.428496+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/resources.log",
+      "sha256": "fcb586887dc4f3b5e45aa57967280eb25dbdba1b1ab7bbe8002ee7bf2b6ce7a9",
+      "source_commit": null,
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:20:05.880401+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/role-matrix-probe.py",
+      "sha256": "fcd99dfdda3c6cc8872fd5815adf3304361e0e270ac8d9dd5c288daba3898c00",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:37:52.990482+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/role-probe.py",
+      "sha256": "0ba3ebe01713dfec423f2078bb0c4838417faa3d3327c0f4ee9f494753b5325f",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:37:23.557068+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/TEST-com.drivescope.service.RealWorkerContractIT.xml",
+      "sha256": "91ba50f571247601224430550ba372bdd1e93f1f15935ac230ee1db86f4f391a",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:55.981916+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/commit.txt",
+      "sha256": "01b089e69c5545d75798617ab857ed3c82cb67a147a71828e7a16cf8cac44048",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:12.948520+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/config-probe/backend.log",
+      "sha256": "7fe3a8834fb192dc1e8d5fc8414a93a1d6e55a631725c16daf4d6f5816ad8115",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:33:42.262504+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/config-probe/chrome.log",
+      "sha256": "8c830a6fb33be274412a424f466047ddaae33177fc710d79e70fe2e0aabcee8e",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:33:41.194504+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/config-probe/result.json",
+      "sha256": "8d230c5aae0e0e7624fcf0e4fb4ee1ca10cb1aa01bcbaf24ceba6cd418f44691",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:33:42.785565+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/config-probe/settings.png",
+      "sha256": "e0902e38aaef50e9b2445a5ee67d33ddc059443b016bfa0c28d2751ff0358dc6",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:33:42.102562+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/config-probe/vite.log",
+      "sha256": "ac8942cc590d56dfe4c6d9108a8c3179e3178d2e381432b13ad9c6cb214baeb6",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:33:37.875530+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/config-probe/worker.log",
+      "sha256": "75af85738da963fa0aa4d9532c673de7addf66b5c7822baff392bbf1af2226c7",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:33:41.720927+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/contract.log",
+      "sha256": "90d66974c26012106ed594929c1b10f18b6f9cb4b7c40d6eb1a2efe22f8a513b",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:55.945299+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/governance/backend-after.log",
+      "sha256": "6dd29269d1186df8cc860c795b8b77add255e0d5d8f95b3fcacfcfc757d7804b",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:32:56.252578+00:00",
+        "endedUTC": "2026-12-06T06:33:53.144091+00:00",
+        "elapsedSeconds": 56.8361
+      },
+      "file_mtime_utc": "2026-12-06T06:33:37.582438+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/governance/backend-delete-recovery.log",
+      "sha256": "e6c57f49afd74afaf1683e8f47952503e5972eceb8c83c60fccd907e632ecc53",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:32:56.252578+00:00",
+        "endedUTC": "2026-12-06T06:33:53.144091+00:00",
+        "elapsedSeconds": 56.8361
+      },
+      "file_mtime_utc": "2026-12-06T06:33:52.569433+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/governance/backend-recovery.log",
+      "sha256": "6b40869ff1b356e7bbfb41b149b87ec030c78421361e1926f0dc63328fae813e",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:32:56.252578+00:00",
+        "endedUTC": "2026-12-06T06:33:53.144091+00:00",
+        "elapsedSeconds": 56.8361
+      },
+      "file_mtime_utc": "2026-12-06T06:33:46.490883+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/governance/backend.log",
+      "sha256": "b856028e7e46abfcc4f14e38bc46d526f75795d984cb25267b7ebff64215825a",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:32:56.252578+00:00",
+        "endedUTC": "2026-12-06T06:33:53.144091+00:00",
+        "elapsedSeconds": 56.8361
+      },
+      "file_mtime_utc": "2026-12-06T06:33:10.822718+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/governance/image-episodes.json",
+      "sha256": "6cd9b2f879d29bd58dc3285219bcf3ce2a070d72bb1ba7dbda0195256886845a",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:32:56.252578+00:00",
+        "endedUTC": "2026-12-06T06:33:53.144091+00:00",
+        "elapsedSeconds": 56.8361
+      },
+      "file_mtime_utc": "2026-12-06T06:33:10.286642+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/governance/original.json",
+      "sha256": "585386fbf1fd2139b284a39bbc1297b65cc4d956ad3791d3b43123b164155cf1",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:32:56.252578+00:00",
+        "endedUTC": "2026-12-06T06:33:53.144091+00:00",
+        "elapsedSeconds": 56.8361
+      },
+      "file_mtime_utc": "2026-12-06T06:33:17.229155+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/governance/replay.json",
+      "sha256": "a16f6884b9c77029fce72d3fce1d04e2b6da5d2c06c58335306ca62c516a21bd",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:32:56.252578+00:00",
+        "endedUTC": "2026-12-06T06:33:53.144091+00:00",
+        "elapsedSeconds": 56.8361
+      },
+      "file_mtime_utc": "2026-12-06T06:33:17.229404+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/governance/run.json",
+      "sha256": "1e02a17e95d3a4d9780fe8f8fde48a9f1e76d767ec5c24ed70064ba69e4846f0",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:32:56.252578+00:00",
+        "endedUTC": "2026-12-06T06:33:53.144091+00:00",
+        "elapsedSeconds": 56.8361
+      },
+      "file_mtime_utc": "2026-12-06T06:33:53.146521+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/governance/worker-different-version.log",
+      "sha256": "3d91bdeb7bb59f7fe97f2791b902762c0611e0e1c8d14fe9a64d4ba18739f71a",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:32:56.252578+00:00",
+        "endedUTC": "2026-12-06T06:33:53.144091+00:00",
+        "elapsedSeconds": 56.8361
+      },
+      "file_mtime_utc": "2026-12-06T06:33:20.850269+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/governance/worker.log",
+      "sha256": "68741cc0150c38fc9ebd5034a49c8254d47ca22150235ae2a3a59e5f91898b04",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:32:56.252578+00:00",
+        "endedUTC": "2026-12-06T06:33:53.144091+00:00",
+        "elapsedSeconds": 56.8361
+      },
+      "file_mtime_utc": "2026-12-06T06:33:17.276107+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/junit/TEST-com.drivescope.AsyncUnavailablePersistenceTests.xml",
+      "sha256": "bc6125bb2b70024bdb13206c90c7a84231184cdb692fd711568d0d1f1e3c70f6",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:48.063702+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/junit/TEST-com.drivescope.AuthAndRoleTests.xml",
+      "sha256": "2c2ee30b3fb740a1bf7c59e2b8d561aaa4e6ab85f9588f03683699211b11d379",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:48.063243+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/junit/TEST-com.drivescope.BusinessWorkflowTests.xml",
+      "sha256": "2446656d8ddd7abd8af6bc7cb1ec27ac743dba1738aaf77abc50cdc9b1d6fe57",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:48.062103+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/junit/TEST-com.drivescope.DriveScopeApplicationTests.xml",
+      "sha256": "f185a88daf5233203c522fffe796fc589fa4fe4688b363dbc306a475ee506736",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:48.065174+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/junit/TEST-com.drivescope.InterfaceConfirmationTests.xml",
+      "sha256": "2f7307ed1d7f8097c8ac345588584ca7ff1ca449f55407f5728bb6ed196caa21",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:48.065802+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/junit/TEST-com.drivescope.LlmAccessTests.xml",
+      "sha256": "4e13eb9fede743952f46f4f15f87c47fc546862d07d26bc249d8c65466224afa",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:48.061042+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/junit/TEST-com.drivescope.StartupReadinessTests.xml",
+      "sha256": "e318ef54b0000b509c87bc4319670f31e8c0b38ffe1dd7656b99b79df4823a0e",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:48.064959+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/junit/TEST-com.drivescope.StorageGuardrailTests.xml",
+      "sha256": "37b7e8929e64dcf0cc83693b8457078bef7d3524189f1b9b7de6372f919538cf",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:48.064340+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/junit/TEST-com.drivescope.service.RealWorkerContractIT.xml",
+      "sha256": "7245bcede1b9e80bf68924c1ebbc4be2ede8a56eb199f5b9099b2e72fa765da5",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:48.062702+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/junit/TEST-com.drivescope.service.WorkerResultContractTests.xml",
+      "sha256": "2e3edaa31033fd72b35ac4102ce1c5ef2b2b11317c1b0eaa902942c5a257397e",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:48.063473+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/junit/com.drivescope.AsyncUnavailablePersistenceTests.txt",
+      "sha256": "398d2ce61aa6049da2f4b183fca60ba333e28f823c2a66edb5d4489877b84bae",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:48.061514+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/junit/com.drivescope.AuthAndRoleTests.txt",
+      "sha256": "b4049943f602e6a890af25a87b858c4d680c3fef410e0e3f9641299e4d68b5e6",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:48.063013+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/junit/com.drivescope.BusinessWorkflowTests.txt",
+      "sha256": "db85d09aa7110b21f50bc375b9e712fa046df490b863f91995cc60723d191874",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:48.061305+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/junit/com.drivescope.DriveScopeApplicationTests.txt",
+      "sha256": "e06899d56524eff4dcb725a4643eef9f4835be0a001d0b8b6227f179cdc12324",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:48.060615+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/junit/com.drivescope.InterfaceConfirmationTests.txt",
+      "sha256": "b631c9d85c57476dc397ff2dca0318d49cbb5dea2a2f708affed2cc64f021de2",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:48.061776+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/junit/com.drivescope.LlmAccessTests.txt",
+      "sha256": "a86be40dcb01c5fe36b753a45546227b6efad5098cc05e8f7de19e46f72690f8",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:48.066071+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/junit/com.drivescope.StartupReadinessTests.txt",
+      "sha256": "c27176567250efbd51de007166ca27613e4502e18b043d4633c1a447fcd958fa",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:48.063997+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/junit/com.drivescope.StorageGuardrailTests.txt",
+      "sha256": "03285e11a45f3b187dd5bcbeef187702a8a169a43fe1b83e44e3a2da61576dd5",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:48.064611+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/junit/com.drivescope.service.RealWorkerContractIT.txt",
+      "sha256": "9f9556394cf32fa321fe14513e08064432b02ce24a00f0a96da4f31c0d2c4902",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:48.065448+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/junit/com.drivescope.service.WorkerResultContractTests.txt",
+      "sha256": "b28f5a42a934395cfe03afb3651070f28fde95a1982d4b3bc53f80a145aaecc7",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:48.062280+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/live/backend-restart.log",
+      "sha256": "a9fe51cd36de437ac6fad355ce697793f5609460fa538224264154ba3a76974d",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:34:10.597847+00:00",
+        "endedUtc": "2026-12-06T06:35:04.137603+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:35:03.956470+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/live/backend.log",
+      "sha256": "f118ef26c99aeaf87eb9a13a1013df7863600603cc0ab57d50e36229e0d94cf4",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:34:10.597847+00:00",
+        "endedUtc": "2026-12-06T06:35:04.137603+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:34:57.213104+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/live/browser-requests.json",
+      "sha256": "81928f6dd50c4e45392409a70bc2c836c8372aba8436a39895dc198f0605989f",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:34:10.597847+00:00",
+        "endedUtc": "2026-12-06T06:35:04.137603+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:35:04.137559+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/live/chrome.log",
+      "sha256": "011fc0ccf41de0f89f3fad5bf0f8bf80520e3843aac8ff982a59854fbcac8367",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:34:10.597847+00:00",
+        "endedUtc": "2026-12-06T06:35:04.137603+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:35:06.637923+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/live/driver-result.json",
+      "sha256": "fdc7f4da42c4d0e7734fd0547c632211788a22cc377c8ac7e7bee27dfb52af18",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:34:10.597847+00:00",
+        "endedUtc": "2026-12-06T06:35:04.137603+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:34:55.395882+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/live/driver-visible.txt",
+      "sha256": "c64e7f03c8c1c0356c4093453b4814e58965b08e7d5515db8cd5f46aeb66b4a7",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:34:10.597847+00:00",
+        "endedUtc": "2026-12-06T06:35:04.137603+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:34:55.397950+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/live/driver.png",
+      "sha256": "3da239a9c7eb7300fe66c5a57287815780055b1d0171d1d679e98bd681424439",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:34:10.597847+00:00",
+        "endedUtc": "2026-12-06T06:35:04.137603+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:34:55.568385+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/live/review-after-restart.json",
+      "sha256": "dd372c175be60a5076b0ca7ea3809efd540185721f4c2f7b7aa8a688c265b59d",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:34:10.597847+00:00",
+        "endedUtc": "2026-12-06T06:35:04.137603+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:35:03.548692+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/live/review-after-restart.png",
+      "sha256": "1dc77bc187d547c0c86318424ed8c319d3efbd9389455ff89702ce3a1c31516d",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:34:10.597847+00:00",
+        "endedUtc": "2026-12-06T06:35:04.137603+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:35:03.723391+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/live/reviewer-original.json",
+      "sha256": "f8966db2e3237b9668568953f03ccb19cd408a43b34d246f55fb2ee1a8fb812e",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:34:10.597847+00:00",
+        "endedUtc": "2026-12-06T06:35:04.137603+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:34:56.848828+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/live/run.json",
+      "sha256": "debf8a2de263652ea38959eb06362e8c2962b4a0c6254d590025d06dca585097",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:34:10.597847+00:00",
+        "endedUtc": "2026-12-06T06:35:04.137603+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:35:04.137932+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/live/vite.log",
+      "sha256": "881f482d81077721de3619b13d7ae8d3869c4f0f2d6102c8f90b7a0e3e18b62e",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:34:10.597847+00:00",
+        "endedUtc": "2026-12-06T06:35:04.137603+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:34:20.955261+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/live/worker.log",
+      "sha256": "ca2abb0a3d83fc28feaaa77761708a2ce3bea62a848ff58993c02b275359c42e",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUtc": "2026-12-06T06:34:10.597847+00:00",
+        "endedUtc": "2026-12-06T06:35:04.137603+00:00"
+      },
+      "file_mtime_utc": "2026-12-06T06:34:54.799631+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/maven.log",
+      "sha256": "77ca0205f1f349fe368e5e2b52b50b3f327112d6cab16183f90ef46db2481f0d",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:47.994999+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/media.log",
+      "sha256": "c13bbfd517bb57a8c59a721277e4a4ee0b9cfd3a09a8090f3f5a3ea31dda2d05",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:51.416746+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/missing-checkpoint.log",
+      "sha256": "5c215f64a68f9530ba714ab5e620126a63d251f5e0f619a867cb0e35d21ab66b",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:39.497818+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/model-crosswalk.json",
+      "sha256": "c5455c53e5cde68685ea33d2fc8a4a4d2a7a80df340cf7fc4332702b8e8c0e02",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:38:23.131784+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/openapi.log",
+      "sha256": "62a7883aca3021d132471212b5b64c6d6e752532c3ed349fe2ee51debee75685",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:52.149817+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/provider-errors.json",
+      "sha256": "17fdf3fe965f7150bc59456187795fe3ce591ecd01501613e6a4ec36592ebe35",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:33:27.073857+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/provider-errors.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:39.712624+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/python.log",
+      "sha256": "7f56f1cda499e2b15674eaca3086e367e0173ccd1e8c001d204dd7818ff58029",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:34.509991+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/python.xml",
+      "sha256": "08771f009796fec3c27adb11a2f32cd3b925b1a758741594d71cd96f87b30f86",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:34.115471+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/quarantine/backend-after.log",
+      "sha256": "337d649a4b3d27dca3fb7b3a9de5465eee809e0fae0cc8e7812f8dbe6ab28a51",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:33:53.490534+00:00",
+        "endedUTC": "2026-12-06T06:34:10.440110+00:00",
+        "elapsedSeconds": 16.95
+      },
+      "file_mtime_utc": "2026-12-06T06:34:09.900524+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/quarantine/backend-before.log",
+      "sha256": "1b153051f96c71d1a43449cb9563ae03431b750699600e7351f362560a306560",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:33:53.490534+00:00",
+        "endedUTC": "2026-12-06T06:34:10.440110+00:00",
+        "elapsedSeconds": 16.95
+      },
+      "file_mtime_utc": "2026-12-06T06:34:04.324078+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/quarantine/black.png",
+      "sha256": "9dc4cc56725962c0385497886bf951c1246c657650e73b5c92e62ea438460cda",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:33:53.490534+00:00",
+        "endedUTC": "2026-12-06T06:34:10.440110+00:00",
+        "elapsedSeconds": 16.95
+      },
+      "file_mtime_utc": "2026-12-06T06:34:03.762029+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/quarantine/provider-response.json",
+      "sha256": "c5835a0e4bdb5555ef78a98164824b78d31105210ba4c24a808d65ee504440f8",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:33:53.490534+00:00",
+        "endedUTC": "2026-12-06T06:34:10.440110+00:00",
+        "elapsedSeconds": 16.95
+      },
+      "file_mtime_utc": "2026-12-06T06:34:04.140628+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/quarantine/review-after-restart.json",
+      "sha256": "d35374815d5a784b99b95b076de07ade45acd77a20c2d003c5f03f0ec39dcf15",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:33:53.490534+00:00",
+        "endedUTC": "2026-12-06T06:34:10.440110+00:00",
+        "elapsedSeconds": 16.95
+      },
+      "file_mtime_utc": "2026-12-06T06:34:09.665463+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/quarantine/reviewer-original.json",
+      "sha256": "1b1aea29abde3b51cecbcc1815a96ade719ac83d8742a7f0bbb8d3ff12e6c8e9",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:33:53.490534+00:00",
+        "endedUTC": "2026-12-06T06:34:10.440110+00:00",
+        "elapsedSeconds": 16.95
+      },
+      "file_mtime_utc": "2026-12-06T06:34:04.149179+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/quarantine/steps.json",
+      "sha256": "c16b48e7d9550b8e48cca6fd803500a75af3547afcbc786f74653b0d06dea9c6",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:33:53.490534+00:00",
+        "endedUTC": "2026-12-06T06:34:10.440110+00:00",
+        "elapsedSeconds": 16.95
+      },
+      "file_mtime_utc": "2026-12-06T06:34:10.441914+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/quarantine/worker.log",
+      "sha256": "e435e17721ac71596370b13f24ef88cecb5fa0df2ed41ee9152b8e92bff5bae6",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": {
+        "startedUTC": "2026-12-06T06:33:53.490534+00:00",
+        "endedUTC": "2026-12-06T06:34:10.440110+00:00",
+        "elapsedSeconds": 16.95
+      },
+      "file_mtime_utc": "2026-12-06T06:34:03.925439+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/research-browser/backend.log",
+      "sha256": "3e9301a29338c68032928d1138470fc80e0f088db223e90852e4cbf4db728460",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:38:50.792829+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/research-browser/chrome.log",
+      "sha256": "383892bb6c4baa597e812c13f3d52b196fd3cbe11c01c154a6a495cc6a38390b",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:36:26.644310+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/research-browser/poll-error.png",
+      "sha256": "1cbace0a713621e06dd853239b348305a07490dd72b9ef7de46cef49d615683b",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:36:27.933771+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/research-browser/restored-snapshot.png",
+      "sha256": "dd126fa05d098e50d5fd001839d4c09749006ab709a52c253f9df4d5b1f2cfa1",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:36:28.276654+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/research-browser/result.json",
+      "sha256": "e6fe3c0a48d9eaede8831dae99e86517d6a681b06e69c986d654656ed477dc25",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:36:28.902237+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/research-browser/vite.log",
+      "sha256": "29c8fbbd98c75526c73defa5d39bf399323de0c9f3820c31dfe52d8408137543",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:36:23.987935+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/research-browser/worker.log",
+      "sha256": "ebf2272930b9c1f0a4ba699ec23be84e07564f918a353fb66a63f39cbda37864",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:36:27.054311+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/resources.log",
+      "sha256": "923ced6bf0fcbc5e265f497ba3631048e22f94c71e1a87b74ba25934eb01e6b9",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:51.813087+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/role-actions/backend.log",
+      "sha256": "64c05f3f817b9638bf52c5a37da48b2d35cc9adfde4890ad15ea40907a18aedd",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:38:50.789321+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/role-actions/result.json",
+      "sha256": "9e47c7f5c02c17516333cc6c8e411cdc0e4800ea0eb84a012d59758252388be9",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:37:36.565645+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/role-actions/worker.log",
+      "sha256": "c3525ae70206b1827109ae0cc1ece7408c0a931ff32fda7cf8a6351d19069e6a",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:37:35.382804+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/role-matrix/backend.log",
+      "sha256": "7d1961751c341f68727c15ebbffeab29f59f6463215daadd99773f4a4209d36a",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:38:50.787079+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/role-matrix/result.json",
+      "sha256": "7328f03d16d74167f994c8ae85826be6a07f4bd155c9edbc6162623ee8512c36",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:38:06.584228+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/role-matrix/worker.log",
+      "sha256": "d547cd73c3c1d74030442fd3be457d9988181fdc970c1061e0f8b80c62657db5",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:38:05.383410+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/self-approval-test.patch",
+      "sha256": "be772fb10d8442c406efdb5a06eab112c9f8b283dafad4f3d50746a5c3b4a689",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:36:37.050558+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/self-approval.log",
+      "sha256": "b5eb3872768610e5eddb68161fbcf2c61c818dda0bae0497dec3313aad9e8867",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:36:48.047949+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/vue.log",
+      "sha256": "e8cbf22d89304f49bb172a24670890b2e638637e156cf2d77ba5b808f1a137e0",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:24.753872+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/worker.json",
+      "sha256": "7df9441af98a76624a125a93e4bf730ce13fddd330d241829883a0ccbe03de95",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:37.827948+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/worker.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:35.105242+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/verified/worktree.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_commit": "f4d250e4d9a31d11a3aa1209d17645e261388e59",
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:32:12.950748+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/version-audit.txt",
+      "sha256": "bff0e1badf98e66e0ba9a94ddbd748dfb2f564cbe0e61ec91fe6849ca76d0798",
+      "source_commit": null,
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:22:11.676349+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/vue.log",
+      "sha256": "79cc570e11388234904531eb60bbf7f11fbd6846d3d0871e0aa7a7e073c4fd68",
+      "source_commit": null,
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:20:00.039474+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/worker-measure.json",
+      "sha256": "4b41253ae07ef34ef7a0773ea5a4123db8d21b10a4fc23fa2c8da11d4d4c2fed",
+      "source_commit": null,
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:19:59.842761+00:00"
+    },
+    {
+      "path": "evidence/ch13/interface-recheck-01/worker-measure.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_commit": null,
+      "workflow_timing": null,
+      "file_mtime_utc": "2026-12-06T06:19:55.537189+00:00"
+    }
+  ]
+}

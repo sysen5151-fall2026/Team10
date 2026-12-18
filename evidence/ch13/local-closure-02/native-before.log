@@ -1,0 +1,19 @@
+/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/.venv/lib/python3.9/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+.F
+======================================================================
+FAIL: test_vr14_8 (test_native_workloads.NativeWorkloads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/worker/tests/test_native_workloads.py", line 35, in test_vr14_8
+    self.assertEqual(unavailable['status'],'INSUFFICIENT_EVIDENCE')
+AssertionError: 'AVAILABLE' != 'INSUFFICIENT_EVIDENCE'
+- AVAILABLE
++ INSUFFICIENT_EVIDENCE
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.098s
+
+FAILED (failures=1)
+VR14.3/5 adapter cases=200 escapes=0 oneSided95Upper= 0.014867039231272083 seconds= 0.09738341699999964

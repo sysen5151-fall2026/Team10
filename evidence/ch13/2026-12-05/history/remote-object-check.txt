@@ -1,0 +1,24 @@
+command: git clone --bare --filter=blob:none https://github.com/ZHANGYUTING02/5151DriveScope_Live.git /var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/tmpgirbrfws/origin 
+exit: 0 
+Cloning into bare repository '/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/tmpgirbrfws/origin'...
+
+command: git -C /var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/tmpgirbrfws/origin rev-parse --verify a2d7b64^{commit} 
+exit: 128 
+fatal: Needed a single revision
+
+command: git -C /var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/tmpgirbrfws/origin fetch --no-tags origin b55ab3f674d546f7bcb462c04826b7452c671a79 
+exit: 128 
+fatal: remote error: upload-pack: not our ref b55ab3f674d546f7bcb462c04826b7452c671a79
+
+command: git clone --bare --filter=blob:none https://github.com/sysen5151-fall2026/Team10.git /var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/tmpgirbrfws/team10 
+exit: 0 
+Cloning into bare repository '/var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/tmpgirbrfws/team10'...
+
+command: git -C /var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/tmpgirbrfws/team10 rev-parse --verify a2d7b64^{commit} 
+exit: 128 
+fatal: Needed a single revision
+
+command: git -C /var/folders/hp/xt4cvx295_g68w0mk_z6btbc0000gn/T/tmpgirbrfws/team10 fetch --no-tags origin b55ab3f674d546f7bcb462c04826b7452c671a79 
+exit: 128 
+fatal: remote error: upload-pack: not our ref b55ab3f674d546f7bcb462c04826b7452c671a79
+

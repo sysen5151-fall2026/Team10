@@ -1,0 +1,42 @@
+[
+  {
+    "test": "malformed",
+    "expected": "FAILED after one provider request",
+    "actual": {
+      "status": "FAILED",
+      "error": "LLM response was not valid JSON in the expected format; local YOLO results remain available."
+    },
+    "requests": 1,
+    "seconds": 0.007630250000000005
+  },
+  {
+    "test": "missing-field",
+    "expected": "FAILED after one provider request",
+    "actual": {
+      "status": "FAILED",
+      "error": "LLM response was not valid JSON in the expected format; local YOLO results remain available."
+    },
+    "requests": 1,
+    "seconds": 0.0030982090000000184
+  },
+  {
+    "test": "empty",
+    "expected": "FAILED after one provider request",
+    "actual": {
+      "status": "FAILED",
+      "error": "LLM response was not valid JSON in the expected format; local YOLO results remain available."
+    },
+    "requests": 1,
+    "seconds": 0.0036997500000000016
+  },
+  {
+    "test": "server-error",
+    "expected": "FAILED after one provider request",
+    "actual": {
+      "status": "FAILED",
+      "error": "LLM endpoint returned HTTP 503. Check model permissions, quota, and credentials."
+    },
+    "requests": 1,
+    "seconds": 0.0033971669999999232
+  }
+]

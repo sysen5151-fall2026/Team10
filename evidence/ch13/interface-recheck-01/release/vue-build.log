@@ -1,0 +1,35 @@
+
+> drivescope-vue@0.2.0 build
+> vue-tsc -b && vite build
+
+vite v6.4.3 building for production...
+transforming...
+✓ 73 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                       0.48 kB │ gzip:  0.34 kB
+dist/assets/Analysis-DEMx4vml.css                                     0.23 kB │ gzip:  0.19 kB
+dist/assets/LlmSettings-D-lmJjT7.css                                  0.24 kB │ gzip:  0.15 kB
+dist/assets/RealtimeFast-Bigk5N7b.css                                 1.27 kB │ gzip:  0.50 kB
+dist/assets/Login-BCpxfjxI.css                                        9.13 kB │ gzip:  2.33 kB
+dist/assets/index-BuQ1rDCg.css                                       34.46 kB │ gzip:  8.12 kB
+dist/assets/_plugin-vue_export-helper-DlAUqK2U.js                     0.09 kB │ gzip:  0.10 kB
+dist/assets/Dashboard-Vg9oChtM.js                                     0.83 kB │ gzip:  0.53 kB
+dist/assets/AppIcon.vue_vue_type_script_setup_true_lang-B2Wsyiz1.js   1.30 kB │ gzip:  0.79 kB
+dist/assets/RoleWorkspace-DE2Ly_S7.js                                 1.95 kB │ gzip:  0.97 kB
+dist/assets/Users-s46epjrN.js                                         2.84 kB │ gzip:  1.23 kB
+dist/assets/Assets-DpNRPR0Z.js                                        3.56 kB │ gzip:  1.74 kB
+dist/assets/LlmSettings-BL4NJRCH.js                                   3.79 kB │ gzip:  1.84 kB
+dist/assets/Organization-THpw4-tC.js                                  4.41 kB │ gzip:  1.74 kB
+dist/assets/Layout-lFsN13cz.js                                        5.46 kB │ gzip:  2.21 kB
+dist/assets/Dataset-BiWfqRLz.js                                       5.84 kB │ gzip:  2.42 kB
+dist/assets/Reviews-BjlnItXD.js                                       5.99 kB │ gzip:  2.30 kB
+dist/assets/Analysis-BS0GG7EW.js                                      7.24 kB │ gzip:  3.08 kB
+dist/assets/ResearchLab-BxHjKOIq.js                                   7.66 kB │ gzip:  3.24 kB
+dist/assets/Login-BIAmo_bw.js                                         9.11 kB │ gzip:  3.70 kB
+dist/assets/RealtimeFast-edUMjrYa.js                                  9.70 kB │ gzip:  4.09 kB
+dist/assets/Vehicles-_UrLzuaP.js                                     13.51 kB │ gzip:  3.79 kB
+dist/assets/ReviewWorkbench-DyRuXlT4.js                              13.74 kB │ gzip:  4.80 kB
+dist/assets/Workspace-CWzjBuMY.js                                    23.96 kB │ gzip:  8.85 kB
+dist/assets/index-M70r-iK7.js                                        94.61 kB │ gzip: 37.16 kB
+✓ built in 1.30s

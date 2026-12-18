@@ -1,0 +1,4 @@
+# The Chapter 13 manifest hashes original artifact bytes, including line endings.
+/evidence/ch13/** -text
+/docs/ch13/** -text
+/docs/innoslate-exports/innoslate-project-814-2026-11-22.xml -text

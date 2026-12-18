@@ -1,0 +1,174 @@
+01:44:42.001 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.drivescope.BusinessWorkflowTests]: BusinessWorkflowTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+01:44:42.071 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.drivescope.DriveScopeApplication for test class com.drivescope.BusinessWorkflowTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T01:44:45.051-05:00  WARN 8215 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-06T01:44:45.078-05:00  WARN 8215 --- [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: [redacted]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T01:44:59.871-05:00  WARN 8215 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-06T01:44:59.880-05:00  WARN 8215 --- [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: [redacted]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+IF_MEASURE login-researcher expectedHttp=200 actualHttp=200 responseBytes=221 elapsedMs=117.388
+IF_MEASURE IF06-asset-list expectedHttp=200 actualHttp=200 responseBytes=412 elapsedMs=5.285
+IF_MEASURE IF14-unregistered-pipeline expectedHttp=400 actualHttp=400 responseBytes=71 elapsedMs=4.536
+IF_MEASURE login-driver expectedHttp=200 actualHttp=200 responseBytes=180 elapsedMs=115.997
+IF_MEASURE login-reviewer expectedHttp=200 actualHttp=200 responseBytes=210 elapsedMs=119.540
+IF_MEASURE IF07-report expectedHttp=200 actualHttp=200 responseBytes=490 elapsedMs=8.148
+IF_MEASURE IF05-missing expectedHttp=400 actualHttp=400 responseBytes=70 elapsedMs=2.341
+IF_MEASURE login-admin expectedHttp=200 actualHttp=200 responseBytes=185 elapsedMs=115.550
+IF_MEASURE IF12-review-hold expectedHttp=400 actualHttp=400 responseBytes=81 elapsedMs=10.089
+IF_MEASURE IF07-invalid-close expectedHttp=400 actualHttp=400 responseBytes=93 elapsedMs=10.173
+IF_MEASURE IF07-insufficient expectedHttp=200 actualHttp=200 responseBytes=568 elapsedMs=6.702
+IF_MEASURE IF05-unknown-correction expectedHttp=200 actualHttp=200 responseBytes=593 elapsedMs=4.151
+IF_MEASURE IF05-reviewer-read expectedHttp=200 actualHttp=200 responseBytes=595 elapsedMs=2.486
+IF_MEASURE login-enterprise expectedHttp=200 actualHttp=200 responseBytes=223 elapsedMs=115.542
+IF_MEASURE IF13-audit expectedHttp=200 actualHttp=200 responseBytes=1569 elapsedMs=7.955
+IF_MEASURE IF13-audit-driver expectedHttp=403 actualHttp=403 responseBytes=91 elapsedMs=2.651
+IF_MEASURE IF05/07/13 job=b9f90075-27fa-4ea9-a443-80bdebedd7ae review=61e58677-2c01-4f34-9411-8a6d48f88085 actorAssigned="d05e8beb-3441-4178-9878-9fbdd4049c06" originalRetained=true
+IF_MEASURE login-driver expectedHttp=200 actualHttp=200 responseBytes=180 elapsedMs=118.355
+IF_MEASURE IF09-list-driver-own-org expectedHttp=200 actualHttp=200 responseBytes=731 elapsedMs=3.413
+IF_MEASURE IF09-id-driver-own-org expectedHttp=200 actualHttp=200 responseBytes=354 elapsedMs=3.974
+IF_MEASURE IF09-list-driver-foreign-org expectedHttp=200 actualHttp=200 responseBytes=721 elapsedMs=2.883
+IF_MEASURE IF09-id-driver-foreign-org expectedHttp=200 actualHttp=200 responseBytes=344 elapsedMs=2.148
+IF_MEASURE login-enterprise expectedHttp=200 actualHttp=200 responseBytes=223 elapsedMs=116.232
+IF_MEASURE IF09-list-enterprise-own-org expectedHttp=200 actualHttp=200 responseBytes=731 elapsedMs=3.186
+IF_MEASURE IF09-id-enterprise-own-org expectedHttp=200 actualHttp=200 responseBytes=354 elapsedMs=2.506
+IF_MEASURE IF09-list-enterprise-foreign-org expectedHttp=200 actualHttp=200 responseBytes=376 elapsedMs=2.801
+IF_MEASURE IF09-id-enterprise-foreign-org expectedHttp=403 actualHttp=403 responseBytes=91 elapsedMs=2.004
+IF_MEASURE login-researcher expectedHttp=200 actualHttp=200 responseBytes=221 elapsedMs=115.244
+IF_MEASURE IF09-list-researcher-own-org expectedHttp=200 actualHttp=200 responseBytes=731 elapsedMs=4.048
+IF_MEASURE IF09-id-researcher-own-org expectedHttp=200 actualHttp=200 responseBytes=354 elapsedMs=2.831
+IF_MEASURE IF09-list-researcher-foreign-org expectedHttp=200 actualHttp=200 responseBytes=721 elapsedMs=3.208
+IF_MEASURE IF09-id-researcher-foreign-org expectedHttp=200 actualHttp=200 responseBytes=344 elapsedMs=2.099
+IF_MEASURE login-reviewer expectedHttp=200 actualHttp=200 responseBytes=210 elapsedMs=115.639
+IF_MEASURE IF09-list-reviewer-own-org expectedHttp=200 actualHttp=200 responseBytes=731 elapsedMs=4.271
+IF_MEASURE IF09-id-reviewer-own-org expectedHttp=200 actualHttp=200 responseBytes=354 elapsedMs=2.493
+IF_MEASURE IF09-list-reviewer-foreign-org expectedHttp=200 actualHttp=200 responseBytes=721 elapsedMs=2.659
+IF_MEASURE IF09-id-reviewer-foreign-org expectedHttp=200 actualHttp=200 responseBytes=344 elapsedMs=1.751
+IF_MEASURE login-admin expectedHttp=200 actualHttp=200 responseBytes=185 elapsedMs=115.860
+IF_MEASURE IF09-list-admin-own-org expectedHttp=200 actualHttp=200 responseBytes=731 elapsedMs=3.402
+IF_MEASURE IF09-id-admin-own-org expectedHttp=200 actualHttp=200 responseBytes=354 elapsedMs=2.441
+IF_MEASURE IF09-list-admin-foreign-org expectedHttp=200 actualHttp=200 responseBytes=721 elapsedMs=2.273
+IF_MEASURE IF09-id-admin-foreign-org expectedHttp=200 actualHttp=200 responseBytes=344 elapsedMs=1.593
+IF_MEASURE IF09-anonymous expectedHttp=403 actualHttp=403 responseBytes=0 elapsedMs=1.011
+IF_MEASURE login-driver expectedHttp=200 actualHttp=200 responseBytes=180 elapsedMs=115.505
+IF_MEASURE IF09-expired expectedHttp=403 actualHttp=403 responseBytes=0 elapsedMs=1.926
+IF_MEASURE login-driver expectedHttp=200 actualHttp=200 responseBytes=180 elapsedMs=115.195
+IF_MEASURE IF09-disabled expectedHttp=403 actualHttp=403 responseBytes=0 elapsedMs=1.696
+IF_MEASURE login-researcher expectedHttp=200 actualHttp=200 responseBytes=221 elapsedMs=115.914
+IF_MEASURE IF12-expired-read expectedHttp=403 actualHttp=403 responseBytes=91 elapsedMs=2.714
+IF_MEASURE login-reviewer expectedHttp=200 actualHttp=200 responseBytes=210 elapsedMs=116.815
+IF_MEASURE IF05-expired-candidate expectedHttp=200 actualHttp=200 responseBytes=2 elapsedMs=6.100
+IF_MEASURE login-admin expectedHttp=200 actualHttp=200 responseBytes=185 elapsedMs=116.265
+IF_MEASURE IF12-deny expectedHttp=403 actualHttp=403 responseBytes=91 elapsedMs=3.779
+IF_MEASURE IF12-archive expectedHttp=200 actualHttp=200 responseBytes=75 elapsedMs=4.964
+IF_MEASURE IF12-delete expectedHttp=200 actualHttp=200 responseBytes=74 elapsedMs=9.725
+IF_MEASURE IF12-clean job=8c64ce61-ccea-4d29-b400-93ac395a5c19 asset=f6c0bb00-7cf7-43fb-87ed-e6f39a629383 originalBytes=4 outputBytes=2 elapsedMs=154.451 deferredWhileProcessing=true clearedAfterAuthorizedDelete=true
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T01:45:04.216-05:00  WARN 8215 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-06T01:45:04.226-05:00  WARN 8215 --- [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: [redacted]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+[ERROR] Tests run: 2, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 1.806 s <<< FAILURE! -- in com.drivescope.AsyncUnavailablePersistenceTests
+[ERROR] com.drivescope.AsyncUnavailablePersistenceTests.asyncAnalysisPersistsCompletedJobWithClrnetUnavailable -- Time elapsed: 0.021 s <<< ERROR!
+java.net.SocketException: Operation not permitted
+	at java.base/sun.nio.ch.Net.bind0(Native Method)
+	at java.base/sun.nio.ch.Net.bind(Net.java:555)
+	at java.base/sun.nio.ch.ServerSocketChannelImpl.netBind(ServerSocketChannelImpl.java:337)
+	at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:294)
+	at java.base/sun.nio.ch.ServerSocketAdaptor.bind(ServerSocketAdaptor.java:89)
+	at jdk.httpserver/sun.net.httpserver.ServerImpl.<init>(ServerImpl.java:142)
+	at jdk.httpserver/sun.net.httpserver.HttpServerImpl.<init>(HttpServerImpl.java:50)
+	at jdk.httpserver/sun.net.httpserver.DefaultHttpServerProvider.createHttpServer(DefaultHttpServerProvider.java:35)
+	at jdk.httpserver/com.sun.net.httpserver.HttpServer.create(HttpServer.java:150)
+	at com.drivescope.AsyncUnavailablePersistenceTests.asyncAnalysisPersistsCompletedJobWithClrnetUnavailable(AsyncUnavailablePersistenceTests.java:65)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] com.drivescope.AsyncUnavailablePersistenceTests.workerTimeoutStopsAfterThreeAttemptsWithSameJobId -- Time elapsed: 0.003 s <<< ERROR!
+java.net.SocketException: Operation not permitted
+	at java.base/sun.nio.ch.Net.bind0(Native Method)
+	at java.base/sun.nio.ch.Net.bind(Net.java:555)
+	at java.base/sun.nio.ch.ServerSocketChannelImpl.netBind(ServerSocketChannelImpl.java:337)
+	at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:294)
+	at java.base/sun.nio.ch.ServerSocketAdaptor.bind(ServerSocketAdaptor.java:89)
+	at jdk.httpserver/sun.net.httpserver.ServerImpl.<init>(ServerImpl.java:142)
+	at jdk.httpserver/sun.net.httpserver.HttpServerImpl.<init>(HttpServerImpl.java:50)
+	at jdk.httpserver/sun.net.httpserver.DefaultHttpServerProvider.createHttpServer(DefaultHttpServerProvider.java:35)
+	at jdk.httpserver/com.sun.net.httpserver.HttpServer.create(HttpServer.java:150)
+	at com.drivescope.AsyncUnavailablePersistenceTests.workerTimeoutStopsAfterThreeAttemptsWithSameJobId(AsyncUnavailablePersistenceTests.java:36)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T01:45:06.012-05:00  WARN 8215 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-06T01:45:06.019-05:00  WARN 8215 --- [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: [redacted]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+[ERROR] Errors: 
+[ERROR]   AsyncUnavailablePersistenceTests.asyncAnalysisPersistsCompletedJobWithClrnetUnavailable:65 » Socket Operation not permitted
+[ERROR]   AsyncUnavailablePersistenceTests.workerTimeoutStopsAfterThreeAttemptsWithSameJobId:36 » Socket Operation not permitted
+[ERROR] Tests run: 22, Failures: 0, Errors: 2, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project drivescope-backend: 
+[ERROR] 
+[ERROR] Please refer to /Users/zzz/Desktop/5151/code/drive/5151DriveScope_Live/backend/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

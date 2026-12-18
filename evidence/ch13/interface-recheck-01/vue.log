@@ -1,0 +1,15 @@
+
+> drivescope-vue@0.2.0 test
+> vitest run
+
+
+ RUN  v3.2.4 /private/tmp/team10-interface-check-01/frontend
+
+ ✓ src/views/client/ResearchLab.behavior.test.ts (5 tests) 1106ms
+   ✓ ResearchLab behavioral guardrails > keeps the submitted experiment ID when refresh times out  886ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  01:19:57
+   Duration  2.15s (transform 173ms, setup 0ms, collect 239ms, tests 1.11s, environment 325ms, prepare 195ms)
+
