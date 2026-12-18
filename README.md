@@ -26,7 +26,7 @@ For a separate check against the original Innoslate files, extract the report's 
 
 ## Requirements-model baseline
 
-The authoritative systems model is the Team 10 Innoslate project: [Cornell Innoslate project 814](https://cloud.innoslate.com/cornell/p/814/dashboard). Access may require a Cornell/Innoslate login.
+The authoritative systems model is the Team 10 Innoslate project: [Cornell Innoslate project 969](https://cloud.innoslate.com/cornell/p/969/dashboard). Access may require a Cornell/Innoslate login.
 
 Repository documentation preserves the model identifiers instead of inventing a separate architecture:
 
